@@ -24,8 +24,8 @@ Không được tự suy đoán kiến trúc khi đã có tài liệu. Nếu tà
 - **Không xóa/tạo lại file `.meta`.** `.meta` giữ GUID; mất GUID là mất tham chiếu scene/prefab.
 - **Không commit** `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/`, `Builds/`, `*.csproj`, `*.sln`, `*.slnx`, file build.
 - **`Game.Core` không được dùng `UnityEngine`** (kể cả `Vector2`, `Debug`, `Random`). Dùng C# thuần hoặc `System.*`.
-- **Dependency một chiều:** `Game.Core` → `Game.Scripts` → test assemblies. Không tham chiếu ngược.
-- **Asset đặt đúng cấu trúc** `Assets/_Project/<Loại>/<Module>/`; file binary đi qua Git LFS.
+- **Dependency một chiều:** `Game.Core` → `Game.Modules.*` → `Game.UI`/`Game.World` → test assemblies. Module không tham chiếu module khác; không tham chiếu ngược.
+- **Asset đặt theo feat con**: `Assets/_Project/Modules/<Module>/<FeatCon>/<Loại>/`; asset dùng bởi từ hai module trở lên ở `Assets/_Project/Shared/`; file binary đi qua Git LFS.
 - **Không sửa** `Assets/Settings/` (URP template) trừ khi task yêu cầu rõ.
 - **Không commit secret**: `.env`, khóa, token, đường dẫn tuyệt đối của máy cá nhân.
 - **Format C# bằng CSharpier** (`.csharpierrc.json`); không tự đổi style hoặc reformat file ngoài phạm vi task.

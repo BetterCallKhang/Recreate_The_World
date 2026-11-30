@@ -35,55 +35,177 @@ Danh sách package đầy đủ: `Packages/manifest.json` và `Packages/packages
 
 ```
 Assets/
-├── _Project/                     # asset & code của đồ án
-│   ├── Art/
-│   │   ├── Characters/{Player, Enemies}
-│   │   ├── Environment/{Tilesets, Props, Backgrounds}
-│   │   ├── UI/
-│   │   └── VFX/
-│   ├── Animations/{Player, Enemies, Environment, UI}
-│   ├── Audio/
-│   │   ├── Music/, Ambience/
-│   │   └── SFX/{Player, Enemies, UI, Environment}
-│   ├── Materials/{Characters, Environment, VFX}
-│   ├── Prefabs/{Player, Enemies, Environment, UI, Systems}
-│   ├── Scenes/                   # SampleScene + Gameplay/, Test/
-│   ├── ScriptableObjects/{Characters, Enemies, Items, Waves, Config}
-│   └── Scripts/
-│       ├── Core/                 # C# thuần, không dùng UnityEngine
-│       ├── Gameplay/{Player, Enemies, Environment, Systems}
-│       └── UI/
-├── Settings/                     # cấu hình URP 2D (template-generated)
+├── _Project/                      # asset & code của đồ án
+│   ├── Core/                      # Game.Core — C# thuần, không dùng UnityEngine
+│   │   ├── Bootstrap/             # composition root, thứ tự khởi tạo
+│   │   ├── Managers/              # điều phối state toàn cục
+│   │   ├── Events/                # event bus, struct event
+│   │   ├── Interfaces/            # contract dùng chung giữa module
+│   │   ├── Services/              # dịch vụ thuần C#
+│   │   └── Utilities/             # helper không trạng thái
+│   ├── Modules/                      # 7 module, mỗi module = 1 asmdef + các feat con
+│   │   ├── Player/                   # nhân vật người chơi
+│   │   │   ├── Game.Modules.Player.asmdef # asmdef cho cả cây module
+│   │   │   └── <FeatCon>/            # feat con của module
+│   │   │       ├── Scripts/           # code riêng của feat con
+│   │   │       ├── Prefabs/           # prefab của feat con
+│   │   │       ├── Animations/        # animation clip + controller
+│   │   │       ├── Sprites/           # sprite, atlas, tileset
+│   │   │       └── Data/              # ScriptableObject cấu hình
+│   │   ├── Combat/                   # damage, hitbox, trạng thái trúng đòn
+│   │   │   ├── Game.Modules.Combat.asmdef # asmdef cho cả cây module
+│   │   │   └── <FeatCon>/            # feat con của module
+│   │   │       ├── Scripts/           # code riêng của feat con
+│   │   │       ├── Prefabs/           # prefab của feat con
+│   │   │       ├── Animations/        # animation clip + controller
+│   │   │       ├── Sprites/           # sprite, atlas, tileset
+│   │   │       └── Data/              # ScriptableObject cấu hình
+│   │   ├── Enemy/                    # kẻ địch
+│   │   │   ├── Game.Modules.Enemy.asmdef # asmdef cho cả cây module
+│   │   │   └── <FeatCon>/            # feat con của module
+│   │   │       ├── Scripts/           # code riêng của feat con
+│   │   │       ├── Prefabs/           # prefab của feat con
+│   │   │       ├── Animations/        # animation clip + controller
+│   │   │       ├── Sprites/           # sprite, atlas, tileset
+│   │   │       └── Data/              # ScriptableObject cấu hình
+│   │   ├── Inventory/                # túi đồ, vật phẩm, trang bị
+│   │   │   ├── Game.Modules.Inventory.asmdef # asmdef cho cả cây module
+│   │   │   └── <FeatCon>/            # feat con của module
+│   │   │       ├── Scripts/           # code riêng của feat con
+│   │   │       ├── Prefabs/           # prefab của feat con
+│   │   │       ├── Animations/        # animation clip + controller
+│   │   │       ├── Sprites/           # sprite, atlas, tileset
+│   │   │       └── Data/              # ScriptableObject cấu hình
+│   │   ├── Quest/                    # nhiệm vụ, điều kiện, thưởng
+│   │   │   ├── Game.Modules.Quest.asmdef # asmdef cho cả cây module
+│   │   │   └── <FeatCon>/            # feat con của module
+│   │   │       ├── Scripts/           # code riêng của feat con
+│   │   │       ├── Prefabs/           # prefab của feat con
+│   │   │       ├── Animations/        # animation clip + controller
+│   │   │       ├── Sprites/           # sprite, atlas, tileset
+│   │   │       └── Data/              # ScriptableObject cấu hình
+│   │   ├── Dialogue/                 # hội thoại, cây lựa chọn
+│   │   │   ├── Game.Modules.Dialogue.asmdef # asmdef cho cả cây module
+│   │   │   └── <FeatCon>/            # feat con của module
+│   │   │       ├── Scripts/           # code riêng của feat con
+│   │   │       ├── Prefabs/           # prefab của feat con
+│   │   │       ├── Animations/        # animation clip + controller
+│   │   │       ├── Sprites/           # sprite, atlas, tileset
+│   │   │       └── Data/              # ScriptableObject cấu hình
+│   │   └── Skills/                   # kỹ năng, hiệu ứng, hồi chiêu
+│   │       ├── Game.Modules.Skills.asmdef # asmdef cho cả cây module
+│   │       └── <FeatCon>/            # feat con của module
+│   │           ├── Scripts/           # code riêng của feat con
+│   │           ├── Prefabs/           # prefab của feat con
+│   │           ├── Animations/        # animation clip + controller
+│   │           ├── Sprites/           # sprite, atlas, tileset
+│   │           └── Data/              # ScriptableObject cấu hình
+│   ├── UI/                        # Game.UI — màn hình toàn cục
+│   │   ├── MainMenu/              # menu chính
+│   │   ├── HUD/                   # HUD in-game
+│   │   ├── Settings/              # cài đặt
+│   │   ├── Common/                # widget/asset dùng chung cho UI
+│   │   └── Scripts/               # code UI toàn cục
+│   ├── World/                     # Game.World — map & môi trường
+│   │   ├── Maps/                  # scene/map data
+│   │   ├── Environment/           # Tilesets/, Props/, Backgrounds/
+│   │   └── Interactables/         # cửa, rương, NPC trigger
+│   ├── Shared/                    # asset dùng bởi ≥ 2 module
+│   │   ├── Sprites/               # icon, UI sprite dùng chung
+│   │   ├── Audio/                 # Music/, Ambience/
+│   │   ├── Fonts/
+│   │   ├── Materials/
+│   │   ├── VFX/                   # effect dùng nhiều module
+│   │   ├── Systems/               # prefab hệ thống (audio manager, camera rig...)
+│   │   └── Data/Config/           # ScriptableObject cấu hình toàn cục
+│   └── Scenes/
+│       ├── SampleScene.unity
+│       └── TestScenes/
+├── Settings/                      # URP 2D, Input Actions (template-generated)
 ├── Tests/
-│   ├── EditMode/
-│   └── PlayMode/
-├── ThirdParty/                   # plugin / asset bên ngoài
-└── Resources/                    # chỉ asset load động bắt buộc
+│   └── <Module>/                  # Modules: Player, Combat, Enemy, Inventory, Quest, Dialogue, Skills
+│       ├── Runtime/
+│       │   ├── <Module>.Runtime.asmdef
+│       │   ├── <Module>Slot.cs
+│       │   ├── <Module>Service.cs
+│       │   └── <Module>View.cs
+│       └── Tests/
+│           ├── EditMode/
+│           │   ├── <Module>.Tests.EditMode.asmdef
+│           │   └── <Module>ServiceTests.cs
+│           └── PlayMode/
+│               ├── <Module>.Tests.PlayMode.asmdef
+│               └── <Module>ViewPlayTests.cs
+├── ThirdParty/                    # plugin / asset bên ngoài
+└── Resources/                     # chỉ asset load động bắt buộc
 ```
 
-Quy ước: **loại asset ở cấp 1 → module ở cấp 2**. Không lồng quá 3–4 tầng, không tạo folder cho một file lẻ. Thư mục rỗng có `.gitkeep`.
+Quy ước: **module → feat con → loại asset**. Mỗi feat con là một gói khép kín; module không có thư mục `Scripts/`, `Prefabs/`, `Data/` hay thư mục dùng chung riêng. Không lồng quá 5 tầng; thư mục rỗng có `.gitkeep`. Chi tiết kiến trúc: `docs/architecture.md` mục 2.
+
+## Module và feat con
+
+**Module** là một ranh giới biên dịch (một asmdef). Module không chứa code/asset trực tiếp mà chia thành các **feat con** (`<FeatCon>/`) — mỗi feat con là một gói khép kín: script, prefab, art, audio, data của nó nằm bên trong chính nó. Danh sách đầy đủ module và feat con nằm trong cây `Assets` ở trên.
+
+Thư mục bên trong một feat con và nội dung của nó:
+
+| Thư mục | Nội dung | Ví dụ trong `Enemy/Slime/` |
+|---|---|---|
+| `Scripts/` | code riêng của feat con, vẫn thuộc assembly module | `SlimeAI.cs`, `SlimeController.cs` |
+| `Prefabs/` | prefab | `Slime.prefab` |
+| `Animations/` | clip + controller | `Slime_Idle.anim`, `Slime.controller` |
+| `Sprites/` | sprite/atlas/tileset | `ENM_Slime_Walk.png` |
+| `Data/` | ScriptableObject | `SO_SlimeConfig.asset` |
+
+Mỗi feat con dùng đúng bộ 5 mục ở trên; không có `README.md` riêng, tài liệu tập trung trong file README của Unity. `<FeatCon>` trong cây là placeholder: mỗi module có thể có nhiều feat con thực tế (vd Enemy có Slime, Goblin). Nếu feat con có SFX/material thì thêm `Audio/`, `Materials/`; thư mục chưa có nội dung thì để `.gitkeep`.
+
+Quy tắc:
+
+- Không đặt `Scripts/`, `Prefabs/`, `Data/`... ở cấp module và không có thư mục dùng chung cấp module.
+- Asset dùng bởi từ hai module trở lên → `Assets/_Project/Shared/` (font, nhạc, VFX toàn cục).
+- Namespace của feat con: `Game.Modules.<Module>.<FeatCon>` (ví dụ `Game.Modules.Enemy.Slime`).
+- UI riêng của feature (panel inventory, popup quest...) đặt trong feat con đó, không đưa vào `UI/`; `UI/` chỉ chứa màn hình toàn cục (main menu, HUD, settings, widget dùng chung).
+
+## Core (`Game.Core`)
+
+`Game.Core` là assembly C# thuần dùng chung: không dùng `UnityEngine`/`UnityEditor` (kể cả `Vector2`, `Debug`, `Random`, `Time`), không tham chiếu assembly nào, không biết scene/`GameObject`/`MonoBehaviour`. Cần engine thì đặt ở module hoặc tách assembly riêng.
+
+| Thư mục | Trách nhiệm |
+|---|---|
+| `Bootstrap/` | Composition root: tạo service, thứ tự khởi tạo |
+| `Managers/` | Điều phối state toàn cục, vòng đời |
+| `Events/` | Event bus, struct event, pub/sub giữa module |
+| `Interfaces/` | Contract dùng chung để module không phụ thuộc nhau |
+| `Services/` | Dịch vụ thuần C# (inject vào module) |
+| `Utilities/` | Hàm tiện ích không trạng thái |
+
+Chỉ thêm vào Core khi từ **hai module trở lên** dùng, hoặc là contract để tách hai module. Logic chỉ một feature dùng thì đặt trong feat con của module đó.
 
 ---
 
 ## Assembly Definition
 
 ```
-Game.Core  ◄──  Game.Scripts  ◄──  Game.EditModeTests
-                              ◄──  Game.PlayModeTests
+Game.Core  ◄──  <Module>.Runtime (Player, Combat, Enemy, Inventory, Quest, Dialogue, Skills)
+           ◄──  Game.UI / Game.World   (tầng ngoài, được ref runtime)
+
+<Module>.Tests.EditMode / <Module>.Tests.PlayMode  ◄──  <Module>.Runtime + Game.Core
 ```
 
 | Assembly | Vị trí | Vai trò | Phụ thuộc |
 |---|---|---|---|
-| `Game.Core` | `Scripts/Core/Game.Core.asmdef` | logic thuần C# | không có (kể cả `UnityEngine`) |
-| `Game.Scripts` | `Scripts/Game.Scripts.asmdef` | MonoBehaviour, controller, AI, UI | `Game.Core`, `Unity.InputSystem` |
-| `Game.EditModeTests` | `Tests/EditMode/` | unit test | `Game.Core`, `Game.Scripts`, TestRunner |
-| `Game.PlayModeTests` | `Tests/PlayMode/` | integration test | `Game.Core`, `Game.Scripts`, TestRunner |
+| `Game.Core` | `_Project/Core/Game.Core.asmdef` | logic + contract thuần C# | không có (kể cả `UnityEngine`) |
+| `<Module>.Runtime` | `Tests/<Module>/Runtime/<Module>.Runtime.asmdef` | MonoBehaviour, controller, AI, UI của module | `Game.Core`, `Unity.InputSystem` khi cần |
+| `Game.UI` | `_Project/UI/Game.UI.asmdef` | menu, HUD, bind trạng thái | `Game.Core`, module cần hiển thị |
+| `Game.World` | `_Project/World/Game.World.asmdef` | map, environment, interactable | `Game.Core`, module cần tương tác |
+| `<Module>.Tests.EditMode` | `Tests/<Module>/Tests/EditMode/` | unit test của module | `<Module>.Runtime`, `Game.Core`, TestRunner |
+| `<Module>.Tests.PlayMode` | `Tests/<Module>/Tests/PlayMode/` | integration test của module | `<Module>.Runtime`, `Game.Core`, TestRunner |
 
-Quy tắc:
+Quy tắc (CI chặn vi phạm):
 
-- `Game.Core` **không** dùng `UnityEngine` (`Vector2`, `Debug`, `Random`...). Nếu thực sự cần, đổi `noEngineReferences` thành `false` trong `Game.Core.asmdef` — nhưng nên giữ thuần để test nhanh.
-- `Game.Core` không tham chiếu ngược `Game.Scripts`.
-- Script mới đặt đúng module: `Scripts/Gameplay/Player`, `Scripts/Gameplay/Enemies`...
+- `Game.Core` **không** dùng `UnityEngine` (`Vector2`, `Debug`, `Random`...) và không tham chiếu assembly nào.
+- Module **không** tham chiếu module khác, `Game.UI` hay `Game.World`; contract dùng chung đặt trong `Game.Core`.
+- Script runtime của module đặt trong `Tests/<Module>/Runtime/`; unit test ở `Tests/<Module>/Tests/EditMode/`, integration test ở `Tests/<Module>/Tests/PlayMode/`. Mỗi phần có asmdef riêng theo template.
+- Namespace = `rootNamespace` của asmdef + đường dẫn thư mục (bỏ qua `Scripts`), ví dụ `Tests/Inventory/Tests/EditMode` → `Inventory.Tests.EditMode`. Dùng block namespace (Unity 6 là C# 9, không có file-scoped namespace). Script ngoài asmdef bị CI báo lỗi.
 
 ---
 
@@ -113,10 +235,13 @@ Package ngoài (Git URL) khai báo trong `manifest.json`; plugin/asset mua hoặ
 
 **Window ▸ General ▸ Test Runner**
 
-- `Tests/EditMode`: test logic `Game.Core`, chạy nhanh trong Editor
-- `Tests/PlayMode`: test va chạm, scene, luồng gameplay
+Test được nhóm theo từng module. Cây `Assets/Tests/<Module>` ở trên là template chung: thay `<Module>` bằng tên module cụ thể, ví dụ `Inventory`.
 
-Hiện chưa có test case — chỉ mới có asmdef.
+- `Runtime/`: code và `<Module>.Runtime.asmdef` của module được test.
+- `Tests/<Module>/Tests/EditMode/`: unit test, dùng `<Module>.Tests.EditMode.asmdef`.
+- `Tests/<Module>/Tests/PlayMode/`: integration test, dùng `<Module>.Tests.PlayMode.asmdef`.
+
+Namespace lấy theo asmdef và đường dẫn, ví dụ `Tests/Inventory/Tests/EditMode` → `Inventory.Tests.EditMode`. Đây là cấu trúc đích; asmdef thật trong project hiện vẫn là `Game.EditModeTests`/`Game.PlayModeTests`, chưa có test case.
 
 ---
 
