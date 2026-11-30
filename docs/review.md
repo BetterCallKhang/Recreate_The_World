@@ -37,12 +37,12 @@ Tài liệu này là **nguồn duy nhất** hướng dẫn review code cho cả 
 - [ ] Không còn code debug (`Debug.Log`, test tạm, `TODO`).
 - [ ] Comment giải thích **vì sao**, không giải thích **cái gì**.
 - [ ] Method dài trên ~50 dòng → tách nhỏ.
-- [ ] Không thêm dependency ngược (`Game.Core` không ref `Game.Scripts`, prod không ref test).
+- [ ] Không thêm dependency ngược (`Game.Core` không ref module, module không ref module khác/UI/World, prod không ref test).
 
 ### Kiểm tra môi trường game
 
 - [ ] `Game.Core` **không** dùng `UnityEngine`/`UnityEditor` (chỉ C# thuần hoặc `System.*`).
-- [ ] Asset mới có `.meta` đúng cặp; đặt đúng `Assets/_Project/<Loại>/<Module>/`.
+- [ ] Asset mới có `.meta` đúng cặp; đặt trong feat con sở hữu (`Assets/_Project/Modules/<Module>/<FeatCon>/...`), asset dùng bởi ≥ 2 module ở `Assets/_Project/Shared/`.
 
 ## Quy tắc phát sinh khi review
 

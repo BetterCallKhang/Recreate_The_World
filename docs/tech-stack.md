@@ -34,9 +34,10 @@ Danh sách đầy đủ: `src/Recreate_The_World/Packages/manifest.json`.
 | Hạng mục | Lựa chọn |
 |---|---|
 | Ngôn ngữ | C# (game), TypeScript (web — dự kiến) |
-| Kiến trúc assembly | `Game.Core` → `Game.Scripts` → test assemblies |
+| Phiên bản C# | 9 (Unity 6) — dùng block namespace, không dùng file-scoped namespace (C# 10) |
+| Kiến trúc assembly | `Game.Core` → `Game.Modules.*` → `Game.UI`/`Game.World` → test assemblies |
 | Logic thuần | `Game.Core` không phụ thuộc `UnityEngine` |
-| Dữ liệu cấu hình | ScriptableObject trong `Assets/_Project/ScriptableObjects` |
+| Dữ liệu cấu hình | ScriptableObject trong `Modules/<Module>/Data`; cấu hình chung ở `Assets/_Project/Shared/Data` |
 | Định dạng format | `.editorconfig` ở root |
 | Test | NUnit qua Unity Test Framework |
 
@@ -58,7 +59,8 @@ Các mục dưới là lựa chọn dự kiến, sẽ chốt khi bắt đầu l�
 | Pipeline | Mục đích |
 |---|---|
 | `ci.yml` | Gate chung, chia job nhỏ: commit message, tên nhánh + luồng PR, phát hiện thay đổi (Unity và CI/script), format text, quy tắc project Unity, format C#, kiểm tra CI/script, compile + EditMode test. Job Unity chỉ chạy khi có thay đổi trong `src/Recreate_The_World`; job CI/script chỉ chạy khi có thay đổi workflow/script/tooling; `format_check` luôn chạy |
-| `unity-build-playmode.yml` | (dự kiến) PlayMode test + build thử game |
+| `cd.yml` | Sau khi `CI` trên `main` xanh hoàn toàn: build WebGL bằng GameCI, upload artifact `webgl-<sha>` (giữ 30 ngày). Không chạy trên PR; build tay qua `workflow_dispatch` |
+| `unity-build-playmode.yml` | (dự kiến) PlayMode test + build thử game trên PR |
 | `web-ci.yml` | (dự kiến) Lint, unit test, build thử web |
 | `web-cd.yml` | (dự kiến) Build Docker image & deploy khi push `main`/`release` |
 

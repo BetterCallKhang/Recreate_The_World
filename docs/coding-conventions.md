@@ -35,7 +35,7 @@ CI chặn PR nếu `.cs` chưa format hoặc vi phạm `.editorconfig`. Lỗi đ
 | Public field | **Hạn chế dùng**, ưu tiên property hoặc `[SerializeField] private` | `[SerializeField] private float _speed;` |
 | Hằng số | `PascalCase` | `MaxHealth`, `DefaultGravity` |
 | Event | `On` + `PascalCase` | `OnDeath`, `OnWaveCleared` |
-| Namespace | `Game.<Module>` | `Game.Core.Combat`, `Game.Gameplay.Player` |
+| Namespace | `Game.Modules.<Module>`, `Game.UI`; contract dùng chung `Game.Core` | `Game.Modules.Player`, `Game.Core.Combat` |
 | File | Trùng tên class chính | `PlayerController.cs` |
 
 ### 1.3 Quy tắc code
@@ -44,7 +44,7 @@ CI chặn PR nếu `.cs` chưa format hoặc vi phạm `.editorconfig`. Lỗi đ
 - `Game.Core` **không** dùng `UnityEngine`; không `Debug.Log`, `FindObjectOfType`, `Instantiate`.
 - Không dùng `public` field để expose Inspector; dùng `[SerializeField] private`.
 - Cache component trong `Awake`, không `GetComponent` trong `Update`.
-- Không hard-code chỉ số gameplay; đưa vào ScriptableObject trong `ScriptableObjects/`.
+- Không hard-code chỉ số gameplay; đưa vào ScriptableObject trong `Data/` của feat con sở hữu (cấu hình toàn cục ở `Shared/Data/`).
 - Method dài quá ~50 dòng nên tách.
 - Comment giải thích **vì sao**, không giải thích **cái gì**; code tự nói cái gì.
 - Không commit code debug (`Debug.Log` dày đặc, test tạm, `TODO` không tên người).
@@ -52,9 +52,36 @@ CI chặn PR nếu `.cs` chưa format hoặc vi phạm `.editorconfig`. Lỗi đ
 
 ### 1.4 Assembly
 
-- Script mới phải nằm đúng module: `Scripts/Gameplay/<Module>`, `Scripts/UI`, `Scripts/Core`.
-- Không thêm reference chéo tùy tiện; `Game.Core` không được tham chiếu `Game.Scripts`.
+- Mỗi module có runtime asmdef riêng: `Assets/Tests/<Module>/Runtime/<Module>.Runtime.asmdef` (cấu trúc đích theo README; asmdef cũ ở `_Project/Modules` chưa đổi).
+- Script runtime của module nằm trong `Tests/<Module>/Runtime/`; test nằm trong `Tests/<Module>/Tests/{EditMode,PlayMode}/`; UI toàn cục ở `UI/Scripts/`, map/interactable ở `World/`. Code/asset feature trong `_Project/Modules` vẫn theo quy ước feat con.
+- `Game.Core` chia thư mục theo vai trò: `Bootstrap/`, `Managers/`, `Events/`, `Interfaces/`, `Services/`, `Utilities/`; chỉ chứa C# thuần, không `UnityEngine`.
+- Module chỉ tham chiếu `Game.Core` (và package Unity cần thiết). **Không** tham chiếu module khác, `Game.UI` hay `Game.World`; contract dùng chung đặt trong `Game.Core`.
+- `Game.Core` không tham chiếu assembly nào và không dùng `UnityEngine`.
 - Thêm package mới phải cập nhật `manifest.json` + `packages-lock.json`.
+
+### 1.5 Namespace
+
+Namespace gốc lấy đúng `rootNamespace` trong asmdef, sau đó cộng thêm đường dẫn thư mục (bỏ qua thư mục `Scripts`).
+
+| Thư mục | Namespace |
+|---|---|
+| `Core/Bootstrap`, `Managers`, `Events`, `Interfaces`, `Services`, `Utilities` | `Game.Core.Bootstrap`, `Game.Core.Managers`, `Game.Core.Events`, `Game.Core.Interfaces`, `Game.Core.Services`, `Game.Core.Utilities` |
+| `Modules/Player/Default/Scripts` | `Game.Modules.Player.Default` |
+| `Modules/Enemy/Slime/Scripts` (feature con) | `Game.Modules.Enemy.Slime` |
+| `UI/MainMenu`, `UI/HUD`, `UI/Settings`, `UI/Common` | `Game.UI.MainMenu`, `Game.UI.HUD`, `Game.UI.Settings`, `Game.UI.Common` |
+| `World/Environment`, `World/Interactables` | `Game.World.Environment`, `Game.World.Interactables` |
+| `Tests/<Module>/Runtime` | `<Module>.Runtime` |
+| `Tests/<Module>/Tests/EditMode` | `<Module>.Tests.EditMode` |
+| `Tests/<Module>/Tests/PlayMode` | `<Module>.Tests.PlayMode` |
+
+Quy tắc:
+
+- Mỗi file `.cs` phải có namespace; không để type ở namespace global.
+- Dùng block namespace `namespace X { }`; **không** dùng file-scoped `namespace X;` vì Unity 6 chỉ hỗ trợ C# 9.
+- Không tách namespace theo loại asset (`Sprites`, `Prefabs`, `Audio`...) vì các thư mục đó không chứa code.
+- Không đặt tên type trùng segment namespace (ví dụ `Game.Modules.Player.Player`).
+- Script phải nằm trong thư mục có asmdef; script ngoài asmdef bị CI báo lỗi.
+- CI kiểm tra bằng `npm run check:unity`; bỏ qua code bên thứ ba trong `Assets/{ThirdParty,Plugins,Settings}`.
 
 ## 2. Asset
 
@@ -79,7 +106,7 @@ Quy tắc thêm:
 
 - Không dấu tiếng Việt, không khoảng trắng trong tên file.
 - Đánh số bằng `_01`, `_02` khi có biến thể.
-- Tên folder dùng `PascalCase` cho module (`Player`, `Enemies`), theo cấu trúc `docs/architecture.md`.
+- Tên folder module dùng PascalCase (`Player`, `Enemy`), theo cấu trúc `docs/architecture.md`; asset của feature nằm trong module, asset dùng chung nằm ở `Shared/`.
 
 ### 2.2 `.meta` và Git LFS
 

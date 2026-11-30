@@ -3,7 +3,15 @@
     "rootNamespace": "Game.Tests.PlayMode",
     "references": [
         "Game.Core",
-        "Game.Scripts",
+        "Game.Modules.Player",
+        "Game.Modules.Enemy",
+        "Game.Modules.Combat",
+        "Game.Modules.Inventory",
+        "Game.Modules.Quest",
+        "Game.Modules.Dialogue",
+        "Game.Modules.Skills",
+        "Game.UI",
+        "Game.World",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
