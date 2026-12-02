@@ -1,0 +1,133 @@
+name: CD
+
+# Build bản phát hành sau khi CI trên main xanh hoàn toàn.
+# - Tự chạy khi workflow CI kết thúc với conclusion == success cho nhánh main.
+# - Chạy tay từ tab Actions khi cần build lại một ref cụ thể (branch/tag/sha).
+# Không chạy trên pull_request: PR chưa merge, không có secrets và chưa phải bản phát hành.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Ref cần build (branch, tag hoặc SHA). Mặc định main."
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-${{ github.event.workflow_run.head_branch || inputs.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build WebGL
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || inputs.ref || github.sha }}
+          lfs: true
+          fetch-depth: 0
+
+      - name: Resolve build metadata
+        id: meta
+        run: |
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          FULL_SHA="$(git rev-parse HEAD)"
+
+          echo "short_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
+          echo "full_sha=$FULL_SHA" >> "$GITHUB_OUTPUT"
+          echo "artifact=webgl-$SHORT_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Check Unity license
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          # CD phải tạo ra file build; thiếu license là fail, không được xanh giả.
+          if [ -n "${UNITY_LICENSE:-}" ] || [ -n "${UNITY_SERIAL:-}" ] \
+            || { [ -n "${UNITY_EMAIL:-}" ] && [ -n "${UNITY_PASSWORD:-}" ]; }; then
+            echo "Đã có Unity license."
+            exit 0
+          fi
+
+          echo "::error title=Thiếu Unity license::CD không thể build. Thêm secrets UNITY_LICENSE + UNITY_EMAIL + UNITY_PASSWORD (hoặc UNITY_SERIAL)."
+          {
+            echo "### CD không chạy được: thiếu Unity license"
+            echo ""
+            echo "Bước build cần license để Unity chạy trong Docker. Thêm một trong các bộ secrets sau trong **Settings ▸ Secrets and variables ▸ Actions**:"
+            echo ""
+            echo "- \`UNITY_LICENSE\` + \`UNITY_EMAIL\` + \`UNITY_PASSWORD\`, hoặc"
+            echo "- \`UNITY_SERIAL\` + \`UNITY_EMAIL\` + \`UNITY_PASSWORD\`"
+            echo ""
+            echo "Sau khi thêm, chạy lại workflow **CD** bằng \`workflow_dispatch\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: src/Recreate_The_World/Library
+          key: Library-${{ runner.os }}-WebGL-${{ hashFiles('src/Recreate_The_World/ProjectSettings/ProjectVersion.txt') }}-${{ hashFiles('src/Recreate_The_World/Packages/manifest.json', 'src/Recreate_The_World/Packages/packages-lock.json') }}
+          restore-keys: |
+            Library-${{ runner.os }}-WebGL-${{ hashFiles('src/Recreate_The_World/ProjectSettings/ProjectVersion.txt') }}-
+            Library-${{ runner.os }}-
+
+      - name: Build WebGL
+        id: build
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          projectPath: src/Recreate_The_World
+          unityVersion: "6000.3.29f1"
+          targetPlatform: WebGL
+          buildsPath: src/Recreate_The_World/Builds
+          versioning: Semantic
+          containerRegistryImageVersion: "4"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.artifact }}
+          path: src/Recreate_The_World/Builds/WebGL
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Write summary
+        env:
+          VERSION: ${{ steps.build.outputs.buildVersion }}
+          ARTIFACT: ${{ steps.meta.outputs.artifact }}
+          SHA: ${{ steps.meta.outputs.full_sha }}
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          {
+            echo "### CD: build WebGL thành công"
+            echo ""
+            echo "| Trường | Giá trị |"
+            echo "|---|---|"
+            echo "| Phiên bản | \`${VERSION:-unknown}\` |"
+            echo "| Commit | \`$SHA\` |"
+            echo "| Kích hoạt bởi | \`$TRIGGER\` |"
+            echo "| Artifact | \`$ARTIFACT\` (giữ 30 ngày) |"
+            echo ""
+            echo "Tải file ở tab **Actions** ▸ lần chạy này ▸ mục **Artifacts**."
+          } >> "$GITHUB_STEP_SUMMARY"

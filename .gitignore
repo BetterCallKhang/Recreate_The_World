@@ -76,3 +76,7 @@ coverage/
 *.tar
 *.tar.gz
 *.zip
+
+# Build game và log CI (cd.yml build ra đây; không commit)
+Builds/
+artifacts/

@@ -11,9 +11,9 @@ Trước khi gợi ý/sửa code trong repo này:
 ## Tóm tắt ràng buộc quan trọng
 
 - `Game.Core` là C# thuần — **không** dùng `UnityEngine`, kể cả `Vector2`, `Debug`, `Random`.
-- Dependency một chiều: `Game.Core` → `Game.Scripts` → test assemblies.
+- Dependency một chiều: `Game.Core` → `Game.Modules.*` → `Game.UI`/`Game.World` → test assemblies; module không tham chiếu module khác.
 - Không xóa/tạo lại file `.meta`; không commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/`, `*.csproj`, `*.sln`.
-- Asset đặt đúng `Assets/_Project/<Loại>/<Module>/`; binary đi qua Git LFS.
+- Asset đặt theo feat con: `Assets/_Project/Modules/<Module>/<FeatCon>/<Loại>/`; không có thư mục dùng chung cấp module; asset dùng ≥ 2 module ở `_Project/Shared/`; binary đi qua Git LFS.
 - Không push trực tiếp `main`/`dev`; nhánh theo regex trong `docs/coding-conventions.md` mục 3.1.
 - Luồng PR: `<type>/*` → `dev`; chỉ `dev` được PR vào `main`.
 - Commit theo Conventional Commits: `<type>(<scope>): <mô tả>`.
