@@ -117,6 +117,14 @@ ci_done() {
         } >> "$GITHUB_STEP_SUMMARY"
     fi
 
+    if [ "${GITHUB_ACTIONS:-}" != "true" ] && [ "${#CI_ROWS[@]}" -gt 0 ]; then
+        local row level file line msg
+        for row in "${CI_ROWS[@]}"; do
+            IFS='|' read -r level file line msg <<< "$row"
+            printf '  [%s] %s:%s %s\n' "$level" "${file:-?}" "${line:-0}" "$msg"
+        done
+    fi
+
     if [ "$CI_ERRORS" -gt 0 ]; then
         printf '%s: %s lỗi, %s cảnh báo.\n' "$CI_TITLE" "$CI_ERRORS" "$CI_WARNINGS"
     else
