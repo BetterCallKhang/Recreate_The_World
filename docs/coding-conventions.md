@@ -260,11 +260,12 @@ Required checks trên PR:
 |---|---|---|
 | Commit message | `commitlint` | Toàn bộ commit trong PR/push + **PR title** (format thống nhất) |
 | Branch + luồng PR | `branch_name` | Tên nhánh nguồn và đích PR (`dev`/`main`) |
-| Phát hiện thay đổi | `changes` | Phân diff thành 2 nhóm: `unity` (Assets/ProjectSettings/Packages) và `ci` (workflow, script, tooling) |
+| Phát hiện thay đổi | `changes` | Phân diff thành 3 nhóm: `unity` (Assets/ProjectSettings/Packages), `ci` (workflow, script, tooling) và `api` (`api-contract`) |
 | Format text | `format_check` | `.editorconfig` cho mọi file text + parse JSON/asmdef/YAML; luôn chạy |
 | Quy tắc project Unity | `unity_project` | `.meta` đủ cặp, asmdef hợp lệ và đúng hướng, `Game.Core` không dùng UnityEngine |
 | Format C# | `csharp_format` | CSharpier trên `src/Recreate_The_World/Assets` |
 | CI và script | `ci_checks` | `bash -n`, ShellCheck, `node --check`, parse YAML workflow |
+| API contract | `api_contract` | Lint `openapi.yaml` bằng Redocly CLI |
 | Unity compile/test | `unity_compile` | Compile + EditMode test qua GameCI |
 | Gate | `ci_result` | Tổng hợp kết quả, dùng làm required check duy nhất |
 
@@ -275,8 +276,9 @@ Các job kiểm tra chỉ chạy khi:
   - `format_check`: luôn chạy.
   - `unity_project`, `csharp_format`, `unity_compile`: diff có file trong `src/Recreate_The_World/{Assets,ProjectSettings,Packages}`.
   - `ci_checks`: diff có file trong `.github/workflows`, `scripts/`, `.husky/`, `.config/`, `package*.json` hoặc config format/lint.
+  - `api_contract`: diff có file trong `api-contract/`.
 
-Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) thì chỉ `format_check` chạy; `CI` vẫn xanh nếu format đạt. Nếu có thay đổi Unity thì 3 job Unity không được skip; nếu có thay đổi CI/script thì `ci_checks` không được skip.
+Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) thì chỉ `format_check` chạy; `CI` vẫn xanh nếu format đạt. Nếu có thay đổi Unity thì 3 job Unity không được skip; nếu có thay đổi CI/script thì `ci_checks` không được skip; nếu có thay đổi API contract thì `api_contract` không được skip.
 
 Required check trên GitHub: chỉ cần bật **`CI`** (job `ci_result`).
 
