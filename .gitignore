@@ -80,3 +80,9 @@ coverage/
 # Build game và log CI (cd.yml build ra đây; không commit)
 Builds/
 artifacts/
+
+# ==========================================
+# API contract generated artifacts
+# ==========================================
+api-contract/dist/
+api-contract/docs/

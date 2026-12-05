@@ -1,0 +1,8 @@
+extends:
+  - recommended
+
+rules:
+  # Spec sinh từ backend có thể chứa component chưa được path nào dùng tại thời điểm hiện tại.
+  no-unused-components: off
+  # Giữ server localhost cho dev; rule này chỉ hợp với API public.
+  no-server-example.com: off
