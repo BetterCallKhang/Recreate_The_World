@@ -1,0 +1,36 @@
+type: object
+description: Định dạng lỗi theo RFC 9457.
+required:
+  - type
+  - title
+  - status
+  - code
+  - traceId
+properties:
+  type:
+    type: string
+    format: uri
+    description: URI định danh loại lỗi, ổn định.
+  title:
+    type: string
+    description: Mô tả ngắn, không đổi theo ngôn ngữ.
+  status:
+    type: integer
+    minimum: 400
+    maximum: 599
+  code:
+    type: string
+    description: Mã lỗi máy đọc, dạng DOMAIN_REASON.
+    pattern: ^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$
+    example: AUTH_INVALID_CREDENTIALS
+  detail:
+    type: string
+    description: Mô tả cho người dùng, có thể dịch.
+  instance:
+    type: string
+    description: Path của request gây lỗi.
+    example: /api/auth/login
+  traceId:
+    type: string
+    description: Correlation id để tra log.
+    example: 0af7651916cd43dd8448eb211c80319c

@@ -1,0 +1,7 @@
+name: X-Request-Id
+in: header
+required: false
+description: Correlation id do client sinh (UUID) để trace log.
+schema:
+  type: string
+  format: uuid
