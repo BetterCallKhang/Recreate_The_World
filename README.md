@@ -94,6 +94,8 @@ npm ci        # cài đúng version trong package-lock.json
 
 `npm ci` chạy `prepare` → husky cài hook vào `.husky/`. Không có bước này, commit sai format sẽ **không bị chặn ở local** (CI vẫn bắt).
 
+Các script kiểm tra trong `scripts/` viết bằng Node.js nên chạy được trên Windows/macOS/Linux, không cần Git Bash.
+
 Kiểm tra:
 
 ```bash

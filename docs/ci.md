@@ -72,7 +72,7 @@ Chỉ chạy khi `github.event_name == 'pull_request'`. Khi push trực tiếp l
 
 Các bước:
 
-1. `scripts/check-branch-name.sh "${{ github.head_ref }}"` — khớp regex nhánh:
+1. `scripts/check-branch-name.mjs "${{ github.head_ref }}"` — khớp regex nhánh:
    `main`, `dev`, `release/x.y.z`, `<type>/<ten>`, `dependabot/*`, `renovate/*`.
 2. Kiểm tra luồng PR:
    - Vào `main`: chỉ chấp nhận `head` là `dev`.
@@ -97,7 +97,7 @@ Cách tính:
 
 ### 4.4 `format_check` — Format and syntax
 
-Chạy `scripts/check-format.sh`, không phụ thuộc loại thay đổi. Chỉ skip khi `commitlint` fail hoặc `branch_name` fail.
+Chạy `scripts/check-format.mjs`, không phụ thuộc loại thay đổi. Chỉ skip khi `commitlint` fail hoặc `branch_name` fail.
 
 Áp dụng cho file text mà git track hoặc file mới chưa add (theo `.gitignore`), gồm `*.cs`, `*.asmdef`, `*.json`, `*.yml`, `*.yaml`, `*.md`, `*.sh`, `*.cjs`, `*.mjs`, `*.js`, `*.ts`, `*.tsx`.
 
@@ -115,7 +115,7 @@ Artifact: `format-log` (chỉ upload khi fail).
 
 ### 4.5 `unity_project` — Unity project rules
 
-Chạy `scripts/check-unity-project.sh` trên `src/Recreate_The_World`, chỉ khi `unity=true`.
+Chạy `scripts/check-unity-project.mjs` trên `src/Recreate_The_World`, chỉ khi `unity=true`.
 
 Kiểm tra:
 
@@ -141,7 +141,7 @@ Chỉ khi `unity=true`.
 
 1. Setup .NET SDK 8.
 2. `dotnet tool restore` (tool khai báo trong `.config/dotnet-tools.json`).
-3. `scripts/check-csharp-format.sh` chạy `dotnet csharpier --check src/Recreate_The_World/Assets --no-cache`.
+3. `scripts/check-csharp-format.mjs` chạy `dotnet csharpier --check src/Recreate_The_World/Assets --no-cache`.
 
 Fail khi có file `.cs` chưa format. Cách sửa: `npm run format:csharp`.
 
@@ -149,18 +149,16 @@ Artifact: `csharp-format-log` (chỉ upload khi fail).
 
 ### 4.7 `ci_checks` — CI and scripts
 
-Chỉ khi `ci=true`. Chạy `scripts/check-ci-scripts.sh`:
+Chỉ khi `ci=true`. Chạy `scripts/check-ci-scripts.mjs` (Node.js, chạy được trên Windows/macOS/Linux):
 
-1. `bash -n` cho mọi file shell: `scripts/*.sh`, `.husky/commit-msg`, `.husky/pre-push`, `.husky/pre-commit` (nếu có).
-2. ShellCheck với `--severity=error`:
-   - `scripts/*.sh` dùng shebang của file.
-   - Hook `.husky/*` không có shebang nên chạy với `-s sh`.
-3. `node --check` cho mọi file `*.js`, `*.cjs`, `*.mjs` mà git track (ví dụ `.commitlintrc.cjs`).
-4. Parse `*.yml`/`*.yaml` trong `.github/workflows` bằng Ruby.
+1. `bash -n` cho hook `.husky/commit-msg`, `.husky/pre-push`, `.husky/pre-commit` (nếu có) và mọi `scripts/*.sh` còn lại. Chỉ chạy khi tìm thấy `bash`; thiếu thì cảnh báo và bỏ qua.
+2. ShellCheck với `--severity=error` cho các file shell ở trên (hook `.husky/*` chạy với `-s sh`).
+3. `node --check` cho mọi file `*.js`, `*.cjs`, `*.mjs` (đã track hoặc mới tạo), gồm `.commitlintrc.cjs` và `scripts/*.mjs`.
+4. Parse `*.yml`/`*.yaml` trong `.github/workflows` bằng Ruby nếu có.
 
 Lưu ý:
 
-- Runner GitHub đã cài sẵn `shellcheck`; máy local có thể không có, khi đó script chỉ cảnh báo và bỏ qua bước đó.
+- Runner GitHub đã cài sẵn `bash`, `shellcheck` và Ruby; máy local thiếu thì script chỉ cảnh báo và bỏ qua bước tương ứng.
 - Job này kiểm tra **cú pháp và lỗi ShellCheck nghiêm trọng**, không kiểm tra logic workflow (không dùng `actionlint`).
 
 Artifact: `ci-scripts-log` (chỉ upload khi fail).
@@ -281,7 +279,7 @@ always()
 | `npm run format:csharp` | Sửa format C# (không phải kiểm tra) |
 | `echo "feat(x): mo ta" \| npx commitlint` | `commitlint` (một message) |
 
-`check:ci` cần `node`; `shellcheck` là tùy chọn (thiếu thì chỉ cảnh báo). `check:csharp` cần .NET SDK 8.
+Các script kiểm tra là Node.js nên chạy được trên Windows/macOS/Linux, không cần Git Bash. `check:ci` cần `node`; `bash`, `shellcheck` và Ruby là tùy chọn (thiếu thì chỉ cảnh báo). `check:csharp` cần .NET SDK 8.
 
 Compile + EditMode test cần Unity Editor hoặc Docker, không chạy được chỉ bằng lệnh Node. Trên máy có Unity, mở project `src/Recreate_The_World` và chạy Test Runner (EditMode).
 
