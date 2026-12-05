@@ -79,6 +79,8 @@ Các mục dưới là lựa chọn dự kiến, sẽ chốt khi bắt đầu l�
 | SQL Server (dev) | `mcr.microsoft.com/mssql/server:2022-latest`, Developer edition |
 | OS | Linux, Windows/macOS |
 
+Các script kiểm tra trong `scripts/` viết bằng Node.js nên chạy được trên cả ba hệ điều hành, không cần Git Bash. `bash`/ShellCheck/Ruby chỉ dùng cho bước tùy chọn (kiểm tra hook và YAML).
+
 Database dev khai báo trong `docker-compose.dev.yml`; copy `.env.example` thành `.env` rồi chạy `docker compose -f docker-compose.dev.yml up -d`. Dữ liệu nằm trong volume `sqlserver-data`; mặc định chỉ bind `127.0.0.1`.
 
 ## 6. Công cụ repo
@@ -94,10 +96,10 @@ Database dev khai báo trong `docker-compose.dev.yml`; copy `.env.example` thàn
 
 Cấu hình commit: `.commitlintrc.cjs` · Hook: `.husky/commit-msg` · CI: `.github/workflows/ci.yml` (job `commitlint`)
 
-Kiểm tra tên nhánh: `scripts/check-branch-name.sh` · Hook: `.husky/pre-push` · CI: `.github/workflows/ci.yml` (job `branch_name`)
+Kiểm tra tên nhánh: `scripts/check-branch-name.mjs` · Hook: `.husky/pre-push` · CI: `.github/workflows/ci.yml` (job `branch_name`)
 
-Kiểm tra format text: `scripts/check-format.sh` · CI: job `format_check`
+Kiểm tra format text: `scripts/check-format.mjs` · CI: job `format_check`
 
-Kiểm tra project Unity: `scripts/check-unity-project.sh` (`.meta`, asmdef, `Game.Core` thuần C#) · CI: job `unity_project`
+Kiểm tra project Unity: `scripts/check-unity-project.mjs` (`.meta`, asmdef, `Game.Core` thuần C#) · CI: job `unity_project`
 
-Kiểm tra format C#: `scripts/check-csharp-format.sh` · Cấu hình: `.csharpierrc.json`, `.csharpierignore` · CI: job `csharp_format`
+Kiểm tra format C#: `scripts/check-csharp-format.mjs` · Cấu hình: `.csharpierrc.json`, `.csharpierignore` · CI: job `csharp_format`
