@@ -25,10 +25,15 @@ Chỉ mô tả các cấp gần nhất. Mỗi thư mục lớn có README riêng
 Recreate_The_World/
 ├── src/
 │   └── Recreate_The_World/      # Project Unity → đọc README trong thư mục này
+├── api-contract/                # Contract API FE/BE (OpenAPI 3.1 + design note)
+│   ├── openapi.yaml             # Root spec, trỏ $ref tới paths/ và components/
+│   ├── paths/                   # Mỗi endpoint một file, nhóm theo domain
+│   └── components/              # Schema, response, header, parameter tái sử dụng
 ├── docs/                        # Tài liệu dự án
 │   ├── tech-stack.md            # Phiên bản Unity, package, công cụ
 │   ├── architecture.md          # Kiến trúc asmdef, luồng dữ liệu, web
 │   ├── coding-conventions.md    # Quy ước code, asset, nhánh, commit, PR
+│   ├── api-workflow.md          # Quy trình làm một API từ spec tới client
 │   ├── ci.md                    # CI kiểm tra gì, chạy khi nào, artifact
 │   ├── cd.md                    # CD build WebGL sau khi merge main
 │   ├── review.md                # Hướng dẫn review code (SOLID, YAGNI, ...)
@@ -46,7 +51,7 @@ Recreate_The_World/
 ├── .gitattributes               # Git LFS cho asset binary
 ├── .env.example                 # Cấu hình mẫu cho SQL Server dev
 ├── docker-compose.dev.yml        # SQL Server dev tại root
-├── package.json                 # husky + commitlint (Node tooling)
+├── package.json                 # husky + commitlint + OpenAPI lint (Node tooling)
 └── README.md
 ```
 
@@ -62,7 +67,7 @@ Chi tiết bên trong project Unity (thư mục `Assets/`, asmdef, scene, cách 
 | Git LFS | Bắt buộc | Asset `.png`, `.psd`, `.wav`, `.ttf`... lưu qua LFS |
 | Unity Hub | Bản mới nhất | |
 | Unity Editor | `6000.3.29f1` | **Đúng version**, không tự nâng |
-| Node.js | `>= 18` | Chạy husky + commitlint |
+| Node.js | `>= 20.19.0` | Chạy husky, commitlint và Redocly CLI |
 | npm | Đi kèm Node.js | Cài devDependencies ở root |
 | Docker Engine + Compose | Compose v2 | Chạy SQL Server dev ở root |
 | IDE | Rider hoặc Visual Studio | Hỗ trợ qua package có sẵn |
@@ -100,6 +105,7 @@ Kiểm tra:
 
 ```bash
 npm run check:branch        # tên nhánh hiện tại
+npm run check:api           # lint OpenAPI contract
 echo "feat: test" | npx commitlint
 ```
 

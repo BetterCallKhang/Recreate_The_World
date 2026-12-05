@@ -19,19 +19,21 @@ Cấu hình chung:
 
 ## 2. Phân loại thay đổi
 
-Job `changes` phân diff thành 2 nhóm độc lập:
+Job `changes` phân diff thành 3 nhóm độc lập:
 
 | Nhóm | Phạm vi | Output |
 |---|---|---|
 | Unity | `src/Recreate_The_World/Assets`, `ProjectSettings`, `Packages` | `unity=true/false` |
 | CI/script/tooling | `.github/workflows`, `scripts`, `.husky`, `.config`, `package.json`, `package-lock.json`, `.commitlintrc.cjs`, `.csharpierrc.json`, `.csharpierignore`, `.editorconfig` | `ci=true/false` |
+| API contract | `api-contract` | `api=true/false` |
 
 Hệ quả:
 
-- Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) → `unity=false`, `ci=false`: chỉ `format_check` chạy.
+- Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) → `unity=false`, `ci=false`, `api=false`: chỉ `format_check` chạy.
 - Chỉ sửa CI/script/tooling → `ci=true`: chạy `format_check` + `ci_checks`, không chạy job Unity.
+- Chỉ sửa API contract → `api=true`: chạy `format_check` + `api_contract`.
 - Có sửa Unity → `unity=true`: chạy `format_check` + 3 job Unity.
-- Sửa cả hai → chạy cả hai nhánh.
+- Sửa nhiều nhóm → chạy các nhánh tương ứng.
 
 ## 3. Bảng tổng hợp
 
@@ -44,6 +46,7 @@ Hệ quả:
 | `unity_project` | Unity project rules | `unity=true` | 10 phút |
 | `csharp_format` | C# format | `unity=true` | 10 phút |
 | `ci_checks` | CI and scripts | `ci=true` | 10 phút |
+| `api_contract` | OpenAPI contract | `api=true` | 10 phút |
 | `unity_compile` | Unity compile and EditMode test | `unity=true` | 45 phút |
 | `ci_result` | CI | Luôn chạy (`always()`) | 5 phút |
 
@@ -84,16 +87,17 @@ Fail khi: tên nhánh sai quy ước hoặc PR sai luồng.
 
 ### 4.3 `changes` — Detect changes
 
-Luôn chạy. Quyết định job Unity và job CI/script có chạy hay không.
+Luôn chạy. Quyết định job Unity, job CI/script và job API contract có chạy hay không.
 
 Cách tính:
 
 1. Lấy `BASE_SHA` (`pull_request.base.sha` hoặc `github.event.before`), fallback `HEAD^` nếu rỗng/`0`/không tồn tại.
 2. `MERGE_BASE = git merge-base BASE_SHA HEAD_SHA` (fallback `BASE_SHA`).
-3. Chạy `git diff --name-only MERGE_BASE HEAD_SHA` hai lần, mỗi lần giới hạn path:
+3. Chạy `git diff --name-only MERGE_BASE HEAD_SHA` ba lần, mỗi lần giới hạn path:
    - Unity: `src/Recreate_The_World/{Assets,ProjectSettings,Packages}`
    - CI/script/tooling: các path ở mục 2.
-4. Ghi output `unity=true|false`, `ci=true|false` và in danh sách file của từng nhóm vào Step Summary.
+   - API contract: `api-contract`.
+4. Ghi output `unity=true|false`, `ci=true|false`, `api=true|false` và in danh sách file của từng nhóm vào Step Summary.
 
 ### 4.4 `format_check` — Format and syntax
 
@@ -163,7 +167,21 @@ Lưu ý:
 
 Artifact: `ci-scripts-log` (chỉ upload khi fail).
 
-### 4.8 `unity_compile` — Unity compile and EditMode test
+### 4.8 `api_contract` — OpenAPI contract
+
+Chỉ khi `api=true`. Lint `openapi.yaml` bằng Redocly CLI đã pin trong `devDependencies`.
+
+Các bước:
+
+1. Setup Node.js 20 + cache npm.
+2. `npm ci`.
+3. `npm run check:api` — chạy `redocly lint` với `api-contract/redocly.yaml`.
+
+Fail khi spec OpenAPI không hợp lệ hoặc vi phạm rule lint trong `redocly.yaml`. Job này là **lint tĩnh**: chưa so response thật của backend với spec, vì chưa có backend.
+
+Artifact: `api-contract-log` (chỉ upload khi fail).
+
+### 4.9 `unity_compile` — Unity compile and EditMode test
 
 Chỉ khi `unity=true`. Đây là job duy nhất cần Unity license và Docker image.
 
@@ -194,7 +212,7 @@ Fail khi: compile lỗi hoặc test fail. Với CLI mới, job còn fail nếu U
 
 Lưu ý quan trọng: nếu thiếu license, bước test bị **skip** nhưng job vẫn **success**, nên gate vẫn xanh. Muốn CI thực sự chặn lỗi compile thì phải cấu hình secret license.
 
-### 4.9 `ci_result` — Gate
+### 4.10 `ci_result` — Gate
 
 Luôn chạy (`if: always()`), phụ thuộc tất cả job trên. Không kiểm tra code, chỉ tổng hợp kết quả.
 
@@ -209,12 +227,14 @@ Bảng giá trị được chấp nhận:
 | `unity_project` | `success` hoặc `skipped` |
 | `csharp_format` | `success` hoặc `skipped` |
 | `ci_checks` | `success` hoặc `skipped` |
+| `api_contract` | `success` hoặc `skipped` |
 | `unity_compile` | `success` hoặc `skipped` |
 
 Quy tắc bổ sung:
 
 - Nếu `changes.outputs.unity == 'true'`: `unity_project`, `csharp_format`, `unity_compile` bắt buộc `success`.
 - Nếu `changes.outputs.ci == 'true'`: `ci_checks` bắt buộc `success`.
+- Nếu `changes.outputs.api == 'true'`: `api_contract` bắt buộc `success`.
 
 Kết quả từng job cũng được in thành bảng trong Step Summary.
 
@@ -234,12 +254,14 @@ flowchart TD
     gate -->|unity=true| csharp_format
     gate -->|unity=true| unity_compile
     gate -->|ci=true| ci_checks
-    gate -->|unity=false và ci=false| skip[Không chạy job Unity/CI]
+    gate -->|api=true| api_contract
+    gate -->|unity=false và ci=false và api=false| skip[Không chạy job Unity/CI/API]
     format_check --> ci_result
     unity_project --> ci_result
     csharp_format --> ci_result
     unity_compile --> ci_result
     ci_checks --> ci_result
+    api_contract --> ci_result
     skip --> ci_result
     commitlint --> ci_result
     branch_name --> ci_result
@@ -265,6 +287,12 @@ always()
 && needs.changes.outputs.ci == 'true'
 && needs.commitlint.result == 'success'
 && (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+
+# api_contract
+always()
+&& needs.changes.outputs.api == 'true'
+&& needs.commitlint.result == 'success'
+&& (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
 ```
 
 ## 6. Chạy kiểm tra ở local
@@ -276,6 +304,7 @@ always()
 | `npm run check:unity` | `unity_project` |
 | `npm run check:csharp` | `csharp_format` |
 | `npm run check:ci` | `ci_checks` |
+| `npm run check:api` | `api_contract` |
 | `npm run format:csharp` | Sửa format C# (không phải kiểm tra) |
 | `echo "feat(x): mo ta" \| npx commitlint` | `commitlint` (một message) |
 
@@ -293,6 +322,7 @@ CI hiện **chưa** làm những việc sau:
 - Chưa kiểm tra scene/prefab có `Missing` reference.
 - Chưa gate coverage (report chỉ nằm trong artifact).
 - `ci_checks` chưa dùng `actionlint`, chưa kiểm tra tính đúng đắn của expression/logic workflow.
+- `api_contract` mới là lint tĩnh OpenAPI, chưa có contract test động (so response thật của backend với spec).
 - Chưa có file test nào trong `Assets/Tests/EditMode` và `Assets/Tests/PlayMode`, nên phần "test" hiện chủ yếu là compile.
 
 Kế hoạch mở rộng được ghi ở `docs/tech-stack.md` mục 4 (`unity-build-playmode.yml`, `web-ci.yml`, `web-cd.yml`).
