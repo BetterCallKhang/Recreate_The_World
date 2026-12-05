@@ -1,0 +1,17 @@
+type: object
+additionalProperties: false
+required:
+  - email
+  - password
+properties:
+  email:
+    type: string
+    format: email
+    maxLength: 254
+    example: player@example.com
+  password:
+    type: string
+    minLength: 8
+    maxLength: 128
+    writeOnly: true
+    example: P@ssw0rd123

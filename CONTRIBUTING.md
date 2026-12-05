@@ -65,6 +65,7 @@ Trước khi mở PR và trước khi merge, cần đảm bảo các job kiểm 
    npm run check:unity       # .meta, asmdef, Game.Core purity
    npm run check:format      # format text + JSON/YAML
    npm run check:ci          # CI/script (khi sửa workflow/script)
+   npm run check:api         # OpenAPI contract (khi sửa api-contract/)
    ```
 
 3. **Test**: chạy Test Runner (EditMode) — CI chạy qua GameCI.
@@ -76,11 +77,16 @@ Trước khi mở PR và trước khi merge, cần đảm bảo các job kiểm 
 
 | Lệnh | Việc |
 |---|---|
+| `npm ci` | Cài dependency đúng theo `package-lock.json` (chạy sau khi clone hoặc khi đổi `package*.json`) |
 | `npm run check:branch` | Kiểm tra tên nhánh hiện tại; thêm `-- <ten-nhanh>` để kiểm tra một tên bất kỳ |
 | `npm run check:format` | Kiểm tra format + cú pháp JSON/YAML toàn repo |
 | `npm run check:unity` | Kiểm tra `.meta`, asmdef, `Game.Core` thuần C# |
 | `npm run check:csharp` | Kiểm tra format C# bằng CSharpier |
 | `npm run check:ci` | Kiểm tra cú pháp shell hook/JS và YAML workflow (`bash -n` nếu có, ShellCheck, `node --check`) |
+| `npm run check:api` | Lint OpenAPI contract (`api-contract/openapi.yaml` + các file `$ref`) |
+| `npm run api:preview` | Xem docs API local từ spec |
+| `npm run api:docs` | Build docs API tĩnh vào `api-contract/docs/` |
+| `npm run api:bundle` | Gộp spec nhiều file thành `api-contract/dist/openapi.yaml` (trước khi sinh client) |
 | `npm run format:csharp` | Format C# (tự sửa file) |
 | `echo "feat: mo ta" \| npx commitlint` | Kiểm tra commit message |
 | `npx commitlint --last` | Kiểm tra commit gần nhất |
@@ -92,3 +98,4 @@ Chạy các lệnh trên trước khi mở PR. Các script kiểm tra là Node.j
 
 - Merge strategy: **rebase and merge** (giữ lịch sử, không merge commit/squash).
 - Chi tiết quy tắc: [`docs/coding-conventions.md`](docs/coding-conventions.md).
+- Quy trình làm một API từ spec tới client: [`docs/api-workflow.md`](docs/api-workflow.md).
