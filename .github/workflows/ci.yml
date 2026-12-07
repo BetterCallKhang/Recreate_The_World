@@ -212,13 +212,14 @@ jobs:
   # 3. Phát hiện thay đổi trong project Unity
   # ---------------------------------------------------------------------------
   changes:
-    name: Detect Unity changes
+    name: Detect changes
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       unity: ${{ steps.filter.outputs.unity }}
       ci: ${{ steps.filter.outputs.ci }}
       api: ${{ steps.filter.outputs.api }}
+      api_tests: ${{ steps.filter.outputs.api_tests }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -255,7 +256,11 @@ jobs:
             .editorconfig || true)"
 
           API_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
-            api-contract || true)"
+            api-contract \
+            src/RecreateTheWorld.Api || true)"
+
+          API_TESTS_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
+            src/RecreateTheWorld.Api.Tests || true)"
 
           if [ -n "$UNITY_CHANGED" ]; then
             echo "unity=true" >> "$GITHUB_OUTPUT"
@@ -273,6 +278,12 @@ jobs:
             echo "api=true" >> "$GITHUB_OUTPUT"
           else
             echo "api=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ -n "$API_TESTS_CHANGED" ]; then
+            echo "api_tests=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "api_tests=false" >> "$GITHUB_OUTPUT"
           fi
 
           {
@@ -299,13 +310,23 @@ jobs:
             fi
             echo ""
             if [ -n "$API_CHANGED" ]; then
-              echo "**API contract** (chạy job OpenAPI contract):"
+              echo "**API** (chạy job API format, contract, build & test):"
               echo ""
               echo '```text'
               echo "$API_CHANGED"
               echo '```'
             else
-              echo "Không có file nào thay đổi trong API contract."
+              echo "Không có file nào thay đổi trong API."
+            fi
+            echo ""
+            if [ -n "$API_TESTS_CHANGED" ]; then
+              echo "**API Tests** (chạy job format & build cho test project):"
+              echo ""
+              echo '```text'
+              echo "$API_TESTS_CHANGED"
+              echo '```'
+            else
+              echo "Không có file nào thay đổi trong API Tests."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -452,6 +473,42 @@ jobs:
           path: artifacts/
           if-no-files-found: ignore
 
+  api_format:
+    name: API format
+    needs: [commitlint, branch_name, changes]
+    if: |
+      always() &&
+      needs.changes.outputs.api == 'true' &&
+      needs.commitlint.result == 'success' &&
+      (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore API
+        run: dotnet restore src/RecreateTheWorld.Api
+
+      - name: Check API format
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet format src/RecreateTheWorld.Api --verify-no-changes --no-restore 2>&1 | tee artifacts/api-format.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-format-log
+          path: artifacts/
+          if-no-files-found: ignore
+
   api_contract:
     name: OpenAPI contract
     needs: [commitlint, branch_name, changes]
@@ -461,7 +518,7 @@ jobs:
       needs.commitlint.result == 'success' &&
       (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -475,11 +532,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint OpenAPI contract
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dotnet tools
+        run: dotnet tool restore
+
+      - name: Export and lint OpenAPI (code-first)
         run: |
           mkdir -p artifacts
           set -o pipefail
           npm run check:api 2>&1 | tee artifacts/api-contract.log
+
+      - name: Check committed OpenAPI snapshot
+        run: |
+          if ! git diff --exit-code -- api-contract/openapi.json; then
+            echo "::error title=OpenAPI snapshot lỗi thời::Chạy 'npm run api:export' và commit api-contract/openapi.json."
+            exit 1
+          fi
 
       - name: Upload log
         if: failure()
@@ -489,14 +561,103 @@ jobs:
           path: artifacts/
           if-no-files-found: ignore
 
+  api_build_and_test:
+    name: API build and test
+    needs: [commitlint, branch_name, changes, api_format, api_contract]
+    if: |
+      always() &&
+      needs.changes.outputs.api == 'true' &&
+      needs.commitlint.result == 'success' &&
+      (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped') &&
+      needs.api_format.result == 'success' &&
+      needs.api_contract.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore src/RecreateTheWorld.Api.Tests
+
+      - name: Build API
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet build src/RecreateTheWorld.Api --no-restore -c Release 2>&1 | tee artifacts/api-build.log
+
+      - name: Run API tests
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet test src/RecreateTheWorld.Api.Tests --no-restore -c Release 2>&1 | tee artifacts/api-test.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-build-test-log
+          path: artifacts/
+          if-no-files-found: ignore
+
+  api_tests_check:
+    name: API test project format and build
+    needs: [commitlint, branch_name, changes]
+    if: |
+      always() &&
+      needs.changes.outputs.api_tests == 'true' &&
+      needs.changes.outputs.api != 'true' &&
+      needs.commitlint.result == 'success' &&
+      (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore test project
+        run: dotnet restore src/RecreateTheWorld.Api.Tests
+
+      - name: Check test project format
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet format src/RecreateTheWorld.Api.Tests --verify-no-changes --no-restore 2>&1 | tee artifacts/api-tests-format.log
+
+      - name: Build test project
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet build src/RecreateTheWorld.Api.Tests --no-restore -c Release 2>&1 | tee artifacts/api-tests-build.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-tests-check-log
+          path: artifacts/
+          if-no-files-found: ignore
+
   unity_compile:
     name: Unity compile and EditMode test
-    needs: [commitlint, branch_name, changes]
+    needs: [commitlint, branch_name, changes, unity_project, csharp_format]
     if: |
       always() &&
       needs.changes.outputs.unity == 'true' &&
       needs.commitlint.result == 'success' &&
-      (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+      (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped') &&
+      needs.unity_project.result == 'success' &&
+      needs.csharp_format.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -544,6 +705,7 @@ jobs:
             Library-${{ runner.os }}-${{ hashFiles('src/Recreate_The_World/ProjectSettings/ProjectVersion.txt') }}-
 
       - name: Check Unity docker image
+        if: steps.license.outputs.ready == 'true'
         run: docker pull unityci/editor:ubuntu-6000.3.29f1-linux-il2cpp-4
 
       - name: Run EditMode test (compile)
@@ -577,7 +739,7 @@ jobs:
   ci_result:
     name: CI
     if: always()
-    needs: [commitlint, branch_name, changes, format_check, unity_project, csharp_format, ci_checks, api_contract, unity_compile]
+    needs: [commitlint, branch_name, changes, format_check, unity_project, csharp_format, ci_checks, api_format, api_contract, api_build_and_test, api_tests_check, unity_compile]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -589,11 +751,15 @@ jobs:
           UNITY_CHANGED: ${{ needs.changes.outputs.unity }}
           CI_CHANGED: ${{ needs.changes.outputs.ci }}
           API_CHANGED: ${{ needs.changes.outputs.api }}
+          API_TESTS_CHANGED: ${{ needs.changes.outputs.api_tests }}
           FORMAT: ${{ needs.format_check.result }}
           UNITY_PROJECT: ${{ needs.unity_project.result }}
           CSHARP: ${{ needs.csharp_format.result }}
           CI_CHECKS: ${{ needs.ci_checks.result }}
+          API_FORMAT: ${{ needs.api_format.result }}
           API_CONTRACT: ${{ needs.api_contract.result }}
+          API_BUILD_TEST: ${{ needs.api_build_and_test.result }}
+          API_TESTS_CHECK: ${{ needs.api_tests_check.result }}
           UNITY: ${{ needs.unity_compile.result }}
         run: |
           failed=0
@@ -619,7 +785,10 @@ jobs:
           check "unity_project" "$UNITY_PROJECT" "success skipped"
           check "csharp_format" "$CSHARP" "success skipped"
           check "ci_checks" "$CI_CHECKS" "success skipped"
+          check "api_format" "$API_FORMAT" "success skipped"
           check "api_contract" "$API_CONTRACT" "success skipped"
+          check "api_build_and_test" "$API_BUILD_TEST" "success skipped"
+          check "api_tests_check" "$API_TESTS_CHECK" "success skipped"
           check "unity_compile" "$UNITY" "success skipped"
 
           # Có thay đổi Unity thì các job Unity không được skip.
@@ -640,9 +809,21 @@ jobs:
             failed=1
           fi
 
-          # Có thay đổi API contract thì job api_contract không được skip.
-          if [ "$API_CHANGED" = "true" ] && [ "$API_CONTRACT" != "success" ]; then
-            echo "::error title=CI thất bại::api_contract = '$API_CONTRACT' dù có thay đổi API contract (không được skip)."
+          # Có thay đổi API thì các job API không được skip.
+          if [ "$API_CHANGED" = "true" ]; then
+            for pair in "api_format:$API_FORMAT" "api_contract:$API_CONTRACT" "api_build_and_test:$API_BUILD_TEST"; do
+              job="${pair%%:*}"
+              result="${pair#*:}"
+              if [ "$result" != "success" ]; then
+                echo "::error title=CI thất bại::$job = '$result' dù có thay đổi API (không được skip)."
+                failed=1
+              fi
+            done
+          fi
+
+          # Chỉ thay đổi API Tests (API không đổi) thì job api_tests_check không được skip.
+          if [ "$API_TESTS_CHANGED" = "true" ] && [ "$API_CHANGED" != "true" ] && [ "$API_TESTS_CHECK" != "success" ]; then
+            echo "::error title=CI thất bại::api_tests_check = '$API_TESTS_CHECK' dù có thay đổi API Tests (không được skip)."
             failed=1
           fi
 
@@ -653,12 +834,15 @@ jobs:
             echo "|---|---|"
             echo "| Commit message | \`$COMMITLINT\` |"
             echo "| Branch name and PR flow | \`$BRANCH_NAME\` |"
-            echo "| Detect changes | \`$CHANGES\` (unity=\`$UNITY_CHANGED\`, ci=\`$CI_CHANGED\`, api=\`$API_CHANGED\`) |"
+            echo "| Detect changes | \`$CHANGES\` (unity=\`$UNITY_CHANGED\`, ci=\`$CI_CHANGED\`, api=\`$API_CHANGED\`, api_tests=\`$API_TESTS_CHANGED\`) |"
             echo "| Format and syntax | \`$FORMAT\` |"
             echo "| Unity project rules | \`$UNITY_PROJECT\` |"
             echo "| C# format | \`$CSHARP\` |"
             echo "| CI and scripts | \`$CI_CHECKS\` |"
+            echo "| API format | \`$API_FORMAT\` |"
             echo "| OpenAPI contract | \`$API_CONTRACT\` |"
+            echo "| API build and test | \`$API_BUILD_TEST\` |"
+            echo "| API tests check | \`$API_TESTS_CHECK\` |"
             echo "| Unity compile and EditMode test | \`$UNITY\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 

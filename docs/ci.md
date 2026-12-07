@@ -19,21 +19,23 @@ Cấu hình chung:
 
 ## 2. Phân loại thay đổi
 
-Job `changes` phân diff thành 3 nhóm độc lập:
+Job `changes` phân diff thành 4 nhóm độc lập:
 
 | Nhóm | Phạm vi | Output |
 |---|---|---|
 | Unity | `src/Recreate_The_World/Assets`, `ProjectSettings`, `Packages` | `unity=true/false` |
 | CI/script/tooling | `.github/workflows`, `scripts`, `.husky`, `.config`, `package.json`, `package-lock.json`, `.commitlintrc.cjs`, `.csharpierrc.json`, `.csharpierignore`, `.editorconfig` | `ci=true/false` |
-| API contract | `api-contract` | `api=true/false` |
+| API | `api-contract`, `src/RecreateTheWorld.Api` | `api=true/false` |
+| API Tests | `src/RecreateTheWorld.Api.Tests` | `api_tests=true/false` |
 
 Hệ quả:
 
-- Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) → `unity=false`, `ci=false`, `api=false`: chỉ `format_check` chạy.
-- Chỉ sửa CI/script/tooling → `ci=true`: chạy `format_check` + `ci_checks`, không chạy job Unity.
-- Chỉ sửa API contract → `api=true`: chạy `format_check` + `api_contract`.
-- Có sửa Unity → `unity=true`: chạy `format_check` + 3 job Unity.
-- Sửa nhiều nhóm → chạy các nhánh tương ứng.
+- Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) → `unity=false`, `ci=false`, `api=false`, `api_tests=false`: chỉ `format_check` chạy.
+- Chỉ sửa CI/script/tooling → `ci=true`: chạy `format_check` + `ci_checks`, không chạy job Unity/API.
+- Sửa API (`src/RecreateTheWorld.Api` hoặc `api-contract`) → `api=true`: chạy song song `api_format` và `api_contract`, sau đó tuần tự chạy `api_build_and_test` (build API + chạy `dotnet test` từ `RecreateTheWorld.Api.Tests`).
+- Chỉ sửa project test (`src/RecreateTheWorld.Api.Tests`, mà API không đổi) → `api_tests=true`, `api=false`: chạy `api_tests_check` (check format + build cho `RecreateTheWorld.Api.Tests`, không chạy `dotnet test`).
+- Có sửa Unity → `unity=true`: chạy song song `unity_project` và `csharp_format`, sau đó tuần tự chạy `unity_compile`.
+- Sửa nhiều nhóm → các nhánh không liên quan chạy song song với nhau.
 
 ## 3. Bảng tổng hợp
 
@@ -46,8 +48,11 @@ Hệ quả:
 | `unity_project` | Unity project rules | `unity=true` | 10 phút |
 | `csharp_format` | C# format | `unity=true` | 10 phút |
 | `ci_checks` | CI and scripts | `ci=true` | 10 phút |
-| `api_contract` | OpenAPI contract | `api=true` | 10 phút |
-| `unity_compile` | Unity compile and EditMode test | `unity=true` | 45 phút |
+| `api_format` | API format | `api=true` | 10 phút |
+| `api_contract` | OpenAPI contract | `api=true` | 15 phút |
+| `api_build_and_test` | API build and test | `api=true` (sau `api_format` + `api_contract`) | 15 phút |
+| `api_tests_check` | API test project format and build | `api_tests=true` và `api!=true` | 10 phút |
+| `unity_compile` | Unity compile and EditMode test | `unity=true` (sau `unity_project` + `csharp_format`) | 45 phút |
 | `ci_result` | CI | Luôn chạy (`always()`) | 5 phút |
 
 ## 4. Chi tiết từng job
@@ -93,11 +98,12 @@ Cách tính:
 
 1. Lấy `BASE_SHA` (`pull_request.base.sha` hoặc `github.event.before`), fallback `HEAD^` nếu rỗng/`0`/không tồn tại.
 2. `MERGE_BASE = git merge-base BASE_SHA HEAD_SHA` (fallback `BASE_SHA`).
-3. Chạy `git diff --name-only MERGE_BASE HEAD_SHA` ba lần, mỗi lần giới hạn path:
+3. Chạy `git diff --name-only MERGE_BASE HEAD_SHA` bốn lần, mỗi lần giới hạn path:
    - Unity: `src/Recreate_The_World/{Assets,ProjectSettings,Packages}`
    - CI/script/tooling: các path ở mục 2.
-   - API contract: `api-contract`.
-4. Ghi output `unity=true|false`, `ci=true|false`, `api=true|false` và in danh sách file của từng nhóm vào Step Summary.
+   - API: `api-contract`, `src/RecreateTheWorld.Api`.
+   - API Tests: `src/RecreateTheWorld.Api.Tests`.
+4. Ghi output `unity=true|false`, `ci=true|false`, `api=true|false`, `api_tests=true|false` và in danh sách file của từng nhóm vào Step Summary.
 
 ### 4.4 `format_check` — Format and syntax
 
@@ -167,21 +173,53 @@ Lưu ý:
 
 Artifact: `ci-scripts-log` (chỉ upload khi fail).
 
-### 4.8 `api_contract` — OpenAPI contract
+### 4.8 `api_format` — API format
 
-Chỉ khi `api=true`. Lint `openapi.yaml` bằng Redocly CLI đã pin trong `devDependencies`.
+Chạy khi `api=true` (song song với `api_contract`).
+
+1. Setup .NET SDK 8 và `dotnet restore src/RecreateTheWorld.Api`.
+2. `dotnet format src/RecreateTheWorld.Api --verify-no-changes --no-restore`.
+
+Artifact: `api-format-log` (chỉ upload khi fail).
+
+### 4.9 `api_contract` — OpenAPI contract (code-first)
+
+Chỉ khi `api=true`. Swashbuckle sinh OpenAPI từ code C#, export thành `api-contract/openapi.json`, rồi Redocly lint snapshot đó.
 
 Các bước:
 
 1. Setup Node.js 20 + cache npm.
 2. `npm ci`.
-3. `npm run check:api` — chạy `redocly lint` với `api-contract/redocly.yaml`.
+3. Setup .NET SDK 8.
+4. `dotnet tool restore` (Swashbuckle CLI + CSharpier).
+5. `npm run check:api` — build API, export `api-contract/openapi.json`, rồi `redocly lint` với `api-contract/redocly.yaml`.
+6. `git diff --exit-code -- api-contract/openapi.json` — fail nếu snapshot commit chưa được cập nhật.
 
-Fail khi spec OpenAPI không hợp lệ hoặc vi phạm rule lint trong `redocly.yaml`. Job này là **lint tĩnh**: chưa so response thật của backend với spec, vì chưa có backend.
+Fail khi build API lỗi, export lỗi, spec không hợp lệ/vi phạm rule lint, hoặc snapshot lỗi thời so với code. Job này là **lint tài liệu sinh từ code**; chưa so response thật của backend với spec (contract test sẽ bổ sung sau).
 
 Artifact: `api-contract-log` (chỉ upload khi fail).
 
-### 4.9 `unity_compile` — Unity compile and EditMode test
+### 4.10 `api_build_and_test` — API build and test
+
+Chạy tuần tự sau khi `api_format` và `api_contract` pass (khi `api=true`).
+
+1. Setup .NET SDK 8 và `dotnet restore src/RecreateTheWorld.Api.Tests`.
+2. Build API: `dotnet build src/RecreateTheWorld.Api --no-restore -c Release`.
+3. Chạy test từ project test: `dotnet test src/RecreateTheWorld.Api.Tests --no-restore -c Release`.
+
+Artifact: `api-build-test-log` (chỉ upload khi fail).
+
+### 4.11 `api_tests_check` — API test project format and build
+
+Chỉ chạy khi `api_tests=true` và `api!=true` (chỉ sửa project test).
+
+1. Setup .NET SDK 8 và `dotnet restore src/RecreateTheWorld.Api.Tests`.
+2. Check format: `dotnet format src/RecreateTheWorld.Api.Tests --verify-no-changes --no-restore`.
+3. Check build: `dotnet build src/RecreateTheWorld.Api.Tests --no-restore -c Release` (không chạy `dotnet test`).
+
+Artifact: `api-tests-check-log` (chỉ upload khi fail).
+
+### 4.12 `unity_compile` — Unity compile and EditMode test
 
 Chỉ khi `unity=true`. Đây là job duy nhất cần Unity license và Docker image.
 
@@ -212,7 +250,7 @@ Fail khi: compile lỗi hoặc test fail. Với CLI mới, job còn fail nếu U
 
 Lưu ý quan trọng: nếu thiếu license, bước test bị **skip** nhưng job vẫn **success**, nên gate vẫn xanh. Muốn CI thực sự chặn lỗi compile thì phải cấu hình secret license.
 
-### 4.10 `ci_result` — Gate
+### 4.13 `ci_result` — Gate
 
 Luôn chạy (`if: always()`), phụ thuộc tất cả job trên. Không kiểm tra code, chỉ tổng hợp kết quả.
 
@@ -308,7 +346,7 @@ always()
 | `npm run format:csharp` | Sửa format C# (không phải kiểm tra) |
 | `echo "feat(x): mo ta" \| npx commitlint` | `commitlint` (một message) |
 
-Các script kiểm tra là Node.js nên chạy được trên Windows/macOS/Linux, không cần Git Bash. `check:ci` cần `node`; `bash`, `shellcheck` và Ruby là tùy chọn (thiếu thì chỉ cảnh báo). `check:csharp` cần .NET SDK 8.
+Các script kiểm tra là Node.js nên chạy được trên Windows/macOS/Linux, không cần Git Bash. `check:ci` cần `node`; `bash`, `shellcheck` và Ruby là tùy chọn (thiếu thì chỉ cảnh báo). `check:csharp` cần .NET SDK 8. `check:api` cần .NET SDK 8 và `dotnet tool restore` (Swashbuckle CLI).
 
 Compile + EditMode test cần Unity Editor hoặc Docker, không chạy được chỉ bằng lệnh Node. Trên máy có Unity, mở project `src/Recreate_The_World` và chạy Test Runner (EditMode).
 
