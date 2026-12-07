@@ -1,0 +1,22 @@
+type: object
+required:
+  - accessToken
+  - refreshToken
+  - expiresIn
+  - tokenType
+properties:
+  accessToken:
+    type: string
+    description: JWT dùng cho header Authorization.
+  refreshToken:
+    type: string
+    description: Token dùng để lấy access token mới.
+  expiresIn:
+    type: integer
+    minimum: 1
+    description: Số giây access token còn hiệu lực.
+    example: 3600
+  tokenType:
+    type: string
+    enum:
+      - Bearer
