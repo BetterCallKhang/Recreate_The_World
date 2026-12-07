@@ -76,18 +76,17 @@ Trước khi mở PR và trước khi merge, cần đảm bảo các job kiểm 
 
 | Lệnh | Việc |
 |---|---|
-| `npm run check:branch` | Kiểm tra tên nhánh hiện tại |
-| `sh scripts/check-branch-name.sh <ten-nhanh>` | Kiểm tra một tên nhánh bất kỳ |
+| `npm run check:branch` | Kiểm tra tên nhánh hiện tại; thêm `-- <ten-nhanh>` để kiểm tra một tên bất kỳ |
 | `npm run check:format` | Kiểm tra format + cú pháp JSON/YAML toàn repo |
 | `npm run check:unity` | Kiểm tra `.meta`, asmdef, `Game.Core` thuần C# |
 | `npm run check:csharp` | Kiểm tra format C# bằng CSharpier |
-| `npm run check:ci` | Kiểm tra cú pháp shell/JS và YAML workflow (ShellCheck, `bash -n`, `node --check`) |
+| `npm run check:ci` | Kiểm tra cú pháp shell hook/JS và YAML workflow (`bash -n` nếu có, ShellCheck, `node --check`) |
 | `npm run format:csharp` | Format C# (tự sửa file) |
 | `echo "feat: mo ta" \| npx commitlint` | Kiểm tra commit message |
 | `npx commitlint --last` | Kiểm tra commit gần nhất |
 | `git lfs ls-files` | Xem file đang quản lý bởi LFS |
 
-Chạy các lệnh trên trước khi mở PR. `check:ci` cần Node; ShellCheck là tùy chọn (thiếu thì chỉ cảnh báo).
+Chạy các lệnh trên trước khi mở PR. Các script kiểm tra là Node.js nên chạy được trên Windows/macOS/Linux, không cần Git Bash. `bash`, ShellCheck và Ruby là tùy chọn (thiếu thì chỉ cảnh báo).
 
 ## Ghi chú
 

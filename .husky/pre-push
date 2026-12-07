@@ -1,2 +1,1 @@
-branch=$(git symbolic-ref --short HEAD 2>/dev/null || echo "")
-sh scripts/check-branch-name.sh "$branch"
+node scripts/check-branch-name.mjs

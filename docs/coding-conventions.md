@@ -159,9 +159,9 @@ Quy tắc bắt buộc:
 
 Ràng buộc tự động:
 
-- **Local:** hook `.husky/pre-push` gọi `scripts/check-branch-name.sh` — chặn push nếu tên nhánh sai.
+- **Local:** hook `.husky/pre-push` gọi `scripts/check-branch-name.mjs` — chặn push nếu tên nhánh sai.
 - **CI:** `.github/workflows/ci.yml` (job `branch_name`) kiểm tra tên nhánh nguồn **và luồng PR** (chặn PR sai đích).
-- **Thủ công:** `npm run check:branch` hoặc `sh scripts/check-branch-name.sh <ten-nhanh>`.
+- **Thủ công:** `npm run check:branch` (nhánh hiện tại) hoặc `npm run check:branch -- <ten-nhanh>` (tên bất kỳ).
 
 ### 3.2 Commit
 

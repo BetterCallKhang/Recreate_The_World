@@ -123,6 +123,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Check branch name
         env:
           BRANCH: ${{ github.head_ref }}
@@ -134,7 +139,7 @@ jobs:
             exit 1
           fi
 
-          if sh scripts/check-branch-name.sh "$BRANCH" 2>&1 | tee branch-name.log; then
+          if node scripts/check-branch-name.mjs "$BRANCH" 2>&1 | tee branch-name.log; then
             {
               echo "### Tên nhánh hợp lệ"
               echo ""
@@ -310,7 +315,7 @@ jobs:
         run: |
           mkdir -p artifacts
           set -o pipefail
-          bash scripts/check-format.sh 2>&1 | tee artifacts/format.log
+          node scripts/check-format.mjs 2>&1 | tee artifacts/format.log
 
       - name: Upload log
         if: failure()
@@ -343,7 +348,7 @@ jobs:
         run: |
           mkdir -p artifacts
           set -o pipefail
-          bash scripts/check-unity-project.sh 2>&1 | tee artifacts/unity-project.log
+          node scripts/check-unity-project.mjs 2>&1 | tee artifacts/unity-project.log
 
       - name: Upload log
         if: failure()
@@ -367,6 +372,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -379,7 +389,7 @@ jobs:
         run: |
           mkdir -p artifacts
           set -o pipefail
-          bash scripts/check-csharp-format.sh 2>&1 | tee artifacts/csharp-format.log
+          node scripts/check-csharp-format.mjs 2>&1 | tee artifacts/csharp-format.log
 
       - name: Upload log
         if: failure()
@@ -412,7 +422,7 @@ jobs:
         run: |
           mkdir -p artifacts
           set -o pipefail
-          bash scripts/check-ci-scripts.sh 2>&1 | tee artifacts/ci-scripts.log
+          node scripts/check-ci-scripts.mjs 2>&1 | tee artifacts/ci-scripts.log
 
       - name: Upload log
         if: failure()
