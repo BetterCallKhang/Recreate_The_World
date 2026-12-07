@@ -75,7 +75,11 @@ Các mục dưới là lựa chọn dự kiến, sẽ chốt khi bắt đầu l�
 | Node.js | `>= 18` (dùng cho husky + commitlint) |
 | npm | Đi kèm Node.js |
 | .NET SDK | `8.0` (chạy CSharpier kiểm tra format C#) |
-| OS | Linux (hiện tại), Windows/macOS |
+| Docker Engine + Compose | Compose v2 (chạy database dev tại root) |
+| SQL Server (dev) | `mcr.microsoft.com/mssql/server:2022-latest`, Developer edition |
+| OS | Linux, Windows/macOS |
+
+Database dev khai báo trong `docker-compose.dev.yml`; copy `.env.example` thành `.env` rồi chạy `docker compose -f docker-compose.dev.yml up -d`. Dữ liệu nằm trong volume `sqlserver-data`; mặc định chỉ bind `127.0.0.1`.
 
 ## 6. Công cụ repo
 

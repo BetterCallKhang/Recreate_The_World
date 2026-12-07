@@ -12,6 +12,7 @@ Repo chứa project Unity, tài liệu kiến trúc, tooling Git (commit/branch 
 | Ngôn ngữ | C# (game), TypeScript (web, dự kiến) |
 | Test | Unity Test Framework `1.6.0` (NUnit, EditMode + PlayMode) |
 | CI/CD | GitHub Actions |
+| Database (dev) | SQL Server 2022 qua Docker Compose |
 | Repo | <https://github.com/BetterCallKhang/Recreate_The_World> |
 
 ---
@@ -28,10 +29,12 @@ Recreate_The_World/
 │   ├── tech-stack.md            # Phiên bản Unity, package, công cụ
 │   ├── architecture.md          # Kiến trúc asmdef, luồng dữ liệu, web
 │   ├── coding-conventions.md    # Quy ước code, asset, nhánh, commit, PR
+│   ├── ci.md                    # CI kiểm tra gì, chạy khi nào, artifact
+│   ├── cd.md                    # CD build WebGL sau khi merge main
 │   ├── review.md                # Hướng dẫn review code (SOLID, YAGNI, ...)
 │   └── performance-benchmarks/  # Báo cáo hiệu năng theo mốc
 ├── .github/
-│   ├── workflows/               # CI: ci.yml (commit, branch, format, Unity)
+│   ├── workflows/               # CI (ci.yml) và CD build WebGL (cd.yml)
 │   └── pull_request_template.md # Template PR
 ├── scripts/                     # Script dùng chung local + CI
 ├── .config/                     # Pin dotnet tool (CSharpier)
@@ -41,6 +44,8 @@ Recreate_The_World/
 ├── AGENTS.md                    # Luật bắt buộc cho AI agent
 ├── .editorconfig                # Format code (UTF-8, LF, 4 space)
 ├── .gitattributes               # Git LFS cho asset binary
+├── .env.example                 # Cấu hình mẫu cho SQL Server dev
+├── docker-compose.dev.yml        # SQL Server dev tại root
 ├── package.json                 # husky + commitlint (Node tooling)
 └── README.md
 ```
@@ -59,6 +64,7 @@ Chi tiết bên trong project Unity (thư mục `Assets/`, asmdef, scene, cách 
 | Unity Editor | `6000.3.29f1` | **Đúng version**, không tự nâng |
 | Node.js | `>= 18` | Chạy husky + commitlint |
 | npm | Đi kèm Node.js | Cài devDependencies ở root |
+| Docker Engine + Compose | Compose v2 | Chạy SQL Server dev ở root |
 | IDE | Rider hoặc Visual Studio | Hỗ trợ qua package có sẵn |
 
 ---
@@ -111,12 +117,47 @@ echo "feat: test" | npx commitlint
 
 Hiện chưa có test case — chỉ mới có asmdef và khung thư mục.
 
-### 3.5. Kiểm tra setup thành công
+### 3.5. Chạy database dev (SQL Server)
+
+Database dev nằm ở root, dùng Compose v2.
+
+```bash
+cp .env.example .env
+# đổi MSSQL_SA_PASSWORD nếu cần
+docker compose -f docker-compose.dev.yml up -d
+```
+
+`MSSQL_SA_PASSWORD` phải có tối thiểu 8 ký tự và đạt 3/4 loại: chữ hoa, chữ thường, số, ký tự đặc biệt. File `.env` đã được gitignore, không commit file này.
+
+Kiểm tra:
+
+```bash
+docker compose -f docker-compose.dev.yml ps          # STATUS phải là healthy
+docker compose -f docker-compose.dev.yml logs -f sqlserver
+```
+
+Kết nối tại `localhost:1433` (hoặc `MSSQL_PORT` trong `.env`) bằng user `sa` và password trong `.env`. Dữ liệu nằm trong volume `sqlserver-data`, giữ lại giữa các lần restart. Compose mặc định chỉ publish DB về `127.0.0.1`; service khác trong cùng compose network kết nối qua `sqlserver:1433`.
+
+Dừng và xóa:
+
+```bash
+docker compose -f docker-compose.dev.yml down      # giữ volume
+docker compose -f docker-compose.dev.yml down -v   # xóa cả volume, mất dữ liệu dev
+```
+
+Nếu port 1433 đang bị chiếm, đổi `MSSQL_PORT` trong `.env` sang port khác (ví dụ `1434`) rồi chạy lại.
+
+Về tài khoản `sa`: image SQL Server container luôn khởi tạo bằng `sa` vì đây là cách bootstrap mặc định, không có biến môi trường để tạo sẵn admin khác. Dùng `sa` để tạo database/login, không dùng cho connection string của ứng dụng. Khi có app, tạo login riêng với quyền tối thiểu (`db_datareader`, `db_datawriter`, `EXECUTE`; chỉ cấp `db_ddladmin` nếu app chạy migration) và lưu password trong secret manager. Ở production nên tạo sysadmin khác rồi disable `sa`; với dev container này giữ nguyên là đủ, nhưng không publish DB ra mạng công cộng.
+
+### 3.6. Kiểm tra setup thành công
 
 - [ ] Unity mở project không lỗi compile trong **Console**
 - [ ] Scene `SampleScene` chạy được
 - [ ] `npm run check:branch` chạy được
 - [ ] Commit thử sai format bị hook chặn
+- [ ] `docker compose -f docker-compose.dev.yml ps` báo `healthy`
+- [ ] Kết nối được tới `localhost:1433` bằng `sa`
+- [ ] `.env` không xuất hiện trong `git status`
 - [ ] `git status` không thấy `Library/`, `Temp/`, `Logs/`, `UserSettings/`
 
 ---
@@ -129,6 +170,8 @@ Hiện chưa có test case — chỉ mới có asmdef và khung thư mục.
 | [`docs/tech-stack.md`](docs/tech-stack.md) | Phiên bản Unity/package, công cụ, CI |
 | [`docs/architecture.md`](docs/architecture.md) | Kiến trúc asmdef, luồng dữ liệu, kế hoạch web |
 | [`docs/coding-conventions.md`](docs/coding-conventions.md) | Code C#, asset, nhánh, commit, PR |
+| [`docs/ci.md`](docs/ci.md) | CI kiểm tra gì, chạy khi nào, artifact và cách chạy local |
+| [`docs/cd.md`](docs/cd.md) | CD build WebGL sau khi merge `main`, secrets và cách chạy lại |
 | [`docs/review.md`](docs/review.md) | Checklist review code: SOLID, YAGNI, KISS, không magic value/variable |
 | [`docs/performance-benchmarks/baseline-report.md`](docs/performance-benchmarks/baseline-report.md) | Baseline FPS, frame time, GC Alloc, RAM |
 | [`src/Recreate_The_World/README.md`](src/Recreate_The_World/README.md) | Mở project, cấu trúc `Assets/`, asmdef, build |

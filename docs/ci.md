@@ -1,8 +1,8 @@
 # CI của repo này làm gì
 
-Tài liệu mô tả chi tiết `.github/workflows/ci.yml`: từng job kiểm tra gì, chạy khi nào, thời gian timeout và artifact sinh ra.
+Tài liệu mô tả chi tiết `.github/workflows/ci.yml`: từng job kiểm tra gì, chạy khi nào, thời gian timeout và artifact sinh ra. Phần build phát hành sau khi merge vào `main` nằm ở [`cd.md`](cd.md).
 
-Nguồn luật của dự án vẫn là `AGENTS.md`; bảng tóm tắt ngắn nằm ở `docs/coding-conventions.md` mục 8. File này chỉ giải thích cơ chế của workflow.
+Nguồn luật của dự án vẫn là `AGENTS.md`; bảng tóm tắt ngắn nằm ở `docs/coding-conventions.md` mục 3.4. File này chỉ giải thích cơ chế của workflow.
 
 ## 1. Khi nào CI chạy
 
@@ -290,7 +290,7 @@ Compile + EditMode test cần Unity Editor hoặc Docker, không chạy được
 CI hiện **chưa** làm những việc sau:
 
 - Chưa chạy PlayMode test (chỉ EditMode).
-- CI chưa build thử game; việc build WebGL nằm ở `cd.yml`, chỉ chạy sau khi merge vào `main`.
+- CI chưa build thử game; việc build WebGL nằm ở `cd.yml`, chỉ chạy sau khi merge vào `main` (xem [`cd.md`](cd.md)).
 - Đã cache `Library/` theo `ProjectVersion.txt` + `manifest.json` + `packages-lock.json`; lần đầu hoặc khi đổi package vẫn phải import lại một lần.
 - Chưa kiểm tra scene/prefab có `Missing` reference.
 - Chưa gate coverage (report chỉ nằm trong artifact).
@@ -298,40 +298,3 @@ CI hiện **chưa** làm những việc sau:
 - Chưa có file test nào trong `Assets/Tests/EditMode` và `Assets/Tests/PlayMode`, nên phần "test" hiện chủ yếu là compile.
 
 Kế hoạch mở rộng được ghi ở `docs/tech-stack.md` mục 4 (`unity-build-playmode.yml`, `web-ci.yml`, `web-cd.yml`).
-
-## 8. CD (`cd.yml`)
-
-CD chỉ chạy **sau khi merge vào `main`**, không chạy trên PR (PR chưa merge, không có secrets, chưa phải bản phát hành).
-
-### 8.1 Khi nào CD chạy
-
-| Sự kiện | Điều kiện |
-|---|---|
-| `workflow_run` của `CI` | `types: [completed]`, `branches: [main]`, và chỉ build khi `conclusion == 'success'`, `event == 'push'`, `head_branch == 'main'` |
-| `workflow_dispatch` | Chạy tay, nhập `ref` (branch/tag/SHA, mặc định `main`) |
-
-CI đỏ thì job build bị **skip**, không có artifact. CD không chạy lại test: CI đã làm việc đó trên đúng commit `head_sha` của lần CI vừa xong.
-
-### 8.2 Các bước
-
-1. `actions/checkout` với `ref = workflow_run.head_sha` (hoặc `inputs.ref`), `lfs: true`, `fetch-depth: 0` (cần tag cho versioning).
-2. Tính `short_sha`/`full_sha`, đặt tên artifact `webgl-<short_sha>`.
-3. **Check Unity license** — thiếu license thì **fail** (không xanh giả), kèm hướng dẫn thêm secrets.
-4. Cache `Library/` theo OS + `WebGL` + `ProjectVersion.txt` + `manifest.json`/`packages-lock.json`.
-5. `game-ci/unity-builder@v4`: `targetPlatform: WebGL`, `projectPath: src/Recreate_The_World`, `buildsPath: src/Recreate_The_World/Builds`, `versioning: Semantic`.
-6. Upload artifact `webgl-<sha>` từ `src/Recreate_The_World/Builds/WebGL`, giữ 30 ngày, `if-no-files-found: error`.
-7. Ghi Step Summary: version, commit, trigger, tên artifact.
-
-Output của build nằm trong `Builds/` (đã ignore ở `.gitignore` gốc) — **không commit**.
-
-### 8.3 Cần cấu hình
-
-Secrets (Settings ▸ Secrets and variables ▸ Actions): `UNITY_LICENSE` + `UNITY_EMAIL` + `UNITY_PASSWORD`, hoặc `UNITY_SERIAL` + `UNITY_EMAIL` + `UNITY_PASSWORD`.
-
-Không cần bật CD làm required check: CD là bước phát hành, không phải điều kiện merge.
-
-### 8.4 Chưa làm
-
-- Chưa tạo GitHub Release/tag tự động; artifact tải ở tab Actions. Có thể thêm `gh release create` khi chốt quy ước version.
-- Chưa deploy web (`web-cd.yml` vẫn là dự kiến).
-- Chưa build Windows/Linux; mở rộng bằng matrix `targetPlatform` nếu cần.
