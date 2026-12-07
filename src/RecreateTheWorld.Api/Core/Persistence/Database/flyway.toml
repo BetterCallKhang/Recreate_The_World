@@ -1,0 +1,27 @@
+# Flyway project cho database dev. DB-first: migrations là SQL script.
+# Chạy từ repo root: npm run db:migrate
+# Hoặc Flyway CLI:
+#   flyway -workingDirectory=src/RecreateTheWorld.Api/Core/Persistence/Database -environment=local migrate
+
+[environments.local]
+url = "jdbc:postgresql://127.0.0.1:${env.POSTGRES_PORT}/${env.POSTGRES_DB}"
+user = "${env.POSTGRES_USER}"
+password = "${env.POSTGRES_PASSWORD}"
+connectRetries = 10
+connectRetriesInterval = 2
+
+[environments.docker]
+url = "jdbc:postgresql://host.docker.internal:${env.POSTGRES_PORT}/${env.POSTGRES_DB}"
+user = "${env.POSTGRES_USER}"
+password = "${env.POSTGRES_PASSWORD}"
+connectRetries = 10
+connectRetriesInterval = 2
+
+[flyway]
+environment = "local"
+locations = ["filesystem:migrations"]
+baselineOnMigrate = true
+baselineVersion = "0"
+cleanDisabled = true
+validateOnMigrate = true
+outOfOrder = false

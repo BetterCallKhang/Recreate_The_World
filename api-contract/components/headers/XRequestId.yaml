@@ -1,4 +1,0 @@
-description: Correlation id của request.
-schema:
-  type: string
-  format: uuid

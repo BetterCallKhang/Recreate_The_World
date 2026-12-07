@@ -1,8 +1,8 @@
 # `<Tên feature>`
 
 > Design note nghiệp vụ, **không phải API reference**.
-> Schema, field, status code và ví dụ nằm trong [`openapi.yaml`](openapi.yaml).
-> Dòng `Endpoint` trong Metadata chỉ để tham chiếu; `openapi.yaml` là nguồn sự thật, không chép schema/response vào đây.
+> Schema, field, status code và ví dụ nằm trong code (Swagger UI tại `/swagger`).
+> Dòng `Endpoint` trong Metadata chỉ để tham chiếu; code là nguồn sự thật, không chép schema/response vào đây.
 > Copy file này thành `api-contract/<domain>/<feature>.md` rồi điền; xóa các dòng `<...>`.
 
 ## 1. Metadata
@@ -39,7 +39,7 @@ Ngoài phạm vi: `<những gì feature này không làm.>`
 | `<login>` | `<lấy token>` |
 | `<...>` | `<...>` |
 
-Không chép schema ở đây. Chi tiết field xem `openapi.yaml`.
+Không chép schema ở đây. Chi tiết field xem Swagger UI (`/swagger`).
 
 ## 4. Business rules và side effect
 
@@ -57,7 +57,7 @@ Ghi rõ:
 
 ## 5. Validation nghiệp vụ
 
-Chỉ ghi phần schema trong spec không diễn đạt được. Ràng buộc định dạng (độ dài, regex, kiểu) đã nằm trong `openapi.yaml`.
+Chỉ ghi phần schema không diễn đạt được. Ràng buộc định dạng (độ dài, regex, kiểu) đã nằm trong DTO và Swagger doc.
 
 | Field / điều kiện | Quy tắc nghiệp vụ | Mã lỗi |
 |---|---|---|
@@ -105,17 +105,3 @@ Chỉ điền khi thay đổi có ảnh hưởng client cũ.
 |---|---|---|
 | `<thêm field tùy chọn>` | Tương thích ngược | Tăng `MINOR` |
 | `<xóa/đổi kiểu field>` | Breaking | Tăng `MAJOR`, deprecation theo `README.md` mục 11 |
-
-## 10. Câu hỏi mở và changelog
-
-Câu hỏi mở:
-
-| # | Câu hỏi | Người trả lời | Trạng thái |
-|---|---|---|---|
-| 1 | `<câu hỏi>` | `<tên>` | `open` / `resolved` |
-
-Changelog:
-
-| Ngày | Thay đổi | Người |
-|---|---|---|
-| `YYYY-MM-DD` | `<tạo design note>` | `<tên>` |

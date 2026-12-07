@@ -1,7 +1,0 @@
-name: X-Api-Version
-in: header
-required: false
-description: Chỉ gửi khi có từ hai major chạy song song.
-schema:
-  type: integer
-  minimum: 1

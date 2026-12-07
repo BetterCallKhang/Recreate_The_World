@@ -1,0 +1,180 @@
+# Lệnh trong dự án
+
+Tổng hợp các lệnh thường dùng, chia theo mục. Chạy từ thư mục gốc repo trừ khi ghi chú khác.
+
+- Tooling repo: Node.js `>=20.19.0`, khai báo trong `package.json`.
+- Backend: .NET SDK `8.0.x`, local tool khai báo trong `.config/dotnet-tools.json`.
+- Database dev: PostgreSQL container từ `docker-compose.dev.yml`.
+
+## 1. Cài đặt ban đầu
+
+| Lệnh | Việc |
+|---|---|
+| `npm ci` | Cài dependency Node đúng theo `package-lock.json` |
+| `dotnet tool restore` | Cài local tool: CSharpier, Swashbuckle CLI, `dotnet-ef` |
+| `cp .env.example .env` | Tạo file môi trường dev, sửa `POSTGRES_PASSWORD` nếu cần |
+| `docker compose -f docker-compose.dev.yml up -d` | Chạy PostgreSQL dev |
+| `docker compose -f docker-compose.dev.yml ps` | Xem trạng thái container |
+| `dotnet restore src/RecreateTheWorld.Api` | Restore package .NET |
+
+Kiểm tra database đã lên:
+
+```bash
+docker exec recreate-the-world-postgres-dev \
+  psql -U postgres -d recreate_the_world -c "SELECT 1;"
+```
+
+## 2. Database (Flyway, DB-first)
+
+Các lệnh `db:*` chạy Flyway qua Docker và đọc `.env`.
+
+| Lệnh | Việc |
+|---|---|
+| `npm run db:info` | Xem trạng thái migration |
+| `npm run db:migrate` | Chạy migration còn thiếu |
+| `npm run db:validate` | Kiểm tra checksum/trạng thái migration |
+| `npm run db:repair` | Sửa lịch sử migration khi cần |
+| `npm run db:scaffold` | Scaffold entity/DbContext từ database dev (chạy sau migrate) |
+
+Lệnh gốc của `db:scaffold`:
+
+```bash
+dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=recreate_the_world;Username=postgres;Password=..." \
+  Npgsql.EntityFrameworkCore.PostgreSQL \
+  -o Core/Domain/Entities \
+  --context-dir Core/Persistence \
+  -c AppDbContext \
+  --no-onconfiguring \
+  --force
+```
+
+Dừng database:
+
+```bash
+docker compose -f docker-compose.dev.yml down      # giữ volume
+docker compose -f docker-compose.dev.yml down -v   # xóa cả volume, mất dữ liệu dev
+```
+
+Tạo lại database rỗng (khi cần):
+
+```bash
+docker exec recreate-the-world-postgres-dev \
+  psql -U postgres -d postgres -c "DROP DATABASE IF EXISTS recreate_the_world WITH (FORCE);"
+docker exec recreate-the-world-postgres-dev \
+  psql -U postgres -d postgres -c "CREATE DATABASE recreate_the_world;"
+npm run db:migrate
+```
+
+Không dùng EF Core Migrations, không chạy `dotnet ef migrations add`.
+
+## 3. Backend .NET
+
+| Lệnh | Việc |
+|---|---|
+| `dotnet build src/RecreateTheWorld.Api` | Build API |
+| `npm run dotnet:run` | Chạy API ở chế độ watch (`dotnet watch`), tự rebuild khi sửa code |
+| `dotnet run --project src/RecreateTheWorld.Api` | Chạy API không watch, profile mặc định |
+| `dotnet run --project src/RecreateTheWorld.Api --launch-profile https` | Dev HTTPS, port `5000` |
+| `dotnet run --project src/RecreateTheWorld.Api --launch-profile test` | Test API HTTP, port `5001` |
+| `dotnet run --project src/RecreateTheWorld.Api --launch-profile test-https` | Test API HTTPS, port `5001` |
+| `dotnet test src/RecreateTheWorld.Api.Tests` | Chạy test |
+| `dotnet csharpier src/RecreateTheWorld.Api` | Format C# backend (tự sửa) |
+| `dotnet csharpier src/RecreateTheWorld.Api --check` | Kiểm tra format C# backend |
+| `npm run format:csharp` | Format C# trong `src/Recreate_The_World/Assets` (Unity) |
+
+Địa chỉ dev:
+
+- API HTTP: `http://localhost:5000`
+- Swagger UI: `http://localhost:5000/swagger`
+- Test API: `http://localhost:5001` / `https://localhost:5001`
+
+## 4. API contract (code-first)
+
+| Lệnh | Việc |
+|---|---|
+| `npm run api:export` | Build API và export `api-contract/openapi.json` |
+| `npm run check:api` | Export + lint JSON bằng Redocly |
+| `npm run api:preview` | Preview tài liệu API từ JSON |
+| `npm run api:docs` | Build HTML vào `api-contract/docs/` |
+
+Lưu ý:
+
+- `api-contract/openapi.json` là file sinh tự động, không sửa tay.
+- Commit snapshot sau khi đổi API; CI kiểm tra snapshot có lỗi thời không.
+- Không generate server DTO/controller từ spec; chỉ generate client nếu cần.
+
+## 5. Kiểm tra chất lượng
+
+| Lệnh | Việc |
+|---|---|
+| `npm run check:format` | Kiểm tra format text + cú pháp JSON/YAML/asmdef |
+| `npm run check:unity` | Kiểm tra `.meta`, asmdef, `Game.Core` thuần C# |
+| `npm run check:csharp` | Kiểm tra format C# của project Unity |
+| `npm run check:ci` | Kiểm tra cú pháp shell hook/JS và YAML workflow |
+| `npm run check:api` | Export + lint OpenAPI JSON |
+| `npm run check:branch` | Kiểm tra tên nhánh hiện tại |
+| `npm run check:branch -- <ten-nhanh>` | Kiểm tra một tên nhánh bất kỳ |
+
+Chạy trước khi mở PR:
+
+```bash
+dotnet build src/RecreateTheWorld.Api
+dotnet test src/RecreateTheWorld.Api.Tests
+dotnet csharpier src/RecreateTheWorld.Api --check
+npm run check:format
+npm run check:ci
+npm run check:api
+```
+
+## 6. Git và commit
+
+| Lệnh | Việc |
+|---|---|
+| `git fetch origin` | Lấy thay đổi mới từ remote |
+| `git rebase origin/dev` | Đồng bộ nhánh cá nhân với `dev` (không merge) |
+| `git switch -c feat/<ten-ngan>` | Tạo nhánh mới đúng quy ước |
+| `git add <file>` | Stage file |
+| `git commit -m "feat(scope): mo ta"` | Commit theo Conventional Commits |
+| `git push --force-with-lease` | Push sau rebase, chỉ nhánh cá nhân |
+| `npm run commitlint -- --last` | Kiểm tra commit gần nhất |
+| `echo "feat(x): mo ta" \| npx commitlint` | Kiểm tra một message |
+| `git lfs ls-files` | Xem file đang quản lý bởi LFS |
+
+Quy tắc nhánh và luồng PR xem [`docs/coding-conventions.md`](coding-conventions.md).
+
+## 7. Unity
+
+Project Unity nằm ở `src/Recreate_The_World`.
+
+| Lệnh / thao tác | Việc |
+|---|---|
+| `npm run check:unity` | Kiểm tra quy tắc project Unity từ CLI |
+| `npm run format:csharp` | Format C# trong `Assets` |
+| Mở project bằng Unity Hub | Chạy scene, chỉnh asset |
+| Unity Test Runner (EditMode/PlayMode) | Chạy test Unity |
+
+Compile và test Unity cần Unity Editor hoặc Docker (GameCI), không chạy được chỉ bằng lệnh Node.
+
+## 8. CI/CD
+
+| Lệnh | Việc |
+|---|---|
+| `npm run check:*` | Chạy lại các kiểm tra tương ứng job CI local |
+| `npm run check:ci` | Kiểm tra workflow/script trước khi push |
+
+Chi tiết job và điều kiện chạy xem [`docs/ci.md`](ci.md), build WebGL sau merge xem [`docs/cd.md`](cd.md).
+
+## 9. Test
+
+Chiến lược theo cấp độ và loại test xem [`docs/testing.md`](testing.md).
+
+| Lệnh | Việc |
+|---|---|
+| `dotnet test src/RecreateTheWorld.Api.Tests` | Chạy toàn bộ test backend |
+| `dotnet test src/RecreateTheWorld.Api.Tests --filter "Level=Unit"` | Chỉ chạy unit test |
+| `dotnet test src/RecreateTheWorld.Api.Tests --filter "Level=Integration"` | Chỉ chạy integration test |
+| `dotnet test src/RecreateTheWorld.Api.Tests --collect:"XPlat Code Coverage"` | Chạy test kèm coverage |
+| Unity Test Runner (EditMode) | Unit test logic Unity |
+| Unity Test Runner (PlayMode) | Integration/UI test trong scene |
+
+Test nặng (system, performance, security, regression) chạy nightly hoặc trước release, không chạy mỗi PR.

@@ -1,6 +1,6 @@
 # Đăng nhập
 
-Design note cho operation `login`. Endpoint, schema và ví dụ nằm trong [`openapi.yaml`](../openapi.yaml); file này chỉ ghi nghiệp vụ và cách FE xử lý.
+Design note cho operation `login`. Endpoint, schema và ví dụ nằm trong code (Swagger UI tại `/swagger`); file này chỉ ghi nghiệp vụ và cách FE xử lý.
 
 ## 1. Metadata
 
@@ -53,7 +53,7 @@ Transaction boundary: cập nhật `lastLoginAt` và tạo refresh token trong c
 
 ## 5. Validation nghiệp vụ
 
-Ràng buộc định dạng (`email`, `password`) nằm trong schema `LoginRequest` của `openapi.yaml`. Phần nghiệp vụ bổ sung:
+Ràng buộc định dạng (`email`, `password`) nằm trong DTO `LoginRequest` và Swagger doc; phần nghiệp vụ bổ sung:
 
 | Điều kiện | Quy tắc | Mã lỗi |
 |---|---|---|
@@ -97,22 +97,4 @@ Khi access token hết hạn, client gọi API refresh (chưa có contract) rồ
 
 | Thay đổi dự kiến | Loại | Xử lý |
 |---|---|---|
-| Thêm field tùy chọn vào response | Tương thích ngược | Tăng `MINOR` |
-| Đổi `expiresIn` từ giây sang phút | Breaking | Tăng `MAJOR`, deprecation trước |
-| Bỏ `tokenType` | Breaking | Tăng `MAJOR`, deprecation trước |
-
-## 10. Câu hỏi mở và changelog
-
-Câu hỏi mở:
-
-| # | Câu hỏi | Người trả lời | Trạng thái |
-|---|---|---|---|
-| 1 | Response login có cần trả thông tin player, hay client gọi `GET /api/players/me`? | FE + BE | `open` |
-| 2 | Refresh token sống bao lâu và lưu ở đâu trên Unity? | FE + BE | `open` |
-| 3 | Có hỗ trợ đăng nhập bằng username ngoài email không? | BE | `open` |
-
-Changelog:
-
-| Ngày | Thay đổi | Người |
-|---|---|---|
-| `2026-12-05` | Tạo design note đăng nhập | `TBD` |
+| | | |

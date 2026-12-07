@@ -1,59 +1,52 @@
 # API Contract
 
-Thư mục này là contract giữa frontend (Unity client, web) và backend (SQL Server + API). Nguồn sự thật là **OpenAPI 3.1** trong [`openapi.yaml`](openapi.yaml); Markdown chỉ dùng cho design note nghiệp vụ.
+Thư mục này giữ **quy ước API** và **business rule** cho frontend (Unity client, web) và backend (PostgreSQL + API).
 
-Quy tắc cốt lõi: **sửa spec trước, code sau**. Không có endpoint trong spec thì không viết code.
+Mô hình đang dùng: **code-first**. Code trong `src/RecreateTheWorld.Api/Features/` là nguồn sự thật; Swashbuckle sinh OpenAPI và export thành [`openapi.json`](openapi.json) để CI kiểm tra và generate client.
 
 ## 1. Chuẩn áp dụng
 
 | Hạng mục | Lựa chọn |
 |---|---|
-| Đặc tả máy đọc | **OpenAPI 3.1** (`openapi.yaml`) |
-| Tài liệu cho người đọc | Sinh từ spec (Redoc/Scalar) + design note Markdown |
-| Định dạng lỗi | **RFC 9457 Problem Details** |
+| Nguồn sự thật | Code C# (controller, DTO, attribute) |
+| Sinh đặc tả | Swashbuckle, export `api-contract/openapi.json` |
+| Phiên bản OpenAPI | `3.0.x` do Swashbuckle sinh |
+| Tài liệu cho người đọc | Swagger UI ở Development + Markdown nghiệp vụ |
+| Định dạng lỗi | RFC 9457 Problem Details |
 | Kiểu API | REST trên HTTPS, JSON |
 | Version | Semver trong `info.version`; không đặt trong URL |
 | Lint | Redocly CLI (`redocly.yaml`) |
+
+`openapi.json` là file sinh tự động, không sửa tay.
 
 ## 2. Cấu trúc thư mục
 
 ```text
 api-contract/
-├── README.md              # guide: quy ước và quy trình
-├── openapi.yaml           # root spec: info, servers, tags, security, $ref tới paths
+├── README.md              # quy ước và quy trình
+├── openapi.json           # snapshot sinh từ Swashbuckle, commit để CI diff
 ├── redocly.yaml           # cấu hình lint
 ├── template.md            # khung design note nghiệp vụ
-├── paths/                 # mỗi endpoint một file, nhóm theo domain
-│   ├── health.yaml
-│   └── auth/
-│       └── login.yaml
-├── components/            # schema/response/header/parameter tái sử dụng
-│   ├── schemas/
-│   ├── responses/
-│   ├── headers/
-│   └── parameters/
 └── <domain>/
-    └── <feature>.md        # design note cho feature phức tạp
+    └── <feature>.md        # business rule, side effect, cách FE xử lý lỗi
 ```
 
-- Thêm endpoint mới: tạo một file trong `paths/<domain>/<endpoint>.yaml`, rồi thêm một dòng `$ref` vào `paths` của `openapi.yaml` (chỉ khi path chưa tồn tại).
-- Component dùng chung đặt trong `components/`, nhóm theo loại và domain.
-- `api-contract/dist/` (bundle) và `api-contract/docs/` (docs build) là output sinh tự động, không commit.
+- Business rule đặt trong `api-contract/<domain>/<feature>.md`.
+- Không tạo file YAML spec, `paths/`, `components/`; schema nằm trong code.
+- `api-contract/dist/` và `api-contract/docs/` là output sinh tự động, không commit.
 
 Đặt tên file: chữ thường, dùng `-`, không dấu tiếng Việt, không khoảng trắng.
 
 ## 3. Vai trò từng file
 
-| File | Chứa gì | Nguồn sự thật |
-|---|---|---|
-| `openapi.yaml` | Root spec: `info`, `servers`, `tags`, `security`, `$ref` tới path/component | Có |
-| `paths/<domain>/<endpoint>.yaml` | Operation của một endpoint: method, parameter, request, response | Có |
-| `components/**` | Schema, response lỗi, header, parameter tái sử dụng | Có |
-| `template.md` | Khung design note | Không |
-| `<domain>/<feature>.md` | Nghiệp vụ, side effect, cách FE xử lý lỗi, câu hỏi mở | Không |
-| `redocly.yaml` | Cấu hình lint | Không |
+| File | Chứa gì |
+|---|---|
+| `openapi.json` | Snapshot OpenAPI sinh từ code; dùng cho CI và client generation |
+| `redocly.yaml` | Cấu hình lint |
+| `template.md` | Khung design note |
+| `<domain>/<feature>.md` | Nghiệp vụ, side effect, cách FE xử lý lỗi, câu hỏi mở |
 
-Design note **không** chép lại schema. Khi spec và note lệch nhau, sửa spec trước, rồi cập nhật note trong cùng PR.
+Design note **không** chép lại schema. Khi code và note lệch nhau, sửa code (và note) trong cùng thay đổi.
 
 ## 4. Quy ước URL
 
@@ -61,7 +54,7 @@ Design note **không** chép lại schema. Khi spec và note lệch nhau, sửa 
 - Không đặt version trong URL: dùng `GET /api/players`, không dùng `/api/v1/players`.
 - Danh từ số nhiều, chữ thường, dùng `-`: `/players`, `/inventory-items`.
 - Không dùng động từ trong path; hành động đặc biệt dùng sub-resource: `POST /api/players/{id}/level-up`.
-- Mỗi operation phải có `operationId` duy nhất, dạng `verbResource` (ví dụ `login`, `getPlayer`, `listInventoryItems`).
+- Mỗi operation có `operationId` duy nhất, dạng `verbResource` (ví dụ `login`, `getPlayer`, `listInventoryItems`).
 
 ## 5. Quy ước dữ liệu
 
@@ -80,18 +73,36 @@ Design note **không** chép lại schema. Khi spec và note lệch nhau, sửa 
 
 Không dùng `snake_case`, không viết tắt khó hiểu, không đổi tên field giữa các endpoint cùng ý nghĩa.
 
-## 6. Response thành công
+## 6. Response thành công (RFC 9110)
 
-Trả body trực tiếp, **không bọc envelope** `{ code, message, data }`.
+Chuẩn nền: **RFC 9110 — HTTP Semantics** (thay RFC 7231). Status code và ngữ nghĩa response tuân theo mục `15.3 Successful Responses`; không tự đặt status ngoài chuẩn.
 
-| Status | Dùng khi | Body |
-|---|---|---|
-| `200 OK` | GET, PUT, PATCH thành công | Resource hoặc kết quả |
-| `201 Created` | POST tạo mới | Resource vừa tạo + header `Location` |
-| `202 Accepted` | Xử lý bất đồng bộ | `{ "jobId": "...", "status": "PENDING" }` |
-| `204 No Content` | Xóa hoặc cập nhật không cần trả dữ liệu | Không body |
+Nguyên tắc:
 
-Danh sách trả object phân trang:
+- Trả body trực tiếp, **không bọc envelope** `{ code, message, data }`. Đây là quy ước dự án; RFC 9110 không bắt buộc cấu trúc body.
+- Body JSON theo **RFC 8259**, gửi với `Content-Type: application/json; charset=utf-8` (RFC 9110 §8.3).
+- Chỉ trả body khi có representation. `204` không có body.
+- Dùng đúng ngữ nghĩa method: `GET` an toàn, `PUT`/`DELETE` idempotent (RFC 9110 §9.2).
+
+| Status | RFC 9110 | Dùng khi | Body / header |
+|---|---|---|---|
+| `200 OK` | §15.3.1 | GET, PUT, PATCH thành công và có representation | Body là resource/kết quả; có thể kèm `ETag` |
+| `201 Created` | §15.3.2 | POST tạo resource mới | Body là resource vừa tạo + `Location` (§10.2.2) |
+| `202 Accepted` | §15.3.3 | Đã nhận request, xử lý bất đồng bộ, chưa hoàn tất | Body mô tả trạng thái và nơi theo dõi |
+| `204 No Content` | §15.3.5 | Thành công, không cần trả representation (DELETE, PUT/PATCH không body) | Không body, kết thúc sau header |
+| `206 Partial Content` | §15.3.7 | Trả một phần resource theo `Range` | Body là phần được yêu cầu + `Content-Range` (§14.4) |
+
+Lưu ý theo RFC 9110:
+
+- `201`: `Location` trỏ tới resource mới; nếu thiếu, target URI được coi là resource mới (§15.3.2).
+- `202`: chỉ xác nhận đã nhận, không phải kết quả cuối; response nên chỉ ra cách theo dõi tiến trình.
+- `204`: không được có content; không dùng nếu cần trả metadata hay representation.
+- `200` cho GET danh sách dùng object phân trang bên dưới.
+- Có thể dùng `ETag`/`If-None-Match` cho GET và `If-Match` cho PUT/PATCH (§8.8, §13.1) để kiểm soát phiên bản.
+
+Danh sách và phân trang:
+
+RFC 9110 không quy định cấu trúc phân trang trong body. Dự án dùng quy ước nội bộ, tham khảo AIP-158:
 
 ```json
 {
@@ -102,11 +113,187 @@ Danh sách trả object phân trang:
 }
 ```
 
+Nếu client cần điều hướng trang, có thể bổ sung header `Link` theo RFC 8288 thay vì thêm field vào body.
+
+### 6.1 Ví dụ cụ thể
+
+`200 OK` cho một resource:
+
+```http
+GET /api/players/me HTTP/1.1
+Host: localhost:5000
+Authorization: Bearer <jwt>
+Accept: application/json
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+ETag: "9f2c1a"
+```
+
+```json
+{
+  "id": "0193a1b2-7c4d-7e3f-9a10-2b3c4d5e6f70",
+  "displayName": "Khang",
+  "level": 12,
+  "isActive": true,
+  "createdAt": "2026-12-07T10:00:00Z"
+}
+```
+
+`200 OK` cho danh sách có phân trang:
+
+```http
+GET /api/players?page=1&pageSize=20 HTTP/1.1
+Host: localhost:5000
+Accept: application/json
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+```
+
+```json
+{
+  "items": [
+    {
+      "id": "0193a1b2-7c4d-7e3f-9a10-2b3c4d5e6f70",
+      "displayName": "Khang",
+      "level": 12
+    },
+    {
+      "id": "0193a1b2-8d5e-7f40-ab21-3c4d5e6f7081",
+      "displayName": "Lan",
+      "level": 7
+    }
+  ],
+  "page": 1,
+  "pageSize": 20,
+  "total": 2
+}
+```
+
+`201 Created` khi POST tạo resource:
+
+```http
+POST /api/players HTTP/1.1
+Host: localhost:5000
+Content-Type: application/json
+```
+
+```json
+{
+  "displayName": "Khang"
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Location: /api/players/0193a1b2-7c4d-7e3f-9a10-2b3c4d5e6f70
+Content-Type: application/json; charset=utf-8
+```
+
+```json
+{
+  "id": "0193a1b2-7c4d-7e3f-9a10-2b3c4d5e6f70",
+  "displayName": "Khang",
+  "level": 1,
+  "isActive": true,
+  "createdAt": "2026-12-07T10:00:00Z"
+}
+```
+
+`202 Accepted` khi xử lý bất đồng bộ:
+
+```http
+POST /api/matches HTTP/1.1
+Host: localhost:5000
+Content-Type: application/json
+```
+
+```json
+{
+  "opponentId": "0193a1b2-8d5e-7f40-ab21-3c4d5e6f7081"
+}
+```
+
+```http
+HTTP/1.1 202 Accepted
+Content-Type: application/json; charset=utf-8
+Location: /api/jobs/0193a1b2-9e6f-7041-bc32-4d5e6f708192
+```
+
+```json
+{
+  "jobId": "0193a1b2-9e6f-7041-bc32-4d5e6f708192",
+  "status": "PENDING"
+}
+```
+
+`204 No Content` khi DELETE thành công:
+
+```http
+DELETE /api/players/0193a1b2-7c4d-7e3f-9a10-2b3c4d5e6f70 HTTP/1.1
+Host: localhost:5000
+Authorization: Bearer <jwt>
+```
+
+```http
+HTTP/1.1 204 No Content
+```
+
+Không có body, không gửi `Content-Type`, không gửi JSON rỗng.
+
+`206 Partial Content` khi trả một phần file:
+
+```http
+GET /api/files/0193a1b2-7c4d-7e3f-9a10-2b3c4d5e6f70 HTTP/1.1
+Host: localhost:5000
+Range: bytes=0-1023
+```
+
+```http
+HTTP/1.1 206 Partial Content
+Content-Type: application/octet-stream
+Content-Range: bytes 0-1023/5000
+```
+
+Body là 1024 byte đầu của file.
+
+### 6.2 Cách làm sai
+
+Không bọc envelope:
+
+```json
+{
+  "code": 200,
+  "message": "Success",
+  "data": { "id": "..." }
+}
+```
+
+Không trả lỗi bằng `200 OK`:
+
+```http
+HTTP/1.1 200 OK
+```
+
+```json
+{
+  "success": false,
+  "error": "Email hoặc mật khẩu không đúng"
+}
+```
+
+Lỗi phải dùng status đúng và `application/problem+json` theo mục 7.
+
 ## 7. Response lỗi theo RFC 9457
 
 Mọi lỗi trả `Content-Type: application/problem+json`.
 
-- Lỗi thường (`401`, `403`, `404`, `409`, `422`, `429`, `500`, `503`...) dùng schema `ProblemDetails` trong `openapi.yaml`.
+- Lỗi thường (`401`, `403`, `404`, `409`, `422`, `429`, `500`, `503`...) dùng schema `ProblemDetails`.
 - Riêng lỗi `400` dùng `ValidationProblemDetails` (kế thừa `ProblemDetails`, thêm mảng `errors[]` bắt buộc).
 
 Ví dụ `401` dùng `ProblemDetails` (không có `errors`):
@@ -144,7 +331,7 @@ Ví dụ `400` dùng `ValidationProblemDetails` (có `errors[]`):
 }
 ```
 
-Quy tắc mã lỗi: `DOMAIN_REASON`, chữ in hoa, `_` phân tách. Domain theo module (`AUTH`, `PLAYER`, `INVENTORY`...). Không đổi mã đã phát hành; thêm mã mới thì bổ sung response tương ứng trong spec.
+Quy tắc mã lỗi: `DOMAIN_REASON`, chữ in hoa, `_` phân tách. Domain theo module (`AUTH`, `PLAYER`, `INVENTORY`...). Không đổi mã đã phát hành; thêm mã mới thì khai báo thêm `[ProducesResponseType]` tương ứng.
 
 ### 7.1 Bảng mã lỗi nền
 
@@ -169,7 +356,7 @@ Quy tắc mã lỗi: `DOMAIN_REASON`, chữ in hoa, `_` phân tách. Domain theo
 - Lọc: tên field trực tiếp `?status=ACTIVE`; khoảng giá trị `?createdFrom=&createdTo=`.
 - Response danh sách: `{ items, page, pageSize, total }`.
 
-Nếu danh sách lớn hoặc cần ổn định khi có dữ liệu mới, ghi rõ trong spec để chuyển sang cursor pagination.
+Nếu danh sách lớn hoặc cần ổn định khi có dữ liệu mới, ghi rõ trong design note để chuyển sang cursor pagination.
 
 ## 9. Auth và header
 
@@ -192,85 +379,102 @@ Nếu danh sách lớn hoặc cần ổn định khi có dữ liệu mới, ghi 
 - `POST` tạo tài nguyên nhạy cảm (thanh toán, tạo trận, nhận thưởng) nên nhận `Idempotency-Key`; cùng key trả lại cùng kết quả trong thời gian lưu key.
 - Client chỉ retry khi lỗi mạng, `429`, `500`, `503`; tôn trọng `Retry-After`; dùng exponential backoff.
 
-## 11. Version của contract và deprecation
+## 11. Version và deprecation
 
-Version gắn với **toàn bộ contract**, không gắn với từng endpoint. Endpoint giữ nguyên path.
+Version gắn với toàn bộ API, không gắn với từng endpoint. Endpoint giữ nguyên path.
 
-- Contract dùng **semver** `MAJOR.MINOR.PATCH`, ghi ở `info.version`:
+- Dùng semver `MAJOR.MINOR.PATCH`, ghi ở `info.version` trong cấu hình Swashbuckle:
   - `MAJOR`: breaking change (xóa field, đổi kiểu, đổi ý nghĩa, đổi status code).
   - `MINOR`: thêm field tùy chọn, thêm endpoint, thêm mã lỗi.
   - `PATCH`: sửa mô tả, ví dụ, lỗi chính tả, không đổi hành vi.
-- Mặc định server chạy **một major hiện hành**, chỉ thay đổi tương thích ngược nên client không cần gửi version.
-- Khi buộc phải breaking và cần chạy song song hai major, client pin major qua header `X-Api-Version: <major>`. Chỉ dùng khi thực sự có từ hai major trở lên.
-- Deprecation: trả header `Deprecation` và `Sunset`, ghi timeline trong spec; giữ major cũ tối thiểu một khoảng thời gian đã thông báo trước khi tắt.
+- Mặc định server chạy một major hiện hành, chỉ thay đổi tương thích ngược nên client không cần gửi version.
+- Khi buộc phải breaking và cần chạy song song hai major, client pin major qua header `X-Api-Version: <major>`.
+- Deprecation: trả header `Deprecation` và `Sunset`, ghi timeline trong design note.
 
-## 12. Quy trình OpenAPI-first
+## 12. Quy trình code-first
 
-Hướng dẫn thực hành từng bước (tạo file, lệnh, checklist): [`docs/api-workflow.md`](../docs/api-workflow.md).
+Hướng dẫn thực hành từng bước: [`docs/api-workflow.md`](../docs/api-workflow.md).
 
-1. Sửa spec trước: thêm/sửa file operation trong `paths/<domain>/<endpoint>.yaml`, component trong `components/`; chỉ thêm một dòng `$ref` vào `paths` của `openapi.yaml` khi có path mới.
-2. Nếu feature phức tạp, tạo design note từ `template.md` trong `api-contract/<domain>/`.
-3. Chạy lint (mục 13) và sửa hết lỗi.
-4. Mở PR; FE và BE review cùng lúc spec và design note.
-5. Chốt spec trước khi code. Code xong, đối chiếu lại spec; sai khác phải sửa trong cùng PR.
-6. Sinh client cho Unity và web từ spec (mục 14).
+1. Viết/cập nhật business rule Markdown nếu feature phức tạp.
+2. Triển khai DTO, service, repository, controller trong `Features/<Feature>/`.
+3. Khai báo XML comments, `[ProducesResponseType]`, `[SwaggerOperation]`, security.
+4. Build, export `api-contract/openapi.json`, lint bằng Redocly.
+5. Chạy Swagger UI để manual test.
+6. Viết test cho hành vi mới.
+7. Commit code + snapshot JSON (nếu dùng CI diff) + design note trong cùng thay đổi.
 
-Khi backend có annotation, có thể sinh `openapi.yaml` từ code. Nếu chọn cách đó, commit file sinh ra và đảm bảo diff không ngoài dự kiến; spec vẫn là thứ FE/BE review.
-
-## 13. Lint và preview
-
-Redocly đã được pin trong `devDependencies`, chạy qua npm script:
+## 13. Export, lint và preview
 
 ```bash
-npm run check:api      # lint spec (đọc trực tiếp các file $ref)
-npm run api:preview    # xem docs local
-npm run api:docs       # build docs tĩnh vào api-contract/docs
-npm run api:bundle     # gộp spec nhiều file thành api-contract/dist/openapi.yaml
+npm run api:export   # build API + export api-contract/openapi.json
+npm run check:api    # export + lint JSON
+npm run api:preview  # preview tài liệu từ JSON
+npm run api:docs     # build HTML từ JSON
 ```
 
-CI chạy `check:api` trong job `api_contract` khi diff có `api-contract/**`.
+Lệnh gốc bên dưới nếu cần chạy tay:
+
+```bash
+dotnet build src/RecreateTheWorld.Api
+
+dotnet swagger tofile \
+  --output api-contract/openapi.json \
+  src/RecreateTheWorld.Api/bin/Debug/net8.0/RecreateTheWorld.Api.dll \
+  v1
+
+npx redocly lint --config api-contract/redocly.yaml api-contract/openapi.json
+```
+
+CI build API, export JSON, lint và (nếu snapshot được commit) kiểm tra diff.
+
+Swagger UI chỉ bật ở Development tại `/swagger`.
 
 ## 14. Sinh client
 
-Spec nhiều file nên phải bundle trước khi sinh client:
+Chỉ generate client từ JSON, không generate server:
 
 ```bash
-npm run api:bundle   # tạo api-contract/dist/openapi.yaml
-
 # C# cho Unity
-npx --yes nswag openapi2csclient \
-  /input:api-contract/dist/openapi.yaml \
-  /classname:ApiClient \
-  /namespace:Game.Core.Api \
-  /output:src/Recreate_The_World/Assets/_Project/Core/Api/ApiClient.g.cs
+npx --yes @openapitools/openapi-generator-cli generate \
+  -i api-contract/openapi.json \
+  -g csharp \
+  -o src/RecreateTheWorld.ApiClient \
+  --additional-properties=packageName=RecreateTheWorld.ApiClient,library=httpclient,targetFramework=netstandard2.1
 
 # TypeScript cho web
-npx --yes openapi-typescript api-contract/dist/openapi.yaml \
+npx --yes openapi-typescript api-contract/openapi.json \
   -o src/download-web/src/api/schema.d.ts
 ```
 
-Không sửa file sinh tự động bằng tay; sửa spec rồi sinh lại.
+Không sửa file sinh tự động bằng tay; export lại JSON rồi generate lại.
 
 ## 15. Checklist review
 
-- [ ] `openapi.yaml` lint sạch, `info.version` tăng đúng semver
+- [ ] Endpoint nằm đúng feature, controller mỏng
+- [ ] DTO trong feature, không trả entity
+- [ ] Có XML comments, `[ProducesResponseType]` cho status thực tế
 - [ ] Method, path, status code đúng ngữ nghĩa HTTP
 - [ ] Mỗi operation có `operationId`, `summary`, `tags`
-- [ ] Schema có `required`, `type`, ràng buộc và `example`
+- [ ] Schema có `required`, ràng buộc và mô tả
 - [ ] Tên field `camelCase`, enum `UPPER_SNAKE_CASE`
 - [ ] ID là chuỗi, thời gian là ISO 8601 UTC
 - [ ] Có response lỗi theo RFC 9457, dùng đúng `DOMAIN_REASON`
 - [ ] Có phân trang/lọc/sort nếu là danh sách
-- [ ] Auth và quyền được ghi rõ (`security`)
-- [ ] Design note (nếu có) không chép lại schema
-- [ ] FE và BE đã thống nhất trước khi code
+- [ ] Auth và quyền được khai báo trong Swagger
+- [ ] Design note (nếu có) không chép schema
+- [ ] Export + lint `api-contract/openapi.json` pass
+- [ ] Có test cho hành vi mới
 
 ## 16. Tài liệu tham khảo
 
-- [OpenAPI Specification 3.1](https://spec.openapis.org/oas/v3.1.0.html)
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
+- [Swashbuckle.AspNetCore](https://github.com/domaindrivendev/Swashbuckle.AspNetCore)
 - [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html)
 - [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 8259 — The JavaScript Object Notation (JSON) Data Interchange Format](https://www.rfc-editor.org/rfc/rfc8259.html)
+- [RFC 8288 — Web Linking](https://www.rfc-editor.org/rfc/rfc8288.html)
 - [RFC 3339 — Date and Time](https://www.rfc-editor.org/rfc/rfc3339.html)
+- [Google AIP-158 — Pagination](https://google.aip.dev/158)
 - [Microsoft REST API Guidelines](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md)
 - [Google AIP](https://google.aip.dev/)
 - [Zalando RESTful API Guidelines](https://opensource.zalando.com/restful-api-guidelines/)
