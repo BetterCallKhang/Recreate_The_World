@@ -86,3 +86,29 @@ artifacts/
 # ==========================================
 api-contract/dist/
 api-contract/docs/
+
+# ==========================================
+# .NET backend (src/RecreateTheWorld.Api/)
+# ==========================================
+# Build output: không commit bin/obj.
+src/RecreateTheWorld.Api*/**/bin/
+src/RecreateTheWorld.Api*/**/obj/
+
+# Kết quả test và coverage.
+src/RecreateTheWorld.Api*/**/TestResults/
+*.trx
+*.coverage
+coverage*.xml
+coverage*.json
+
+# File IDE/tool sinh ra cho .NET.
+*.DotSettings.user
+*.userprefs
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+
+# File cấu hình local chứa secret, chỉ dùng .env hoặc user-secrets.
+src/RecreateTheWorld.Api/appsettings.Local.json
+src/RecreateTheWorld.Api/appsettings.*.Local.json

@@ -1,8 +1,0 @@
-name: page
-in: query
-required: false
-description: Trang hiện tại, bắt đầu từ 1.
-schema:
-  type: integer
-  minimum: 1
-  default: 1

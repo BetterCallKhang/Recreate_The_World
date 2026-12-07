@@ -6,7 +6,7 @@ Trước khi gợi ý/sửa code trong repo này:
 
 1. Đọc `AGENTS.md` ở root — ràng buộc dự án, quy trình, Definition of Done.
 2. Đọc `.ai/config.json` — đặc biệt cờ `autoCommit`.
-3. Đọc tài liệu liên quan: `docs/tech-stack.md`, `docs/architecture.md`, `docs/coding-conventions.md`, `src/Recreate_The_World/README.md`.
+3. Đọc tài liệu liên quan: `docs/`.
 
 ## Tóm tắt ràng buộc quan trọng
 
@@ -14,7 +14,7 @@ Trước khi gợi ý/sửa code trong repo này:
 - Dependency một chiều: `Game.Core` → `Game.Modules.*` → `Game.UI`/`Game.World` → test assemblies; module không tham chiếu module khác.
 - Không xóa/tạo lại file `.meta`; không commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/`, `*.csproj`, `*.sln`.
 - Asset đặt theo feat con: `Assets/_Project/Modules/<Module>/<FeatCon>/<Loại>/`; không có thư mục dùng chung cấp module; asset dùng ≥ 2 module ở `_Project/Shared/`; binary đi qua Git LFS.
-- Không push trực tiếp `main`/`dev`; nhánh theo regex trong `docs/coding-conventions.md` mục 3.1.
+- Không push trực tiếp `main`/`dev`; nhánh theo regex trong `CONTRIBUTING.md`.
 - Luồng PR: `<type>/*` → `dev`; chỉ `dev` được PR vào `main`.
 - Commit theo Conventional Commits: `<type>(<scope>): <mô tả>`.
 

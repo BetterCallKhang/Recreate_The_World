@@ -1,200 +1,152 @@
-# Quy trình làm một API
+# Quy trình làm một API (code-first)
 
-Hướng dẫn thực hành từng bước khi thêm hoặc sửa một endpoint. Quy ước chi tiết xem [`api-contract/README.md`](../api-contract/README.md); file này chỉ là trình tự làm việc và lệnh cần chạy.
+Hướng dẫn thực hành khi thêm hoặc sửa endpoint. Quy ước chi tiết xem [`api-contract/README.md`](../api-contract/README.md).
 
 ## 0. Nguyên tắc
 
-- Spec trước, code sau. Không có endpoint trong `openapi.yaml` thì không viết code.
-- Nguồn sự thật là `openapi.yaml` (root) + `paths/` + `components/`. Markdown chỉ ghi nghiệp vụ, không chép schema.
-- Mỗi endpoint một file trong `paths/<domain>/` để giảm conflict.
+- **Code là nguồn sự thật**: controller, DTO, attribute trong `Features/<Feature>/`.
+- Swashbuckle sinh OpenAPI từ code; export `api-contract/openapi.json` làm snapshot cho CI và client.
+- Markdown chỉ ghi nghiệp vụ, không chép schema.
+- Không dùng OpenAPI Generator cho server; không sinh DTO/controller từ spec.
 - Lỗi theo RFC 9457, media type `application/problem+json`.
 - Version ghi ở `info.version` theo semver; không đặt version trong URL.
 
 ## 1. Chuẩn bị
 
-1. Đồng bộ nhánh:
+Xác định rõ trước khi viết:
 
-   ```bash
-   git fetch origin
-   git rebase origin/dev
-   ```
+- Domain và feature: `Auth`, `Player`, `Inventory`...
+- Path và method, ví dụ `GET /api/players/me`.
+- `operationId` dạng `verbResource`, ví dụ `getCurrentPlayer`.
+- Status code thành công/lỗi.
+- Ai review, ticket nào.
 
-2. Tạo nhánh mới, đúng quy ước:
+Nếu feature nhiều nghiệp vụ, tạo design note từ `api-contract/template.md` trong `api-contract/<domain>/`.
 
-   ```bash
-   git switch -c feat/<ten-ngan>
-   ```
+## 2. Viết business rule bằng Markdown
 
-3. Xác định rõ trước khi viết:
-   - Domain: `auth`, `player`, `inventory`...
-   - Path và method, ví dụ `GET /api/players/me`.
-   - `operationId` dạng `verbResource`, ví dụ `getCurrentPlayer`.
-   - Ai review FE/BE, ticket nào.
+Chỉ làm khi feature phức tạp hoặc ảnh hưởng nhiều module:
 
-## 2. Design note cho feature phức tạp (tùy chọn)
+```bash
+cp api-contract/template.md api-contract/<domain>/<feature>.md
+```
 
-Chỉ làm khi feature nhiều nghiệp vụ hoặc ảnh hưởng nhiều module.
+Design note ghi:
 
-1. Copy template:
+- Mục tiêu nghiệp vụ, luồng xử lý.
+- Side effect, transaction, idempotency.
+- Cách FE xử lý lỗi.
+- Câu hỏi mở, quyết định đã chốt.
 
-   ```bash
-   cp api-contract/template.md api-contract/<domain>/<feature>.md
-   ```
+Không chép lại schema hay JSON request/response; schema nằm trong code.
 
-2. Điền Metadata, trong đó:
-   - `Operation ID` = operationId trong spec.
-   - `Endpoint` chỉ là tham chiếu (ví dụ `POST /api/auth/login`), không chép schema.
+## 3. Triển khai feature
 
-## 3. Viết operation trong `paths/`
-
-Tạo file mới, ví dụ `api-contract/paths/auth/login.yaml`:
-
-```yaml
-post:
-  operationId: login
-  tags:
-    - Auth
-  summary: Đăng nhập bằng email và mật khẩu
-  security: []
-  parameters:
-    - $ref: ../../components/parameters/XRequestId.yaml
-  requestBody:
-    required: true
-    content:
-      application/json:
-        schema:
-          $ref: ../../components/schemas/LoginRequest.yaml
-        examples:
-          valid:
-            value:
-              email: player@example.com
-              password: "P@ssw0rd123"
-  responses:
-    "200":
-      description: Đăng nhập thành công
-      content:
-        application/json:
-          schema:
-            $ref: ../../components/schemas/AuthToken.yaml
-    "400":
-      $ref: ../../components/responses/BadRequest.yaml
-    "401":
-      $ref: ../../components/responses/InvalidCredentials.yaml
+```text
+Features/<Feature>/
+├── Controllers/<Feature>Controller.cs
+├── DTOs/
+├── Repositories/
+├── Services/
+├── Validators/
+└── <Feature>ServiceCollectionExtensions.cs
 ```
 
 Quy tắc:
 
-- Cùng một path nhiều method (ví dụ `GET` và `PATCH /players/{id}`) có thể để chung một file, nhưng khuyến khích mỗi operation một file.
-- `$ref` dùng đường dẫn tương đối tính từ file hiện tại.
-- Luôn khai báo `operationId`, `tags`, `summary`.
-- Response lỗi dùng component tái sử dụng trong `components/responses/`.
-- Endpoint cần đăng nhập: bỏ `security: []` để dùng `bearerAuth` toàn cục.
+- DTO nằm trong feature, ưu tiên `record`.
+- Request/response là DTO riêng, không dùng entity.
+- Validation cơ bản dùng DataAnnotations.
+- Controller mỏng, gọi service; không inject `AppDbContext`.
+- Truyền `CancellationToken` xuống service/repository.
+- Đăng ký DI bằng `*ServiceCollectionExtensions`, gọi trong `Program.cs`.
 
-## 4. Tạo component dùng chung
+## 4. Mô tả API bằng attribute và XML comments
 
-Tạo file mới trong đúng thư mục:
+Swashbuckle đọc code để sinh doc, nên thông tin phải nằm trong code:
 
-```text
-components/schemas/<Name>.yaml
-components/responses/<Name>.yaml
-components/headers/<Name>.yaml
-components/parameters/<Name>.yaml
+```csharp
+/// <summary>Lấy hồ sơ người chơi hiện tại.</summary>
+/// <response code="200">Hồ sơ người chơi.</response>
+/// <response code="401">Chưa đăng nhập hoặc token hết hạn.</response>
+[HttpGet("me")]
+[ProducesResponseType(typeof(CurrentPlayerResponse), StatusCodes.Status200OK)]
+[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+[Produces("application/json")]
+public async Task<ActionResult<CurrentPlayerResponse>> GetMe(
+    CancellationToken cancellationToken)
+{
+}
 ```
 
-Ví dụ `components/schemas/CurrentPlayer.yaml`:
+Quy tắc:
 
-```yaml
-type: object
-required:
-  - id
-  - displayName
-properties:
-  id:
-    type: string
-    format: uuid
-  displayName:
-    type: string
-```
+- Mỗi operation có `summary`, `tags`, `operationId` (Swashbuckle lấy từ tên method/route).
+- Khai báo `[ProducesResponseType]` cho mọi status code thực tế.
+- Dùng XML comments cho field/DTO cần mô tả.
+- Lỗi dùng `ProblemDetails` theo RFC 9457.
+- Không bật Swagger ở production.
 
-Quy ước dữ liệu: field `camelCase`, enum `UPPER_SNAKE_CASE`, boolean tiền tố `is/has/can`, tiền tệ là số nguyên đơn vị nhỏ nhất + `currency`, thời gian ISO 8601 UTC.
+## 5. Cấu hình Swashbuckle
 
-## 5. Đăng ký path vào root `openapi.yaml`
+Trong `Program.cs`:
 
-Chỉ khi path chưa tồn tại, thêm một dòng `$ref`:
+- `SwaggerDoc` có title, version, description.
+- `IncludeXmlComments` khi có file XML.
+- Security scheme Bearer JWT nếu API cần auth.
+- `servers` cho dev/test/production (dùng filter hoặc document filter).
 
-```yaml
-paths:
-  /health:
-    $ref: paths/health.yaml
-  /auth/login:
-    $ref: paths/auth/login.yaml
-  /players/me:
-    $ref: paths/players/me.yaml
-```
+Version trong `SwaggerDoc` là `info.version` của contract; tăng theo semver khi API đổi.
 
-Component không cần đăng ký ở root vì path file trỏ trực tiếp tới file component.
-
-## 6. Kiểm tra trước khi mở PR
+## 6. Export và lint contract
 
 ```bash
-npm run check:api      # lint toàn bộ spec, resolve $ref
-npm run api:preview    # xem docs local
-npm run check:format   # format text, JSON/YAML
-npm run check:branch   # tên nhánh hợp lệ
+npm run api:export   # build API + export api-contract/openapi.json
+npm run check:api    # export + lint JSON
 ```
 
-Sửa hết lỗi lint trước khi review. Nếu feature phức tạp, cập nhật design note trong cùng PR.
-
-## 7. Review và merge
-
-- Một PR nên gói gọn một endpoint hoặc một feature nhỏ.
-- Rebase thường xuyên, không merge `dev` vào nhánh feature:
-
-  ```bash
-  git fetch origin
-  git rebase origin/dev
-  ```
-
-- FE và BE review cùng lúc spec và design note.
-- Commit theo Conventional Commits, ví dụ:
-
-  ```text
-  feat(api): thêm contract GET /players/me
-  ```
-
-- Không push trực tiếp `main`/`dev`; mở PR vào `dev`.
-
-## 8. Sau khi merge: bundle và sinh client
-
-Spec nhiều file nên phải bundle trước khi sinh code:
+Lệnh gốc nếu cần chạy tay:
 
 ```bash
-npm run api:bundle   # tạo api-contract/dist/openapi.yaml
+dotnet build src/RecreateTheWorld.Api
 
-# C# cho Unity
-npx --yes nswag openapi2csclient \
-  /input:api-contract/dist/openapi.yaml \
-  /classname:ApiClient \
-  /namespace:Game.Core.Api \
-  /output:src/Recreate_The_World/Assets/_Project/Core/Api/ApiClient.g.cs
+dotnet swagger tofile \
+  --output api-contract/openapi.json \
+  src/RecreateTheWorld.Api/bin/Debug/net8.0/RecreateTheWorld.Api.dll \
+  v1
 
-# TypeScript cho web
-npx --yes openapi-typescript api-contract/dist/openapi.yaml \
-  -o src/download-web/src/api/schema.d.ts
+npx redocly lint --config api-contract/redocly.yaml api-contract/openapi.json
 ```
 
-Không sửa file sinh tự động bằng tay; sửa spec rồi sinh lại. `api-contract/dist/` và `api-contract/docs/` là output sinh tự động, không commit.
+Quy tắc:
 
-## 9. Code và test
+- `api-contract/openapi.json` là file sinh tự động, không sửa tay.
+- Commit snapshot JSON để CI diff và client generation ổn định.
+- Nếu lint lỗi, sửa code/attribute hoặc rule trong `redocly.yaml`, không sửa JSON.
 
-1. Viết code client/server dựa trên spec đã chốt.
-2. Thêm test cho hành vi mới (`writeTests = true`): unit test cho `Game.Core`, integration test cho runtime khi cần.
-3. Đối chiếu response thật của backend với spec. Sai khác phải sửa spec (và regenerate client) trong cùng PR.
-4. Chạy lại test hiện có, không làm hỏng test đang pass.
+## 7. Xem và manual test
 
-## 10. Tăng version khi thay đổi contract
+```bash
+npm run dotnet:run   # dotnet watch
+# hoặc: dotnet run --project src/RecreateTheWorld.Api
+```
 
-Sửa `info.version` trong `api-contract/openapi.yaml`:
+- Swagger UI: `http://localhost:5000/swagger`
+- Test API: `http://localhost:5001/swagger`
+- Dùng nút Try it out để gọi thử endpoint.
+- Có thể dùng file `.http` hoặc Postman/Bruno cho request có auth.
+
+## 8. Test hành vi
+
+- Unit test cho service.
+- Integration test cho controller/DI/HTTP pipeline bằng `WebApplicationFactory`.
+- Repository/EF test bằng PostgreSQL thật hoặc container.
+- Assert response khớp status code và schema đã khai báo.
+- Logic mới hoặc thay đổi hành vi phải có test.
+
+## 9. Tăng version khi API đổi
+
+Sửa version trong `SwaggerDoc` (và `info.version` của snapshot sau khi export):
 
 | Thay đổi | Loại | Tăng |
 |---|---|---|
@@ -204,49 +156,35 @@ Sửa `info.version` trong `api-contract/openapi.yaml`:
 
 Breaking change phải có kế hoạch deprecation (`Deprecation`, `Sunset`) trước khi tắt.
 
+## 10. Sinh client (chỉ khi cần)
+
+Chỉ generate client, không generate server DTO/controller:
+
+```bash
+# C# cho Unity (netstandard2.1)
+npx --yes @openapitools/openapi-generator-cli generate \
+  -i api-contract/openapi.json \
+  -g csharp \
+  -o src/RecreateTheWorld.ApiClient \
+  --additional-properties=packageName=RecreateTheWorld.ApiClient,library=httpclient,targetFramework=netstandard2.1
+
+# TypeScript cho web
+npx --yes openapi-typescript api-contract/openapi.json \
+  -o src/download-web/src/api/schema.d.ts
+```
+
+Không sửa file sinh tự động bằng tay; export lại JSON rồi generate lại.
+
 ## 11. Checklist nhanh
 
-Chép vào mô tả PR:
-
-- [ ] Endpoint nằm trong `paths/<domain>/...` và đã `$ref` ở root (nếu path mới)
-- [ ] Có `operationId`, `tags`, `summary`, `security` đúng
-- [ ] Schema có `required`, kiểu, ràng buộc, `example`
-- [ ] Response lỗi dùng `components/responses/` theo RFC 9457
+- [ ] DTO/controller nằm đúng `Features/<Feature>/`
+- [ ] Controller mỏng, không có business logic
+- [ ] Có XML comments và `[ProducesResponseType]` cho status thực tế
+- [ ] Response lỗi dùng `ProblemDetails` theo RFC 9457
 - [ ] Danh sách có phân trang `{ items, page, pageSize, total }` nếu cần
 - [ ] Tên field `camelCase`, enum `UPPER_SNAKE_CASE`, thời gian ISO 8601 UTC
-- [ ] `info.version` tăng đúng semver
-- [ ] `npm run check:api` và `npm run check:format` pass
-- [ ] Design note (nếu có) không chép schema, đã cập nhật
-- [ ] FE và BE đã thống nhất trước khi code
-
-## Phụ lục: ví dụ thêm `GET /api/players/me`
-
-1. Tạo `api-contract/components/schemas/CurrentPlayer.yaml`.
-2. Tạo `api-contract/paths/players/me.yaml`:
-
-   ```yaml
-   get:
-     operationId: getCurrentPlayer
-     tags:
-       - Player
-     summary: Lấy hồ sơ người chơi hiện tại
-     responses:
-       "200":
-         description: Hồ sơ người chơi
-         content:
-           application/json:
-             schema:
-               $ref: ../../components/schemas/CurrentPlayer.yaml
-       "401":
-         $ref: ../../components/responses/Unauthorized.yaml
-   ```
-
-3. Thêm vào `openapi.yaml`:
-
-   ```yaml
-   /players/me:
-     $ref: paths/players/me.yaml
-   ```
-
-4. Thêm tag `Player` vào `tags` của `openapi.yaml`.
-5. Chạy `npm run check:api`, `npm run api:preview`.
+- [ ] Version semver đã tăng đúng
+- [ ] Export + lint `api-contract/openapi.json` pass
+- [ ] Swagger UI hiển thị đúng endpoint và schema
+- [ ] Có test cho logic mới
+- [ ] Design note (nếu có) đã cập nhật, không chép schema

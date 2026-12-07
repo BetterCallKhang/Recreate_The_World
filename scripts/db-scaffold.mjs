@@ -1,0 +1,105 @@
+// Scaffold DbContext + entity tu database dev (DB-first).
+// Chay: npm run db:scaffold
+// Yeu cau: Docker database dang chay, da chay migration, .env co POSTGRES_PASSWORD.
+
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+import { REPO_ROOT, commandExists } from "./ci-report.mjs";
+
+const PROJECT_DIR = path.join(REPO_ROOT, "src/RecreateTheWorld.Api");
+
+function readDotEnv() {
+    const file = path.join(REPO_ROOT, ".env");
+    if (!fs.existsSync(file)) {
+        return {};
+    }
+
+    const values = {};
+    for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
+        const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+        if (!match) {
+            continue;
+        }
+
+        let value = match[2];
+        if (
+            (value.startsWith('"') && value.endsWith('"')) ||
+            (value.startsWith("'") && value.endsWith("'"))
+        ) {
+            value = value.slice(1, -1);
+        }
+        values[match[1]] = value;
+    }
+    return values;
+}
+
+function run(command, args) {
+    const result = spawnSync(command, args, {
+        cwd: PROJECT_DIR,
+        env: { ...dotenv, ...process.env },
+        stdio: "inherit",
+        shell: process.platform === "win32",
+    });
+    if (result.error) {
+        console.error(result.error.message);
+        process.exit(1);
+    }
+    if (result.status !== 0) {
+        process.exit(result.status ?? 1);
+    }
+}
+
+const dotenv = readDotEnv();
+const host = process.env.POSTGRES_HOST ?? dotenv.POSTGRES_HOST ?? "localhost";
+const port = process.env.POSTGRES_PORT ?? dotenv.POSTGRES_PORT ?? "5432";
+const database = process.env.POSTGRES_DB ?? dotenv.POSTGRES_DB ?? "recreate_the_world";
+const username = process.env.POSTGRES_USER ?? dotenv.POSTGRES_USER ?? "postgres";
+const password = process.env.POSTGRES_PASSWORD ?? dotenv.POSTGRES_PASSWORD;
+
+if (!password) {
+    console.error("Thieu POSTGRES_PASSWORD. Tao .env tu .env.example hoac export bien moi truong.");
+    process.exit(1);
+}
+
+if (!fs.existsSync(path.join(PROJECT_DIR, "RecreateTheWorld.Api.csproj"))) {
+    console.error(`Khong tim thay API project tai ${PROJECT_DIR}`);
+    process.exit(1);
+}
+
+if (!commandExists("dotnet", ["--version"])) {
+    console.error("Khong tim thay .NET SDK 8. Cai .NET SDK roi chay lai.");
+    process.exit(1);
+}
+
+// Dam bao tool dotnet-ef co trong manifest duoc restore truoc khi goi.
+run("dotnet", ["tool", "restore"]);
+
+const connectionString = [
+    `Host=${host}`,
+    `Port=${port}`,
+    `Database=${database}`,
+    `Username=${username}`,
+    `Password=${password}`,
+].join(";");
+
+console.log(`Scaffold tu ${host}:${port}/${database} vao Core/Domain/Entities...`);
+
+run("dotnet", [
+    "ef",
+    "dbcontext",
+    "scaffold",
+    connectionString,
+    "Npgsql.EntityFrameworkCore.PostgreSQL",
+    "-o",
+    "Core/Domain/Entities",
+    "--context-dir",
+    "Core/Persistence",
+    "-c",
+    "AppDbContext",
+    "--no-onconfiguring",
+    "--force",
+]);
+
+console.log("Da scaffold. Kiem tra lai entity/DbContext, cap nhat repository/service/test va build lai.");
