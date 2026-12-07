@@ -27,7 +27,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT}
       ConnectionStrings__RecreateTheWorld: "Host=postgres;Port=${POSTGRES_PORT:?Can dat POSTGRES_PORT trong file .env};Database=${POSTGRES_DB:?Can dat POSTGRES_DB trong file .env};Username=${POSTGRES_USER:?Can dat POSTGRES_USER trong file .env};Password=${POSTGRES_PASSWORD:?Can dat POSTGRES_PASSWORD trong file .env}"
     depends_on:
       postgres:
