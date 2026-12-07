@@ -5,11 +5,11 @@
   "description": "Repo tooling: commit message linting (husky + commitlint) and branch name check",
   "scripts": {
     "commitlint": "commitlint",
-    "check:branch": "sh scripts/check-branch-name.sh",
-    "check:format": "bash scripts/check-format.sh",
-    "check:unity": "bash scripts/check-unity-project.sh",
-    "check:csharp": "bash scripts/check-csharp-format.sh",
-    "check:ci": "bash scripts/check-ci-scripts.sh",
+    "check:branch": "node scripts/check-branch-name.mjs",
+    "check:format": "node scripts/check-format.mjs",
+    "check:unity": "node scripts/check-unity-project.mjs",
+    "check:csharp": "node scripts/check-csharp-format.mjs",
+    "check:ci": "node scripts/check-ci-scripts.mjs",
     "format:csharp": "dotnet csharpier src/Recreate_The_World/Assets",
     "prepare": "husky"
   },

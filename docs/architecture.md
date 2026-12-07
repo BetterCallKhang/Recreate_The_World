@@ -47,7 +47,7 @@ Game.Core  ◄──  <Module>.Runtime (Player, Combat, Enemy, Inventory, Quest,
 
 Đây là cấu trúc đích theo README của Unity project; asmdef thật trong project hiện vẫn là `Game.Modules.*`, `Game.EditModeTests`, `Game.PlayModeTests`.
 
-Quy tắc dependency (CI trong `scripts/check-unity-project.sh` chặn vi phạm):
+Quy tắc dependency (CI trong `scripts/check-unity-project.mjs` chặn vi phạm):
 
 - **Một chiều**: `Game.Core` ← module ← `Game.UI`/`Game.World` ← test.
 - Module **không** tham chiếu trực tiếp module khác. Contract trao đổi (interface, event, struct dữ liệu) đặt trong `Game.Core`.
