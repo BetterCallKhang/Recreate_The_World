@@ -1,101 +1,146 @@
 # Contributing
 
-Quy trình đóng góp cho repo `Recreate_The_World`.
+Quy trình đóng góp cho dự án Unity `Recreate_The_World`. Tài liệu chi tiết về quy ước code, kiến trúc và tech stack xem các file trong `docs/`.
 
-Tóm tắt; chi tiết trong [`docs/coding-conventions.md`](docs/coding-conventions.md).
+## 1. Luồng làm việc và Nhánh (Branch Flow)
 
-## Quy trình đóng góp
+Dự án tuân theo quy trình **single-directional thông qua rebase**, không dùng merge commit.
 
-1. Cập nhật `dev`, tạo nhánh đúng quy ước:
+### 1.1 Tạo nhánh mới
 
-   ```bash
-   git switch dev && git pull
-   git switch -c feat/<ten-ngan>
-   ```
+```bash
+# Cập nhật dev về trạng thái mới nhất
+git switch dev && git pull
 
-2. Commit theo **Conventional Commits**:
+# Tạo nhánh tính năng từ dev (chữ thường, dùng dấu gạch ngang)
+git switch -c feat/<ten-ngan>
 
-   ```text
-   <type>(<scope>): <mô tả ngắn>
-   ```
+# Hoặc branch sửa lỗi:
+git switch -c fix/<ten-ngan>
 
-   Type hợp lệ: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `build`, `ci`, `revert`.
-
-3. Rebase lên `dev` mới nhất trước khi mở PR:
-
-   ```bash
-   git fetch origin
-   git rebase origin/dev
-   git push --force-with-lease
-   ```
-
-   Không merge `dev` vào nhánh feature, không tạo merge commit.
-
-4. Push nhánh, mở **Pull Request** vào `dev`
-
-5. Chờ CI xanh (`.github/workflows/ci.yml`) và review
-
-6. **Rebase and merge** vào `dev`, xóa nhánh sau khi merge
-
-7. Khi `dev` ổn định: mở **promotion PR** `dev` → `main`, title `chore(release): promote dev to main`, rebase-merge để `main` fast-forward
-
-```text
-feat/*  fix/*  docs/* ... ──PR──► dev ──PR──► main
+# Hoặc branch docs:
+git switch -c docs/<ten-ngan>
 ```
 
-Quy tắc cứng:
+### 1.2 Đồng bộ và Push
 
-- **Không push trực tiếp `main` hoặc `dev`** — mọi thay đổi qua PR
-- **Nhánh cá nhân chỉ PR vào `dev`**; chỉ `dev` được PR vào `main`
-- **Không dùng merge commit hay squash merge** — chỉ rebase
-- Force push chỉ với `--force-with-lease`, chỉ trên nhánh cá nhân
-- Tên nhánh: `main`, `dev`, `release/x.y.z`, hoặc `<type>/<ten-ngan>` (chữ thường, `-`/`.`/`_`)
-- **Luôn commit `.meta`** đi cùng asset; không xóa/tạo lại `.meta`
-- Không commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/`, `*.csproj`, `*.sln`
+```bash
+# Fetch thay đổi từ origin/dev
+git fetch origin
 
-## Kiểm tra biên dịch để pass CI
+# Rebase nhánh tính năng lên dev mới nhất (không merge)
+git rebase origin/dev
 
-Trước khi mở PR và trước khi merge, cần đảm bảo các job kiểm tra biên dịch/test pass để job `CI` xanh:
+# Push an toàn với force-with-lease (chỉ trên nhánh cá nhân)
+git push --force-with-lease
+```
 
-1. **Biên dịch Unity**: không lỗi compile trong Unity Editor (Console sạch). CI job `unity_compile` (GameCI) chạy tự động khi có thay đổi Unity + commit/branch pass.
-2. **Local**: chạy các check hỗ trợ (danh sách đầy đủ ở mục [Lệnh thường dùng](#lệnh-thường-dùng)):
+### 1.3 Luồng merge vào các nhánh mục tiêu
 
-   ```bash
-   npm run check:csharp      # format C# (CSharpier)
-   npm run check:unity       # .meta, asmdef, Game.Core purity
-   npm run check:format      # format text + JSON/YAML
-   npm run check:ci          # CI/script (khi sửa workflow/script)
-   npm run check:api         # OpenAPI contract (khi sửa api-contract/)
-   ```
+```text
+feat/*  fix/*  ──PR──► dev ──────────► test ──────────► main
+```
 
-3. **Test**: chạy Test Runner (EditMode) — CI chạy qua GameCI.
-4. **Checklist review**: xem [`docs/review.md`](docs/review.md); review phải yêu cầu compile/test pass trước khi approve.
+**Quy tắc merge:**
 
-`format_check` luôn chạy. Nếu PR có thay đổi trong `src/Recreate_The_World/{Assets,ProjectSettings,Packages}`, CI chạy thêm `unity_project`, `csharp_format`, `unity_compile`. Nếu PR sửa `.github/workflows`, `scripts/`, `.husky/`, `.config/`, `package*.json` hoặc config format/lint, CI chạy thêm `ci_checks`. PR chỉ được merge khi job **`CI`** (gate `ci_result`) pass.
+| Merge từ → Vào | Cần Review人工 | Cần CI pass | Ghi chú |
+|---|---|---|---|
+| `feat/*` → `dev` | ✅ **Bắt buộc** (tránh spam rác code) | ✅ Bắt buộc | Review kiểm tra quy tắc cơ bản, CI chặn vi phạm serious |
+| `dev` → `test` | ✅ **Cần review kỹ lưỡng** | ✅ CI green | Review kiểm tra architecture, dependency, test pass |
+| `test` → `main` | ✅ Cần review release | ✅ CI green | Chỉ dùng cho release |
 
-## Lệnh thường dùng
+---
 
-| Lệnh | Việc |
-|---|---|
-| `npm ci` | Cài dependency đúng theo `package-lock.json` (chạy sau khi clone hoặc khi đổi `package*.json`) |
-| `npm run check:branch` | Kiểm tra tên nhánh hiện tại; thêm `-- <ten-nhanh>` để kiểm tra một tên bất kỳ |
-| `npm run check:format` | Kiểm tra format + cú pháp JSON/YAML toàn repo |
-| `npm run check:unity` | Kiểm tra `.meta`, asmdef, `Game.Core` thuần C# |
-| `npm run check:csharp` | Kiểm tra format C# bằng CSharpier |
-| `npm run check:ci` | Kiểm tra cú pháp shell hook/JS và YAML workflow (`bash -n` nếu có, ShellCheck, `node --check`) |
-| `npm run check:api` | Lint OpenAPI contract (`api-contract/openapi.yaml` + các file `$ref`) |
-| `npm run api:preview` | Xem docs API local từ spec |
-| `npm run api:docs` | Build docs API tĩnh vào `api-contract/docs/` |
-| `npm run api:bundle` | Gộp spec nhiều file thành `api-contract/dist/openapi.yaml` (trước khi sinh client) |
-| `npm run format:csharp` | Format C# (tự sửa file) |
-| `echo "feat: mo ta" \| npx commitlint` | Kiểm tra commit message |
-| `npx commitlint --last` | Kiểm tra commit gần nhất |
-| `git lfs ls-files` | Xem file đang quản lý bởi LFS |
+## 2. Commit Message Convention
 
-Chạy các lệnh trên trước khi mở PR. Các script kiểm tra là Node.js nên chạy được trên Windows/macOS/Linux, không cần Git Bash. `bash`, ShellCheck và Ruby là tùy chọn (thiếu thì chỉ cảnh báo).
+Tuân theo **Conventional Commits** theo quy ước repo:
 
-## Ghi chú
+```text
+<type>(<scope>): <mô tả ngắn>
+```
 
-- Merge strategy: **rebase and merge** (giữ lịch sử, không merge commit/squash).
-- Chi tiết quy tắc: [`docs/coding-conventions.md`](docs/coding-conventions.md).
-- Quy trình làm một API từ spec tới client: [`docs/api-workflow.md`](docs/api-workflow.md).
+- **Type hợp lệ:** `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `build`, `ci`, `revert`
+- **Scope tùy chọn:** lowercase (`player`, `enemy`, `ui`, `assets`, `docs`, `ci`...)
+- **Header ≤ 100 ký tự**
+- **Không dùng emoji** trong commit message (theo quy ước repo)
+
+Kiểm tra commit message:
+
+```bash
+echo "feat(x): mo ta" | npx commitlint
+```
+
+---
+
+## 3. Pull Request Process
+
+### 3.1 Trước khi mở PR (Checklist bắt buộc)
+
+Mở PR chỉ được phép khi đủ các điều kiện sau:
+
+- [ ] **Commit message đúng format**: `<type>(<scope>): <mô tả>` và pass `npx commitlint`
+- [ ] **Tên nhánh đúng quy ước**: `feat/<ten-ngan>`, `fix/<ten-ngan>`, `docs/<ten-ngan>` (chữ thường, dấu gạch ngang)
+- [ ] **Rebase lên dev mới nhất**: `git rebase origin/dev` đã thực hiện
+- [ ] **Push an toàn**: `git push --force-with-lease` đã thực hiện
+- [ ] **CI local pass**: Chạy `npm run check:csharp`, `npm run check:unity`, `npm run check:format` tất cả green
+- [ ] **Không có file rác**: Không commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/`, `*.csproj`, `*.sln`
+
+### 3.2 Quy trình merge
+
+#### 3.2.1 Merge `feat` → `dev`
+
+**Quy trình:** Khi push branch `feat/x` lên repo, CI sẽ chạy tự động và Review team sẽ review code:
+
+- **Nếu CI green và Review pass:** Reviewer kiểm tra code, merge vào `dev` bằng `rebase and merge`
+- **Nếu CI red:** Không merge, sửa lỗi và push lại (CI sẽ tự chạy lại)
+- **Nếu Review red:** Không merge, sửa lỗi theo comment review trước khi push lại
+
+**Tóm tắt:** `feat` → `dev` **Yêu cầu Review con người** để tránh code rác, kèm CI pass. Không merge khi CI red hoặc Review red.
+#### 3.2.2 Merge `dev` → `test`
+
+**Quy trình:** Sau khi `dev` có thay đổi, cần **review kỹ lưỡng** và kiểm tra test:
+
+- [ ] **Review con người** kiểm tra chất lượng cao: review code, kiểm tra kiến trúc SOLID, kiểm tra dependency rule (`Game.Core` không ref module, module không ref UI/World/Prod, không hardcode gameplay), kiểm tra code style và naming convention
+- [ ] **CI green**: Tất cả job CI pass (check:csharp, check:unity, check:format)
+- [ ] **Chạy Test Runner EditMode** local pass (đất bắt buộc nếu có test liên quan module)
+- [ ] **Kiểm tra bug edge case**: test manual các luồng quan trọng, không phụ thuộc thứ tự test
+
+**Tóm tắt:** `dev` → `test` **Yêu cầu review con người+c-test** kỹ lưỡng trước khi merge. CI green là điều kiện cơ bản nhưng review là quan trọng để đảm bảo quality architecture và không vi phạm quy tắc phụ thuộc.
+
+
+#### 3.2.3 Merge `test` → `main`
+
+**Quy trình:** Chỉ dùng cho release:
+
+- [ ] **Review release** từ Product/Owner
+- [ ] **CI green**: Tất cả job CI pass
+- [ ] **Kiểm tra build** WebGL/local build test
+- [ ] **Title PR**: `chore(release): promote test to main`
+
+**Tóm tắt:** `test` → `main` **Cần review release** và CI green.
+
+---
+
+## 4. Kiểm tra CI Local (Bắt buộc trước PR)
+
+Chạy các lệnh này **trước khi mở PR** và **trước khi merge**:
+
+```bash
+# Format C# (theo CSharpier)
+npm run format:csharp      # Tự sửa file
+npm run check:csharp       # Chỉ kiểm tra, báo lỗi nếu vi phạm
+
+# Kiểm tra Unity project
+npm run check:unity        # Kiểm tra .meta, asmdef, Game.Core thuần C# (CI chặn vi phạm)
+npm run check:format       # Kiểm tra format text + JSON/YAML/.editorconfig
+
+# Kiểm tra CI/script (nếu sửa workflow/scripts/)
+npm run check:ci           # ShellCheck, node --check, parse YAML
+
+# Kiểm tra API contract (nếu sửa api-contract/)
+npm run check:api          # build API + lint openapi.json
+```
+
+**Mục đích:** Đảm bảo PR không chứa lỗi format, không vi phạm asmdef/namespace rule Unity, và CI chạy green khi được review.
+
+---

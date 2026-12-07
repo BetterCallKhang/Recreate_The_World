@@ -2,7 +2,7 @@
 
 Tài liệu mô tả chi tiết `.github/workflows/ci.yml`: từng job kiểm tra gì, chạy khi nào, thời gian timeout và artifact sinh ra. Phần build phát hành sau khi merge vào `main` nằm ở [`cd.md`](cd.md).
 
-Nguồn luật của dự án vẫn là `AGENTS.md`; bảng tóm tắt ngắn nằm ở `docs/coding-conventions.md` mục 3.4. File này chỉ giải thích cơ chế của workflow.
+Nguồn luật của dự án vẫn là `AGENTS.md`; quy trình nhánh, commit, PR nằm ở `CONTRIBUTING.md`. File này chỉ giải thích cơ chế của workflow.
 
 ## 1. Khi nào CI chạy
 
@@ -363,4 +363,4 @@ CI hiện **chưa** làm những việc sau:
 - `api_contract` mới là lint tĩnh OpenAPI, chưa có contract test động (so response thật của backend với spec).
 - Chưa có file test nào trong `Assets/Tests/EditMode` và `Assets/Tests/PlayMode`, nên phần "test" hiện chủ yếu là compile.
 
-Kế hoạch mở rộng được ghi ở `docs/tech-stack.md` mục 4 (`unity-build-playmode.yml`, `web-ci.yml`, `web-cd.yml`).
+Kế hoạch mở rộng có thể bổ sung thêm `unity-build-playmode.yml` khi cần.

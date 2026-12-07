@@ -1,39 +1,44 @@
 # Recreate The World
 
-Game **2D** phát triển bằng **Unity 6.3 (URP 2D Renderer)** — đồ án tốt nghiệp (capstone).
+Game **2D** phát triển bằng **Unity 6.3 (URP 2D Renderer)** kết hợp backend **.NET 8 Web API** và **PostgreSQL 16** — đồ án tốt nghiệp (capstone).
 
-Repo chứa project Unity, tài liệu kiến trúc, tooling Git (commit/branch check) và CI. Web giới thiệu & tải game sẽ nằm ở `src/download-web/` (chưa triển khai).
+Repo chứa project Unity (`src/Recreate_The_World/`), backend API (`src/RecreateTheWorld.Api/`), project test API (`src/RecreateTheWorld.Api.Tests/`), tooling Git (commit/branch check) và CI/CD.
 
-| | |
+| Thành phần | Công nghệ / Phiên bản |
 |---|---|
-| Unity Editor | `6000.3.29f1` (Unity 6.3) |
-| Render Pipeline | Universal RP `17.3.0` — 2D Renderer |
-| Input | Input System `1.20.1` |
-| Ngôn ngữ | C# (game), TypeScript (web, dự kiến) |
-| Test | Unity Test Framework `1.6.0` (NUnit, EditMode + PlayMode) |
+| Game Client | Unity `6000.3.29f1` (Unity 6.3), URP `17.3.0` (2D Renderer), Input System `1.20.1` |
+| Backend API | .NET 8 Web API, EF Core, OpenAPI (`api-contract/openapi.json`) |
+| Database (dev) | PostgreSQL 16 qua Docker Compose |
 | CI/CD | GitHub Actions |
-| Database (dev) | SQL Server 2022 qua Docker Compose |
 | Repo | <https://github.com/BetterCallKhang/Recreate_The_World> |
+
+## Tổng quan hệ thống
+
+- **Unity Client** (`src/Recreate_The_World/`): xử lý gameplay, UI và giao tiếp với Backend qua REST API (tuân thủ contract tại `api-contract/openapi.json`). Chi tiết kiến trúc, quy ước và cách test xem tại [`docs/unity/`](docs/unity/architecture.md).
+- **Backend API** (`src/RecreateTheWorld.Api/` & `src/RecreateTheWorld.Api.Tests/`): cung cấp REST API, xác thực, lưu trữ dữ liệu trên PostgreSQL. Chi tiết kiến trúc, quy ước và cách test xem tại [`docs/dotnet/`](docs/dotnet/architecture.md).
+- **Quy trình Git & đóng góp**: xem [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
 ## 1. Cấu trúc repo
 
-Chỉ mô tả các cấp gần nhất. Mỗi thư mục lớn có README riêng đi sâu hơn.
+Chỉ mô tả các cấp gần nhất. Mỗi thư mục lớn có thư mục riêng đi sâu hơn.
 
 ```text
 Recreate_The_World/
 ├── src/
 │   └── Recreate_The_World/      # Project Unity → đọc README trong thư mục này
-├── api-contract/                # Contract API FE/BE (OpenAPI 3.1 + design note)
-│   ├── openapi.yaml             # Root spec, trỏ $ref tới paths/ và components/
-│   ├── paths/                   # Mỗi endpoint một file, nhóm theo domain
-│   └── components/              # Schema, response, header, parameter tái sử dụng
+│   ├── RecreateTheWorld.Api/    # Backend .NET 8 Web API
+│   └── RecreateTheWorld.Api.Tests/ # Unit/Integration test cho Backend API
+├── api-contract/                # Contract API FE/BE (code-first, design note)
+│   ├── openapi.json             # Snapshot OpenAPI sinh từ code; commit để CI diff
+│   ├── redocly.yaml             # Cấu hình lint snapshot
+│   └── <domain>/                # Business rule Markdown, không chứa schema
 ├── docs/                        # Tài liệu dự án
-│   ├── tech-stack.md            # Phiên bản Unity, package, công cụ
-│   ├── architecture.md          # Kiến trúc asmdef, luồng dữ liệu, web
-│   ├── coding-conventions.md    # Quy ước code, asset, nhánh, commit, PR
-│   ├── api-workflow.md          # Quy trình làm một API từ spec tới client
+│   ├── unity/                   # Kiến trúc, quy ước, tech stack, testing, workflow cho Unity
+│   ├── dotnet/                  # Kiến trúc, quy ước, tech stack, testing, workflow cho .NET API
+│   ├── api-workflow.md          # Quy trình làm một API (code-first)
+│   ├── command.md               # Tổng hợp lệnh thường dùng theo mục
 │   ├── ci.md                    # CI kiểm tra gì, chạy khi nào, artifact
 │   ├── cd.md                    # CD build WebGL sau khi merge main
 │   ├── review.md                # Hướng dẫn review code (SOLID, YAGNI, ...)
@@ -49,13 +54,11 @@ Recreate_The_World/
 ├── AGENTS.md                    # Luật bắt buộc cho AI agent
 ├── .editorconfig                # Format code (UTF-8, LF, 4 space)
 ├── .gitattributes               # Git LFS cho asset binary
-├── .env.example                 # Cấu hình mẫu cho SQL Server dev
-├── docker-compose.dev.yml        # SQL Server dev tại root
+├── .env.example                 # Cấu hình mẫu cho PostgreSQL dev
+├── docker-compose.dev.yml        # PostgreSQL dev tại root
 ├── package.json                 # husky + commitlint + OpenAPI lint (Node tooling)
 └── README.md
 ```
-
-Chi tiết bên trong project Unity (thư mục `Assets/`, asmdef, scene, cách build): xem [`src/Recreate_The_World/README.md`](src/Recreate_The_World/README.md).
 
 ---
 
@@ -67,9 +70,10 @@ Chi tiết bên trong project Unity (thư mục `Assets/`, asmdef, scene, cách 
 | Git LFS | Bắt buộc | Asset `.png`, `.psd`, `.wav`, `.ttf`... lưu qua LFS |
 | Unity Hub | Bản mới nhất | |
 | Unity Editor | `6000.3.29f1` | **Đúng version**, không tự nâng |
+| .NET SDK | `8.0.x` | Build, test Backend API và chạy `dotnet csharpier` / `dotnet format` |
 | Node.js | `>= 20.19.0` | Chạy husky, commitlint và Redocly CLI |
 | npm | Đi kèm Node.js | Cài devDependencies ở root |
-| Docker Engine + Compose | Compose v2 | Chạy SQL Server dev ở root |
+| Docker Engine + Compose | Compose v2 | Chạy PostgreSQL dev ở root |
 | IDE | Rider hoặc Visual Studio | Hỗ trợ qua package có sẵn |
 
 ---
@@ -125,26 +129,26 @@ echo "feat: test" | npx commitlint
 
 Hiện chưa có test case — chỉ mới có asmdef và khung thư mục.
 
-### 3.5. Chạy database dev (SQL Server)
+### 3.5. Chạy container dev (Docker Compose)
 
-Database dev nằm ở root, dùng Compose v2.
+Các service dev (hiện tại là PostgreSQL, sau này bổ sung thêm các service khác) được cấu hình tại `docker-compose.dev.yml` ở root, dùng Compose v2.
 
 ```bash
 cp .env.example .env
-# đổi MSSQL_SA_PASSWORD nếu cần
+# đổi POSTGRES_PASSWORD nếu cần
 docker compose -f docker-compose.dev.yml up -d
 ```
 
-`MSSQL_SA_PASSWORD` phải có tối thiểu 8 ký tự và đạt 3/4 loại: chữ hoa, chữ thường, số, ký tự đặc biệt. File `.env` đã được gitignore, không commit file này.
+`POSTGRES_PASSWORD` nên có tối thiểu 8 ký tự. File `.env` đã được gitignore, không commit file này.
 
 Kiểm tra:
 
 ```bash
 docker compose -f docker-compose.dev.yml ps          # STATUS phải là healthy
-docker compose -f docker-compose.dev.yml logs -f sqlserver
+docker compose -f docker-compose.dev.yml logs -f postgres
 ```
 
-Kết nối tại `localhost:1433` (hoặc `MSSQL_PORT` trong `.env`) bằng user `sa` và password trong `.env`. Dữ liệu nằm trong volume `sqlserver-data`, giữ lại giữa các lần restart. Compose mặc định chỉ publish DB về `127.0.0.1`; service khác trong cùng compose network kết nối qua `sqlserver:1433`.
+Kết nối tại `localhost:5432` (hoặc `POSTGRES_PORT` trong `.env`) bằng user `POSTGRES_USER` và password trong `.env`. Database `POSTGRES_DB` được tạo tự động ở lần khởi động đầu. Dữ liệu nằm trong volume `postgres-data`, giữ lại giữa các lần restart. Compose mặc định chỉ publish DB về `127.0.0.1`; service khác trong cùng compose network kết nối qua `postgres:5432`.
 
 Dừng và xóa:
 
@@ -153,9 +157,9 @@ docker compose -f docker-compose.dev.yml down      # giữ volume
 docker compose -f docker-compose.dev.yml down -v   # xóa cả volume, mất dữ liệu dev
 ```
 
-Nếu port 1433 đang bị chiếm, đổi `MSSQL_PORT` trong `.env` sang port khác (ví dụ `1434`) rồi chạy lại.
+Nếu port 5432 đang bị chiếm, đổi `POSTGRES_PORT` trong `.env` sang port khác (ví dụ `5433`) rồi chạy lại.
 
-Về tài khoản `sa`: image SQL Server container luôn khởi tạo bằng `sa` vì đây là cách bootstrap mặc định, không có biến môi trường để tạo sẵn admin khác. Dùng `sa` để tạo database/login, không dùng cho connection string của ứng dụng. Khi có app, tạo login riêng với quyền tối thiểu (`db_datareader`, `db_datawriter`, `EXECUTE`; chỉ cấp `db_ddladmin` nếu app chạy migration) và lưu password trong secret manager. Ở production nên tạo sysadmin khác rồi disable `sa`; với dev container này giữ nguyên là đủ, nhưng không publish DB ra mạng công cộng.
+Về tài khoản dev: container tạo sẵn superuser `POSTGRES_USER` (mặc định `postgres`) và database `POSTGRES_DB`. Không dùng tài khoản này cho connection string của ứng dụng ở production. Khi có app, tạo role riêng với quyền tối thiểu và lưu password trong secret manager. Với dev container này giữ nguyên là đủ, nhưng không publish DB ra mạng công cộng.
 
 ### 3.6. Kiểm tra setup thành công
 
@@ -164,7 +168,7 @@ Về tài khoản `sa`: image SQL Server container luôn khởi tạo bằng `sa
 - [ ] `npm run check:branch` chạy được
 - [ ] Commit thử sai format bị hook chặn
 - [ ] `docker compose -f docker-compose.dev.yml ps` báo `healthy`
-- [ ] Kết nối được tới `localhost:1433` bằng `sa`
+- [ ] Kết nối được tới `localhost:5432` bằng `POSTGRES_USER`
 - [ ] `.env` không xuất hiện trong `git status`
 - [ ] `git status` không thấy `Library/`, `Temp/`, `Logs/`, `UserSettings/`
 
@@ -174,10 +178,9 @@ Về tài khoản `sa`: image SQL Server container luôn khởi tạo bằng `sa
 
 | File | Nội dung |
 |---|---|
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Quy trình đóng góp, kiểm tra biên dịch để pass CI |
-| [`docs/tech-stack.md`](docs/tech-stack.md) | Phiên bản Unity/package, công cụ, CI |
-| [`docs/architecture.md`](docs/architecture.md) | Kiến trúc asmdef, luồng dữ liệu, kế hoạch web |
-| [`docs/coding-conventions.md`](docs/coding-conventions.md) | Code C#, asset, nhánh, commit, PR |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Quy trình đóng góp, nhánh, commit, PR, kiểm tra để pass CI |
+| [`docs/unity/`](docs/unity/architecture.md) | Tài liệu riêng cho Unity: `architecture.md`, `coding-conventions.md`, `tech-stack.md`, `testing.md`, `workflow.md` |
+| [`docs/dotnet/`](docs/dotnet/architecture.md) | Tài liệu riêng cho .NET API: `architecture.md`, `coding-conventions.md`, `tech-stack.md`, `testing.md`, `workflow.md` |
 | [`docs/ci.md`](docs/ci.md) | CI kiểm tra gì, chạy khi nào, artifact và cách chạy local |
 | [`docs/cd.md`](docs/cd.md) | CD build WebGL sau khi merge `main`, secrets và cách chạy lại |
 | [`docs/review.md`](docs/review.md) | Checklist review code: SOLID, YAGNI, KISS, không magic value/variable |

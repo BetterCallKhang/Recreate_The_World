@@ -148,7 +148,7 @@ jobs:
             exit 0
           fi
 
-          echo "::error title=Tên nhánh không hợp lệ::'$BRANCH' không khớp quy ước. Xem docs/coding-conventions.md mục 3.1."
+          echo "::error title=Tên nhánh không hợp lệ::'$BRANCH' không khớp quy ước. Xem CONTRIBUTING.md."
           {
             echo "### Tên nhánh không hợp lệ"
             echo ""

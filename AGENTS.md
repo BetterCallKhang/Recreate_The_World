@@ -11,11 +11,9 @@ Hướng dẫn bắt buộc cho mọi AI agent làm việc trong repo này (Open
 Theo thứ tự:
 
 1. `.ai/config.json` — cấu hình hành vi agent (đặc biệt `autoCommit`, `writeTests`)
-2. `docs/tech-stack.md` — phiên bản Unity/package, công cụ
-3. `docs/architecture.md` — kiến trúc asmdef, luồng dữ liệu, cấu trúc scene
-4. `docs/coding-conventions.md` — quy ước code, asset, Git, PR
-5. `docs/unity/` — tài liệuUnity project (kiến trúc, quy ước, tech stack, testing, workflow)
-6. Code/asset liên quan trực tiếp đến task, trước khi sửa
+2. `docs/unity/` và `docs/dotnet/` — tài liệu riêng của từng project (tech stack, kiến trúc, quy ước, testing, workflow)
+3. `CONTRIBUTING.md` — quy ước Git, nhánh, commit, PR
+4. Code/asset liên quan trực tiếp đến task, trước khi sửa
 
 Không được tự suy đoán kiến trúc khi đã có tài liệu. Nếu tài liệu thiếu hoặc mâu thuẫn với code, **báo lại** thay vì tự chọn.
 
@@ -113,7 +111,7 @@ Quy tắc bổ sung:
 
 | `writeTests` | Hành vi của agent |
 |---|---|
-| `true` (mặc định) | Logic mới hoặc thay đổi hành vi **phải kèm test**: unit test cho `Game.Core` (`Game.EditModeTests`), integration test cho scene/runtime khi cần (`Game.PlayModeTests`). Nếu chưa có test assembly, tạo đúng chỗ theo `docs/architecture.md`. |
+| `true` (mặc định) | Logic mới hoặc thay đổi hành vi **phải kèm test**: unit test cho `Game.Core` (`Game.EditModeTests`), integration test cho scene/runtime khi cần (`Game.PlayModeTests`). Nếu chưa có test assembly, tạo đúng chỗ theo `docs/unity/architecture.md`. |
 | `false` | Không bắt buộc viết test mới. Vẫn phải **chạy test hiện có** và không được làm hỏng test đang pass. |
 
 Quy tắc áp dụng cho cả hai giá trị:
