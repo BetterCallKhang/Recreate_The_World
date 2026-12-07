@@ -6,7 +6,7 @@ Trước khi gợi ý/sửa code trong repo này:
 
 1. Đọc `AGENTS.md` ở root — ràng buộc dự án, quy trình, Definition of Done.
 2. Đọc `.ai/config.json` — đặc biệt cờ `autoCommit`.
-3. Đọc tài liệu liên quan: `docs/tech-stack.md`, `docs/architecture.md`, `docs/coding-conventions.md`, `src/Recreate_The_World/README.md`.
+3. Đọc tài liệu liên quan: `docs/`.
 
 ## Tóm tắt ràng buộc quan trọng
 

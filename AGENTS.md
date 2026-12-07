@@ -14,7 +14,7 @@ Theo thứ tự:
 2. `docs/tech-stack.md` — phiên bản Unity/package, công cụ
 3. `docs/architecture.md` — kiến trúc asmdef, luồng dữ liệu, cấu trúc scene
 4. `docs/coding-conventions.md` — quy ước code, asset, Git, PR
-5. `src/Recreate_The_World/README.md` — cách mở/chạy Unity project
+5. `docs/unity/` — tài liệuUnity project (kiến trúc, quy ước, tech stack, testing, workflow)
 6. Code/asset liên quan trực tiếp đến task, trước khi sửa
 
 Không được tự suy đoán kiến trúc khi đã có tài liệu. Nếu tài liệu thiếu hoặc mâu thuẫn với code, **báo lại** thay vì tự chọn.
@@ -22,7 +22,7 @@ Không được tự suy đoán kiến trúc khi đã có tài liệu. Nếu tà
 ## 2. Bất biến của dự án (không được vi phạm)
 
 - **Không xóa/tạo lại file `.meta`.** `.meta` giữ GUID; mất GUID là mất tham chiếu scene/prefab.
-- **Không commit** `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/`, `Builds/`, `*.csproj`, `*.sln`, `*.slnx`, file build.
+- **Không commit** file build/sinh tự động của Unity: `src/Recreate_The_World/Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/`, `Builds/`, cùng `*.csproj`, `*.sln`, `*.slnx` do Unity sinh trong `src/Recreate_The_World/`. Ngược lại, `*.csproj` và `*.sln` của backend (`src/RecreateTheWorld.Api/`, `src/RecreateTheWorld.Api.Tests/`) **phải commit** vì chứa dependency và cấu hình build. Không commit `bin/`, `obj/`, file build của backend.
 - **`Game.Core` không được dùng `UnityEngine`** (kể cả `Vector2`, `Debug`, `Random`). Dùng C# thuần hoặc `System.*`.
 - **Dependency một chiều:** `Game.Core` → `Game.Modules.*` → `Game.UI`/`Game.World` → test assemblies. Module không tham chiếu module khác; không tham chiếu ngược.
 - **Asset đặt theo feat con**: `Assets/_Project/Modules/<Module>/<FeatCon>/<Loại>/`; asset dùng bởi từ hai module trở lên ở `Assets/_Project/Shared/`; file binary đi qua Git LFS.
@@ -142,7 +142,7 @@ Nếu không thể chạy (ví dụ không có Unity Editor trong môi trường
 ## 7. Tài liệu
 
 - Thay đổi kiến trúc, tech stack, quy ước → cập nhật `docs/` **trong cùng thay đổi**.
-- README Unity project: `src/Recreate_The_World/README.md`.
+- Docs : `docs/` (chứa architecture, coding-conventions, tech-stack, testing, workflow của từng hệ thống nhỏ).
 - Không tạo tài liệu trùng lặp; sửa file đã có thay vì thêm file mới.
 - **Skill cá nhân** đặt trong `.opencode/skills/`, `.claude/skills/` hoặc `.agents/skills/` và **không commit** (xem `.ai/README.md`). Skill chung của dự án phải nằm trong thư mục được commit và được review như code.
 
