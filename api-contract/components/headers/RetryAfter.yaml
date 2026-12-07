@@ -1,4 +1,0 @@
-description: Số giây client nên chờ trước khi thử lại.
-schema:
-  type: integer
-  minimum: 1
