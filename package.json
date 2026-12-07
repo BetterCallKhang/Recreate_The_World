@@ -2,20 +2,28 @@
   "name": "recreate-the-world",
   "version": "0.1.0",
   "private": true,
-  "description": "Repo tooling: commit message linting (husky + commitlint) and branch name check",
+  "description": "Repo tooling: commit message linting, branch check, format checks, OpenAPI lint",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "commitlint": "commitlint",
     "check:branch": "node scripts/check-branch-name.mjs",
     "check:format": "node scripts/check-format.mjs",
+    "check:api": "redocly lint --config api-contract/redocly.yaml api-contract/openapi.yaml",
     "check:unity": "node scripts/check-unity-project.mjs",
     "check:csharp": "node scripts/check-csharp-format.mjs",
     "check:ci": "node scripts/check-ci-scripts.mjs",
+    "api:preview": "redocly preview-docs --config api-contract/redocly.yaml api-contract/openapi.yaml",
+    "api:docs": "redocly build-docs --config api-contract/redocly.yaml api-contract/openapi.yaml -o api-contract/docs/index.html",
+    "api:bundle": "redocly bundle --config api-contract/redocly.yaml api-contract/openapi.yaml -o api-contract/dist/openapi.yaml",
     "format:csharp": "dotnet csharpier src/Recreate_The_World/Assets",
     "prepare": "husky"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
+    "@redocly/cli": "^2.87.0",
     "husky": "^9.1.7"
   }
 }

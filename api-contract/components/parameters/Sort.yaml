@@ -1,0 +1,7 @@
+name: sort
+in: query
+required: false
+description: 'Sắp xếp theo field; tiền tố `-` là giảm dần, ví dụ: `-createdAt`.'
+schema:
+  type: string
+  example: -createdAt

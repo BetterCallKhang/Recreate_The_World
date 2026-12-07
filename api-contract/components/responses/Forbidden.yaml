@@ -1,0 +1,15 @@
+description: Không đủ quyền.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/ProblemDetails.yaml
+    examples:
+      forbidden:
+        value:
+          type: https://api.recreate-the-world.local/errors/auth-forbidden
+          title: Forbidden
+          status: 403
+          code: AUTH_FORBIDDEN
+          detail: Bạn không có quyền thực hiện thao tác này.
+          instance: /api/players
+          traceId: 0af7651916cd43dd8448eb211c80319c

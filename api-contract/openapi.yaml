@@ -1,0 +1,46 @@
+# Root spec — nguồn sự thật cho API của Recreate The World.
+# Endpoint nằm trong paths/<domain>/<endpoint>.yaml; component trong components/.
+# Thêm endpoint: tạo file trong paths/ rồi thêm một dòng $ref dưới paths.
+# Quy ước chung: xem README.md cùng thư mục.
+
+openapi: 3.1.0
+info:
+  title: Recreate The World API
+  version: 0.1.0
+  summary: Contract giữa Unity client, web và backend.
+  description: |
+    Nguồn sự thật cho API của Recreate The World.
+
+    - Không đặt version trong URL; version nằm ở `info.version` (semver).
+    - Lỗi theo RFC 9457, media type `application/problem+json`.
+    - Thành công trả body trực tiếp; danh sách dùng `{ items, page, pageSize, total }`.
+    - Tên field `camelCase`, enum `UPPER_SNAKE_CASE`, thời gian ISO 8601 UTC.
+  contact:
+    name: Recreate The World
+    url: https://github.com/BetterCallKhang/Recreate_The_World
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: http://localhost:5000/api
+    description: Dev local
+  - url: https://api.recreate-the-world.local/api
+    description: Production (thay khi có domain thật)
+security:
+  - bearerAuth: []
+tags:
+  - name: Auth
+    description: Đăng nhập và làm mới token.
+  - name: Health
+    description: Kiểm tra tình trạng dịch vụ.
+paths:
+  /health:
+    $ref: paths/health.yaml
+  /auth/login:
+    $ref: paths/auth/login.yaml
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

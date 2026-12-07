@@ -1,0 +1,11 @@
+allOf:
+  - $ref: ./ProblemDetails.yaml
+  - type: object
+    required:
+      - errors
+    properties:
+      errors:
+        type: array
+        minItems: 1
+        items:
+          $ref: ./FieldError.yaml

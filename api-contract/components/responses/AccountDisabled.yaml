@@ -1,0 +1,15 @@
+description: Tài khoản bị khóa hoặc vô hiệu hóa.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/ProblemDetails.yaml
+    examples:
+      accountDisabled:
+        value:
+          type: https://api.recreate-the-world.local/errors/auth-account-disabled
+          title: Account disabled
+          status: 403
+          code: AUTH_ACCOUNT_DISABLED
+          detail: Tài khoản đã bị khóa hoặc vô hiệu hóa.
+          instance: /api/auth/login
+          traceId: 0af7651916cd43dd8448eb211c80319c

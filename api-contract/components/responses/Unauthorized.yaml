@@ -1,0 +1,15 @@
+description: Thiếu, sai hoặc hết hạn token.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/ProblemDetails.yaml
+    examples:
+      unauthenticated:
+        value:
+          type: https://api.recreate-the-world.local/errors/auth-unauthenticated
+          title: Unauthenticated
+          status: 401
+          code: AUTH_UNAUTHENTICATED
+          detail: Bạn cần đăng nhập để thực hiện thao tác này.
+          instance: /api/players/me
+          traceId: 0af7651916cd43dd8448eb211c80319c

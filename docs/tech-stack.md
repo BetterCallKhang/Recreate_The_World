@@ -58,7 +58,7 @@ Các mục dưới là lựa chọn dự kiến, sẽ chốt khi bắt đầu l�
 
 | Pipeline | Mục đích |
 |---|---|
-| `ci.yml` | Gate chung, chia job nhỏ: commit message, tên nhánh + luồng PR, phát hiện thay đổi (Unity và CI/script), format text, quy tắc project Unity, format C#, kiểm tra CI/script, compile + EditMode test. Job Unity chỉ chạy khi có thay đổi trong `src/Recreate_The_World`; job CI/script chỉ chạy khi có thay đổi workflow/script/tooling; `format_check` luôn chạy |
+| `ci.yml` | Gate chung, chia job nhỏ: commit message, tên nhánh + luồng PR, phát hiện thay đổi (Unity, CI/script và API contract), format text, quy tắc project Unity, format C#, kiểm tra CI/script, lint OpenAPI, compile + EditMode test. Job Unity chỉ chạy khi có thay đổi trong `src/Recreate_The_World`; job CI/script chỉ chạy khi có thay đổi workflow/script/tooling; job API contract chỉ chạy khi có thay đổi `api-contract`; `format_check` luôn chạy |
 | `cd.yml` | Sau khi `CI` trên `main` xanh hoàn toàn: build WebGL bằng GameCI, upload artifact `webgl-<sha>` (giữ 30 ngày). Không chạy trên PR; build tay qua `workflow_dispatch` |
 | `unity-build-playmode.yml` | (dự kiến) PlayMode test + build thử game trên PR |
 | `web-ci.yml` | (dự kiến) Lint, unit test, build thử web |
@@ -72,7 +72,7 @@ Các mục dưới là lựa chọn dự kiến, sẽ chốt khi bắt đầu l�
 | Unity Editor | `6000.3.29f1` |
 | Git | `>= 2.30` |
 | Git LFS | Bắt buộc (`git lfs install`) |
-| Node.js | `>= 18` (dùng cho husky + commitlint) |
+| Node.js | `>= 20.19.0` (dùng cho husky, commitlint và Redocly CLI) |
 | npm | Đi kèm Node.js |
 | .NET SDK | `8.0` (chạy CSharpier kiểm tra format C#) |
 | Docker Engine + Compose | Compose v2 (chạy database dev tại root) |
@@ -87,12 +87,13 @@ Database dev khai báo trong `docker-compose.dev.yml`; copy `.env.example` thàn
 
 | Công cụ | Phiên bản | Vai trò |
 |---|---|---|
-| Node.js | `>= 18` | Runtime cho git hook và CI |
+| Node.js | `>= 20.19.0` | Runtime cho git hook, CI và Redocly CLI |
 | npm | đi kèm Node.js | Cài devDependencies ở root |
 | husky | `9.1.7` | Cài git hook `commit-msg` |
 | @commitlint/cli | `21.2.4` | Kiểm tra commit message |
 | @commitlint/config-conventional | `21.2.4` | Bộ luật Conventional Commits |
 | CSharpier | `0.30.6` | Format C# (khai báo trong `.config/dotnet-tools.json`) |
+| @redocly/cli | `2.87.0` | Lint và build docs cho OpenAPI contract |
 
 Cấu hình commit: `.commitlintrc.cjs` · Hook: `.husky/commit-msg` · CI: `.github/workflows/ci.yml` (job `commitlint`)
 
@@ -103,3 +104,5 @@ Kiểm tra format text: `scripts/check-format.mjs` · CI: job `format_check`
 Kiểm tra project Unity: `scripts/check-unity-project.mjs` (`.meta`, asmdef, `Game.Core` thuần C#) · CI: job `unity_project`
 
 Kiểm tra format C#: `scripts/check-csharp-format.mjs` · Cấu hình: `.csharpierrc.json`, `.csharpierignore` · CI: job `csharp_format`
+
+Lint API contract: `api-contract/openapi.yaml` · Cấu hình: `api-contract/redocly.yaml` · Lệnh: `npm run check:api` · CI: job `api_contract`
