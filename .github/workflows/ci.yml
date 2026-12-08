@@ -668,7 +668,7 @@ jobs:
           if-no-files-found: ignore
 
   unity_compile:
-    name: Unity compile and EditMode test
+    name: Unity compile and test (EditMode)
     needs: [commitlint, branch_name, changes, unity_project, csharp_format]
     if: |
       always() &&
@@ -727,7 +727,7 @@ jobs:
         if: steps.license.outputs.ready == 'true'
         run: docker pull unityci/editor:ubuntu-6000.3.29f1-linux-il2cpp-4
 
-      - name: Run EditMode test (compile)
+      - name: Compile and run EditMode tests
         if: steps.license.outputs.ready == 'true'
         uses: game-ci/unity-test-runner@v4
         env:
@@ -741,7 +741,7 @@ jobs:
           testMode: editmode
           artifactsPath: artifacts/editmode
           githubToken: ${{ secrets.GITHUB_TOKEN }}
-          checkName: Unity EditMode
+          checkName: Unity compile and test (EditMode)
           containerRegistryImageVersion: 4
 
       - name: Upload test artifacts
@@ -869,7 +869,7 @@ jobs:
             echo "| OpenAPI contract | \`$API_CONTRACT\` |"
             echo "| API build and test | \`$API_BUILD_TEST\` |"
             echo "| API test project format and test | \`$API_TESTS_CHECK\` |"
-            echo "| Unity compile and EditMode test | \`$UNITY\` |"
+            echo "| Unity compile and test (EditMode) | \`$UNITY\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 
           exit "$failed"
