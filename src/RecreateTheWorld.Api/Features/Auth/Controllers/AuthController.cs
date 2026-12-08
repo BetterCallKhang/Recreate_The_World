@@ -17,6 +17,32 @@ public sealed class AuthController : ControllerBase
         _authService = authService;
     }
 
+    /// <summary>Tạo tài khoản mới và trả cặp JWT cho người chơi.</summary>
+    /// <param name="request">Username, email và mật khẩu đăng ký.</param>
+    /// <param name="cancellationToken">Token hủy request.</param>
+    /// <response code="201">Đăng ký thành công và trả token.</response>
+    /// <response code="400">Dữ liệu gửi lên không hợp lệ hoặc mật khẩu xác nhận không khớp.</response>
+    /// <response code="409">Email đã được sử dụng.</response>
+    /// <response code="500">Lỗi hệ thống.</response>
+    [HttpPost("register")]
+    [SwaggerOperation(
+        OperationId = "register",
+        Tags = new[] { "Auth" },
+        Summary = "Đăng ký tài khoản mới và trả JWT cho người chơi."
+    )]
+    [ProducesResponseType(typeof(AuthTokenResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ApiProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiProblemDetails), StatusCodes.Status409Conflict)]
+    [ProducesResponseType(typeof(ApiProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<ActionResult<AuthTokenResponse>> Register(
+        [FromBody] RegisterRequest request,
+        CancellationToken cancellationToken
+    )
+    {
+        var response = await _authService.RegisterAsync(request, cancellationToken);
+        return StatusCode(StatusCodes.Status201Created, response);
+    }
+
     /// <summary>Đăng nhập và trả cặp JWT cho người chơi.</summary>
     /// <param name="request">Email và mật khẩu.</param>
     /// <param name="cancellationToken">Token hủy request.</param>
