@@ -48,7 +48,7 @@
 | ID | Mục tiêu | Điều kiện tiên quyết | Input / Request | Kỳ vọng | Side effect cần kiểm tra | Ưu tiên | Trạng thái | Tự động hóa |
 |---|---|---|---|---|---|---|---|---|
 | IT-AUTH-REG-001 | Đăng ký hợp lệ trả token | Fake `IAuthService.RegisterAsync` trả `AuthTokenResponse` mẫu | `POST /api/auth/register` body hợp lệ mẫu | HTTP 201; `Content-Type: application/json`; body có `accessToken="access-token"`, `refreshToken="refresh-token"`, `tokenType="Bearer"`, `expiresIn=900`, `refreshExpiresIn=604800` | Không lộ `password`/`passwordHash` | P1 | Planned | `AuthRegisterEndpointTests.Register_ValidRequest_ReturnsCreatedWithTokens` |
-| IT-AUTH-REG-002 | Request không hợp lệ bị chặn bởi validation | Fake service có sẵn | `POST /api/auth/register` với subcase `.1` - `.4` | HTTP 400; `Content-Type: application/problem+json`; body có `code="VALIDATION_INVALID_REQUEST"`; `errors` chứa field tương ứng | Không tạo tài khoản | P1 | Planned | `AuthRegisterEndpointTests.Register_InvalidRequest_ReturnsValidationProblem` |
+| IT-AUTH-REG-002 | Request không hợp lệ bị chặn bởi validation | Fake service có sẵn | `POST /api/auth/register` với subcase `.1` - `.4` | HTTP 400; `Content-Type: application/problem+json`; body có `code="VALIDATION_INVALID_REQUEST"`; `errors` chứa field tương ứng | `IAuthService.RegisterAsync` không được gọi; không tạo tài khoản | P1 | Planned | `AuthRegisterEndpointTests.Register_InvalidRequest_ReturnsValidationProblem` |
 | IT-AUTH-REG-003 | Email trùng trả conflict problem | Fake `IAuthService.RegisterAsync` ném `ApiException.EmailAlreadyExists()` | `POST /api/auth/register` body hợp lệ mẫu | HTTP 409; `Content-Type: application/problem+json`; body có `status=409`, `code="RESOURCE_CONFLICT"`, `traceId` không rỗng | Không lộ chi tiết DB/stack trace | P1 | Planned | `AuthRegisterEndpointTests.Register_DuplicateEmail_ReturnsConflictProblem` |
 
 ## Chi tiết case
@@ -102,6 +102,8 @@
   - `Content-Type`: `application/problem+json`.
   - Body có `code = "VALIDATION_INVALID_REQUEST"`.
   - Body có `errors` là mảng và chứa lỗi cho field của subcase.
+- Side effects:
+  - `IAuthService.RegisterAsync` không được gọi.
 - Subcase:
   - `IT-AUTH-REG-002.1`
     - Input body:

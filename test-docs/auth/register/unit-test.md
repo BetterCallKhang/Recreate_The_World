@@ -118,7 +118,7 @@
   - `StatusCode = 409`.
   - `Code = "RESOURCE_CONFLICT"`.
 - Ghi chú:
-  - Cần xác nhận cách dựng `PostgresException` phù hợp Npgsql 8.0.x.
+  - Dựng `PostgresException` với `SqlState = PostgresErrorCodes.UniqueViolation` (`23505`) theo cách phù hợp Npgsql 8.0.x (dùng constructor/public API của phiên bản đang dùng; nếu không dựng trực tiếp được thì dùng helper/factory trong test).
 
 ### UT-AUTH-REG-004 - Lỗi DB không phải unique violation không bị nuốt
 
