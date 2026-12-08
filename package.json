@@ -25,6 +25,8 @@
     "dotnet:run": "dotnet watch --project src/RecreateTheWorld.Api run",
     "dotnet:unity-format": "dotnet csharpier src/Recreate_The_World/Assets",
     "dotnet:testapi": "dotnet test src/RecreateTheWorld.Api.Tests",
+    "dotnet:testapi:unit": "dotnet test src/RecreateTheWorld.Api.Tests --filter \"Level=Unit\"",
+    "dotnet:testapi:integration": "dotnet test src/RecreateTheWorld.Api.Tests --filter \"Level=Integration\"",
     "dotnet:testapi:coverage": "dotnet test src/RecreateTheWorld.Api.Tests --collect:\"XPlat Code Coverage\" --results-directory src/RecreateTheWorld.Api.Tests/TestResults && dotnet tool run reportgenerator -reports:\"src/RecreateTheWorld.Api.Tests/TestResults/**/coverage.cobertura.xml\" -targetdir:\"src/RecreateTheWorld.Api.Tests/TestResults/coverage-report\" -reporttypes:Html",
     "dotnet:api-format": "dotnet format src/RecreateTheWorld.Api --inline-upgrade",
     "dotnet:testapi-format": "dotnet format src/RecreateTheWorld.Api --inline-upgrade && dotnet test src/RecreateTheWorld.Api.Tests",

@@ -171,8 +171,8 @@ Chiến lược theo cấp độ và loại test xem [`docs/testing.md`](testing
 | Lệnh | Việc |
 |---|---|
 | `npm run dotnet:testapi` | Chạy toàn bộ test backend |
-| `dotnet test src/RecreateTheWorld.Api.Tests --filter "Level=Unit"` | Chỉ chạy unit test |
-| `dotnet test src/RecreateTheWorld.Api.Tests --filter "Level=Integration"` | Chỉ chạy integration test |
+| `npm run dotnet:testapi:unit` | Chỉ chạy unit test |
+| `npm run dotnet:testapi:integration` | Chỉ chạy integration test |
 | `npm run dotnet:testapi:coverage` | Chạy test + coverage + xuất HTML report (`TestResults/coverage-report`) |
 | Unity Test Runner (EditMode) | Unit test logic Unity |
 | Unity Test Runner (PlayMode) | Integration/UI test trong scene |
