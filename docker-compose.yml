@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: recreate-the-world-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:?Can dat POSTGRES_USER trong file .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Can dat POSTGRES_PASSWORD trong file .env}"
+      POSTGRES_DB: "${POSTGRES_DB:?Can dat POSTGRES_DB trong file .env}"
+    ports:
+      - "${POSTGRES_BIND_HOST:?Can dat POSTGRES_BIND_HOST trong file .env}:${POSTGRES_PORT:?Can dat POSTGRES_PORT trong file .env}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" >/dev/null 2>&1 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  api:
+    build:
+      context: ./src/RecreateTheWorld.Api
+      dockerfile: Dockerfile
+    container_name: recreate-the-world-api
+    restart: unless-stopped
+    ports:
+      - "${API_BIND_HOST:?Can dat API_BIND_HOST trong file .env}:${API_PORT:?Can dat API_PORT trong file .env}:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "${ASPNETCORE_ENVIRONMENT:?Can dat ASPNETCORE_ENVIRONMENT trong file .env}"
+      ConnectionStrings__DBConnection: "Host=postgres;Port=${POSTGRES_PORT:?Can dat POSTGRES_PORT trong file .env};Database=${POSTGRES_DB:?Can dat POSTGRES_DB trong file .env};Username=${POSTGRES_USER:?Can dat POSTGRES_USER trong file .env};Password=${POSTGRES_PASSWORD:?Can dat POSTGRES_PASSWORD trong file .env}"
+      Jwt__Key: "${JWT_SECRET:?Can dat JWT_SECRET trong file .env}"
+      Jwt__Issuer: "${JWT_ISSUER:?Can dat JWT_ISSUER trong file .env}"
+      Jwt__Audience: "${JWT_AUDIENCE:?Can dat JWT_AUDIENCE trong file .env}"
+      Jwt__AccessTokenLifetime: "${JWT_ACCESS_TOKEN_MINUTES:?Can dat JWT_ACCESS_TOKEN_MINUTES trong file .env}"
+      Jwt__RefreshTokenLifetime: "${JWT_REFRESH_TOKEN_DAYS:?Can dat JWT_REFRESH_TOKEN_DAYS trong file .env}"
+      Jwt__RefreshTokenRotationThresholdDays: "${JWT_REFRESH_TOKEN_ROTATION_THRESHOLD_DAYS:?Can dat JWT_REFRESH_TOKEN_ROTATION_THRESHOLD_DAYS trong file .env}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
