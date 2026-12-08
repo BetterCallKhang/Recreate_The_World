@@ -203,6 +203,9 @@ Về tài khoản dev: container tạo sẵn superuser `POSTGRES_USER` (mặc đ
 | Key | Mặc định | Ý nghĩa |
 |---|---|---|
 | `autoCommit` | `false` | `false`: agent không tự commit; `true`: agent được tự commit sau khi pass kiểm tra |
-| `writeTests` | `true` | `true`: logic mới phải kèm test; `false`: không bắt buộc viết test mới |
+| `writeTests` | `true` | `true`: logic mới/đổi hành vi phải kèm test; `false`: không bắt buộc viết test mới |
+| `test` | `true` | `true`: agent phải tự chạy kiểm tra/test liên quan trước khi bàn giao |
+| `comment` | `false` | `true`: agent bổ sung comment khi cần theo convention; `false`: không bắt buộc thêm comment mới |
+| `pullRequest` | `false` | `false`: người dùng tự tạo PR; `true`: khi hoàn thành toàn bộ task, agent tạo PR dạng draft |
 
-`CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/project.mdc` chỉ là con trỏ tới `AGENTS.md`.
+Chi tiết đầy đủ: [`.ai/README.md`](.ai/README.md). `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/project.mdc` chỉ là con trỏ tới `AGENTS.md`.

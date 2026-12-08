@@ -50,7 +50,7 @@ Kiểm tra nhanh trước khi code:
 
 ```bash
 npm run check:unity
-npm run check:csharp
+npm run check:format:unity
 npm run check:format
 ```
 
@@ -64,7 +64,7 @@ npm run check:format
 5. Đặt UI riêng của feature trong feat con; UI toàn cục trong Assets/_Project/UI/
 6. Kiểm tra asmdef, namespace, reference
 7. Chạy scene/prefab và Test Runner
-8. Chạy check:unity, check:csharp, check:format
+8. Chạy check:unity, check:format:unity, check:format
 9. Cập nhật tài liệu nếu kiến trúc/tech stack đổi
 ```
 
@@ -208,8 +208,8 @@ Lệnh local tương ứng:
 
 ```bash
 npm run check:unity
-npm run check:csharp
-npm run format:csharp
+npm run check:format:unity
+npm run format:unity
 npm run check:format
 ```
 
@@ -288,12 +288,12 @@ dotnet tool restore
 
 # Kiểm tra
 npm run check:unity
-npm run check:csharp
+npm run check:format:unity
 npm run check:format
 npm run check:ci
 
-# Format C#
-npm run format:csharp
+# Format
+npm run format:unity
 
 # Git
 git switch -c feat/<ten-ngan>

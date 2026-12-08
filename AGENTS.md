@@ -26,6 +26,7 @@ Không được tự suy đoán kiến trúc khi đã có tài liệu. Nếu tà
 - **Asset đặt theo feat con**: `Assets/_Project/Modules/<Module>/<FeatCon>/<Loại>/`; asset dùng bởi từ hai module trở lên ở `Assets/_Project/Shared/`; file binary đi qua Git LFS.
 - **Không sửa** `Assets/Settings/` (URP template) trừ khi task yêu cầu rõ.
 - **Không commit secret**: `.env`, khóa, token, đường dẫn tuyệt đối của máy cá nhân.
+- **Không đọc secret**: `.env`, không bao giờ đọc `.env` file môi trường của người dùng, đọc thì đọc qua `.env.example`. 
 - **Format C# bằng CSharpier** (`.csharpierrc.json`); không tự đổi style hoặc reformat file ngoài phạm vi task.
 - **Không push trực tiếp `main` hoặc `dev`.** Mọi thay đổi đi qua nhánh + PR; `main` chỉ nhận PR từ `dev`.
 
@@ -105,7 +106,7 @@ Quy tắc bổ sung:
   - Message đúng Conventional Commits và pass `npx commitlint`
   - Không commit lên `main`/`dev` nếu đang ở nhánh sai
 - Người dùng yêu cầu trực tiếp ("commit giúp tôi") luôn được ưu tiên, kể cả khi flag là `false`, nhưng agent phải nêu rõ sẽ commit những gì.
-- **Push/PR luôn cần người dùng xác nhận**, bất kể flag.
+- **Push/PR**: mặc định cần người dùng xác nhận. Chỉ tự tạo PR khi `pullRequest = true` và đã hoàn thành toàn bộ task (xem mục 5.5).
 
 ### 5.2 `writeTests`
 
@@ -148,6 +149,21 @@ Quy tắc áp dụng cho cả hai giá trị:
 - Comment phải giải thích "vì sao" hoặc ràng buộc nghiệp vụ/kỹ thuật, không mô tả lại cú pháp.
 - Thiếu key `comment` → mặc định `false`.
 
+### 5.5 `pullRequest`
+
+| `pullRequest` | Hành vi của agent |
+|---|---|
+| `false` (mặc định) | **Không** tự tạo Pull Request; người dùng tự tạo PR. |
+| `true` | Khi hoàn thành toàn bộ task, agent tạo Pull Request lên GitHub ở dạng **draft**. |
+
+Quy tắc bổ sung:
+
+- Chỉ tạo PR khi task đã hoàn thành và đã chạy kiểm tra theo mục 6 (hoặc nêu rõ phần chưa kiểm tra được).
+- PR phải tạo ở dạng **draft**.
+- Phải nhắm đúng nhánh theo flow (`<type>/*` -> `dev`, `dev` -> `main`) và không tạo PR trực tiếp vào `main` từ nhánh cá nhân.
+- Không tự merge PR.
+- Thiếu key `pullRequest` → mặc định `false`.
+
 ## 6. Kiểm tra trước khi báo hoàn thành
 
 Khi `test = true`, agent phải tự chạy kiểm tra liên quan trước khi bàn giao. Khi `test = false`, vẫn phải nêu rõ phần chưa kiểm tra.
@@ -156,7 +172,7 @@ Tùy phạm vi thay đổi:
 
 | Thay đổi | Bắt buộc kiểm tra |
 |---|---|
-| Code C# | `npm run check:csharp` + `npm run check:unity`; compile trong Unity Console không lỗi. `writeTests = true`: test mới pass. Luôn chạy lại test hiện có |
+| Code C# | `npm run check:format:unity` + `npm run check:unity`; compile trong Unity Console không lỗi. `writeTests = true`: test mới pass. Luôn chạy lại test hiện có |
 | ScriptableObject / prefab / scene | Mở scene chạy thử; không có `Missing` reference |
 | Asset mới | Có `.meta`; đúng folder/prefix; file lớn nằm trong LFS |
 | Workflow / script | `ruby -ryaml -e 'YAML.load_file(...)'` hoặc kiểm tra cú pháp; chạy thử script local |

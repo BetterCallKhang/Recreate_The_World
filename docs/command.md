@@ -78,9 +78,6 @@ Không dùng EF Core Migrations, không chạy `dotnet ef migrations add`.
 | `dotnet run --project src/RecreateTheWorld.Api --launch-profile test` | Test API HTTP, port `5001` |
 | `dotnet run --project src/RecreateTheWorld.Api --launch-profile test-https` | Test API HTTPS, port `5001` |
 | `dotnet test src/RecreateTheWorld.Api.Tests` | Chạy test |
-| `dotnet csharpier src/RecreateTheWorld.Api` | Format C# backend (tự sửa) |
-| `dotnet csharpier src/RecreateTheWorld.Api --check` | Kiểm tra format C# backend |
-| `npm run format:csharp` | Format C# trong `src/Recreate_The_World/Assets` (Unity) |
 
 Địa chỉ dev:
 
@@ -107,13 +104,27 @@ Lưu ý:
 
 | Lệnh | Việc |
 |---|---|
-| `npm run check:format` | Kiểm tra format text + cú pháp JSON/YAML/asmdef |
+| `npm run check:format` | Kiểm tra format text + cú pháp JSON/YAML/asmdef (chung) |
+| `npm run check:format:unity` | Kiểm tra format C# Unity (`src/Recreate_The_World/Assets`, CSharpier) |
+| `npm run check:format:api` | Kiểm tra format C# API (`src/RecreateTheWorld.Api`, dotnet format) |
+| `npm run check:format:api-tests` | Kiểm tra format C# API tests (`src/RecreateTheWorld.Api.Tests`, dotnet format) |
+| `npm run check:format:all` | Kiểm tra format toàn bộ (text chung + 3 project C#) |
 | `npm run check:unity` | Kiểm tra `.meta`, asmdef, `Game.Core` thuần C# |
-| `npm run check:csharp` | Kiểm tra format C# của project Unity |
 | `npm run check:ci` | Kiểm tra cú pháp shell hook/JS và YAML workflow |
 | `npm run check:api` | Export + lint OpenAPI JSON |
 | `npm run check:branch` | Kiểm tra tên nhánh hiện tại |
 | `npm run check:branch -- <ten-nhanh>` | Kiểm tra một tên nhánh bất kỳ |
+
+Alias tương thích: `npm run check:csharp` = `npm run check:format:unity`.
+
+## 6. Format
+
+| Lệnh | Việc |
+|---|---|
+| `npm run format:unity` | Format C# Unity (`src/Recreate_The_World/Assets`, CSharpier) |
+| `npm run format:api` | Format C# API (`src/RecreateTheWorld.Api`, dotnet format) |
+| `npm run format:api-tests` | Format C# API tests (`src/RecreateTheWorld.Api.Tests`, dotnet format) |
+| `npm run format:all` | Format toàn bộ 3 project C# |
 
 Chạy trước khi mở PR:
 
