@@ -3,6 +3,7 @@
   "writeTests": false,
   "test": true,
   "comment": false,
+  "pullRequest": false,
   "language": "vi",
   "commitConvention": "conventional-commits"
 }

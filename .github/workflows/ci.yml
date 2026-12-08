@@ -218,6 +218,7 @@ jobs:
     outputs:
       unity: ${{ steps.filter.outputs.unity }}
       ci: ${{ steps.filter.outputs.ci }}
+      contract: ${{ steps.filter.outputs.contract }}
       api: ${{ steps.filter.outputs.api }}
       api_tests: ${{ steps.filter.outputs.api_tests }}
     steps:
@@ -226,7 +227,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Detect changes under Unity, API contract and CI/tooling
+      - name: Detect changes under Unity, API, contract and CI/tooling
         id: filter
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -255,8 +256,10 @@ jobs:
             .csharpierignore \
             .editorconfig || true)"
 
+          CONTRACT_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
+            api-contract || true)"
+
           API_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
-            api-contract \
             src/RecreateTheWorld.Api || true)"
 
           API_TESTS_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
@@ -272,6 +275,12 @@ jobs:
             echo "ci=true" >> "$GITHUB_OUTPUT"
           else
             echo "ci=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ -n "$CONTRACT_CHANGED" ]; then
+            echo "contract=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "contract=false" >> "$GITHUB_OUTPUT"
           fi
 
           if [ -n "$API_CHANGED" ]; then
@@ -309,6 +318,16 @@ jobs:
               echo "Không có file nào thay đổi trong CI/script/tooling."
             fi
             echo ""
+            if [ -n "$CONTRACT_CHANGED" ]; then
+              echo "**API contract** (chạy job OpenAPI contract):"
+              echo ""
+              echo '```text'
+              echo "$CONTRACT_CHANGED"
+              echo '```'
+            else
+              echo "Không có file nào thay đổi trong API contract."
+            fi
+            echo ""
             if [ -n "$API_CHANGED" ]; then
               echo "**API** (chạy job API format, contract, build & test):"
               echo ""
@@ -320,7 +339,7 @@ jobs:
             fi
             echo ""
             if [ -n "$API_TESTS_CHANGED" ]; then
-              echo "**API Tests** (chạy job format & build cho test project):"
+              echo "**API Tests** (chạy job kiểm tra test project):"
               echo ""
               echo '```text'
               echo "$API_TESTS_CHANGED"
@@ -514,7 +533,7 @@ jobs:
     needs: [commitlint, branch_name, changes]
     if: |
       always() &&
-      needs.changes.outputs.api == 'true' &&
+      (needs.changes.outputs.contract == 'true' || needs.changes.outputs.api == 'true') &&
       needs.commitlint.result == 'success' &&
       (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
     runs-on: ubuntu-latest
@@ -606,7 +625,7 @@ jobs:
           if-no-files-found: ignore
 
   api_tests_check:
-    name: API test project format and build
+    name: API test project format and test
     needs: [commitlint, branch_name, changes]
     if: |
       always() &&
@@ -615,7 +634,7 @@ jobs:
       needs.commitlint.result == 'success' &&
       (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -634,11 +653,11 @@ jobs:
           set -o pipefail
           dotnet format src/RecreateTheWorld.Api.Tests --verify-no-changes --no-restore 2>&1 | tee artifacts/api-tests-format.log
 
-      - name: Build test project
+      - name: Run API tests
         run: |
           mkdir -p artifacts
           set -o pipefail
-          dotnet build src/RecreateTheWorld.Api.Tests --no-restore -c Release 2>&1 | tee artifacts/api-tests-build.log
+          dotnet test src/RecreateTheWorld.Api.Tests --no-restore -c Release 2>&1 | tee artifacts/api-tests.log
 
       - name: Upload log
         if: failure()
@@ -750,6 +769,7 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           UNITY_CHANGED: ${{ needs.changes.outputs.unity }}
           CI_CHANGED: ${{ needs.changes.outputs.ci }}
+          CONTRACT_CHANGED: ${{ needs.changes.outputs.contract }}
           API_CHANGED: ${{ needs.changes.outputs.api }}
           API_TESTS_CHANGED: ${{ needs.changes.outputs.api_tests }}
           FORMAT: ${{ needs.format_check.result }}
@@ -821,6 +841,12 @@ jobs:
             done
           fi
 
+          # Chỉ thay đổi contract (API không đổi) thì job api_contract không được skip.
+          if [ "$CONTRACT_CHANGED" = "true" ] && [ "$API_CHANGED" != "true" ] && [ "$API_CONTRACT" != "success" ]; then
+            echo "::error title=CI thất bại::api_contract = '$API_CONTRACT' dù có thay đổi API contract (không được skip)."
+            failed=1
+          fi
+
           # Chỉ thay đổi API Tests (API không đổi) thì job api_tests_check không được skip.
           if [ "$API_TESTS_CHANGED" = "true" ] && [ "$API_CHANGED" != "true" ] && [ "$API_TESTS_CHECK" != "success" ]; then
             echo "::error title=CI thất bại::api_tests_check = '$API_TESTS_CHECK' dù có thay đổi API Tests (không được skip)."
@@ -834,7 +860,7 @@ jobs:
             echo "|---|---|"
             echo "| Commit message | \`$COMMITLINT\` |"
             echo "| Branch name and PR flow | \`$BRANCH_NAME\` |"
-            echo "| Detect changes | \`$CHANGES\` (unity=\`$UNITY_CHANGED\`, ci=\`$CI_CHANGED\`, api=\`$API_CHANGED\`, api_tests=\`$API_TESTS_CHANGED\`) |"
+            echo "| Detect changes | \`$CHANGES\` (unity=\`$UNITY_CHANGED\`, ci=\`$CI_CHANGED\`, contract=\`$CONTRACT_CHANGED\`, api=\`$API_CHANGED\`, api_tests=\`$API_TESTS_CHANGED\`) |"
             echo "| Format and syntax | \`$FORMAT\` |"
             echo "| Unity project rules | \`$UNITY_PROJECT\` |"
             echo "| C# format | \`$CSHARP\` |"
@@ -842,7 +868,7 @@ jobs:
             echo "| API format | \`$API_FORMAT\` |"
             echo "| OpenAPI contract | \`$API_CONTRACT\` |"
             echo "| API build and test | \`$API_BUILD_TEST\` |"
-            echo "| API tests check | \`$API_TESTS_CHECK\` |"
+            echo "| API test project format and test | \`$API_TESTS_CHECK\` |"
             echo "| Unity compile and EditMode test | \`$UNITY\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 
