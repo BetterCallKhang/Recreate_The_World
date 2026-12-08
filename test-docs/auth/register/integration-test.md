@@ -6,20 +6,20 @@
 - Function: `register`
 - Cấp độ: Integration
 - Loại: Functional / Security / Regression
-- Đối tượng kiểm thử: `AuthController` + routing/DI/validation/middleware/problem details (`POST /api/auth/register`)
+- Đối tượng kiểm thử: `AuthController` + DI + validation/middleware/problem details + `AuthService` + `AuthRepository` + EF (`POST /api/auth/register`)
 - Tài liệu liên quan: `docs/dotnet/testing.md`, `test-docs/template-integration-test.md`
 
 ## Phạm vi
 
-- Kiểm thử HTTP pipeline cho đăng ký: binding/validation, status code, content type, response body, ProblemDetails.
-- Dùng `WebApplicationFactory<Program>`; mock/fake `IAuthService` để cô lập controller/HTTP layer (theo pattern test hiện có của login/refresh).
-- Không kiểm thử trực tiếp PostgreSQL/EF trong nhóm case này.
+- Kiểm thử end-to-end API register qua HTTP pipeline thật với PostgreSQL thật (Testcontainers).
+- Bao gồm: routing/binding/validation, status code, content type, response body, ProblemDetails, lưu dữ liệu user, xung đột email ở DB.
+- Không fake `IAuthService`; dùng service/repository thật với DB test.
 
 ## Môi trường
 
-- Cấu hình: `WebApplicationFactory` mặc định (Development/test host)
-- Dữ liệu seed: không cần
-- Cách reset dữ liệu: không cần (fake service trong DI)
+- Cấu hình: `WebApplicationFactory<Program>` override `DbContextOptions<AppDbContext>` sang connection string của Testcontainers.
+- Dữ liệu seed: tạo trực tiếp trong Arrange của từng case (DB test trống ban đầu theo fixture).
+- Cách reset dữ liệu: dùng email duy nhất cho case thành công; case cần dữ liệu sẵn thì insert đúng dữ liệu tối thiểu của case đó.
 
 ## Dữ liệu mẫu
 
@@ -27,37 +27,27 @@
 ```json
 {
   "username": "Player",
-  "email": "player@example.com",
+  "email": "player-<unique>@example.com",
   "password": "Str0ng!Passw0rd",
   "confirmPassword": "Str0ng!Passw0rd"
-}
-```
-- Response token mẫu (fake `IAuthService.RegisterAsync` trả về):
-```json
-{
-  "accessToken": "access-token",
-  "refreshToken": "refresh-token",
-  "tokenType": "Bearer",
-  "expiresIn": 900,
-  "refreshExpiresIn": 604800
 }
 ```
 
 ## Danh sách case
 
-| ID | Mục tiêu | Điều kiện tiên quyết | Input / Request | Kỳ vọng | Side effect cần kiểm tra | Ưu tiên | Trạng thái | Tự động hóa |
+| ID | Mục tiêu | Điều kiện tiên quyết | Input / Request cụ thể | Kỳ vọng cụ thể | Side effect cần kiểm tra | Ưu tiên | Trạng thái | Tự động hóa |
 |---|---|---|---|---|---|---|---|---|
-| IT-AUTH-REG-001 | Đăng ký hợp lệ trả token | Fake `IAuthService.RegisterAsync` trả `AuthTokenResponse` mẫu | `POST /api/auth/register` body hợp lệ mẫu | HTTP 201; `Content-Type: application/json`; body có `accessToken="access-token"`, `refreshToken="refresh-token"`, `tokenType="Bearer"`, `expiresIn=900`, `refreshExpiresIn=604800` | Không lộ `password`/`passwordHash` | P1 | Planned | `AuthRegisterEndpointTests.Register_ValidRequest_ReturnsCreatedWithTokens` |
-| IT-AUTH-REG-002 | Request không hợp lệ bị chặn bởi validation | Fake service có sẵn | `POST /api/auth/register` với subcase `.1` - `.4` | HTTP 400; `Content-Type: application/problem+json`; body có `code="VALIDATION_INVALID_REQUEST"`; `errors` chứa field tương ứng | `IAuthService.RegisterAsync` không được gọi; không tạo tài khoản | P1 | Planned | `AuthRegisterEndpointTests.Register_InvalidRequest_ReturnsValidationProblem` |
-| IT-AUTH-REG-003 | Email trùng trả conflict problem | Fake `IAuthService.RegisterAsync` ném `ApiException.EmailAlreadyExists()` | `POST /api/auth/register` body hợp lệ mẫu | HTTP 409; `Content-Type: application/problem+json`; body có `status=409`, `code="RESOURCE_CONFLICT"`, `traceId` không rỗng | Không lộ chi tiết DB/stack trace | P1 | Planned | `AuthRegisterEndpointTests.Register_DuplicateEmail_ReturnsConflictProblem` |
+| IT-AUTH-REG-001 | Đăng ký hợp lệ trả token và lưu user | PostgreSQL test container đang chạy; migration đã áp dụng | `POST /api/auth/register` body hợp lệ với email duy nhất | HTTP 201; `Content-Type: application/json`; body có `accessToken`, `refreshToken` không rỗng, `tokenType="Bearer"`, `expiresIn>0`, `refreshExpiresIn>0` | DB có user với email normalize; `PasswordHash` không phải plaintext; không trả `passwordHash` | P1 | Passed | `AuthRegisterEndpointTests.Register_ValidRequest_ReturnsCreatedWithTokens` |
+| IT-AUTH-REG-002 | Request không hợp lệ bị chặn bởi validation | PostgreSQL test container đang chạy | `POST /api/auth/register` với subcase `.1` - `.4` | HTTP 400; `Content-Type: application/problem+json`; body có `code="VALIDATION_INVALID_REQUEST"`; `errors` chứa field tương ứng | Request bị chặn ở validation; không tạo dữ liệu mới | P1 | Passed | `AuthRegisterEndpointTests.Register_InvalidRequest_ReturnsValidationProblem` |
+| IT-AUTH-REG-003 | Email trùng trả conflict problem | DB đã có user với email trùng | `POST /api/auth/register` body hợp lệ với email đã tồn tại | HTTP 409; `Content-Type: application/problem+json`; body có `status=409`, `code="RESOURCE_CONFLICT"`, `traceId` không rỗng | Không lộ chi tiết DB/stack trace; không tạo thêm tài khoản trùng | P1 | Passed | `AuthRegisterEndpointTests.Register_DuplicateEmail_ReturnsConflictProblem` |
 
 ## Chi tiết case
 
-### IT-AUTH-REG-001 - Đăng ký hợp lệ trả token
+### IT-AUTH-REG-001 - Đăng ký hợp lệ trả token và lưu user
 
 - Precondition:
-  - DI thay `IAuthService` bằng fake.
-  - `RegisterAsync` trả `AuthTokenResponse` với `AccessToken="access-token"`, `RefreshToken="refresh-token"`, `TokenType="Bearer"`, `ExpiresIn=900`, `RefreshExpiresIn=604800`.
+  - `PostgresFixture` đã chạy container và áp migration `V*.sql`.
+  - Email dùng cho test chưa tồn tại.
 - Request/Input:
   - Method/URL: `POST /api/auth/register`
   - Headers: `Content-Type: application/json`
@@ -65,7 +55,7 @@
 ```json
 {
   "username": "Player",
-  "email": "player@example.com",
+  "email": "player-<unique>@example.com",
   "password": "Str0ng!Passw0rd",
   "confirmPassword": "Str0ng!Passw0rd"
 }
@@ -73,24 +63,29 @@
 - Steps:
   1. Gửi request.
   2. Đọc JSON response.
+  3. Truy vấn DB theo email normalize.
 - Expected:
   - HTTP status: `201 Created`.
   - `Content-Type`: `application/json`.
   - Body:
-    - `accessToken` = `"access-token"`
-    - `refreshToken` = `"refresh-token"`
-    - `tokenType` = `"Bearer"`
-    - `expiresIn` = `900`
-    - `refreshExpiresIn` = `604800`
+    - `accessToken` không rỗng.
+    - `refreshToken` không rỗng.
+    - `tokenType` = `"Bearer"`.
+    - `expiresIn` > `0`.
+    - `refreshExpiresIn` > `0`.
 - Side effects:
-  - Response không chứa `password` hoặc `passwordHash`.
+  - DB có 1 user với email normalize của request.
+  - `Username = "Player"`.
+  - `IsActive = true`.
+  - `PasswordHash` khác plaintext `"Str0ng!Passw0rd"`.
+  - Response không chứa `passwordHash`.
 - Cleanup:
-  - Không cần.
+  - Không cần (dùng email duy nhất).
 
 ### IT-AUTH-REG-002 - Request không hợp lệ bị chặn bởi validation
 
 - Precondition:
-  - DI thay `IAuthService` bằng fake.
+  - `PostgresFixture` đã chạy container.
 - Request/Input:
   - Method/URL: `POST /api/auth/register`
   - Headers: `Content-Type: application/json`
@@ -103,7 +98,8 @@
   - Body có `code = "VALIDATION_INVALID_REQUEST"`.
   - Body có `errors` là mảng và chứa lỗi cho field của subcase.
 - Side effects:
-  - `IAuthService.RegisterAsync` không được gọi.
+  - Request bị chặn ở validation pipeline.
+  - Không tạo dữ liệu mới từ request không hợp lệ.
 - Subcase:
   - `IT-AUTH-REG-002.1`
     - Input body:
@@ -145,13 +141,12 @@
 ```
     - Expected: `code="VALIDATION_INVALID_REQUEST"`; `errors` có lỗi cho các field bắt buộc (`username`, `email`, `password`, `confirmPassword`).
 - Ghi chú:
-  - Tên field trong `errors` cần khớp theo response thực tế của middleware/serializer (ở test login hiện có là camelCase như `email`).
+  - Tên field trong `errors` cần khớp theo response thực tế của middleware/serializer (camelCase).
 
 ### IT-AUTH-REG-003 - Email trùng trả conflict problem
 
 - Precondition:
-  - DI thay `IAuthService` bằng fake.
-  - `RegisterAsync` ném `ApiException.EmailAlreadyExists()`.
+  - DB đã có user với email trùng (insert trực tiếp trong Arrange).
 - Request/Input:
   - Method/URL: `POST /api/auth/register`
   - Headers: `Content-Type: application/json`
@@ -159,14 +154,15 @@
 ```json
 {
   "username": "Player",
-  "email": "player@example.com",
+  "email": "duplicate-<unique>@example.com",
   "password": "Str0ng!Passw0rd",
   "confirmPassword": "Str0ng!Passw0rd"
 }
 ```
 - Steps:
-  1. Gửi request.
-  2. Đọc ProblemDetails response.
+  1. Insert user có sẵn với cùng email.
+  2. Gửi request đăng ký với email đó.
+  3. Đọc ProblemDetails response.
 - Expected:
   - HTTP status: `409 Conflict`.
   - `Content-Type`: `application/problem+json`.
@@ -176,6 +172,7 @@
     - `traceId` không rỗng
 - Side effects:
   - Không lộ chi tiết DB/stack trace.
+  - Không tạo thêm tài khoản trùng.
 
 ## Lệnh chạy
 
@@ -185,5 +182,5 @@ dotnet test src/RecreateTheWorld.Api.Tests --filter "Level=Integration&FullyQual
 
 ## Ghi chú
 
-- Nhóm case này theo pattern integration hiện có của `AuthLoginEndpointTests`/`AuthRefreshEndpointTests`.
-- Nếu sau này cần kiểm thử thật với PostgreSQL (unique constraint, persistence), tách case DB sang fixture Testcontainers và gắn trait `Level=Integration`.
+- Test này cần Docker để chạy Testcontainers PostgreSQL.
+- Dùng email duy nhất cho case thành công để tránh phụ thuộc dữ liệu còn lại.
