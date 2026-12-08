@@ -5,6 +5,8 @@ public static class ErrorCodes
 {
     public const string ValidationInvalidRequest = "VALIDATION_INVALID_REQUEST";
 
+    public const string ResourceConflict = "RESOURCE_CONFLICT";
+
     public const string AuthInvalidCredentials = "AUTH_INVALID_CREDENTIALS";
 
     public const string AuthInvalidRefreshToken = "AUTH_INVALID_REFRESH_TOKEN";

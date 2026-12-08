@@ -20,6 +20,14 @@ public sealed class ApiException : Exception
 
     public string Title { get; }
 
+    public static ApiException EmailAlreadyExists() =>
+        new(
+            StatusCodes.Status409Conflict,
+            ErrorCodes.ResourceConflict,
+            "Resource conflict",
+            "Email đã được sử dụng."
+        );
+
     public static ApiException InvalidCredentials() =>
         new(
             StatusCodes.Status401Unauthorized,

@@ -29,6 +29,8 @@ public sealed class AuthRepository : IAuthRepository
             .FirstOrDefaultAsync(user => user.Id == userId, cancellationToken);
     }
 
+    public void Add(User user) => _dbContext.Users.Add(user);
+
     public Task SaveChangesAsync(CancellationToken cancellationToken)
     {
         return _dbContext.SaveChangesAsync(cancellationToken);

@@ -8,5 +8,7 @@ public interface IAuthRepository
 
     Task<User?> GetByIdAsync(Guid userId, CancellationToken cancellationToken);
 
+    void Add(User user);
+
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

@@ -68,7 +68,7 @@ public partial class Program
                 new OpenApiInfo
                 {
                     Title = "Recreate The World API",
-                    Version = "0.2.0",
+                    Version = "0.3.0",
                     Description = "Tài liệu API sinh từ code bằng Swashbuckle.",
                     License = new OpenApiLicense { Name = "Proprietary" },
                 }
