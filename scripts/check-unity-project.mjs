@@ -299,9 +299,9 @@ const generated = gitLsFiles([
     `${unityDir}/Logs/*`,
     `${unityDir}/UserSettings/*`,
     `${unityDir}/Builds/*`,
-    "*.csproj",
-    "*.sln",
-    "*.slnx",
+    `${unityDir}/*.csproj`,
+    `${unityDir}/*.sln`,
+    `${unityDir}/*.slnx`,
 ]);
 
 for (const rel of generated) {
