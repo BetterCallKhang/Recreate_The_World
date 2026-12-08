@@ -10,7 +10,7 @@ Quy ước code backend xem [`coding-conventions.md`](coding-conventions.md); l�
 
 - Test project đã tách khỏi API project, target `net8.0`, dùng xUnit.
 - Đã có unit test cho `AuthService`, `JwtTokenService`, `BcryptPasswordHasher`, `LoginRequest` và integration test HTTP pipeline cho `POST /api/auth/login` bằng `WebApplicationFactory`.
-- `Microsoft.AspNetCore.Mvc.Testing` đã được cài. Package Testcontainers/reset database **chưa được cài**; xem mục 3 khi bắt đầu viết integration test repository.
+- Đã có `Microsoft.AspNetCore.Mvc.Testing` và `Testcontainers.PostgreSql`; integration test repository dùng PostgreSQL thật qua Testcontainers.
 - CI hiện chưa có job chạy `dotnet test`; job `api_contract` chỉ build API và lint OpenAPI. Vì vậy test backend phải chạy local trước khi mở PR cho tới khi bổ sung job.
 - `Program.cs` dùng top-level statements, nên đã có `public partial class Program { }` ở cuối file để `WebApplicationFactory` truy cập entry point.
 
@@ -18,11 +18,14 @@ Package hiện có trong test project:
 
 | Package | Version | Dùng cho |
 |---|---|---|
-| `Microsoft.AspNetCore.Mvc.Testing` | `8.0.0` | Integration test HTTP pipeline |
-| `Microsoft.NET.Test.Sdk` | `17.6.0` | Chạy test |
-| `xunit` | `2.4.2` | Framework test |
-| `xunit.runner.visualstudio` | `2.4.5` | Chạy test trong IDE/CLI |
-| `coverlet.collector` | `6.0.0` | Thu coverage |
+| `Microsoft.AspNetCore.Mvc.Testing` | `8.0.34` | Integration test HTTP pipeline |
+| `Microsoft.EntityFrameworkCore` | `8.0.11` | API EF Core dùng trong test/fixture DB |
+| `Microsoft.EntityFrameworkCore.Relational` | `8.0.11` | Đồng bộ line EF Core |
+| `Microsoft.NET.Test.Sdk` | `17.14.1` | Chạy test |
+| `Testcontainers.PostgreSql` | `3.10.0` | PostgreSQL container cho integration test |
+| `xunit` | `2.9.3` | Framework test |
+| `xunit.runner.visualstudio` | `2.8.2` | Chạy test trong IDE/CLI |
+| `coverlet.collector` | `6.0.4` | Thu coverage |
 
 ## 2. Cấp độ test áp dụng cho backend
 

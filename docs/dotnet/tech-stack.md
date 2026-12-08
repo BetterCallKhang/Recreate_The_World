@@ -37,10 +37,10 @@ Provider và design-time tooling của EF Core nằm trong mục [Package hiện
 
 | Package | Version | Mục đích |
 |---|---|---|
-| `Microsoft.EntityFrameworkCore.Design` | `8.0.34` | Design-time tooling cho `dotnet ef` |
+| `Microsoft.EntityFrameworkCore.Design` | `8.0.11` | Design-time tooling cho `dotnet ef` |
 | `Npgsql.EntityFrameworkCore.PostgreSQL` | `8.0.11` | Provider PostgreSQL |
 | `Swashbuckle.AspNetCore` | `6.6.2` | Sinh OpenAPI runtime và Swagger UI ở môi trường Development |
-| `Microsoft.AspNetCore.Authentication.JwtBearer` | `8.0.0` | Auth JWT cho login/register (AddAuthentication/AddJwtBearer) |
+| `Microsoft.AspNetCore.Authentication.JwtBearer` | `8.0.34` | Auth JWT cho login/register (AddAuthentication/AddJwtBearer) |
 
 Quy ước:
 
@@ -69,18 +69,22 @@ Không đặt test trong `src/RecreateTheWorld.Api/` vì test sẽ bị compile 
 | Thành phần | Lựa chọn |
 |---|---|
 | Unit test | xUnit |
-| Integration test | `Microsoft.AspNetCore.Mvc.Testing` + `WebApplicationFactory` (dự kiến thêm) |
-| Test database | PostgreSQL container riêng hoặc Testcontainers |
+| Integration test | `Microsoft.AspNetCore.Mvc.Testing` + `WebApplicationFactory` |
+| Test database | PostgreSQL thật qua `Testcontainers.PostgreSql` |
 | Assertion | Assert có sẵn của xUnit; thêm FluentAssertions nếu cần |
 
 Package hiện có trong test project:
 
 | Package | Version |
 |---|---|
-| `Microsoft.NET.Test.Sdk` | `17.6.0` |
-| `xunit` | `2.4.2` |
-| `xunit.runner.visualstudio` | `2.4.5` |
-| `coverlet.collector` | `6.0.0` |
+| `Microsoft.AspNetCore.Mvc.Testing` | `8.0.34` |
+| `Microsoft.EntityFrameworkCore` | `8.0.11` |
+| `Microsoft.EntityFrameworkCore.Relational` | `8.0.11` |
+| `Microsoft.NET.Test.Sdk` | `17.14.1` |
+| `Testcontainers.PostgreSql` | `3.10.0` |
+| `xunit` | `2.9.3` |
+| `xunit.runner.visualstudio` | `2.8.2` |
+| `coverlet.collector` | `6.0.4` |
 
 Quy tắc:
 

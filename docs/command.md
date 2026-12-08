@@ -170,10 +170,10 @@ Chiến lược theo cấp độ và loại test xem [`docs/testing.md`](testing
 
 | Lệnh | Việc |
 |---|---|
-| `dotnet test src/RecreateTheWorld.Api.Tests` | Chạy toàn bộ test backend |
+| `npm run dotnet:testapi` | Chạy toàn bộ test backend |
 | `dotnet test src/RecreateTheWorld.Api.Tests --filter "Level=Unit"` | Chỉ chạy unit test |
 | `dotnet test src/RecreateTheWorld.Api.Tests --filter "Level=Integration"` | Chỉ chạy integration test |
-| `dotnet test src/RecreateTheWorld.Api.Tests --collect:"XPlat Code Coverage"` | Chạy test kèm coverage |
+| `npm run dotnet:testapi:coverage` | Chạy test + coverage + xuất HTML report (`TestResults/coverage-report`) |
 | Unity Test Runner (EditMode) | Unit test logic Unity |
 | Unity Test Runner (PlayMode) | Integration/UI test trong scene |
 
