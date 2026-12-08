@@ -26,6 +26,7 @@ Không được tự suy đoán kiến trúc khi đã có tài liệu. Nếu tà
 - **Asset đặt theo feat con**: `Assets/_Project/Modules/<Module>/<FeatCon>/<Loại>/`; asset dùng bởi từ hai module trở lên ở `Assets/_Project/Shared/`; file binary đi qua Git LFS.
 - **Không sửa** `Assets/Settings/` (URP template) trừ khi task yêu cầu rõ.
 - **Không commit secret**: `.env`, khóa, token, đường dẫn tuyệt đối của máy cá nhân.
+- **Không đọc secret**: `.env`, không bao giờ đọc `.env` file môi trường của người dùng, đọc thì đọc qua `.env.example`. 
 - **Format C# bằng CSharpier** (`.csharpierrc.json`); không tự đổi style hoặc reformat file ngoài phạm vi task.
 - **Không push trực tiếp `main` hoặc `dev`.** Mọi thay đổi đi qua nhánh + PR; `main` chỉ nhận PR từ `dev`.
 
