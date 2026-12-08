@@ -43,7 +43,7 @@ feat/*  fix/*  ──PR──► dev ──────────► test ─�
 
 **Quy tắc merge:**
 
-| Merge từ → Vào | Cần Review人工 | Cần CI pass | Ghi chú |
+| Merge từ → Vào | Cần Review | Cần CI pass | Ghi chú |
 |---|---|---|---|
 | `feat/*` → `dev` | ✅ **Bắt buộc** (tránh spam rác code) | ✅ Bắt buộc | Review kiểm tra quy tắc cơ bản, CI chặn vi phạm serious |
 | `dev` → `test` | ✅ **Cần review kỹ lưỡng** | ✅ CI green | Review kiểm tra architecture, dependency, test pass |
