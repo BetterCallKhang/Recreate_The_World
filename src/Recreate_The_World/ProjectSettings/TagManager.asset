@@ -2,30 +2,30 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - PlayerSkills
+  - Enemy
+  - House
+  - Tree
+  - Wall
+  - Ground
+  - Stone
+  - Weapon
+  - Item
+  - NPC
+  - Projectile
+  - EnemySkill
+  - Hitbox
+  - Hurtbox
+  - Obstacle
   - 
   - 
   - 
@@ -41,3 +41,50 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Ground
+    uniqueID: 2457834091
+    locked: 0
+  - name: BackDoor
+    uniqueID: 3407939737
+    locked: 0
+  - name: Door
+    uniqueID: 4134750617
+    locked: 0
+  - name: NPC
+    uniqueID: 14999061
+    locked: 0
+  - name: Item
+    uniqueID: 4123972833
+    locked: 0
+  - name: Stone
+    uniqueID: 3695576443
+    locked: 0
+  - name: Wall
+    uniqueID: 2670082939
+    locked: 0
+  - name: Window
+    uniqueID: 3995349047
+    locked: 0
+  - name: Roof
+    uniqueID: 1209923913
+    locked: 0
+  - name: Stool
+    uniqueID: 71233039
+    locked: 0
+  - name: House
+    uniqueID: 2121263749
+    locked: 0
+  - name: Enemy
+    uniqueID: 1596829673
+    locked: 0
+  - name: PlayerSkills
+    uniqueID: 1404617359
+    locked: 0
+  - name: Player
+    uniqueID: 1834535011
+    locked: 0
+  - name: Trunk
+    uniqueID: 930334551
+    locked: 0
+  m_RenderingLayers:
+  - Default
