@@ -6,7 +6,7 @@
     "license": {
       "name": "Proprietary"
     },
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "servers": [
     {
@@ -27,6 +27,118 @@
     }
   ],
   "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Tạo tài khoản mới và trả cặp JWT cho người chơi.",
+        "operationId": "register",
+        "requestBody": {
+          "description": "Username, email và mật khẩu đăng ký.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Đăng ký thành công và trả token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthTokenResponse"
+                },
+                "example": {
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.access-token.signature",
+                  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.refresh-token.signature",
+                  "tokenType": "Bearer",
+                  "expiresIn": 900,
+                  "refreshExpiresIn": 604800
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ hoặc mật khẩu xác nhận không khớp.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/validation-invalid-request",
+                  "title": "Invalid request",
+                  "status": 400,
+                  "code": "VALIDATION_INVALID_REQUEST",
+                  "detail": "Dữ liệu gửi lên không hợp lệ.",
+                  "instance": "/api/auth/register",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c",
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "INVALID_FORMAT",
+                      "message": "Email không hợp lệ."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Email đã được sử dụng.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/resource-conflict",
+                  "title": "Conflict",
+                  "status": 409,
+                  "code": "RESOURCE_CONFLICT",
+                  "detail": "Dữ liệu bị xung đột.",
+                  "instance": "/api/auth/register",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Lỗi hệ thống.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
+                  "instance": "/api/auth/register",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/auth/login": {
       "post": {
         "tags": [
@@ -447,6 +559,44 @@
         },
         "additionalProperties": false,
         "description": "Token mới sau khi refresh; refresh token chỉ có khi bị rotate."
+      },
+      "RegisterRequest": {
+        "required": [
+          "confirmPassword",
+          "email",
+          "password",
+          "username"
+        ],
+        "type": "object",
+        "properties": {
+          "username": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z]{3,32}$",
+            "type": "string",
+            "description": "Username chỉ gồm chữ cái, tối thiểu 3 và tối đa 32 ký tự."
+          },
+          "email": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Email tài khoản, không phân biệt hoa thường.",
+            "format": "email"
+          },
+          "password": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,128}$",
+            "type": "string",
+            "description": "Mật khẩu plaintext gửi qua HTTPS, tối thiểu 8 ký tự."
+          },
+          "confirmPassword": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Nhập lại mật khẩu, phải trùng với Password."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Thông tin tạo tài khoản mới bằng username, email và mật khẩu."
       },
       "ValidationError": {
         "type": "object",
