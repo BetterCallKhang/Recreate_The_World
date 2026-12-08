@@ -122,7 +122,35 @@ Quy tắc áp dụng cho cả hai giá trị:
 - Thiếu key `writeTests` → mặc định `true`.
 - Người dùng yêu cầu rõ ("không cần test lần này") được ưu tiên cho task hiện tại.
 
+### 5.3 `test`
+
+| `test` | Hành vi của agent |
+|---|---|
+| `true` (mặc định) | Trước khi bàn giao, agent phải tự chạy các kiểm tra/test liên quan đến phần đã sửa (build, unit/integration test, script check phù hợp). Nếu không chạy được do môi trường, phải nêu rõ lý do và lệnh cần chạy. |
+| `false` | Không bắt buộc tự chạy test. Vẫn phải báo rõ phần chưa kiểm tra và không được nói "đã test". |
+
+Quy tắc áp dụng cho cả hai giá trị:
+
+- Không được nói "đã test" khi chưa chạy.
+- Khi `test = true` và `writeTests = true`, test mới thêm cũng phải được chạy.
+- Thiếu key `test` → mặc định `true`.
+
+### 5.4 `comment`
+
+| `comment` | Hành vi của agent |
+|---|---|
+| `true` | Khi code có logic không hiển nhiên hoặc cần ngữ cảnh, agent phải bổ sung comment ngắn gọn. Comment phải theo convention của project trong `docs/` (nội dung, vị trí, ngôn ngữ/style quy định). Không comment lặp lại điều code đã nói rõ. |
+| `false` (mặc định) | Không bắt buộc thêm comment mới. Vẫn phải giữ comment hiện có đúng ý nghĩa khi sửa code; không xóa comment có giá trị chỉ để làm gọn. |
+
+Quy tắc áp dụng cho cả hai giá trị:
+
+- Không dùng icon/emoji trong comment.
+- Comment phải giải thích "vì sao" hoặc ràng buộc nghiệp vụ/kỹ thuật, không mô tả lại cú pháp.
+- Thiếu key `comment` → mặc định `false`.
+
 ## 6. Kiểm tra trước khi báo hoàn thành
+
+Khi `test = true`, agent phải tự chạy kiểm tra liên quan trước khi bàn giao. Khi `test = false`, vẫn phải nêu rõ phần chưa kiểm tra.
 
 Tùy phạm vi thay đổi:
 
@@ -164,7 +192,9 @@ Nếu không thể chạy (ví dụ không có Unity Editor trong môi trường
 - [ ] Đúng phạm vi yêu cầu, không sửa lan man
 - [ ] Tuân thủ kiến trúc asmdef và quy ước đặt tên
 - [ ] `.meta` đầy đủ, không commit file bị ignore
+- [ ] `test = true` → đã chạy kiểm tra/test liên quan (hoặc nêu rõ chưa chạy được và lệnh cần chạy)
 - [ ] Test: `writeTests = true` → có test cho logic mới/đổi hành vi; test hiện có vẫn pass
+- [ ] `comment = true` → comment cần thiết đã được bổ sung theo convention trong `docs/`
 - [ ] Tài liệu liên quan đã cập nhật
 - [ ] Báo cáo đầy đủ: thay đổi, file, cách test
 - [ ] Commit chỉ khi `autoCommit = true` hoặc người dùng yêu cầu trực tiếp

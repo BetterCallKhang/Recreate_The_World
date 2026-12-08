@@ -14,7 +14,9 @@ Cấu hình cho AI agent làm việc trong repo.
 ```json
 {
   "autoCommit": false,
-  "writeTests": true,
+  "writeTests": false,
+  "test": true,
+  "comment": false,
   "language": "vi",
   "commitConvention": "conventional-commits"
 }
@@ -24,6 +26,8 @@ Cấu hình cho AI agent làm việc trong repo.
 |---|---|---|
 | `autoCommit` | `false` / `true` | `false`: agent không được commit, người dùng tự commit. `true`: agent được tự commit sau khi pass kiểm tra (xem `AGENTS.md` mục 5.1) |
 | `writeTests` | `true` / `false` | `true`: logic mới/đổi hành vi phải kèm test. `false`: không bắt buộc viết test mới, nhưng vẫn phải chạy test hiện có (xem `AGENTS.md` mục 5.2) |
+| `test` | `true` / `false` | `true`: agent phải tự chạy kiểm tra/test liên quan trước khi bàn giao. `false`: không bắt buộc tự chạy test, nhưng phải nêu rõ chưa kiểm tra (xem `AGENTS.md` mục 5.3) |
+| `comment` | `true` / `false` | `true`: khi code có chỗ cần giải thích, agent phải bổ sung comment theo convention của project trong `docs/`. `false`: không bắt buộc thêm comment mới (xem `AGENTS.md` mục 5.4) |
 | `language` | `vi` | Ngôn ngữ trao đổi |
 | `commitConvention` | `conventional-commits` | Chuẩn commit message |
 
@@ -32,10 +36,10 @@ Cấu hình cho AI agent làm việc trong repo.
 Sửa `config.json` (áp dụng cho cả nhóm) hoặc tạo `config.local.json` (chỉ máy bạn):
 
 ```json
-{ "autoCommit": true, "writeTests": false }
+{ "autoCommit": true, "writeTests": false, "test": false, "comment": true }
 ```
 
-`config.local.json` được áp đè lên `config.json`; nếu không có thì dùng `config.json`; nếu cả hai đều thiếu key thì mặc định `autoCommit = false`, `writeTests = true`.
+`config.local.json` được áp đè lên `config.json`; nếu không có thì dùng `config.json`. Nếu thiếu key thì mặc định: `autoCommit = false`, `writeTests = true`, `test = true`, `comment = false`.
 
 ## Skills cá nhân (không commit)
 
@@ -62,5 +66,7 @@ Sau đó commit một `.opencode/skills/README.md` ngắn mô tả quy ước. N
 
 - `autoCommit = true` **không** cho phép push hay tạo PR — việc đó luôn cần người dùng xác nhận.
 - `writeTests = false` **không** cho phép làm hỏng test đang pass.
+- `test = false` **không** cho phép báo "đã test" khi chưa chạy.
+- `comment = false` **không** cấm comment; chỉ không bắt buộc thêm comment mới. Comment có sẵn vẫn phải giữ đúng ý nghĩa khi sửa code.
 - Dù flag là gì, agent vẫn phải tuân thủ `AGENTS.md` và `docs/coding-conventions.md`.
 - Khi bật `autoCommit = true`, kiểm tra lại `git status` trước khi commit để chắc chắn không có file ngoài phạm vi.
