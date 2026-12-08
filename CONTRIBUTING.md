@@ -12,14 +12,42 @@ Dự án tuân theo quy trình **single-directional thông qua rebase**, không 
 # Cập nhật dev về trạng thái mới nhất
 git switch dev && git pull
 
-# Tạo nhánh tính năng từ dev (chữ thường, dùng dấu gạch ngang)
-git switch -c feat/<ten-ngan>
+# Tạo nhánh làm việc từ dev (chữ thường, dùng dấu gạch ngang)
+git switch -c <type>/<ten-ngan>
+```
 
-# Hoặc branch sửa lỗi:
-git switch -c fix/<ten-ngan>
+Tên nhánh hợp lệ:
 
-# Hoặc branch docs:
-git switch -c docs/<ten-ngan>
+| Mẫu | Dùng khi |
+|---|---|
+| `main` | Nhánh production |
+| `dev` | Nhánh tích hợp |
+| `release/<major>.<minor>.<patch>` | Nhánh ổn định phát hành (ví dụ: `release/1.2.0`) |
+| `<type>/<ten-ngan>` | Nhánh làm việc từ `dev` |
+| `dependabot/*` | Nhánh bot Dependabot |
+| `renovate/*` | Nhánh bot Renovate |
+
+`<type>` hợp lệ (giống Conventional Commits): `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `build`, `ci`, `revert`.
+
+Quy tắc cho `<ten-ngan>`:
+
+- Bắt đầu bằng chữ thường hoặc số (`a-z`, `0-9`)
+- Chỉ dùng chữ thường, số, `.`, `_`, `-`
+- Không dùng khoảng trắng, chữ hoa, hoặc ký tự đặc biệt khác
+
+Ví dụ hợp lệ:
+
+```text
+feat/player-double-jump
+fix/slime-collision
+refactor/enemy-spawner
+perf/pathfinding-cache
+test/player-health
+docs/update-readme
+chore/update-deps
+build/unity-6000
+ci/api-test-split
+revert/player-dash
 ```
 
 ### 1.2 Đồng bộ và Push
@@ -79,7 +107,7 @@ echo "feat(x): mo ta" | npx commitlint
 Mở PR chỉ được phép khi đủ các điều kiện sau:
 
 - [ ] **Commit message đúng format**: `<type>(<scope>): <mô tả>` và pass `npx commitlint`
-- [ ] **Tên nhánh đúng quy ước**: `feat/<ten-ngan>`, `fix/<ten-ngan>`, `docs/<ten-ngan>` (chữ thường, dấu gạch ngang)
+- [ ] **Tên nhánh đúng quy ước**: `main`, `dev`, `release/x.y.z`, hoặc `<type>/<ten-ngan>` (`feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `build`, `ci`, `revert`); kiểm tra bằng `npm run check:branch`
 - [ ] **Rebase lên dev mới nhất**: `git rebase origin/dev` đã thực hiện
 - [ ] **Push an toàn**: `git push --force-with-lease` đã thực hiện
 - [ ] **CI local pass**: Chạy `npm run check:csharp`, `npm run check:unity`, `npm run check:format` tất cả green
