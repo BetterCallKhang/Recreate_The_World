@@ -6,7 +6,7 @@
     "license": {
       "name": "Proprietary"
     },
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "servers": [
     {
@@ -27,23 +27,130 @@
     }
   ],
   "paths": {
-    "/weatherforecast": {
-      "get": {
+    "/api/auth/login": {
+      "post": {
         "tags": [
-          "Weather"
+          "Auth"
         ],
-        "summary": "Lấy dự báo thời tiết mẫu.",
-        "operationId": "GetWeatherForecast",
+        "summary": "Đăng nhập và trả cặp JWT cho người chơi.",
+        "operationId": "login",
+        "requestBody": {
+          "description": "Email và mật khẩu.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "Đăng nhập thành công.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/WeatherForecast"
-                  }
+                  "$ref": "#/components/schemas/AuthTokenResponse"
+                },
+                "example": {
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.access-token.signature",
+                  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.refresh-token.signature",
+                  "tokenType": "Bearer",
+                  "expiresIn": 900,
+                  "refreshExpiresIn": 604800
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dữ liệu gửi lên không hợp lệ.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/validation-invalid-request",
+                  "title": "Invalid request",
+                  "status": 400,
+                  "code": "VALIDATION_INVALID_REQUEST",
+                  "detail": "Dữ liệu gửi lên không hợp lệ.",
+                  "instance": "/api/auth/login",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c",
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "INVALID_FORMAT",
+                      "message": "Email không hợp lệ."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sai email hoặc mật khẩu.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/auth-invalid-credentials",
+                  "title": "Invalid credentials",
+                  "status": 401,
+                  "code": "AUTH_INVALID_CREDENTIALS",
+                  "detail": "Email hoặc mật khẩu không đúng.",
+                  "instance": "/api/auth/login",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Tài khoản bị vô hiệu hóa.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/auth-account-disabled",
+                  "title": "Account disabled",
+                  "status": 403,
+                  "code": "AUTH_ACCOUNT_DISABLED",
+                  "detail": "Tài khoản đã bị vô hiệu hóa.",
+                  "instance": "/api/auth/login",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Lỗi hệ thống.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
+                  "instance": "/api/auth/login",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
                 }
               }
             }
@@ -54,28 +161,137 @@
   },
   "components": {
     "schemas": {
-      "WeatherForecast": {
+      "ApiProblemDetails": {
         "type": "object",
         "properties": {
-          "date": {
-            "type": "string",
-            "format": "date"
-          },
-          "temperatureC": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "summary": {
+          "type": {
             "type": "string",
             "nullable": true
           },
-          "temperatureF": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
             "type": "integer",
             "format": "int32",
-            "readOnly": true
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "traceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "nullable": true
           }
         },
-        "additionalProperties": false
+        "additionalProperties": { },
+        "description": "Schema ProblemDetails mở rộng dùng cho tài liệu Swagger.\r\nResponse thật vẫn là ProblemDetails với các extension code, traceId, errors."
+      },
+      "AuthTokenResponse": {
+        "required": [
+          "accessToken",
+          "expiresIn",
+          "refreshExpiresIn",
+          "refreshToken"
+        ],
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "description": "JWT access token dùng cho header Authorization.",
+            "nullable": true
+          },
+          "refreshToken": {
+            "type": "string",
+            "description": "JWT refresh token dùng để lấy access token mới.",
+            "nullable": true
+          },
+          "tokenType": {
+            "type": "string",
+            "description": "Loại token, luôn là Bearer.",
+            "nullable": true
+          },
+          "expiresIn": {
+            "type": "integer",
+            "description": "Thời hạn access token tính bằng giây.",
+            "format": "int32"
+          },
+          "refreshExpiresIn": {
+            "type": "integer",
+            "description": "Thời hạn refresh token tính bằng giây.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Cặp token trả về sau khi đăng nhập thành công."
+      },
+      "LoginRequest": {
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Email tài khoản, không phân biệt hoa thường.",
+            "format": "email"
+          },
+          "password": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "Mật khẩu dạng plaintext gửi qua HTTPS."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Thông tin đăng nhập bằng email và mật khẩu."
+      },
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Một lỗi validation theo field trong ValidationProblemDetails."
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Nhập JWT access token dạng Bearer.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
       }
     }
   }

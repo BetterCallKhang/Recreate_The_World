@@ -172,6 +172,8 @@ dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=recreate_the_wor
 
 Sau khi scaffold, cập nhật repository/service/test liên quan và build lại.
 
+`dotnet ef dbcontext scaffold` ghi file kèm UTF-8 BOM, trong khi `.editorconfig` đặt `charset = utf-8` (không BOM) nên `dotnet format` trên CI sẽ báo lỗi `CHARSET`. Script `db:scaffold` tự bỏ BOM ở `Core/Domain/Entities/*.cs` và `Core/Persistence/AppDbContext.cs` sau khi scaffold, không cần sửa tay.
+
 Quy tắc:
 
 - Không sửa file migration đã chạy.
