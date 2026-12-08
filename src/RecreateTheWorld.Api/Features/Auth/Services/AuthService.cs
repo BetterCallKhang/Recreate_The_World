@@ -1,4 +1,7 @@
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using RecreateTheWorld.Api.Core.Common.Exceptions;
+using RecreateTheWorld.Api.Core.Domain.Entities;
 using RecreateTheWorld.Api.Features.Auth.DTOs;
 using RecreateTheWorld.Api.Features.Auth.Repositories;
 
@@ -25,6 +28,48 @@ public sealed class AuthService : IAuthService
         _tokenService = tokenService;
         _timeProvider = timeProvider;
         _logger = logger;
+    }
+
+    public async Task<AuthTokenResponse> RegisterAsync(
+        RegisterRequest request,
+        CancellationToken cancellationToken
+    )
+    {
+        var normalizedEmail = NormalizeEmail(request.Email);
+
+        if (await _authRepository.GetByEmailAsync(normalizedEmail, cancellationToken) is not null)
+        {
+            throw ApiException.EmailAlreadyExists();
+        }
+
+        var issuedAt = _timeProvider.GetUtcNow();
+        var user = new User
+        {
+            Id = Guid.NewGuid(),
+            Username = request.Username,
+            Email = normalizedEmail,
+            PasswordHash = _passwordHasher.Hash(request.Password),
+            IsActive = true,
+            CreatedAt = issuedAt.UtcDateTime,
+        };
+
+        _authRepository.Add(user);
+
+        try
+        {
+            await _authRepository.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (IsUniqueViolation(exception))
+        {
+            // Hai request đăng ký cùng email có thể lọt qua kiểm tra trước, unique index chặn ở DB.
+            throw ApiException.EmailAlreadyExists();
+        }
+
+        var tokens = _tokenService.CreateTokens(user, issuedAt);
+
+        _logger.LogInformation("Register succeeded for user {UserId}", user.Id);
+
+        return tokens;
     }
 
     public async Task<AuthTokenResponse> LoginAsync(
@@ -97,4 +142,8 @@ public sealed class AuthService : IAuthService
     }
 
     private static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
+
+    private static bool IsUniqueViolation(DbUpdateException exception) =>
+        exception.InnerException
+            is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation };
 }
