@@ -123,6 +123,7 @@ Quy tắc:
 - `api-contract/openapi.json` là file sinh tự động, không sửa tay.
 - Commit snapshot JSON để CI diff và client generation ổn định.
 - Nếu lint lỗi, sửa code/attribute hoặc rule trong `redocly.yaml`, không sửa JSON.
+- API dùng minimal hosting (top-level `Program.cs`), nên `SwaggerHostFactory` trong project API dựng service container cho Swashbuckle CLI. Khi đổi cấu hình service trong `Program.ConfigureServices`, CLI export vẫn dùng chung cấu hình đó; không tạo `Startup` song song.
 
 ## 7. Xem và manual test
 

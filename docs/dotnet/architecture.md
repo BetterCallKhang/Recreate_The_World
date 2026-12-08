@@ -69,6 +69,7 @@ src/RecreateTheWorld.Api/
 ├── Core/
 │   ├── Abstractions/              # interface/contract dùng chung
 │   ├── Common/
+│   │   ├── Configuration/         # options cấu hình dùng chung
 │   │   ├── Constants/
 │   │   ├── Exceptions/
 │   │   └── Responses/             # response dùng chung nếu contract cho phép

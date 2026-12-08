@@ -9,15 +9,16 @@ Quy ước code backend xem [`coding-conventions.md`](coding-conventions.md); l�
 ## 1. Trạng thái hiện tại
 
 - Test project đã tách khỏi API project, target `net8.0`, dùng xUnit.
-- Các thư mục test đã có khung nhưng **chưa có file test nào**, chỉ có `.gitkeep`.
-- Package integration (`Microsoft.AspNetCore.Mvc.Testing`, Testcontainers) **chưa được cài**; xem mục 3 khi bắt đầu viết integration test.
+- Đã có unit test cho `AuthService`, `JwtTokenService`, `BcryptPasswordHasher`, `LoginRequest` và integration test HTTP pipeline cho `POST /api/auth/login` bằng `WebApplicationFactory`.
+- `Microsoft.AspNetCore.Mvc.Testing` đã được cài. Package Testcontainers/reset database **chưa được cài**; xem mục 3 khi bắt đầu viết integration test repository.
 - CI hiện chưa có job chạy `dotnet test`; job `api_contract` chỉ build API và lint OpenAPI. Vì vậy test backend phải chạy local trước khi mở PR cho tới khi bổ sung job.
-- `Program.cs` dùng top-level statements, nên khi dùng `WebApplicationFactory` phải thêm `public partial class Program { }` ở cuối file.
+- `Program.cs` dùng top-level statements, nên đã có `public partial class Program { }` ở cuối file để `WebApplicationFactory` truy cập entry point.
 
 Package hiện có trong test project:
 
 | Package | Version | Dùng cho |
 |---|---|---|
+| `Microsoft.AspNetCore.Mvc.Testing` | `8.0.0` | Integration test HTTP pipeline |
 | `Microsoft.NET.Test.Sdk` | `17.6.0` | Chạy test |
 | `xunit` | `2.4.2` | Framework test |
 | `xunit.runner.visualstudio` | `2.4.5` | Chạy test trong IDE/CLI |
@@ -194,8 +195,8 @@ Dùng để kiểm tra controller, routing, DI, middleware, validation, status c
 
 Điều kiện cần:
 
-- Thêm package `Microsoft.AspNetCore.Mvc.Testing` bản `8.0.x`.
-- Thêm `public partial class Program { }` ở cuối `src/RecreateTheWorld.Api/Program.cs` để test project truy cập được entry point.
+- `Microsoft.AspNetCore.Mvc.Testing` bản `8.0.x` (đã cài).
+- `public partial class Program { }` ở cuối `src/RecreateTheWorld.Api/Program.cs` để test project truy cập được entry point.
 
 Ví dụ tối thiểu:
 
