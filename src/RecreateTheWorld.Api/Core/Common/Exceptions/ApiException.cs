@@ -28,6 +28,14 @@ public sealed class ApiException : Exception
             "Email hoặc mật khẩu không đúng."
         );
 
+    public static ApiException InvalidRefreshToken() =>
+        new(
+            StatusCodes.Status401Unauthorized,
+            ErrorCodes.AuthInvalidRefreshToken,
+            "Invalid refresh token",
+            "Refresh token không hợp lệ hoặc đã hết hạn."
+        );
+
     public static ApiException AccountDisabled() =>
         new(
             StatusCodes.Status403Forbidden,

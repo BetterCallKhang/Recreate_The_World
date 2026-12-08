@@ -6,5 +6,7 @@ public interface IAuthRepository
 {
     Task<User?> GetByEmailAsync(string normalizedEmail, CancellationToken cancellationToken);
 
+    Task<User?> GetByIdAsync(Guid userId, CancellationToken cancellationToken);
+
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

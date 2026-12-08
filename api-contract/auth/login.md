@@ -90,7 +90,7 @@ Client → POST /api/auth/login
         ← 200 PlayerProfile
 ```
 
-Khi access token hết hạn, client gọi API refresh (chưa có contract) rồi thử lại request một lần.
+Khi access token hết hạn, client gọi `refreshToken` (xem [`refresh-token.md`](refresh-token.md)) rồi thử lại request một lần.
 
 ## 8. Idempotency, retry, rate limit
 

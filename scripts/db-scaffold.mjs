@@ -37,16 +37,25 @@ function readDotEnv() {
     return values;
 }
 
-// dotnet ef scaffold ghi file kem UTF-8 BOM, trong khi .editorconfig dat charset = utf-8
-// (khong BOM) nen dotnet format tren CI bao loi CHARSET. Bo BOM ngay sau khi scaffold
-// de lan scaffold sau khong lam CI fail lai.
-function stripUtf8Bom(file) {
-    const content = fs.readFileSync(file);
-    if (content.length >= 3 && content[0] === 0xef && content[1] === 0xbb && content[2] === 0xbf) {
-        fs.writeFileSync(file, content.subarray(3));
-        return true;
+// dotnet ef scaffold ghi file kem UTF-8 BOM va CRLF, trong khi .editorconfig dat
+// charset = utf-8 (khong BOM) va end_of_line = lf. Neu khong chuan hoa ngay sau khi
+// scaffold, Git se bao file modified chi vi line ending du noi dung khong doi.
+function normalizeScaffoldFile(file) {
+    const original = fs.readFileSync(file);
+    const hasBom =
+        original.length >= 3 &&
+        original[0] === 0xef &&
+        original[1] === 0xbb &&
+        original[2] === 0xbf;
+    const text = (hasBom ? original.subarray(3) : original).toString("utf8");
+    const normalized = text.replace(/\r\n?/g, "\n");
+    const lineEndingsFixed = normalized !== text;
+
+    if (hasBom || lineEndingsFixed) {
+        fs.writeFileSync(file, normalized, "utf8");
     }
-    return false;
+
+    return { bomStripped: hasBom, lineEndingsFixed };
 }
 
 function normalizeScaffoldEncoding() {
@@ -63,12 +72,17 @@ function normalizeScaffoldEncoding() {
     }
 
     let stripped = 0;
+    let lineEndingsFixed = 0;
     for (const file of files) {
-        if (stripUtf8Bom(file)) {
+        const result = normalizeScaffoldFile(file);
+        if (result.bomStripped) {
             stripped += 1;
         }
+        if (result.lineEndingsFixed) {
+            lineEndingsFixed += 1;
+        }
     }
-    return { total: files.length, stripped };
+    return { total: files.length, stripped, lineEndingsFixed };
 }
 
 function run(command, args) {
@@ -139,9 +153,10 @@ run("dotnet", [
 ]);
 
 const normalized = normalizeScaffoldEncoding();
-if (normalized.stripped > 0) {
+if (normalized.stripped > 0 || normalized.lineEndingsFixed > 0) {
     console.log(
-        `Da bo UTF-8 BOM o ${normalized.stripped}/${normalized.total} file scaffold de khop .editorconfig (charset = utf-8).`
+        `Da chuan hoa encoding: bo BOM o ${normalized.stripped}/${normalized.total} file, ` +
+            `chuyen CRLF sang LF o ${normalized.lineEndingsFixed}/${normalized.total} file.`
     );
 }
 

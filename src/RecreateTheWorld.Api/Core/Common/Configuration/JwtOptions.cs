@@ -16,4 +16,10 @@ public sealed class JwtOptions
 
     /// <summary>Thời hạn refresh token, đơn vị ngày.</summary>
     public int RefreshTokenLifetime { get; init; } = 7;
+
+    /// <summary>
+    /// Ngưỡng còn lại của refresh token để cấp mới, đơn vị ngày.
+    /// Token còn ít hơn hoặc bằng ngưỡng này sẽ được rotate khi refresh.
+    /// </summary>
+    public int RefreshTokenRotationThresholdDays { get; init; } = 6;
 }

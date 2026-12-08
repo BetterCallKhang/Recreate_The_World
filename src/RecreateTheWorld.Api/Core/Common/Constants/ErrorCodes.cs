@@ -7,6 +7,8 @@ public static class ErrorCodes
 
     public const string AuthInvalidCredentials = "AUTH_INVALID_CREDENTIALS";
 
+    public const string AuthInvalidRefreshToken = "AUTH_INVALID_REFRESH_TOKEN";
+
     public const string AuthAccountDisabled = "AUTH_ACCOUNT_DISABLED";
 
     public const string InternalError = "INTERNAL_ERROR";
