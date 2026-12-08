@@ -27,8 +27,14 @@ services:
     ports:
       - "8080:8080"
     environment:
-      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT}
-      ConnectionStrings__RecreateTheWorld: "Host=postgres;Port=${POSTGRES_PORT:?Can dat POSTGRES_PORT trong file .env};Database=${POSTGRES_DB:?Can dat POSTGRES_DB trong file .env};Username=${POSTGRES_USER:?Can dat POSTGRES_USER trong file .env};Password=${POSTGRES_PASSWORD:?Can dat POSTGRES_PASSWORD trong file .env}"
+      ASPNETCORE_ENVIRONMENT: "${ASPNETCORE_ENVIRONMENT:?Can dat ASPNETCORE_ENVIRONMENT trong file .env}"
+      ConnectionStrings__DBConnection: "Host=postgres;Port=${POSTGRES_PORT:?Can dat POSTGRES_PORT trong file .env};Database=${POSTGRES_DB:?Can dat POSTGRES_DB trong file .env};Username=${POSTGRES_USER:?Can dat POSTGRES_USER trong file .env};Password=${POSTGRES_PASSWORD:?Can dat POSTGRES_PASSWORD trong file .env}"
+      Jwt__Key: "${JWT_SECRET:?Can dat JWT_SECRET trong file .env}"
+      Jwt__Issuer: "${JWT_ISSUER:?Can dat JWT_ISSUER trong file .env}"
+      Jwt__Audience: "${JWT_AUDIENCE:?Can dat JWT_AUDIENCE trong file .env}"
+      Jwt__AccessTokenLifetime: "${JWT_ACCESS_TOKEN_MINUTES:?Can dat JWT_ACCESS_TOKEN_MINUTES trong file .env}"
+      Jwt__RefreshTokenLifetime: "${JWT_REFRESH_TOKEN_DAYS:?Can dat JWT_REFRESH_TOKEN_DAYS trong file .env}"
+      Jwt__RefreshTokenRotationThresholdDays: "${JWT_REFRESH_TOKEN_ROTATION_THRESHOLD_DAYS:?Can dat JWT_REFRESH_TOKEN_ROTATION_THRESHOLD_DAYS trong file .env}"
     depends_on:
       postgres:
         condition: service_healthy

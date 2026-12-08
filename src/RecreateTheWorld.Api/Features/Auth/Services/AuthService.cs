@@ -64,5 +64,37 @@ public sealed class AuthService : IAuthService
         return tokens;
     }
 
+    public async Task<RefreshTokenResponse> RefreshAsync(
+        RefreshTokenRequest request,
+        CancellationToken cancellationToken
+    )
+    {
+        var context = _tokenService.ValidateRefreshToken(request.RefreshToken);
+        if (context is null)
+        {
+            throw ApiException.InvalidRefreshToken();
+        }
+
+        var user = await _authRepository.GetByIdAsync(context.UserId, cancellationToken);
+
+        // Không tiết lộ tài khoản có tồn tại hay không khi token hợp lệ nhưng user đã bị xóa.
+        if (user is null)
+        {
+            throw ApiException.InvalidRefreshToken();
+        }
+
+        if (!user.IsActive)
+        {
+            throw ApiException.AccountDisabled();
+        }
+
+        var issuedAt = _timeProvider.GetUtcNow();
+        var tokens = _tokenService.CreateRefreshedTokens(user, issuedAt, context.ExpiresAt);
+
+        _logger.LogInformation("Refresh token succeeded for user {UserId}", user.Id);
+
+        return tokens;
+    }
+
     private static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
 }

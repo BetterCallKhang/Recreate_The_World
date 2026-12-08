@@ -157,6 +157,135 @@
           }
         }
       }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Dùng refresh token còn hiệu lực để lấy access token mới.",
+        "operationId": "refreshToken",
+        "requestBody": {
+          "description": "Refresh token đã lưu ở client.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Refresh thành công; refresh token mới chỉ có khi token cũ gần hết hạn.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefreshTokenResponse"
+                },
+                "example": {
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.access-token.signature",
+                  "tokenType": "Bearer",
+                  "expiresIn": 900
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Thiếu refresh token hoặc body sai định dạng.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/validation-invalid-request",
+                  "title": "Invalid request",
+                  "status": 400,
+                  "code": "VALIDATION_INVALID_REQUEST",
+                  "detail": "Dữ liệu gửi lên không hợp lệ.",
+                  "instance": "/api/auth/refresh",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c",
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "INVALID_FORMAT",
+                      "message": "Email không hợp lệ."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Refresh token sai, hết hạn hoặc không phải loại refresh.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/auth-invalid-refresh-token",
+                  "title": "Invalid refresh token",
+                  "status": 401,
+                  "code": "AUTH_INVALID_REFRESH_TOKEN",
+                  "detail": "Refresh token không hợp lệ hoặc đã hết hạn.",
+                  "instance": "/api/auth/refresh",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Tài khoản bị vô hiệu hóa.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/auth-account-disabled",
+                  "title": "Account disabled",
+                  "status": 403,
+                  "code": "AUTH_ACCOUNT_DISABLED",
+                  "detail": "Tài khoản đã bị vô hiệu hóa.",
+                  "instance": "/api/auth/refresh",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Lỗi hệ thống.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
+                  "instance": "/api/auth/refresh",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -265,6 +394,59 @@
         },
         "additionalProperties": false,
         "description": "Thông tin đăng nhập bằng email và mật khẩu."
+      },
+      "RefreshTokenRequest": {
+        "required": [
+          "refreshToken"
+        ],
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string",
+            "description": "JWT refresh token đã lưu ở client."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Yêu cầu cấp access token mới từ refresh token còn hiệu lực."
+      },
+      "RefreshTokenResponse": {
+        "required": [
+          "accessToken",
+          "expiresIn"
+        ],
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "description": "JWT access token mới dùng cho header Authorization.",
+            "nullable": true
+          },
+          "refreshToken": {
+            "type": "string",
+            "description": "JWT refresh token mới, chỉ có khi token cũ đã gần hết hạn.\r\nKhi vắng mặt, client giữ nguyên refresh token đang lưu.",
+            "nullable": true
+          },
+          "tokenType": {
+            "type": "string",
+            "description": "Loại token, luôn là Bearer.",
+            "nullable": true
+          },
+          "expiresIn": {
+            "type": "integer",
+            "description": "Thời hạn access token tính bằng giây.",
+            "format": "int32"
+          },
+          "refreshExpiresIn": {
+            "type": "integer",
+            "description": "Thời hạn refresh token mới tính bằng giây, chỉ có khi rotate.",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Token mới sau khi refresh; refresh token chỉ có khi bị rotate."
       },
       "ValidationError": {
         "type": "object",

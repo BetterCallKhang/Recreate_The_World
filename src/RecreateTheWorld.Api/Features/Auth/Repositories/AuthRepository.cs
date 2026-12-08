@@ -22,6 +22,13 @@ public sealed class AuthRepository : IAuthRepository
         );
     }
 
+    public Task<User?> GetByIdAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        return _dbContext
+            .Users.AsNoTracking()
+            .FirstOrDefaultAsync(user => user.Id == userId, cancellationToken);
+    }
+
     public Task SaveChangesAsync(CancellationToken cancellationToken)
     {
         return _dbContext.SaveChangesAsync(cancellationToken);

@@ -61,6 +61,10 @@ public sealed class SwaggerProblemDetailsOperationFilter : IOperationFilter
                 {
                     jsonContent.Example = CreateTokenExample();
                 }
+                else if (jsonContent.Schema?.Reference?.Id == "RefreshTokenResponse")
+                {
+                    jsonContent.Example = CreateRefreshTokenExample();
+                }
             }
         }
     }
@@ -79,6 +83,16 @@ public sealed class SwaggerProblemDetailsOperationFilter : IOperationFilter
             ["refreshExpiresIn"] = new OpenApiInteger(604800),
         };
 
+    private static OpenApiObject CreateRefreshTokenExample() =>
+        new()
+        {
+            ["accessToken"] = new OpenApiString(
+                "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.access-token.signature"
+            ),
+            ["tokenType"] = new OpenApiString("Bearer"),
+            ["expiresIn"] = new OpenApiInteger(900),
+        };
+
     private static string BuildInstance(OperationFilterContext context)
     {
         var relativePath = context.ApiDescription.RelativePath?.Split('?')[0].Trim('/');
@@ -87,7 +101,7 @@ public sealed class SwaggerProblemDetailsOperationFilter : IOperationFilter
 
     private static OpenApiObject CreateErrorExample(string statusCode, string instance)
     {
-        var (code, title, detail) = ResolveError(statusCode);
+        var (code, title, detail) = ResolveError(statusCode, instance);
 
         var example = new OpenApiObject
         {
@@ -114,6 +128,24 @@ public sealed class SwaggerProblemDetailsOperationFilter : IOperationFilter
         }
 
         return example;
+    }
+
+    private static (string Code, string Title, string Detail) ResolveError(
+        string statusCode,
+        string instance
+    )
+    {
+        // Endpoint refresh trả lỗi token riêng thay vì lỗi sai mật khẩu của login.
+        if (statusCode == "401" && instance.EndsWith("/auth/refresh", StringComparison.Ordinal))
+        {
+            return (
+                "AUTH_INVALID_REFRESH_TOKEN",
+                "Invalid refresh token",
+                "Refresh token không hợp lệ hoặc đã hết hạn."
+            );
+        }
+
+        return ResolveError(statusCode);
     }
 
     private static (string Code, string Title, string Detail) ResolveError(string statusCode) =>
