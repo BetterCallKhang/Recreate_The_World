@@ -95,13 +95,18 @@ Kiểm tra LFS hoạt động:
 git lfs ls-files | head
 ```
 
-### 3.2. Cài Node tooling (git hook + commitlint)
+### 3.2. Cài tooling repo (Node + dotnet tool)
 
 ```bash
-npm ci        # cài đúng version trong package-lock.json
+npm run setup
 ```
 
-`npm ci` chạy `prepare` → husky cài hook vào `.husky/`. Không có bước này, commit sai format sẽ **không bị chặn ở local** (CI vẫn bắt).
+Lệnh này sẽ:
+- `npm ci`: cài Node packages theo `package-lock.json` và chạy `prepare` để husky cài hook vào `.husky/`
+- `dotnet tool restore`: cài dotnet tool local (`csharpier`, `dotnet-ef`, `swagger`, `reportgenerator`)
+- Tạo `.env` từ `.env.example` nếu chưa có (không ghi đè file `.env` đang có)
+
+Không có bước này, commit sai format có thể không bị chặn ở local (CI vẫn bắt), và các lệnh format/EF/coverage có thể thiếu tool.
 
 Các script kiểm tra trong `scripts/` viết bằng Node.js nên chạy được trên Windows/macOS/Linux, không cần Git Bash.
 
@@ -111,6 +116,7 @@ Kiểm tra:
 npm run check:branch        # tên nhánh hiện tại
 npm run check:api           # lint OpenAPI contract
 echo "feat: test" | npx commitlint
+dotnet tool list            # kiểm tra dotnet tool local
 ```
 
 ### 3.3. Mở project Unity
