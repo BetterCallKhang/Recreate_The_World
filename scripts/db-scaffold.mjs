@@ -9,6 +9,8 @@ import path from "node:path";
 import { REPO_ROOT, commandExists } from "./ci-report.mjs";
 
 const PROJECT_DIR = path.join(REPO_ROOT, "src/RecreateTheWorld.Api");
+const ENTITIES_DIR = path.join(PROJECT_DIR, "Core/Domain/Entities");
+const DB_CONTEXT_FILE = path.join(PROJECT_DIR, "Core/Persistence/AppDbContext.cs");
 
 function readDotEnv() {
     const file = path.join(REPO_ROOT, ".env");
@@ -33,6 +35,40 @@ function readDotEnv() {
         values[match[1]] = value;
     }
     return values;
+}
+
+// dotnet ef scaffold ghi file kem UTF-8 BOM, trong khi .editorconfig dat charset = utf-8
+// (khong BOM) nen dotnet format tren CI bao loi CHARSET. Bo BOM ngay sau khi scaffold
+// de lan scaffold sau khong lam CI fail lai.
+function stripUtf8Bom(file) {
+    const content = fs.readFileSync(file);
+    if (content.length >= 3 && content[0] === 0xef && content[1] === 0xbb && content[2] === 0xbf) {
+        fs.writeFileSync(file, content.subarray(3));
+        return true;
+    }
+    return false;
+}
+
+function normalizeScaffoldEncoding() {
+    const files = [];
+    if (fs.existsSync(DB_CONTEXT_FILE)) {
+        files.push(DB_CONTEXT_FILE);
+    }
+    if (fs.existsSync(ENTITIES_DIR)) {
+        for (const entry of fs.readdirSync(ENTITIES_DIR, { withFileTypes: true })) {
+            if (entry.isFile() && entry.name.endsWith(".cs")) {
+                files.push(path.join(ENTITIES_DIR, entry.name));
+            }
+        }
+    }
+
+    let stripped = 0;
+    for (const file of files) {
+        if (stripUtf8Bom(file)) {
+            stripped += 1;
+        }
+    }
+    return { total: files.length, stripped };
 }
 
 function run(command, args) {
@@ -101,5 +137,12 @@ run("dotnet", [
     "--no-onconfiguring",
     "--force",
 ]);
+
+const normalized = normalizeScaffoldEncoding();
+if (normalized.stripped > 0) {
+    console.log(
+        `Da bo UTF-8 BOM o ${normalized.stripped}/${normalized.total} file scaffold de khop .editorconfig (charset = utf-8).`
+    );
+}
 
 console.log("Da scaffold. Kiem tra lai entity/DbContext, cap nhat repository/service/test va build lai.");
