@@ -40,6 +40,7 @@ Provider và design-time tooling của EF Core nằm trong mục [Package hiện
 | `Microsoft.EntityFrameworkCore.Design` | `8.0.34` | Design-time tooling cho `dotnet ef` |
 | `Npgsql.EntityFrameworkCore.PostgreSQL` | `8.0.11` | Provider PostgreSQL |
 | `Swashbuckle.AspNetCore` | `6.6.2` | Sinh OpenAPI runtime và Swagger UI ở môi trường Development |
+| `Microsoft.AspNetCore.Authentication.JwtBearer` | `8.0.0` | Auth JWT cho login/register (AddAuthentication/AddJwtBearer) |
 
 Quy ước:
 

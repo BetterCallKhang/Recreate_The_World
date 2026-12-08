@@ -39,6 +39,7 @@ public sealed class AuthService
 | Thư mục | Namespace |
 |---|---|
 | `Core/Domain/Entities` | `RecreateTheWorld.Api.Core.Domain.Entities` |
+| `Core/Common/Configuration` | `RecreateTheWorld.Api.Core.Common.Configuration` |
 | `Core/Common/Responses` | `RecreateTheWorld.Api.Core.Common.Responses` |
 | `Core/Persistence` | `RecreateTheWorld.Api.Core.Persistence` |
 | `Features/Auth/Controllers` | `RecreateTheWorld.Api.Features.Auth.Controllers` |
@@ -79,6 +80,7 @@ public sealed class AuthService
 | EF configuration | `Core/Persistence/Configurations/` | `PlayerConfiguration.cs` |
 | Migration | `Core/Persistence/Database/migrations/` | `V5__add_inventory.sql` |
 | Response dùng chung | `Core/Common/Responses/` | `PagedResponse.cs` |
+| Options dùng chung | `Core/Common/Configuration/` | `JwtOptions.cs` |
 | Middleware | `Core/Middleware/` | `ExceptionHandlingMiddleware.cs` |
 | Extension | `Core/Extensions/` | `ServiceCollectionExtensions.cs` |
 

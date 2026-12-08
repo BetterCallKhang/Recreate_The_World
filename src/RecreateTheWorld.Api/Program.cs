@@ -1,44 +1,23 @@
 using System.Reflection;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using RecreateTheWorld.Api.Core.Common.Configuration;
+using RecreateTheWorld.Api.Core.Common.Responses;
+using RecreateTheWorld.Api.Core.Extensions;
+using RecreateTheWorld.Api.Core.Middleware;
+using RecreateTheWorld.Api.Core.Persistence;
+using RecreateTheWorld.Api.Features.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
-{
-    options.SwaggerDoc(
-        "v1",
-        new OpenApiInfo
-        {
-            Title = "Recreate The World API",
-            Version = "0.1.0",
-            Description = "Tài liệu API sinh từ code bằng Swashbuckle.",
-            License = new OpenApiLicense { Name = "Proprietary" },
-        }
-    );
-
-    options.AddServer(
-        new OpenApiServer { Url = "http://localhost:5000", Description = "Dev local (HTTP)" }
-    );
-    options.AddServer(
-        new OpenApiServer { Url = "https://localhost:5000", Description = "Dev local (HTTPS)" }
-    );
-    options.AddServer(
-        new OpenApiServer { Url = "http://localhost:5001", Description = "Test API local (HTTP)" }
-    );
-    options.AddServer(
-        new OpenApiServer { Url = "https://localhost:5001", Description = "Test API local (HTTPS)" }
-    );
-
-    var xmlFileName = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
-    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFileName);
-    if (File.Exists(xmlPath))
-    {
-        options.IncludeXmlComments(xmlPath);
-    }
-});
+Program.ConfigureServices(builder);
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
@@ -51,43 +30,159 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing",
-    "Bracing",
-    "Chilly",
-    "Cool",
-    "Mild",
-    "Warm",
-    "Balmy",
-    "Hot",
-    "Sweltering",
-    "Scorching",
-};
+app.UseAuthentication();
+app.UseAuthorization();
 
-app.MapGet(
-        "/weatherforecast",
-        () =>
-        {
-            var forecast = Enumerable
-                .Range(1, 5)
-                .Select(index => new WeatherForecast(
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-                .ToArray();
-            return forecast;
-        }
-    )
-    .WithName("GetWeatherForecast")
-    .WithTags("Weather")
-    .WithSummary("Lấy dự báo thời tiết mẫu.")
-    .Produces<WeatherForecast[]>(StatusCodes.Status200OK);
+app.MapControllers();
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+public partial class Program
 {
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+    public static void ConfigureServices(WebApplicationBuilder builder)
+    {
+        builder.Services.AddEndpointsApiExplorer();
+
+        var mvcBuilder = builder.Services.AddControllers();
+        // Khi chạy qua Swashbuckle CLI, entry assembly là tool nên phải nạp controller từ API assembly.
+        if (Assembly.GetEntryAssembly() != typeof(Program).Assembly)
+        {
+            mvcBuilder.AddApplicationPart(typeof(Program).Assembly);
+        }
+
+        mvcBuilder.ConfigureApiBehaviorOptions(options =>
+        {
+            options.InvalidModelStateResponseFactory = context => new ObjectResult(
+                ValidationProblemFactory.Create(context.HttpContext, context.ModelState)
+            )
+            {
+                StatusCode = StatusCodes.Status400BadRequest,
+                ContentTypes = { "application/problem+json" },
+            };
+        });
+
+        builder.Services.AddSwaggerGen(options =>
+        {
+            options.SwaggerDoc(
+                "v1",
+                new OpenApiInfo
+                {
+                    Title = "Recreate The World API",
+                    Version = "0.2.0",
+                    Description = "Tài liệu API sinh từ code bằng Swashbuckle.",
+                    License = new OpenApiLicense { Name = "Proprietary" },
+                }
+            );
+
+            options.EnableAnnotations();
+            options.OperationFilter<SwaggerProblemDetailsOperationFilter>();
+
+            options.AddSecurityDefinition(
+                "Bearer",
+                new OpenApiSecurityScheme
+                {
+                    Name = "Authorization",
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT",
+                    In = ParameterLocation.Header,
+                    Description = "Nhập JWT access token dạng Bearer.",
+                }
+            );
+
+            options.AddServer(
+                new OpenApiServer
+                {
+                    Url = "http://localhost:5000",
+                    Description = "Dev local (HTTP)",
+                }
+            );
+            options.AddServer(
+                new OpenApiServer
+                {
+                    Url = "https://localhost:5000",
+                    Description = "Dev local (HTTPS)",
+                }
+            );
+            options.AddServer(
+                new OpenApiServer
+                {
+                    Url = "http://localhost:5001",
+                    Description = "Test API local (HTTP)",
+                }
+            );
+            options.AddServer(
+                new OpenApiServer
+                {
+                    Url = "https://localhost:5001",
+                    Description = "Test API local (HTTPS)",
+                }
+            );
+
+            var apiAssembly = typeof(Program).Assembly;
+            var xmlFileName = $"{apiAssembly.GetName().Name}.xml";
+            var xmlPath = Path.Combine(
+                Path.GetDirectoryName(apiAssembly.Location) ?? AppContext.BaseDirectory,
+                xmlFileName
+            );
+            if (File.Exists(xmlPath))
+            {
+                options.IncludeXmlComments(xmlPath);
+            }
+        });
+
+        builder.Services.AddDbContext<AppDbContext>(options =>
+            options.UseNpgsql(builder.Configuration.GetConnectionString("DBConnection"))
+        );
+
+        var jwtOptions =
+            builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
+            ?? new JwtOptions();
+        if (string.IsNullOrWhiteSpace(jwtOptions.Key))
+        {
+            throw new InvalidOperationException("JWT key 'Jwt:Key' is not configured.");
+        }
+
+        builder.Services.Configure<JwtOptions>(
+            builder.Configuration.GetSection(JwtOptions.SectionName)
+        );
+
+        builder.Services.AddAuthFeature();
+
+        builder
+            .Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = jwtOptions.Issuer,
+                    ValidAudience = jwtOptions.Audience,
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        System.Text.Encoding.UTF8.GetBytes(jwtOptions.Key)
+                    ),
+                    // Contract yêu cầu access token hết hạn chính xác sau 15 phút.
+                    ClockSkew = TimeSpan.Zero,
+                };
+                options.Events = new JwtBearerEvents
+                {
+                    OnTokenValidated = context =>
+                    {
+                        // Refresh token dùng cùng key/issuer nên phải chặn không cho gọi API như access token.
+                        var tokenType = context.Principal?.FindFirst("token_type")?.Value;
+                        if (!string.Equals(tokenType, "access", StringComparison.Ordinal))
+                        {
+                            context.Fail("Token không phải access token.");
+                        }
+
+                        return Task.CompletedTask;
+                    },
+                };
+            });
+
+        builder.Services.AddAuthorization();
+    }
 }
