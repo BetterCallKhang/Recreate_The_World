@@ -340,6 +340,7 @@ Quy tắc mã lỗi: `DOMAIN_REASON`, chữ in hoa, `_` phân tách. Domain theo
 | 400 | `VALIDATION_INVALID_REQUEST` | Body/query sai định dạng, thiếu field | Hiện lỗi theo `errors[]` |
 | 401 | `AUTH_UNAUTHENTICATED` | Thiếu, sai hoặc hết hạn token | Xóa token, về màn đăng nhập |
 | 401 | `AUTH_INVALID_CREDENTIALS` | Sai email/mật khẩu khi login | Hiện thông báo tại form |
+| 401 | `AUTH_INVALID_REFRESH_TOKEN` | Refresh token sai, hết hạn, sai loại hoặc không dùng được | Xóa phiên, về màn đăng nhập |
 | 403 | `AUTH_FORBIDDEN` | Không đủ quyền | Hiện thông báo, không retry |
 | 403 | `AUTH_ACCOUNT_DISABLED` | Tài khoản bị khóa/vô hiệu hóa | Hiện thông báo, hướng dẫn hỗ trợ |
 | 404 | `RESOURCE_NOT_FOUND` | Không tìm thấy tài nguyên | Hiện thông báo hoặc về danh sách |
