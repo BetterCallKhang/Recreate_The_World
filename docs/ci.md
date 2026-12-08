@@ -19,21 +19,23 @@ Cấu hình chung:
 
 ## 2. Phân loại thay đổi
 
-Job `changes` phân diff thành 4 nhóm độc lập:
+Job `changes` phân diff thành 5 nhóm độc lập:
 
 | Nhóm | Phạm vi | Output |
 |---|---|---|
 | Unity | `src/Recreate_The_World/Assets`, `ProjectSettings`, `Packages` | `unity=true/false` |
 | CI/script/tooling | `.github/workflows`, `scripts`, `.husky`, `.config`, `package.json`, `package-lock.json`, `.commitlintrc.cjs`, `.csharpierrc.json`, `.csharpierignore`, `.editorconfig` | `ci=true/false` |
-| API | `api-contract`, `src/RecreateTheWorld.Api` | `api=true/false` |
+| API contract | `api-contract` | `contract=true/false` |
+| API | `src/RecreateTheWorld.Api` | `api=true/false` |
 | API Tests | `src/RecreateTheWorld.Api.Tests` | `api_tests=true/false` |
 
 Hệ quả:
 
-- Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) → `unity=false`, `ci=false`, `api=false`, `api_tests=false`: chỉ `format_check` chạy.
+- Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) → `unity=false`, `ci=false`, `contract=false`, `api=false`, `api_tests=false`: chỉ `format_check` chạy.
 - Chỉ sửa CI/script/tooling → `ci=true`: chạy `format_check` + `ci_checks`, không chạy job Unity/API.
-- Sửa API (`src/RecreateTheWorld.Api` hoặc `api-contract`) → `api=true`: chạy song song `api_format` và `api_contract`, sau đó tuần tự chạy `api_build_and_test` (build API + chạy `dotnet test` từ `RecreateTheWorld.Api.Tests`).
-- Chỉ sửa project test (`src/RecreateTheWorld.Api.Tests`, mà API không đổi) → `api_tests=true`, `api=false`: chạy `api_tests_check` (check format + build cho `RecreateTheWorld.Api.Tests`, không chạy `dotnet test`).
+- Chỉ sửa API contract (`api-contract`) → `contract=true`, `api=false`: chỉ chạy `api_contract` (export + lint + kiểm tra snapshot `openapi.json`), không chạy `api_format`/`api_build_and_test`.
+- Sửa API code (`src/RecreateTheWorld.Api`) → `api=true`: chạy song song `api_format` và `api_contract`, sau đó tuần tự chạy `api_build_and_test` (build API + chạy `dotnet test` từ `RecreateTheWorld.Api.Tests`).
+- Chỉ sửa project test (`src/RecreateTheWorld.Api.Tests`, mà API không đổi) → `api_tests=true`, `api=false`: chạy `api_tests_check` (check format + chạy `dotnet test` cho `RecreateTheWorld.Api.Tests`).
 - Có sửa Unity → `unity=true`: chạy song song `unity_project` và `csharp_format`, sau đó tuần tự chạy `unity_compile`.
 - Sửa nhiều nhóm → các nhánh không liên quan chạy song song với nhau.
 
@@ -49,9 +51,9 @@ Hệ quả:
 | `csharp_format` | C# format | `unity=true` | 10 phút |
 | `ci_checks` | CI and scripts | `ci=true` | 10 phút |
 | `api_format` | API format | `api=true` | 10 phút |
-| `api_contract` | OpenAPI contract | `api=true` | 15 phút |
+| `api_contract` | OpenAPI contract | `contract=true` hoặc `api=true` | 15 phút |
 | `api_build_and_test` | API build and test | `api=true` (sau `api_format` + `api_contract`) | 15 phút |
-| `api_tests_check` | API test project format and build | `api_tests=true` và `api!=true` | 10 phút |
+| `api_tests_check` | API test project format and test | `api_tests=true` và `api!=true` | 15 phút |
 | `unity_compile` | Unity compile and EditMode test | `unity=true` (sau `unity_project` + `csharp_format`) | 45 phút |
 | `ci_result` | CI | Luôn chạy (`always()`) | 5 phút |
 
@@ -175,7 +177,7 @@ Artifact: `ci-scripts-log` (chỉ upload khi fail).
 
 ### 4.8 `api_format` — API format
 
-Chạy khi `api=true` (song song với `api_contract`).
+Chạy khi `api=true` (chỉ khi có thay đổi code API; song song với `api_contract`).
 
 1. Setup .NET SDK 8 và `dotnet restore src/RecreateTheWorld.Api`.
 2. `dotnet format src/RecreateTheWorld.Api --verify-no-changes --no-restore`.
@@ -184,7 +186,7 @@ Artifact: `api-format-log` (chỉ upload khi fail).
 
 ### 4.9 `api_contract` — OpenAPI contract (code-first)
 
-Chỉ khi `api=true`. Swashbuckle sinh OpenAPI từ code C#, export thành `api-contract/openapi.json`, rồi Redocly lint snapshot đó.
+Chạy khi `contract=true` hoặc `api=true`. Swashbuckle sinh OpenAPI từ code C#, export thành `api-contract/openapi.json`, rồi Redocly lint snapshot đó.
 
 Các bước:
 
@@ -195,7 +197,7 @@ Các bước:
 5. `npm run check:api` — build API, export `api-contract/openapi.json`, rồi `redocly lint` với `api-contract/redocly.yaml`.
 6. `git diff --exit-code -- api-contract/openapi.json` — fail nếu snapshot commit chưa được cập nhật.
 
-Fail khi build API lỗi, export lỗi, spec không hợp lệ/vi phạm rule lint, hoặc snapshot lỗi thời so với code. Job này là **lint tài liệu sinh từ code**; chưa so response thật của backend với spec (contract test sẽ bổ sung sau).
+Fail khi build API lỗi, export lỗi, spec không hợp lệ/vi phạm rule lint, hoặc snapshot lỗi thời so với code. Job này là **lint tài liệu sinh từ code**; chưa so response thật của backend với spec (contract test sẽ bổ sung sau). Với case chỉ sửa `api-contract`, job vẫn build/export từ code API để xác minh snapshot, nhưng không chạy `api_format`/`api_build_and_test`.
 
 Artifact: `api-contract-log` (chỉ upload khi fail).
 
@@ -209,13 +211,13 @@ Chạy tuần tự sau khi `api_format` và `api_contract` pass (khi `api=true`)
 
 Artifact: `api-build-test-log` (chỉ upload khi fail).
 
-### 4.11 `api_tests_check` — API test project format and build
+### 4.11 `api_tests_check` — API test project format and test
 
-Chỉ chạy khi `api_tests=true` và `api!=true` (chỉ sửa project test).
+Chỉ chạy khi `api_tests=true` và `api!=true` (chỉ sửa project test, không sửa code API).
 
 1. Setup .NET SDK 8 và `dotnet restore src/RecreateTheWorld.Api.Tests`.
 2. Check format: `dotnet format src/RecreateTheWorld.Api.Tests --verify-no-changes --no-restore`.
-3. Check build: `dotnet build src/RecreateTheWorld.Api.Tests --no-restore -c Release` (không chạy `dotnet test`).
+3. Chạy test: `dotnet test src/RecreateTheWorld.Api.Tests --no-restore -c Release`.
 
 Artifact: `api-tests-check-log` (chỉ upload khi fail).
 
@@ -265,14 +267,19 @@ Bảng giá trị được chấp nhận:
 | `unity_project` | `success` hoặc `skipped` |
 | `csharp_format` | `success` hoặc `skipped` |
 | `ci_checks` | `success` hoặc `skipped` |
+| `api_format` | `success` hoặc `skipped` |
 | `api_contract` | `success` hoặc `skipped` |
+| `api_build_and_test` | `success` hoặc `skipped` |
+| `api_tests_check` | `success` hoặc `skipped` |
 | `unity_compile` | `success` hoặc `skipped` |
 
 Quy tắc bổ sung:
 
 - Nếu `changes.outputs.unity == 'true'`: `unity_project`, `csharp_format`, `unity_compile` bắt buộc `success`.
 - Nếu `changes.outputs.ci == 'true'`: `ci_checks` bắt buộc `success`.
-- Nếu `changes.outputs.api == 'true'`: `api_contract` bắt buộc `success`.
+- Nếu `changes.outputs.api == 'true'`: `api_format`, `api_contract`, `api_build_and_test` bắt buộc `success`.
+- Nếu `changes.outputs.contract == 'true'` và `changes.outputs.api != 'true'`: `api_contract` bắt buộc `success`.
+- Nếu `changes.outputs.api_tests == 'true'` và `changes.outputs.api != 'true'`: `api_tests_check` bắt buộc `success`.
 
 Kết quả từng job cũng được in thành bảng trong Step Summary.
 
@@ -290,16 +297,25 @@ flowchart TD
     cd --> gate
     gate -->|unity=true| unity_project
     gate -->|unity=true| csharp_format
-    gate -->|unity=true| unity_compile
     gate -->|ci=true| ci_checks
-    gate -->|api=true| api_contract
-    gate -->|unity=false và ci=false và api=false| skip[Không chạy job Unity/CI/API]
+    gate -->|contract=true hoặc api=true| api_contract
+    gate -->|api=true| api_format
+    gate -->|api=true| api_build_and_test
+    gate -->|api_tests=true và api!=true| api_tests_check
+    gate -->|không có thay đổi liên quan| skip[Không chạy job theo nhóm]
+    unity_project --> unity_compile
+    csharp_format --> unity_compile
+    api_format --> api_build_and_test
+    api_contract --> api_build_and_test
     format_check --> ci_result
     unity_project --> ci_result
     csharp_format --> ci_result
     unity_compile --> ci_result
     ci_checks --> ci_result
+    api_format --> ci_result
     api_contract --> ci_result
+    api_build_and_test --> ci_result
+    api_tests_check --> ci_result
     skip --> ci_result
     commitlint --> ci_result
     branch_name --> ci_result
@@ -314,11 +330,19 @@ always()
 && needs.commitlint.result == 'success'
 && (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
 
-# unity_project, csharp_format, unity_compile
+# unity_project, csharp_format
 always()
 && needs.changes.outputs.unity == 'true'
 && needs.commitlint.result == 'success'
 && (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+
+# unity_compile
+always()
+&& needs.changes.outputs.unity == 'true'
+&& needs.commitlint.result == 'success'
+&& (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+&& needs.unity_project.result == 'success'
+&& needs.csharp_format.result == 'success'
 
 # ci_checks
 always()
@@ -326,27 +350,56 @@ always()
 && needs.commitlint.result == 'success'
 && (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
 
-# api_contract
+# api_format
 always()
 && needs.changes.outputs.api == 'true'
+&& needs.commitlint.result == 'success'
+&& (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+
+# api_contract
+always()
+&& (needs.changes.outputs.contract == 'true' || needs.changes.outputs.api == 'true')
+&& needs.commitlint.result == 'success'
+&& (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+
+# api_build_and_test
+always()
+&& needs.changes.outputs.api == 'true'
+&& needs.commitlint.result == 'success'
+&& (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+&& needs.api_format.result == 'success'
+&& needs.api_contract.result == 'success'
+
+# api_tests_check
+always()
+&& needs.changes.outputs.api_tests == 'true'
+&& needs.changes.outputs.api != 'true'
 && needs.commitlint.result == 'success'
 && (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
 ```
 
 ## 6. Chạy kiểm tra ở local
 
-| Lệnh | Tương ứng job |
+| Lệnh | Tương ứng job / mục đích |
 |---|---|
 | `npm run check:branch` | `branch_name` |
-| `npm run check:format` | `format_check` |
+| `npm run check:format` | `format_check` (format/cú pháp text chung) |
 | `npm run check:unity` | `unity_project` |
-| `npm run check:csharp` | `csharp_format` |
+| `npm run check:format:unity` | `csharp_format` (C# Unity, CSharpier) |
+| `npm run check:format:api` | Check format C# API (`dotnet format`) |
+| `npm run check:format:api-tests` | Check format C# API tests (`dotnet format`) |
+| `npm run check:format:all` | Check format toàn bộ (text chung + 3 project C#) |
 | `npm run check:ci` | `ci_checks` |
 | `npm run check:api` | `api_contract` |
-| `npm run format:csharp` | Sửa format C# (không phải kiểm tra) |
+| `npm run format:unity` | Sửa format C# Unity |
+| `npm run format:api` | Sửa format C# API |
+| `npm run format:api-tests` | Sửa format C# API tests |
+| `npm run format:all` | Sửa format toàn bộ 3 project C# |
 | `echo "feat(x): mo ta" \| npx commitlint` | `commitlint` (một message) |
 
-Các script kiểm tra là Node.js nên chạy được trên Windows/macOS/Linux, không cần Git Bash. `check:ci` cần `node`; `bash`, `shellcheck` và Ruby là tùy chọn (thiếu thì chỉ cảnh báo). `check:csharp` cần .NET SDK 8. `check:api` cần .NET SDK 8 và `dotnet tool restore` (Swashbuckle CLI).
+Các script kiểm tra là Node.js nên chạy được trên Windows/macOS/Linux, không cần Git Bash. `check:ci` cần `node`; `bash`, `shellcheck` và Ruby là tùy chọn (thiếu thì chỉ cảnh báo). `check:format:unity` cần .NET SDK 8. `check:format:api` / `check:format:api-tests` cần .NET SDK 8. `check:api` cần .NET SDK 8 và `dotnet tool restore` (Swashbuckle CLI).
+
+Alias tương thích: `npm run check:csharp` = `npm run check:format:unity`.
 
 Compile + EditMode test cần Unity Editor hoặc Docker, không chạy được chỉ bằng lệnh Node. Trên máy có Unity, mở project `src/Recreate_The_World` và chạy Test Runner (EditMode).
 
