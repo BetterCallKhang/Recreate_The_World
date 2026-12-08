@@ -2,18 +2,26 @@ import { copyFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
-const source = resolve(root, ".env.example");
-const target = resolve(root, ".env");
 
-if (!existsSync(source)) {
-  console.error("Khong tim thay .env.example");
-  process.exit(1);
+function copyIfMissing(sourcePath, targetPath, label) {
+  if (!existsSync(sourcePath)) {
+    console.error(`Khong tim thay ${label} nguon: ${sourcePath}`);
+    process.exit(1);
+  }
+
+  if (existsSync(targetPath)) {
+    console.log(`${label} da ton tai, bo qua copy.`);
+    return;
+  }
+
+  copyFileSync(sourcePath, targetPath);
+  console.log(`Da tao ${label}.`);
 }
 
-if (existsSync(target)) {
-  console.log(".env da ton tai, bo qua copy.");
-  process.exit(0);
-}
+copyIfMissing(resolve(root, ".env.example"), resolve(root, ".env"), ".env");
+copyIfMissing(
+  resolve(root, ".ai/config.json"),
+  resolve(root, ".ai/config.local.json"),
+  ".ai/config.local.json"
+);
 
-copyFileSync(source, target);
-console.log("Da tao .env tu .env.example");

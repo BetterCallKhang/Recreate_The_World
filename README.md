@@ -105,6 +105,7 @@ Lệnh này sẽ:
 - `npm ci`: cài Node packages theo `package-lock.json` và chạy `prepare` để husky cài hook vào `.husky/`
 - `dotnet tool restore`: cài dotnet tool local (`csharpier`, `dotnet-ef`, `swagger`, `reportgenerator`)
 - Tạo `.env` từ `.env.example` nếu chưa có (không ghi đè file `.env` đang có)
+- Tạo `.ai/config.local.json` từ `.ai/config.json` nếu chưa có (file này đã được gitignore)
 
 Không có bước này, commit sai format có thể không bị chặn ở local (CI vẫn bắt), và các lệnh format/EF/coverage có thể thiếu tool.
 
