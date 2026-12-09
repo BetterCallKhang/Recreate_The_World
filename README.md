@@ -54,9 +54,9 @@ Recreate_The_World/
 ├── AGENTS.md                    # Luật bắt buộc cho AI agent
 ├── .editorconfig                # Format code (UTF-8, LF, 4 space)
 ├── .gitattributes               # Git LFS cho asset binary
-├── .env.example                 # Cấu hình mẫu cho môi trường dev (DB/API/JWT)
+├── .env.example                 # Cấu hình mẫu cho môi trường dev (DB/API/JWT/Mailpit)
 ├── docker-compose.yml            # Docker Compose chính (PostgreSQL + API)
-├── docker-compose.dev.yml        # Docker Compose dev (PostgreSQL + DbGate)
+├── docker-compose.dev.yml        # Docker Compose dev (PostgreSQL + DbGate + Mailpit)
 ├── package.json                 # husky + commitlint + OpenAPI lint (Node tooling)
 └── README.md
 ```
@@ -125,7 +125,7 @@ dotnet tool list            # kiểm tra dotnet tool local
 
 #### 3.3.1. Chạy local
 
-Dùng `docker-compose.dev.yml` (chạy `postgres` + `dbgate`, không chạy API container). API chạy local bằng `dotnet run`/`dotnet watch` khi cần.
+Dùng `docker-compose.dev.yml` (chạy `postgres` + `dbgate` + `mailpit`, không chạy API container). API chạy local bằng `dotnet run`/`dotnet watch` khi cần.
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d
@@ -136,13 +136,15 @@ Kiểm tra:
 ```bash
 docker compose -f docker-compose.dev.yml ps
 docker compose -f docker-compose.dev.yml logs -f postgres
+docker compose -f docker-compose.dev.yml logs -f mailpit
 ```
 
 DbGate mở tại `http://127.0.0.1:3000` (hoặc theo `DBGATE_BIND_HOST`/`DBGATE_PORT` trong `.env`).
+Mailpit UI mở tại `http://127.0.0.1:8025` (hoặc theo `MAILPIT_BIND_HOST`/`MAILPIT_UI_PORT` trong `.env`), SMTP tại `127.0.0.1:1025` (`MAILPIT_SMTP_PORT`).
 
 #### 3.3.2. Chạy production
 
-Dùng `docker-compose.yml` (chạy `postgres` + `api`, không chạy DbGate).
+Dùng `docker-compose.yml` (chạy `postgres` + `api`, không chạy DbGate/Mailpit).
 
 ```bash
 docker compose -f docker-compose.yml up -d

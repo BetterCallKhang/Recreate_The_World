@@ -32,6 +32,14 @@ services:
       postgres:
         condition: service_healthy
 
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: recreate-the-world-mailpit-dev
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_BIND_HOST:?Can dat MAILPIT_BIND_HOST trong file .env}:${MAILPIT_SMTP_PORT:?Can dat MAILPIT_SMTP_PORT trong file .env}:1025"
+      - "${MAILPIT_BIND_HOST:?Can dat MAILPIT_BIND_HOST trong file .env}:${MAILPIT_UI_PORT:?Can dat MAILPIT_UI_PORT trong file .env}:8025"
+
 volumes:
   postgres-data:
   dbgate-data:
