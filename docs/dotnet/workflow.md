@@ -12,6 +12,7 @@ Tài liệu này mô tả workflow riêng của backend .NET: chuẩn bị môi 
 | Node.js | `>= 20.19.0` |
 | Docker Engine + Compose | Compose v2 |
 | PostgreSQL dev | Container từ `docker-compose.dev.yml` |
+| Mailpit (dev, tùy chọn) | Container từ `docker-compose.dev.yml` để giả lập SMTP local |
 | CSharpier | Tool trong `.config/dotnet-tools.json` |
 
 ## 2. Chuẩn bị môi trường
@@ -22,6 +23,10 @@ docker compose -f docker-compose.dev.yml up -d
 ```
 
 Image `postgres` tự tạo database `POSTGRES_DB` (mặc định `recreate_the_world`) khi container khởi động lần đầu, không cần chạy lệnh tạo thủ công.
+
+Mailpit (SMTP giả lập local) cũng chạy cùng stack dev:
+- UI: `http://127.0.0.1:8025` (hoặc `MAILPIT_BIND_HOST`/`MAILPIT_UI_PORT`)
+- SMTP: `127.0.0.1:1025` (hoặc `MAILPIT_SMTP_PORT`)
 
 Kiểm tra kết nối:
 

@@ -5,7 +5,7 @@ Tổng hợp các lệnh thường dùng, chia theo mục. Chạy từ thư mụ
 - Tooling repo: Node.js `>=20.19.0`, khai báo trong `package.json`.
 - Backend: .NET SDK `8.0.x`, local tool khai báo trong `.config/dotnet-tools.json`.
 - Docker Compose chính: `docker-compose.yml` (PostgreSQL + API).
-- Docker Compose dev: `docker-compose.dev.yml` (PostgreSQL + DbGate).
+- Docker Compose dev: `docker-compose.dev.yml` (PostgreSQL + DbGate + Mailpit).
 
 ## 1. Cài đặt ban đầu
 
@@ -15,7 +15,7 @@ Tổng hợp các lệnh thường dùng, chia theo mục. Chạy từ thư mụ
 | `dotnet tool restore` | Cài local tool: CSharpier, Swashbuckle CLI, `dotnet-ef` |
 | `cp .env.example .env` | Tạo file môi trường dev, sửa `POSTGRES_PASSWORD` nếu cần |
 | `docker compose -f docker-compose.yml up -d` | Chạy stack chính (PostgreSQL + API) |
-| `docker compose -f docker-compose.dev.yml up -d` | Chạy stack dev (PostgreSQL + DbGate) |
+| `docker compose -f docker-compose.dev.yml up -d` | Chạy stack dev (PostgreSQL + DbGate + Mailpit) |
 | `docker compose -f docker-compose.yml ps` | Xem trạng thái stack chính |
 | `docker compose -f docker-compose.dev.yml ps` | Xem trạng thái stack dev |
 | `dotnet restore src/RecreateTheWorld.Api` | Restore package .NET |
@@ -31,6 +31,11 @@ docker exec recreate-the-world-postgres \
 docker exec recreate-the-world-postgres-dev \
   psql -U postgres -d recreate_the_world -c "SELECT 1;"
 ```
+
+Mailpit (dev, chạy trong `docker-compose.dev.yml`):
+
+- UI: `http://127.0.0.1:8025` (hoặc `MAILPIT_BIND_HOST`/`MAILPIT_UI_PORT`)
+- SMTP: `127.0.0.1:1025` (hoặc `MAILPIT_SMTP_PORT`) — dùng để cấu hình SMTP cho API local khi có tính năng gửi mail
 
 ## 2. Database (Flyway, DB-first)
 

@@ -24,6 +24,7 @@ Mô hình đang dùng: **modular monolith theo feature**, dùng chung `Core` và
 | Container database (main/dev) | `recreate-the-world-postgres` / `recreate-the-world-postgres-dev` |
 | API container (Docker main) | Service `api` trong `docker-compose.yml`, map `${API_BIND_HOST}:${API_PORT}:8080` (đọc từ `.env`) |
 | DB UI (Docker dev) | Service `dbgate` trong `docker-compose.dev.yml`, map `${DBGATE_PORT}:3000` (đọc từ `.env`) |
+| Mailpit (Docker dev) | Service `mailpit` trong `docker-compose.dev.yml`, SMTP `${MAILPIT_SMTP_PORT}:1025`, UI `${MAILPIT_UI_PORT}:8025` (đọc từ `.env`) |
 | Migration | Flyway qua Docker, chạy bằng `npm run db:*` |
 
 Lưu ý về port:
@@ -33,7 +34,7 @@ Lưu ý về port:
 - Port `5000` và `5001` được khai báo làm `servers` trong Swashbuckle (`Program.cs`), nên OpenAPI sinh ra cũng phản ánh đúng port dev/test.
 - Database dev chỉ bind `127.0.0.1` theo mặc định; service khác trong cùng compose network kết nối qua `postgres:5432`.
 - `docker-compose.yml` (chính) có `postgres` + `api` (container API listen `8080`, host map theo `API_BIND_HOST`/`API_PORT` trong `.env`).
-- `docker-compose.dev.yml` (dev) có `postgres` + `dbgate` (UI xem DB, host map theo `DBGATE_BIND_HOST`/`DBGATE_PORT` trong `.env`).
+- `docker-compose.dev.yml` (dev) có `postgres` + `dbgate` + `mailpit` (UI xem DB + SMTP giả lập local; host map theo `.env`).
 - Chưa có cấu hình triển khai production trong repo; URL production trong contract chỉ là placeholder.
 
 ## 2. Mục tiêu
