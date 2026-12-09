@@ -20,8 +20,10 @@ Mô hình đang dùng: **modular monolith theo feature**, dùng chung `Core` và
 | Swagger UI | `http://localhost:5000/swagger` hoặc `https://localhost:5000/swagger` (chỉ bật ở Development) |
 | API contract dev server | `http://localhost:5000/api` và `https://localhost:5000/api` |
 | API contract test server | `http://localhost:5001/api` và `https://localhost:5001/api` |
-| PostgreSQL dev | `127.0.0.1:5432`, database `recreate_the_world` (đổi qua `.env`) |
-| Container database | `recreate-the-world-postgres-dev` |
+| PostgreSQL (Docker) | `127.0.0.1:5432`, database `recreate_the_world` (đổi qua `.env`) |
+| Container database (main/dev) | `recreate-the-world-postgres` / `recreate-the-world-postgres-dev` |
+| API container (Docker main) | Service `api` trong `docker-compose.yml`, map `${API_BIND_HOST}:${API_PORT}:8080` (đọc từ `.env`) |
+| DB UI (Docker dev) | Service `dbgate` trong `docker-compose.dev.yml`, map `${DBGATE_PORT}:3000` (đọc từ `.env`) |
 | Migration | Flyway qua Docker, chạy bằng `npm run db:*` |
 
 Lưu ý về port:
@@ -30,6 +32,8 @@ Lưu ý về port:
 - Test API luôn chạy trên port `5001` (cả HTTP và HTTPS).
 - Port `5000` và `5001` được khai báo làm `servers` trong Swashbuckle (`Program.cs`), nên OpenAPI sinh ra cũng phản ánh đúng port dev/test.
 - Database dev chỉ bind `127.0.0.1` theo mặc định; service khác trong cùng compose network kết nối qua `postgres:5432`.
+- `docker-compose.yml` (chính) có `postgres` + `api` (container API listen `8080`, host map theo `API_BIND_HOST`/`API_PORT` trong `.env`).
+- `docker-compose.dev.yml` (dev) có `postgres` + `dbgate` (UI xem DB, host map theo `DBGATE_BIND_HOST`/`DBGATE_PORT` trong `.env`).
 - Chưa có cấu hình triển khai production trong repo; URL production trong contract chỉ là placeholder.
 
 ## 2. Mục tiêu

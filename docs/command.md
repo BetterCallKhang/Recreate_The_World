@@ -4,7 +4,8 @@ Tổng hợp các lệnh thường dùng, chia theo mục. Chạy từ thư mụ
 
 - Tooling repo: Node.js `>=20.19.0`, khai báo trong `package.json`.
 - Backend: .NET SDK `8.0.x`, local tool khai báo trong `.config/dotnet-tools.json`.
-- Database dev: PostgreSQL container từ `docker-compose.dev.yml`.
+- Docker Compose chính: `docker-compose.yml` (PostgreSQL + API).
+- Docker Compose dev: `docker-compose.dev.yml` (PostgreSQL + DbGate).
 
 ## 1. Cài đặt ban đầu
 
@@ -13,13 +14,20 @@ Tổng hợp các lệnh thường dùng, chia theo mục. Chạy từ thư mụ
 | `npm ci` | Cài dependency Node đúng theo `package-lock.json` |
 | `dotnet tool restore` | Cài local tool: CSharpier, Swashbuckle CLI, `dotnet-ef` |
 | `cp .env.example .env` | Tạo file môi trường dev, sửa `POSTGRES_PASSWORD` nếu cần |
-| `docker compose -f docker-compose.dev.yml up -d` | Chạy PostgreSQL dev |
-| `docker compose -f docker-compose.dev.yml ps` | Xem trạng thái container |
+| `docker compose -f docker-compose.yml up -d` | Chạy stack chính (PostgreSQL + API) |
+| `docker compose -f docker-compose.dev.yml up -d` | Chạy stack dev (PostgreSQL + DbGate) |
+| `docker compose -f docker-compose.yml ps` | Xem trạng thái stack chính |
+| `docker compose -f docker-compose.dev.yml ps` | Xem trạng thái stack dev |
 | `dotnet restore src/RecreateTheWorld.Api` | Restore package .NET |
 
-Kiểm tra database đã lên:
+Kiểm tra database đã lên (dùng tên container theo compose đang chạy):
 
 ```bash
+# stack chính (docker-compose.yml)
+docker exec recreate-the-world-postgres \
+  psql -U postgres -d recreate_the_world -c "SELECT 1;"
+
+# stack dev (docker-compose.dev.yml)
 docker exec recreate-the-world-postgres-dev \
   psql -U postgres -d recreate_the_world -c "SELECT 1;"
 ```
@@ -48,19 +56,21 @@ dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=recreate_the_wor
   --force
 ```
 
-Dừng database:
+Dừng stack:
 
 ```bash
-docker compose -f docker-compose.dev.yml down      # giữ volume
-docker compose -f docker-compose.dev.yml down -v   # xóa cả volume, mất dữ liệu dev
+docker compose -f docker-compose.yml down      # stack chính, giữ volume
+docker compose -f docker-compose.yml down -v   # stack chính, xóa volume
+docker compose -f docker-compose.dev.yml down  # stack dev, giữ volume
+docker compose -f docker-compose.dev.yml down -v
 ```
 
-Tạo lại database rỗng (khi cần):
+Tạo lại database rỗng (khi cần, dùng tên container theo stack đang chạy):
 
 ```bash
-docker exec recreate-the-world-postgres-dev \
+docker exec recreate-the-world-postgres \
   psql -U postgres -d postgres -c "DROP DATABASE IF EXISTS recreate_the_world WITH (FORCE);"
-docker exec recreate-the-world-postgres-dev \
+docker exec recreate-the-world-postgres \
   psql -U postgres -d postgres -c "CREATE DATABASE recreate_the_world;"
 npm run db:migrate
 ```

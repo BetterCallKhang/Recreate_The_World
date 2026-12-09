@@ -16,7 +16,7 @@ Quy ước chung của repo vẫn áp dụng: nhánh, commit, format text, OpenA
 | Ngôn ngữ | C# 12 | Theo .NET 8; backend dùng file-scoped namespace |
 | Nullable | Bật | `<Nullable>enable</Nullable>` |
 | Implicit usings | Bật | `<ImplicitUsings>enable</ImplicitUsings>` |
-| PostgreSQL (dev) | `postgres:16-alpine` | Khai báo trong `docker-compose.dev.yml` |
+| PostgreSQL (Docker) | `postgres:16-alpine` | Khai báo trong `docker-compose.yml` và `docker-compose.dev.yml` |
 
 ## 2. Database và migration
 
@@ -37,10 +37,12 @@ Provider và design-time tooling của EF Core nằm trong mục [Package hiện
 
 | Package | Version | Mục đích |
 |---|---|---|
+| `BCrypt.Net-Next` | `4.0.3` | Băm và xác minh mật khẩu |
+| `Microsoft.AspNetCore.Authentication.JwtBearer` | `8.0.34` | Auth JWT cho login/register (AddAuthentication/AddJwtBearer) |
 | `Microsoft.EntityFrameworkCore.Design` | `8.0.11` | Design-time tooling cho `dotnet ef` |
 | `Npgsql.EntityFrameworkCore.PostgreSQL` | `8.0.11` | Provider PostgreSQL |
 | `Swashbuckle.AspNetCore` | `6.6.2` | Sinh OpenAPI runtime và Swagger UI ở môi trường Development |
-| `Microsoft.AspNetCore.Authentication.JwtBearer` | `8.0.34` | Auth JWT cho login/register (AddAuthentication/AddJwtBearer) |
+| `Swashbuckle.AspNetCore.Annotations` | `6.6.2` | Bổ sung annotation cho tài liệu OpenAPI/Swagger |
 
 Quy ước:
 
@@ -101,7 +103,7 @@ Quy tắc:
 | CSharpier | `0.30.6` | Format C# (khai báo `.config/dotnet-tools.json`) |
 | Swashbuckle CLI | `6.6.2` | Export OpenAPI từ assembly (khai báo `.config/dotnet-tools.json`) |
 | Node.js | `>= 20.19.0` | Chạy `scripts/db-flyway.mjs`, export OpenAPI và tooling repo |
-| Docker Engine + Compose | Compose v2 | PostgreSQL dev và Flyway |
+| Docker Engine + Compose | Compose v2 | `docker-compose.yml` (PostgreSQL + API), `docker-compose.dev.yml` (PostgreSQL + DbGate), Flyway qua Docker |
 | Flyway CLI local | Không bắt buộc | Có thể dùng Docker thay thế |
 | `psql` | Theo image `postgres` | Kiểm tra database trong container |
 | Redocly CLI | `2.87.0` | Lint OpenAPI JSON sinh từ code |
@@ -111,7 +113,10 @@ Công cụ local trong `.config/dotnet-tools.json` (chạy `dotnet tool restore`
 
 | Công cụ | Phiên bản | Vai trò |
 |---|---|---|
+| `csharpier` | `0.30.6` | Format C# theo config repo |
+| `swashbuckle.aspnetcore.cli` | `6.6.2` | Export OpenAPI từ assembly |
 | `dotnet-ef` | `8.0.34` | Scaffold DbContext/entity từ database qua `npm run db:scaffold` |
+| `dotnet-reportgenerator-globaltool` | `5.6.3` | Tạo báo cáo coverage HTML từ kết quả test |
 
 ## 6. Lệnh thường dùng
 

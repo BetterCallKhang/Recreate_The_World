@@ -54,8 +54,9 @@ Recreate_The_World/
 ├── AGENTS.md                    # Luật bắt buộc cho AI agent
 ├── .editorconfig                # Format code (UTF-8, LF, 4 space)
 ├── .gitattributes               # Git LFS cho asset binary
-├── .env.example                 # Cấu hình mẫu cho PostgreSQL dev
-├── docker-compose.dev.yml        # PostgreSQL dev tại root
+├── .env.example                 # Cấu hình mẫu cho môi trường dev (DB/API/JWT)
+├── docker-compose.yml            # Docker Compose chính (PostgreSQL + API)
+├── docker-compose.dev.yml        # Docker Compose dev (PostgreSQL + DbGate)
 ├── package.json                 # husky + commitlint + OpenAPI lint (Node tooling)
 └── README.md
 ```
@@ -120,14 +121,81 @@ echo "feat: test" | npx commitlint
 dotnet tool list            # kiểm tra dotnet tool local
 ```
 
-### 3.3. Mở project Unity
+### 3.3. Chạy container (Docker Compose)
+
+#### 3.3.1. Chạy local
+
+Dùng `docker-compose.dev.yml` (chạy `postgres` + `dbgate`, không chạy API container). API chạy local bằng `dotnet run`/`dotnet watch` khi cần.
+
+```bash
+docker compose -f docker-compose.dev.yml up -d
+```
+
+Kiểm tra:
+
+```bash
+docker compose -f docker-compose.dev.yml ps
+docker compose -f docker-compose.dev.yml logs -f postgres
+```
+
+DbGate mở tại `http://127.0.0.1:3000` (hoặc theo `DBGATE_BIND_HOST`/`DBGATE_PORT` trong `.env`).
+
+#### 3.3.2. Chạy production
+
+Dùng `docker-compose.yml` (chạy `postgres` + `api`, không chạy DbGate).
+
+```bash
+docker compose -f docker-compose.yml up -d
+```
+
+Kiểm tra:
+
+```bash
+docker compose -f docker-compose.yml ps
+docker compose -f docker-compose.yml logs -f postgres
+docker compose -f docker-compose.yml logs -f api
+```
+
+Lưu ý:
+- Điền `.env` bằng giá trị phù hợp môi trường chạy (không dùng secret mẫu của dev).
+- Compose chỉ publish theo host/port trong `.env`; không mở DB/API ra mạng công cộng nếu không cần.
+- Không chạy đồng thời 2 stack trên cùng port.
+
+Dừng và xóa (dùng đúng file compose đã chạy):
+
+```bash
+docker compose -f docker-compose.dev.yml down      # giữ volume
+docker compose -f docker-compose.dev.yml down -v   # xóa cả volume, mất dữ liệu
+```
+
+### 3.4. Chạy migrate và test backend
+
+Sau khi container database đã chạy (`healthy`), chạy migrate để tạo/cập nhật schema:
+
+```bash
+npm run db:info
+npm run db:migrate
+```
+
+Chạy test backend để kiểm tra logic:
+
+```bash
+npm run dotnet:testapi
+```
+
+Ghi chú:
+- `db:migrate` áp dụng migration Flyway vào database đang cấu hình trong `.env`.
+- Test integration backend dùng Testcontainers/PostgreSQL theo cấu hình test project; không dùng chung dữ liệu với DB dev.
+- Nếu chỉ muốn chạy nhanh: `npm run dotnet:testapi:unit` hoặc `npm run dotnet:testapi:integration`.
+
+### 3.5. Mở project Unity
 
 1. Mở **Unity Hub** → **Installs** → cài editor `6000.3.29f1`
 2. **Add project from disk** → chọn `src/Recreate_The_World`
 3. Mở project, chờ import package lần đầu (có thể vài phút)
 4. Mở `Assets/_Project/Scenes/SampleScene.unity` → bấm **Play**
 
-### 3.4. Chạy test
+### 3.6. Chạy test Unity
 
 **Window ▸ General ▸ Test Runner**
 
@@ -136,46 +204,15 @@ dotnet tool list            # kiểm tra dotnet tool local
 
 Hiện chưa có test case — chỉ mới có asmdef và khung thư mục.
 
-### 3.5. Chạy container dev (Docker Compose)
+### 3.7. Kiểm tra setup thành công
 
-Các service dev (hiện tại là PostgreSQL, sau này bổ sung thêm các service khác) được cấu hình tại `docker-compose.dev.yml` ở root, dùng Compose v2.
-
-```bash
-cp .env.example .env
-# đổi POSTGRES_PASSWORD nếu cần
-docker compose -f docker-compose.dev.yml up -d
-```
-
-`POSTGRES_PASSWORD` nên có tối thiểu 8 ký tự. File `.env` đã được gitignore, không commit file này.
-
-Kiểm tra:
-
-```bash
-docker compose -f docker-compose.dev.yml ps          # STATUS phải là healthy
-docker compose -f docker-compose.dev.yml logs -f postgres
-```
-
-Kết nối tại `localhost:5432` (hoặc `POSTGRES_PORT` trong `.env`) bằng user `POSTGRES_USER` và password trong `.env`. Database `POSTGRES_DB` được tạo tự động ở lần khởi động đầu. Dữ liệu nằm trong volume `postgres-data`, giữ lại giữa các lần restart. Compose mặc định chỉ publish DB về `127.0.0.1`; service khác trong cùng compose network kết nối qua `postgres:5432`.
-
-Dừng và xóa:
-
-```bash
-docker compose -f docker-compose.dev.yml down      # giữ volume
-docker compose -f docker-compose.dev.yml down -v   # xóa cả volume, mất dữ liệu dev
-```
-
-Nếu port 5432 đang bị chiếm, đổi `POSTGRES_PORT` trong `.env` sang port khác (ví dụ `5433`) rồi chạy lại.
-
-Về tài khoản dev: container tạo sẵn superuser `POSTGRES_USER` (mặc định `postgres`) và database `POSTGRES_DB`. Không dùng tài khoản này cho connection string của ứng dụng ở production. Khi có app, tạo role riêng với quyền tối thiểu và lưu password trong secret manager. Với dev container này giữ nguyên là đủ, nhưng không publish DB ra mạng công cộng.
-
-### 3.6. Kiểm tra setup thành công
-
+- [ ] `docker compose -f docker-compose.dev.yml ps` (hoặc `docker-compose.yml`) báo `healthy`
+- [ ] `npm run db:migrate` chạy thành công
+- [ ] `npm run dotnet:testapi` pass (hoặc ghi rõ lý do chưa chạy được)
 - [ ] Unity mở project không lỗi compile trong **Console**
 - [ ] Scene `SampleScene` chạy được
 - [ ] `npm run check:branch` chạy được
 - [ ] Commit thử sai format bị hook chặn
-- [ ] `docker compose -f docker-compose.dev.yml ps` báo `healthy`
-- [ ] Kết nối được tới `localhost:5432` bằng `POSTGRES_USER`
 - [ ] `.env` không xuất hiện trong `git status`
 - [ ] `git status` không thấy `Library/`, `Temp/`, `Logs/`, `UserSettings/`
 
