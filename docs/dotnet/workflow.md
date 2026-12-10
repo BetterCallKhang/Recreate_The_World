@@ -2,7 +2,7 @@
 
 Quy trình làm việc hằng ngày cho backend `src/RecreateTheWorld.Api`.
 
-Tài liệu này mô tả workflow riêng của backend .NET: chuẩn bị môi trường, chạy, test, đổi schema và xử lý khi cấu trúc thư mục thay đổi. Quy ước chung của repo vẫn theo [`AGENTS.md`](../../AGENTS.md).
+Tài liệu này mô tả workflow riêng của backend .NET: chuẩn bị môi trường, chạy, test, đổi schema và xử lý khi cấu trúc thư mục thay đổi.
 
 ## 1. Yêu cầu môi trường
 
@@ -83,12 +83,12 @@ Swashbuckle sinh doc từ code, nên làm code-first rồi kiểm tra Swagger:
 6. Controller route + attribute mô tả response
 7. Đăng ký DI
 8. Build, chạy API và mở /swagger kiểm tra doc
-9. Export `api-contract/openapi.json` và lint (`npm run check:api`), commit snapshot
+9. Export snapshot OpenAPI JSON và lint (`npm run check:api`), commit snapshot
 ```
 
 Lưu ý:
 
-- Doc runtime lấy từ chính code, không sửa tay `openapi.json`.
+- Doc runtime lấy từ chính code, không sửa tay snapshot OpenAPI JSON.
 - Dùng XML comments, `[ProducesResponseType]`, `[SwaggerOperation]`, `.WithSummary()` để doc rõ ràng.
 - `api-contract/*.md` chỉ giữ business rule; schema nằm trong code.
 
@@ -258,7 +258,7 @@ npm run check:ci
 npm run check:api                 # nếu có đổi API: export + lint JSON
 ```
 
-Checklist chi tiết nằm trong [`coding-conventions.md`](coding-conventions.md).
+Checklist chi tiết nằm trong `coding-conventions.md`.
 
 ## 8. Xử lý lỗi thường gặp
 

@@ -2,7 +2,7 @@
 
 Quy ước code cho `src/RecreateTheWorld.Api`. Mục tiêu: code nhất quán, review nhanh, diff sạch, dễ test.
 
-Quy ước chung về Git, commit, format text vẫn theo [`AGENTS.md`](../../AGENTS.md) và `docs/coding-conventions.md`.
+Quy ước chung về Git, commit, format text vẫn theo quy ước chung của repo.
 
 ## 1. Format
 
@@ -329,7 +329,7 @@ public sealed class AuthController : ControllerBase
 
 ## 14. Test
 
-Chiến lược đầy đủ theo cấp độ (unit, integration, system, UAT) và loại (functional, UI, API, performance, security, regression) xem [`docs/testing.md`](../testing.md).
+Chiến lược đầy đủ theo cấp độ (unit, integration, system, UAT) và loại (functional, UI, API, performance, security, regression) xem tài liệu testing chung của repo.
 
 - Test nằm trong project `src/RecreateTheWorld.Api.Tests`, không nằm trong project API.
 - Cấu trúc test mirror theo feature: `Features/<Feature>/...`.
@@ -378,10 +378,10 @@ Chiến lược đầy đủ theo cấp độ (unit, integration, system, UAT) v
 [ ] Tên nhánh đúng quy ước repo
 [ ] Đã rebase với nhánh đích, không tạo merge commit
 [ ] Diff chỉ chứa thay đổi thuộc phạm vi task
-[ ] Snapshot api-contract/openapi.json đã export lại và commit
+[ ] Snapshot OpenAPI JSON đã export lại và commit
 [ ] CI local pass: build, test, format, check:api
 [ ] Không có file build/sinh tự động hoặc file cá nhân trong diff
 [ ] Mô tả PR nêu rõ thay đổi, cách test và phần chưa kiểm chứng
 ```
 
-Quy ước nhánh, commit message và quy trình PR chi tiết theo [`AGENTS.md`](../../AGENTS.md).
+Quy ước nhánh, commit message và quy trình PR theo quy ước chung của repo.

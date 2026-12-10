@@ -2,7 +2,7 @@
 
 Tài liệu kiến trúc cho Unity client tại `src/Recreate_The_World`.
 
-Kiến trúc tổng thể của repo và phần web/backend xem [`docs/architecture.md`](../architecture.md). Tài liệu này chỉ mô tả game Unity: assembly, thư mục asset, luồng runtime, scene và dữ liệu cấu hình.
+Tài liệu này mô tả game Unity: assembly, thư mục asset, luồng runtime, scene và dữ liệu cấu hình.
 
 ## 1. Mục tiêu
 
@@ -127,7 +127,6 @@ src/Recreate_The_World/
 │   └── Resources/
 ├── Packages/
 ├── ProjectSettings/
-└── README.md
 ```
 
 `Assets/Settings/` chứa file URP/Input template, không sửa tùy tiện. `Assets/Tests/` hiện có `EditMode/` và `PlayMode/`; các thư mục `Assets/Tests/<Module>/` là placeholder cho cấu trúc đích.
@@ -301,12 +300,12 @@ Nguyên tắc:
 
 ## 9. Liên kết
 
-- Tech stack Unity: [`tech-stack.md`](tech-stack.md)
-- Quy ước code Unity: [`coding-conventions.md`](coding-conventions.md)
-- Workflow Unity: [`workflow.md`](workflow.md)
-- Kiểm thử Unity: [`testing.md`](testing.md)
-- Kiến trúc tổng repo: [`docs/architecture.md`](../architecture.md)
-- Docs Unity: [`docs/unity/`](../../docs/unity/)
+- Tech stack Unity: `tech-stack.md`
+- Quy ước code Unity: `coding-conventions.md`
+- Workflow Unity: `workflow.md`
+- Kiểm thử Unity: `testing.md`
+- Kiến trúc tổng repo: tài liệu kiến trúc chung của repo
+- Docs Unity: `docs/unity/`
   - Kiến trúc: `architecture.md`
   - Quy ước code: `coding-conventions.md`
   - Tech stack: `tech-stack.md`

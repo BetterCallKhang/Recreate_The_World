@@ -166,7 +166,7 @@ npm run check:api
 | `echo "feat(x): mo ta" \| npx commitlint` | Kiểm tra một message |
 | `git lfs ls-files` | Xem file đang quản lý bởi LFS |
 
-Quy tắc nhánh và luồng PR xem [`docs/coding-conventions.md`](coding-conventions.md).
+Quy tắc nhánh và luồng PR xem quy ước Git của repo.
 
 ## 7. Unity
 
@@ -188,11 +188,11 @@ Compile và test Unity cần Unity Editor hoặc Docker (GameCI), không chạy 
 | `npm run check:*` | Chạy lại các kiểm tra tương ứng job CI local |
 | `npm run check:ci` | Kiểm tra workflow/script trước khi push |
 
-Chi tiết job và điều kiện chạy xem [`docs/ci.md`](ci.md), build WebGL sau merge xem [`docs/cd.md`](cd.md).
+Chi tiết job và điều kiện chạy xem `docs/ci.md`, build WebGL sau merge xem `docs/cd.md`.
 
 ## 9. Test
 
-Chiến lược theo cấp độ và loại test xem [`docs/testing.md`](testing.md).
+Chiến lược theo cấp độ và loại test xem tài liệu testing trong `docs/`.
 
 | Lệnh | Việc |
 |---|---|
