@@ -4,6 +4,7 @@
   "test": true,
   "comment": false,
   "pullRequest": false,
+  "taskTracking": false,
   "language": "vi",
   "commitConvention": "conventional-commits"
 }
