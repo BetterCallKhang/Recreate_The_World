@@ -253,7 +253,7 @@ Nếu gọi endpoint:
 
 - Swashbuckle sinh OpenAPI runtime từ code C# (nguồn doc chính).
 - Swagger UI bật ở Development tại `/swagger`; production không expose.
-- `npm run api:export` sinh `api-contract/openapi.json` từ code; file này commit làm snapshot cho CI và client generation.
+- `npm run api:export` sinh snapshot OpenAPI JSON từ code; file này commit để CI diff và client generation.
 - `api-contract/*.md` giữ business rule; không chép schema.
 - Backend vẫn phải giữ response khớp tài liệu đã thống nhất.
 - Thành công trả body trực tiếp.
@@ -265,7 +265,7 @@ Nếu gọi endpoint:
 Luồng làm API (code-first):
 
 ```text
-Viết/sửa controller + DTO + attribute → build → export api-contract/openapi.json → lint → cập nhật business rule Markdown nếu nghiệp vụ đổi
+Viết/sửa controller + DTO + attribute → build → export snapshot OpenAPI JSON → lint → cập nhật business rule Markdown nếu nghiệp vụ đổi
 ```
 
 ## 11. Cấu hình và môi trường
