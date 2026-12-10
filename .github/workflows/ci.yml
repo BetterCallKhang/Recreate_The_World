@@ -221,6 +221,7 @@ jobs:
       contract: ${{ steps.filter.outputs.contract }}
       api: ${{ steps.filter.outputs.api }}
       api_tests: ${{ steps.filter.outputs.api_tests }}
+      db: ${{ steps.filter.outputs.db }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -265,6 +266,11 @@ jobs:
           API_TESTS_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
             src/RecreateTheWorld.Api.Tests || true)"
 
+          DB_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
+            src/RecreateTheWorld.Api/Core/Persistence/Database/migrations \
+            src/RecreateTheWorld.Api/Core/Persistence/Database/flyway.toml \
+            scripts/db-flyway.mjs || true)"
+
           if [ -n "$UNITY_CHANGED" ]; then
             echo "unity=true" >> "$GITHUB_OUTPUT"
           else
@@ -293,6 +299,12 @@ jobs:
             echo "api_tests=true" >> "$GITHUB_OUTPUT"
           else
             echo "api_tests=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ -n "$DB_CHANGED" ]; then
+            echo "db=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "db=false" >> "$GITHUB_OUTPUT"
           fi
 
           {
@@ -346,6 +358,16 @@ jobs:
               echo '```'
             else
               echo "Không có file nào thay đổi trong API Tests."
+            fi
+            echo ""
+            if [ -n "$DB_CHANGED" ]; then
+              echo "**Database migration** (chạy job DB migration):"
+              echo ""
+              echo '```text'
+              echo "$DB_CHANGED"
+              echo '```'
+            else
+              echo "Không có file nào thay đổi trong Database migration."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -667,6 +689,65 @@ jobs:
           path: artifacts/
           if-no-files-found: ignore
 
+  db_migration:
+    name: DB migration
+    needs: [commitlint, branch_name, changes, format_check]
+    if: |
+      always() &&
+      needs.changes.outputs.db == 'true' &&
+      needs.commitlint.result == 'success' &&
+      (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped') &&
+      needs.format_check.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: recreate_the_world
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d recreate_the_world"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: recreate_the_world
+      POSTGRES_PORT: 5432
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run Flyway migrations
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          npm run db:migrate 2>&1 | tee artifacts/db-migrate.log
+
+      - name: Validate Flyway migrations
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          npm run db:validate 2>&1 | tee artifacts/db-validate.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-migration-log
+          path: artifacts/
+          if-no-files-found: ignore
+
   unity_compile:
     name: Unity compile and test (EditMode)
     needs: [commitlint, branch_name, changes, unity_project, csharp_format]
@@ -758,7 +839,7 @@ jobs:
   ci_result:
     name: CI
     if: always()
-    needs: [commitlint, branch_name, changes, format_check, unity_project, csharp_format, ci_checks, api_format, api_contract, api_build_and_test, api_tests_check, unity_compile]
+    needs: [commitlint, branch_name, changes, format_check, unity_project, csharp_format, ci_checks, api_format, api_contract, api_build_and_test, api_tests_check, db_migration, unity_compile]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -772,6 +853,7 @@ jobs:
           CONTRACT_CHANGED: ${{ needs.changes.outputs.contract }}
           API_CHANGED: ${{ needs.changes.outputs.api }}
           API_TESTS_CHANGED: ${{ needs.changes.outputs.api_tests }}
+          DB_CHANGED: ${{ needs.changes.outputs.db }}
           FORMAT: ${{ needs.format_check.result }}
           UNITY_PROJECT: ${{ needs.unity_project.result }}
           CSHARP: ${{ needs.csharp_format.result }}
@@ -780,6 +862,7 @@ jobs:
           API_CONTRACT: ${{ needs.api_contract.result }}
           API_BUILD_TEST: ${{ needs.api_build_and_test.result }}
           API_TESTS_CHECK: ${{ needs.api_tests_check.result }}
+          DB_MIGRATION: ${{ needs.db_migration.result }}
           UNITY: ${{ needs.unity_compile.result }}
         run: |
           failed=0
@@ -809,6 +892,7 @@ jobs:
           check "api_contract" "$API_CONTRACT" "success skipped"
           check "api_build_and_test" "$API_BUILD_TEST" "success skipped"
           check "api_tests_check" "$API_TESTS_CHECK" "success skipped"
+          check "db_migration" "$DB_MIGRATION" "success skipped"
           check "unity_compile" "$UNITY" "success skipped"
 
           # Có thay đổi Unity thì các job Unity không được skip.
@@ -853,6 +937,12 @@ jobs:
             failed=1
           fi
 
+          # Có thay đổi DB migration thì job db_migration không được skip.
+          if [ "$DB_CHANGED" = "true" ] && [ "$DB_MIGRATION" != "success" ]; then
+            echo "::error title=CI thất bại::db_migration = '$DB_MIGRATION' dù có thay đổi DB migration (không được skip)."
+            failed=1
+          fi
+
           {
             echo "### Kết quả CI"
             echo ""
@@ -860,7 +950,7 @@ jobs:
             echo "|---|---|"
             echo "| Commit message | \`$COMMITLINT\` |"
             echo "| Branch name and PR flow | \`$BRANCH_NAME\` |"
-            echo "| Detect changes | \`$CHANGES\` (unity=\`$UNITY_CHANGED\`, ci=\`$CI_CHANGED\`, contract=\`$CONTRACT_CHANGED\`, api=\`$API_CHANGED\`, api_tests=\`$API_TESTS_CHANGED\`) |"
+            echo "| Detect changes | \`$CHANGES\` (unity=\`$UNITY_CHANGED\`, ci=\`$CI_CHANGED\`, contract=\`$CONTRACT_CHANGED\`, api=\`$API_CHANGED\`, api_tests=\`$API_TESTS_CHANGED\`, db=\`$DB_CHANGED\`) |"
             echo "| Format and syntax | \`$FORMAT\` |"
             echo "| Unity project rules | \`$UNITY_PROJECT\` |"
             echo "| C# format | \`$CSHARP\` |"
@@ -869,6 +959,7 @@ jobs:
             echo "| OpenAPI contract | \`$API_CONTRACT\` |"
             echo "| API build and test | \`$API_BUILD_TEST\` |"
             echo "| API test project format and test | \`$API_TESTS_CHECK\` |"
+            echo "| DB migration | \`$DB_MIGRATION\` |"
             echo "| Unity compile and test (EditMode) | \`$UNITY\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 
