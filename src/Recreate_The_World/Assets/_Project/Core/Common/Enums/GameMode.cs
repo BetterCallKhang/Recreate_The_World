@@ -1,4 +1,4 @@
-namespace Game.Core.Managers
+namespace Game.Core.Common.Enums
 {
     ///
     /// Chế độ chơi của game: chơi đơn hoặc chơi phối hợp (Co-op).

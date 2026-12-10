@@ -1,17 +1,8 @@
 using System;
+using Game.Core.Common.Enums;
 
 namespace Game.Core.Services
 {
-    ///  Hệ nguyên tố và vật lý
-    public enum ElementType
-    {
-        Physical = 0,
-        Neutral = 1,
-        Fire = 2,
-        Water = 3,
-        Ice = 4,
-    }
-
     ///
     /// Công thức tính sát thương chuẩn (Master Damage Formula)
     ///
