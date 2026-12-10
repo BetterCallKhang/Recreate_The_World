@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Game.Core.Common.Entities;
+using Game.Core.Common.Enums;
 
 namespace Game.Core.Managers
 {

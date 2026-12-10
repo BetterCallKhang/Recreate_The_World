@@ -1,4 +1,4 @@
-namespace Game.Core.Managers
+namespace Game.Core.Common.Enums
 {
     /// Các trạng thái cơ bản trong vòng đời của game.
 

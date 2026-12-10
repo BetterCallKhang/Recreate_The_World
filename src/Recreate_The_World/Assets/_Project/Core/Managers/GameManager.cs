@@ -1,4 +1,5 @@
 using System;
+using Game.Core.Common.Enums;
 using Game.Core.Interfaces;
 
 namespace Game.Core.Managers

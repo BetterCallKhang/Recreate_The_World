@@ -1,3 +1,4 @@
+using Game.Core.Common.Enums;
 using Game.Core.Interfaces;
 using Game.Core.Managers;
 using NUnit.Framework;

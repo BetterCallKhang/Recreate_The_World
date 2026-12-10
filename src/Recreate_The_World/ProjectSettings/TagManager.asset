@@ -80,11 +80,11 @@ TagManager:
   - name: PlayerSkills
     uniqueID: 1404617359
     locked: 0
-  - name: Player
-    uniqueID: 1834535011
-    locked: 0
   - name: Trunk
     uniqueID: 930334551
+    locked: 0
+  - name: Player
+    uniqueID: 1834535011
     locked: 0
   m_RenderingLayers:
   - Default
