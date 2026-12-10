@@ -164,6 +164,24 @@ Quy tắc bổ sung:
 - Không tự merge PR.
 - Thiếu key `pullRequest` → mặc định `false`.
 
+### 5.6 `taskTracking`
+
+| `taskTracking` | Hành vi của agent |
+|---|---|
+| `false` (mặc định) | Không tạo/cập nhật file theo dõi task hiện tại. |
+| `true` | Agent phải hỏi rõ các task sẽ làm hiện tại, xác nhận phạm vi rồi mới tạo/cập nhật file task trong `.ai/tasks/`. |
+
+Quy tắc bổ sung:
+
+- `.ai/tasks/` là thư mục local (gitignore), không commit.
+- Mỗi task ghi thành một file theo ngày (ví dụ: `.ai/tasks/2026-12-10-feat-docs-ai-guide.md`).
+- Khi bắt đầu, agent hỏi kỹ người dùng về mục tiêu, phạm vi, đầu ra mong muốn và các task con; sau khi người dùng xác nhận, agent tổng hợp thành checklist trong file task mới.
+- File task phải ghi nhánh hiện tại, mục tiêu, checklist đã làm/chưa làm và ghi chú cần nhớ.
+- Nếu nhánh hiện tại khác nhánh ghi trong file task đang mở, agent phải hỏi lại người dùng và tạo file task mới; không ghi đè/ghi tiếp vào file task của nhánh khác.
+- Trong quá trình làm, cập nhật trạng thái checklist để phản ánh tiến độ thực tế.
+- Khi hoàn thành toàn bộ task, agent tự xóa file task tương ứng.
+- Thiếu key `taskTracking` → mặc định `false`.
+
 ## 6. Kiểm tra trước khi báo hoàn thành
 
 Khi `test = true`, agent phải tự chạy kiểm tra liên quan trước khi bàn giao. Khi `test = false`, vẫn phải nêu rõ phần chưa kiểm tra.
