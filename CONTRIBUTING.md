@@ -172,3 +172,81 @@ npm run check:api          # build API + lint openapi.json
 **Mục đích:** Đảm bảo PR không chứa lỗi format, không vi phạm asmdef/namespace rule Unity, và CI chạy green khi được review.
 
 ---
+
+## 5. Stack PR (chia nhỏ thay đổi thành chuỗi PR)
+
+Stack PR dùng khi một task lớn nhưng cần review/CI dễ hơn. Mỗi PR nên nhỏ, độc lập càng tốt, và vẫn tuân thủ flow của repo.
+
+### 5.1. Nguyên tắc
+
+- Mỗi PR chỉ giải quyết một phần rõ ràng (ví dụ: refactor nền -> thêm logic -> thêm test).
+- PR vẫn theo nhánh `<type>/<ten-ngan>` và nhắm vào `dev` theo flow chuẩn.
+- Nếu PR sau phụ thuộc PR trước, ghi rõ phụ thuộc trong mô tả PR (`Depends on #...`).
+- Không chồng quá nhiều PR cùng lúc; ưu tiên merge PR gốc trước, rồi rebase các PR phía sau.
+
+### 5.2. Cách làm gợi ý
+
+```bash
+# PR 1 (nền tảng)
+git switch dev && git pull
+git switch -c feat/player-input-base
+
+# Làm xong PR 1, mở PR vào dev
+
+# PR 2 (phụ thuộc PR 1)
+git switch feat/player-input-base
+git switch -c feat/player-input-skill
+
+# Sau khi PR 1 được merge vào dev
+git fetch origin
+git rebase origin/dev
+git push --force-with-lease
+```
+
+Lưu ý:
+
+- Nếu team chưa merge PR 1, PR 2 có thể tạm thời chứa cả commit của PR 1 khi diff với `dev`; cần ghi rõ trong PR.
+- Khi PR 1 đã merge, rebase PR 2 lên `origin/dev` để còn đúng phần thay đổi của PR 2.
+- Không dùng merge commit để đồng bộ nhánh.
+
+## 6. Git stash (lưu tạm thay đổi local)
+
+`git stash` dùng khi cần chuyển nhánh/đồng bộ code nhưng chưa muốn commit phần đang làm dở.
+
+### 6.1. Lệnh cơ bản
+
+```bash
+# Lưu tạm thay đổi đang có (tracked files)
+git stash push -m "wip: mô tả ngắn"
+
+# Lưu tạm cả file untracked (file mới chưa git add)
+git stash push -u -m "wip: mô tả ngắn"
+
+# Xem danh sách stash
+git stash list
+
+# Xem nội dung stash gần nhất
+git stash show -p stash@{0}
+```
+
+### 6.2. Lấy lại stash
+
+```bash
+# Áp lại stash nhưng vẫn giữ stash trong list
+git stash apply stash@{0}
+
+# Áp lại rồi xóa stash đó khỏi list
+git stash pop stash@{0}
+
+# Xóa một stash cụ thể
+git stash drop stash@{0}
+```
+
+### 6.3. Lưu ý
+
+- Stash là lưu tạm local, không thay thế commit.
+- Trước khi `pop/apply`, kiểm tra `git status` để tránh lẫn thay đổi.
+- Nếu có conflict khi apply/pop, xử lý conflict như bình thường rồi tiếp tục công việc; stash có thể vẫn còn nếu dùng `apply`.
+- Không stash để giấu file secret/rác lâu dài; nên dọn `.env`, file sinh ra, hoặc đưa vào `.gitignore` đúng chỗ.
+
+---
