@@ -2,7 +2,7 @@
 
 Quy ước code và asset cho Unity client `src/Recreate_The_World`. Mục tiêu: code nhất quán, review nhanh, diff sạch, scene/prefab ít lỗi.
 
-Quy ước chung của repo (Git, commit, PR, tài liệu) theo [`AGENTS.md`](../../AGENTS.md) và [`docs/coding-conventions.md`](../coding-conventions.md). Tài liệu này chỉ bổ sung chi tiết Unity.
+Tài liệu này chỉ bổ sung chi tiết Unity cho quy ước chung của repo.
 
 ## 1. Format
 
@@ -225,7 +225,7 @@ UnityYAMLMerge có thể giảm conflict scene/prefab, nhưng cần cấu hình 
 - Tên test: `Method_Scenario_ExpectedResult`.
 - Test phải deterministic, không phụ thuộc frame/time/random không seed.
 - Không sửa test đang pass để che lỗi.
-- Chi tiết cấu trúc, category và cách chạy xem [`testing.md`](testing.md).
+- Chi tiết cấu trúc, category và cách chạy xem `testing.md`.
 
 ## 13. Checklist trước khi commit
 
@@ -249,9 +249,9 @@ UnityYAMLMerge có thể giảm conflict scene/prefab, nhưng cần cấu hình 
 
 ## 14. Liên kết
 
-- Tech stack Unity: [`tech-stack.md`](tech-stack.md)
-- Kiến trúc Unity: [`architecture.md`](architecture.md)
-- Workflow Unity: [`workflow.md`](workflow.md)
-- Kiểm thử Unity: [`testing.md`](testing.md)
-- Quy ước chung của repo: [`docs/coding-conventions.md`](../coding-conventions.md)
-- Review checklist: [`docs/review.md`](../review.md)
+- Tech stack Unity: `tech-stack.md`
+- Kiến trúc Unity: `architecture.md`
+- Workflow Unity: `workflow.md`
+- Kiểm thử Unity: `testing.md`
+- Quy ước chung của repo: theo quy ước chung của repo
+- Review checklist: `docs/review.md`

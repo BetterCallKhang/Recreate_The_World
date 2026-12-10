@@ -4,7 +4,7 @@ Tài liệu riêng cho backend .NET. Phạm vi áp dụng: `src/RecreateTheWorld
 
 Quy ước chung của repo vẫn áp dụng: nhánh, commit, format text, OpenAPI contract. Khi có mâu thuẫn:
 
-- Quy ước repo và `AGENTS.md` thắng cho quy trình Git, bảo mật, format chung.
+- Quy ước repo thắng cho quy trình Git, bảo mật, format chung.
 - Tài liệu này thắng cho chi tiết công nghệ và cách tổ chức code backend.
 
 ## 1. Runtime và framework
@@ -48,7 +48,7 @@ Provider và design-time tooling của EF Core nằm trong mục [Package hiện
 Quy ước:
 
 - Swashbuckle là nguồn sinh OpenAPI runtime từ code C#.
-- `api-contract/openapi.json` là snapshot sinh tự động từ code; commit để CI diff và generate client.
+- Snapshot OpenAPI JSON là file sinh tự động từ code; commit để CI diff và generate client.
 - `api-contract/*.md` giữ business rule; không chứa schema.
 - Dùng XML comments, `[ProducesResponseType]`, `[SwaggerOperation]`, `.WithSummary()` để doc sinh đầy đủ.
 - Không thêm generator OpenAPI thứ hai (`Microsoft.AspNetCore.OpenApi`, NSwag) khi Swashbuckle đang được dùng.
@@ -146,7 +146,7 @@ npm run db:repair
 npm run db:scaffold        # scaffold entity/DbContext từ database
 
 # API contract (code-first)
-npm run api:export   # build API + export api-contract/openapi.json
+npm run api:export   # build API + export snapshot OpenAPI JSON
 npm run check:api    # export + lint JSON
 npm run api:preview  # preview docs tu JSON
 npm run api:docs     # build HTML tu JSON
