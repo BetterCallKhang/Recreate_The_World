@@ -19,7 +19,7 @@ Cấu hình chung:
 
 ## 2. Phân loại thay đổi
 
-Job `changes` phân diff thành 5 nhóm độc lập:
+Job `changes` phân diff thành 6 nhóm độc lập:
 
 | Nhóm | Phạm vi | Output |
 |---|---|---|
@@ -28,14 +28,16 @@ Job `changes` phân diff thành 5 nhóm độc lập:
 | API contract | `api-contract` | `contract=true/false` |
 | API | `src/RecreateTheWorld.Api` | `api=true/false` |
 | API Tests | `src/RecreateTheWorld.Api.Tests` | `api_tests=true/false` |
+| DB migration | `src/RecreateTheWorld.Api/Core/Persistence/Database/migrations`, `src/RecreateTheWorld.Api/Core/Persistence/Database/flyway.toml`, `scripts/db-flyway.mjs` | `db=true/false` |
 
 Hệ quả:
 
-- Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) → `unity=false`, `ci=false`, `contract=false`, `api=false`, `api_tests=false`: chỉ `format_check` chạy.
-- Chỉ sửa CI/script/tooling → `ci=true`: chạy `format_check` + `ci_checks`, không chạy job Unity/API.
+- Chỉ sửa tài liệu (`.md`, `.txt`, `docs/`, `README`) → `unity=false`, `ci=false`, `contract=false`, `api=false`, `api_tests=false`, `db=false`: chỉ `format_check` chạy.
+- Chỉ sửa CI/script/tooling → `ci=true`: chạy `format_check` + `ci_checks`, không chạy job Unity/API/DB.
 - Chỉ sửa API contract (`api-contract`) → `contract=true`, `api=false`: chỉ chạy `api_contract` (export + lint + kiểm tra snapshot `openapi.json`), không chạy `api_format`/`api_build_and_test`.
 - Sửa API code (`src/RecreateTheWorld.Api`) → `api=true`: chạy song song `api_format` và `api_contract`, sau đó tuần tự chạy `api_build_and_test` (build API + chạy `dotnet test` từ `RecreateTheWorld.Api.Tests`).
 - Chỉ sửa project test (`src/RecreateTheWorld.Api.Tests`, mà API không đổi) → `api_tests=true`, `api=false`: chạy `api_tests_check` (check format + chạy `dotnet test` cho `RecreateTheWorld.Api.Tests`).
+- Sửa migration Flyway / config Flyway / script DB → `db=true`: chạy `db_migration` (PostgreSQL sạch + `npm run db:migrate` + `npm run db:validate`). Nếu thay đổi nằm trong `src/RecreateTheWorld.Api` thì các job API liên quan cũng có thể chạy theo rule `api`.
 - Có sửa Unity → `unity=true`: chạy song song `unity_project` và `csharp_format`, sau đó tuần tự chạy `unity_compile`.
 - Sửa nhiều nhóm → các nhánh không liên quan chạy song song với nhau.
 
@@ -54,6 +56,7 @@ Hệ quả:
 | `api_contract` | OpenAPI contract | `contract=true` hoặc `api=true` | 15 phút |
 | `api_build_and_test` | API build and test | `api=true` (sau `api_format` + `api_contract`) | 15 phút |
 | `api_tests_check` | API test project format and test | `api_tests=true` và `api!=true` | 15 phút |
+| `db_migration` | DB migration | `db=true` (sau `format_check`) | 10 phút |
 | `unity_compile` | Unity compile and EditMode test | `unity=true` (sau `unity_project` + `csharp_format`) | 45 phút |
 | `ci_result` | CI | Luôn chạy (`always()`) | 5 phút |
 
@@ -94,18 +97,20 @@ Fail khi: tên nhánh sai quy ước hoặc PR sai luồng.
 
 ### 4.3 `changes` — Detect changes
 
-Luôn chạy. Quyết định job Unity, job CI/script và job API contract có chạy hay không.
+Luôn chạy. Quyết định job Unity, job CI/script, job API và job DB migration có chạy hay không.
 
 Cách tính:
 
 1. Lấy `BASE_SHA` (`pull_request.base.sha` hoặc `github.event.before`), fallback `HEAD^` nếu rỗng/`0`/không tồn tại.
 2. `MERGE_BASE = git merge-base BASE_SHA HEAD_SHA` (fallback `BASE_SHA`).
-3. Chạy `git diff --name-only MERGE_BASE HEAD_SHA` bốn lần, mỗi lần giới hạn path:
+3. Chạy `git diff --name-only MERGE_BASE HEAD_SHA` cho từng nhóm, mỗi lần giới hạn path:
    - Unity: `src/Recreate_The_World/{Assets,ProjectSettings,Packages}`
    - CI/script/tooling: các path ở mục 2.
-   - API: `api-contract`, `src/RecreateTheWorld.Api`.
+   - API contract: `api-contract`.
+   - API: `src/RecreateTheWorld.Api`.
    - API Tests: `src/RecreateTheWorld.Api.Tests`.
-4. Ghi output `unity=true|false`, `ci=true|false`, `api=true|false`, `api_tests=true|false` và in danh sách file của từng nhóm vào Step Summary.
+   - DB migration: `src/RecreateTheWorld.Api/Core/Persistence/Database/migrations`, `src/RecreateTheWorld.Api/Core/Persistence/Database/flyway.toml`, `scripts/db-flyway.mjs`.
+4. Ghi output `unity=true|false`, `ci=true|false`, `contract=true|false`, `api=true|false`, `api_tests=true|false`, `db=true|false` và in danh sách file của từng nhóm vào Step Summary.
 
 ### 4.4 `format_check` — Format and syntax
 
@@ -221,7 +226,23 @@ Chỉ chạy khi `api_tests=true` và `api!=true` (chỉ sửa project test, kh�
 
 Artifact: `api-tests-check-log` (chỉ upload khi fail).
 
-### 4.12 `unity_compile` — Unity compile and EditMode test
+### 4.12 `db_migration` — DB migration
+
+Chạy khi `db=true` (có thay đổi migration Flyway, `flyway.toml` hoặc `scripts/db-flyway.mjs`).
+
+Job chạy với PostgreSQL service container sạch (`postgres:16-alpine`, healthcheck `pg_isready`) và biến môi trường test (`POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT`).
+
+Các bước:
+
+1. Setup Node.js 20.
+2. Chạy `npm run db:migrate` (Flyway qua Docker) để áp toàn bộ migration lên database rỗng.
+3. Chạy `npm run db:validate` để kiểm tra trạng thái/checksum migration sau khi apply.
+
+Fail khi migration SQL lỗi, sai thứ tự/version, thiếu dependency, hoặc Flyway validate không pass.
+
+Artifact: `db-migration-log` (chỉ upload khi fail).
+
+### 4.13 `unity_compile` — Unity compile and EditMode test
 
 Chỉ khi `unity=true`. Đây là job duy nhất cần Unity license và Docker image.
 
@@ -252,7 +273,7 @@ Fail khi: compile lỗi hoặc test fail. Với CLI mới, job còn fail nếu U
 
 Lưu ý quan trọng: nếu thiếu license, bước test bị **skip** nhưng job vẫn **success**, nên gate vẫn xanh. Muốn CI thực sự chặn lỗi compile thì phải cấu hình secret license.
 
-### 4.13 `ci_result` — Gate
+### 4.14 `ci_result` — Gate
 
 Luôn chạy (`if: always()`), phụ thuộc tất cả job trên. Không kiểm tra code, chỉ tổng hợp kết quả.
 
@@ -271,6 +292,7 @@ Bảng giá trị được chấp nhận:
 | `api_contract` | `success` hoặc `skipped` |
 | `api_build_and_test` | `success` hoặc `skipped` |
 | `api_tests_check` | `success` hoặc `skipped` |
+| `db_migration` | `success` hoặc `skipped` |
 | `unity_compile` | `success` hoặc `skipped` |
 
 Quy tắc bổ sung:
@@ -280,6 +302,7 @@ Quy tắc bổ sung:
 - Nếu `changes.outputs.api == 'true'`: `api_format`, `api_contract`, `api_build_and_test` bắt buộc `success`.
 - Nếu `changes.outputs.contract == 'true'` và `changes.outputs.api != 'true'`: `api_contract` bắt buộc `success`.
 - Nếu `changes.outputs.api_tests == 'true'` và `changes.outputs.api != 'true'`: `api_tests_check` bắt buộc `success`.
+- Nếu `changes.outputs.db == 'true'`: `db_migration` bắt buộc `success`.
 
 Kết quả từng job cũng được in thành bảng trong Step Summary.
 
@@ -302,6 +325,7 @@ flowchart TD
     gate -->|api=true| api_format
     gate -->|api=true| api_build_and_test
     gate -->|api_tests=true và api!=true| api_tests_check
+    format_check -->|db=true| db_migration
     gate -->|không có thay đổi liên quan| skip[Không chạy job theo nhóm]
     unity_project --> unity_compile
     csharp_format --> unity_compile
@@ -316,6 +340,7 @@ flowchart TD
     api_contract --> ci_result
     api_build_and_test --> ci_result
     api_tests_check --> ci_result
+    db_migration --> ci_result
     skip --> ci_result
     commitlint --> ci_result
     branch_name --> ci_result
@@ -376,6 +401,13 @@ always()
 && needs.changes.outputs.api != 'true'
 && needs.commitlint.result == 'success'
 && (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+
+# db_migration
+always()
+&& needs.changes.outputs.db == 'true'
+&& needs.commitlint.result == 'success'
+&& (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+&& needs.format_check.result == 'success'
 ```
 
 ## 6. Chạy kiểm tra ở local
