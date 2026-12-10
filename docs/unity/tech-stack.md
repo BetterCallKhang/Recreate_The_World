@@ -2,7 +2,7 @@
 
 Tài liệu riêng cho Unity client tại `src/Recreate_The_World`. Phạm vi: engine, package, nền tảng build và công cụ kiểm tra code Unity.
 
-Tech stack chung của repo (backend, web, tooling) xem [`docs/tech-stack.md`](../tech-stack.md). Khi có mâu thuẫn, quy ước repo và [`AGENTS.md`](../../AGENTS.md) thắng cho quy trình Git, bảo mật và format chung; tài liệu này thắng cho chi tiết Unity.
+Khi có mâu thuẫn, quy ước chung của repo thắng cho quy trình Git, bảo mật và format chung; tài liệu này thắng cho chi tiết Unity.
 
 ## 1. Phiên bản engine và package
 
@@ -81,7 +81,7 @@ npm run format:csharp     # CSharpier tự sửa
 npm run check:format      # .editorconfig + parse JSON/asmdef/YAML
 ```
 
-Chi tiết quy ước và cách chạy test xem [`coding-conventions.md`](coding-conventions.md) và [`testing.md`](testing.md).
+Chi tiết quy ước và cách chạy test xem `coding-conventions.md` và `testing.md`.
 
 ## 5. Build và môi trường phát hành
 
@@ -106,9 +106,9 @@ Không commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/`, `*.cspro
 
 ## 7. Liên kết
 
-- Kiến trúc Unity: [`architecture.md`](architecture.md)
-- Quy ước code Unity: [`coding-conventions.md`](coding-conventions.md)
-- Workflow Unity: [`workflow.md`](workflow.md)
-- Kiểm thử Unity: [`testing.md`](testing.md)
-- Tech stack toàn repo: [`docs/tech-stack.md`](../tech-stack.md)
-- README Unity project: [`src/Recreate_The_World/README.md`](../../src/Recreate_The_World/README.md)
+- Kiến trúc Unity: `architecture.md`
+- Quy ước code Unity: `coding-conventions.md`
+- Workflow Unity: `workflow.md`
+- Kiểm thử Unity: `testing.md`
+- Tech stack toàn repo: tài liệu tech stack chung của repo
+- README Unity project: `src/Recreate_The_World/`

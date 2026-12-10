@@ -5,7 +5,7 @@ Tài liệu này là **nguồn duy nhất** hướng dẫn review code cho cả 
 ## Kiểm tra bắt buộc trước merge
 
 - [ ] Job `CI` toàn bộ pass: commitlint, branch, format, compile + test.
-- [ ] Khi có thay đổi Unity: job `unity_compile` pass (biên dịch + EditMode test) — xem [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- [ ] Khi có thay đổi Unity: job `unity_compile` pass (biên dịch + EditMode test).
 
 ## Quy trình review
 
@@ -51,5 +51,5 @@ Tài liệu này là **nguồn duy nhất** hướng dẫn review code cho cả 
 
 ## Liên quan
 
-- Quy tắc code nền tảng: [`docs/coding-conventions.md`](coding-conventions.md)
-- CI chạy các check hỗ trợ review: [`docs/tech-stack.md`](tech-stack.md)
+- Quy tắc code nền tảng: quy ước chung của repo
+- CI chạy các check hỗ trợ review: tài liệu tech stack trong `docs/`

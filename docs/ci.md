@@ -1,8 +1,8 @@
 # CI của repo này làm gì
 
-Tài liệu mô tả chi tiết `.github/workflows/ci.yml`: từng job kiểm tra gì, chạy khi nào, thời gian timeout và artifact sinh ra. Phần build phát hành sau khi merge vào `main` nằm ở [`cd.md`](cd.md).
+Tài liệu mô tả chi tiết `.github/workflows/ci.yml`: từng job kiểm tra gì, chạy khi nào, thời gian timeout và artifact sinh ra. Phần build phát hành sau khi merge vào `main` nằm ở `cd.md`.
 
-Nguồn luật của dự án vẫn là `AGENTS.md`; quy trình nhánh, commit, PR nằm ở `CONTRIBUTING.md`. File này chỉ giải thích cơ chế của workflow.
+File này chỉ giải thích cơ chế của workflow.
 
 ## 1. Khi nào CI chạy
 
@@ -440,7 +440,7 @@ Compile + EditMode test cần Unity Editor hoặc Docker, không chạy được
 CI hiện **chưa** làm những việc sau:
 
 - Chưa chạy PlayMode test (chỉ EditMode).
-- CI chưa build thử game; việc build WebGL nằm ở `cd.yml`, chỉ chạy sau khi merge vào `main` (xem [`cd.md`](cd.md)).
+- CI chưa build thử game; việc build WebGL nằm ở `cd.yml`, chỉ chạy sau khi merge vào `main` (xem `cd.md`).
 - Đã cache `Library/` theo `ProjectVersion.txt` + `manifest.json` + `packages-lock.json`; lần đầu hoặc khi đổi package vẫn phải import lại một lần.
 - Chưa kiểm tra scene/prefab có `Missing` reference.
 - Chưa gate coverage (report chỉ nằm trong artifact).

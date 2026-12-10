@@ -225,13 +225,7 @@ Hiện chưa có test case — chỉ mới có asmdef và khung thư mục.
 | File | Nội dung |
 |---|---|
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Quy trình đóng góp, nhánh, commit, PR, kiểm tra để pass CI |
-| [`docs/unity/`](docs/unity/architecture.md) | Tài liệu riêng cho Unity: `architecture.md`, `coding-conventions.md`, `tech-stack.md`, `testing.md`, `workflow.md` |
-| [`docs/dotnet/`](docs/dotnet/architecture.md) | Tài liệu riêng cho .NET API: `architecture.md`, `coding-conventions.md`, `tech-stack.md`, `testing.md`, `workflow.md` |
-| [`docs/ci.md`](docs/ci.md) | CI kiểm tra gì, chạy khi nào, artifact và cách chạy local |
-| [`docs/cd.md`](docs/cd.md) | CD build WebGL sau khi merge `main`, secrets và cách chạy lại |
-| [`docs/review.md`](docs/review.md) | Checklist review code: SOLID, YAGNI, KISS, không magic value/variable |
-| [`docs/performance-benchmarks/baseline-report.md`](docs/performance-benchmarks/baseline-report.md) | Baseline FPS, frame time, GC Alloc, RAM |
-| [`src/Recreate_The_World/README.md`](src/Recreate_The_World/README.md) | Mở project, cấu trúc `Assets/`, asmdef, build |
+| [`docs/appendix.md`](docs/appendix.md) | Phụ lục tóm tắt và điểm tham chiếu đến các tài liệu trong `docs/` và tài liệu liên quan |
 
 ---
 

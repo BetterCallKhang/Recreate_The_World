@@ -2,7 +2,7 @@
 
 Tài liệu kiểm thử riêng cho Unity client `src/Recreate_The_World`.
 
-Chiến lược chung của repo (phân loại cấp độ/loại test cho mọi stack) xem [`docs/testing.md`](../testing.md). Tài liệu này chỉ đi vào chi tiết Unity: EditMode/PlayMode, cấu trúc test, cách viết test deterministic và giới hạn CI hiện tại.
+Tài liệu này đi vào chi tiết Unity: EditMode/PlayMode, cấu trúc test, cách viết test deterministic và giới hạn CI hiện tại.
 
 ## 1. Trạng thái hiện tại
 
@@ -25,7 +25,7 @@ Chiến lược chung của repo (phân loại cấp độ/loại test cho mọi
 | System/E2E | Build thật + chạy luồng quan trọng trên player | PlayMode E2E hoặc build smoke | Nightly, trước release |
 | Acceptance (UAT) | Người chơi/stakeholder kiểm tra gameplay | Checklist thao tác | Trước release |
 
-Loại test (Functional, Regression, Performance, Security) áp dụng theo [`docs/testing.md`](../testing.md). Với Unity:
+Loại test (Functional, Regression, Performance, Security) áp dụng theo chiến lược test chung của repo. Với Unity:
 
 - Logic mới trong `Game.Core` **phải** có EditMode test.
 - Thay đổi hành vi `MonoBehaviour`, prefab hoặc scene quan trọng **phải** có PlayMode test hoặc test case thủ công ghi rõ.
@@ -311,13 +311,13 @@ namespace Game.Tests.PlayMode
 
 ## 12. Liên kết
 
-- Chiến lược test toàn repo: [`docs/testing.md`](../testing.md)
-- Tech stack Unity: [`tech-stack.md`](tech-stack.md)
-- Kiến trúc Unity: [`architecture.md`](architecture.md)
-- Quy ước code Unity: [`coding-conventions.md`](coding-conventions.md)
-- Workflow Unity: [`workflow.md`](workflow.md)
-- CI: [`docs/ci.md`](../ci.md)
-- Docs Unity: [`docs/unity/`](../../docs/unity/)
+- Chiến lược test toàn repo: tài liệu testing chung của repo
+- Tech stack Unity: `tech-stack.md`
+- Kiến trúc Unity: `architecture.md`
+- Quy ước code Unity: `coding-conventions.md`
+- Workflow Unity: `workflow.md`
+- CI: `docs/ci.md`
+- Docs Unity: `docs/unity/`
   - Kiến trúc: `architecture.md`
   - Quy ước code: `coding-conventions.md`
   - Tech stack: `tech-stack.md`

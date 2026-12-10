@@ -1,6 +1,6 @@
 # Quy trình làm một API (code-first)
 
-Hướng dẫn thực hành khi thêm hoặc sửa endpoint. Quy ước chi tiết xem [`api-contract/README.md`](../api-contract/README.md).
+Hướng dẫn thực hành khi thêm hoặc sửa endpoint.
 
 ## 0. Nguyên tắc
 

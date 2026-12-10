@@ -2,9 +2,9 @@
 
 Tài liệu kiểm thử riêng cho backend `src/RecreateTheWorld.Api` và test project `src/RecreateTheWorld.Api.Tests`.
 
-Chiến lược chung của repo (phân loại cấp độ/loại test cho mọi stack) xem [`docs/testing.md`](../testing.md). Tài liệu này chỉ đi vào chi tiết backend .NET: cấu trúc test, package, cách viết unit/integration test, lọc test và gate CI.
+Tài liệu này đi vào chi tiết backend .NET: cấu trúc test, package, cách viết unit/integration test, lọc test và gate CI.
 
-Quy ước code backend xem [`coding-conventions.md`](coding-conventions.md); lệnh chạy xem [`workflow.md`](workflow.md) và [`docs/command.md`](../command.md).
+Quy ước code backend xem `coding-conventions.md`; lệnh chạy xem `workflow.md` và `docs/command.md`.
 
 ## 1. Trạng thái hiện tại
 
@@ -36,7 +36,7 @@ Package hiện có trong test project:
 | System | Gọi HTTP black-box vào API đã deploy ở staging | `HttpClient` + xUnit, hoặc k6 cho performance | Nightly, trước release |
 | Acceptance (UAT) | Không tự động hóa; stakeholder kiểm tra nghiệp vụ | Checklist Markdown | Trước release |
 
-Loại test (Functional, Security, Regression, Performance...) áp dụng theo [`docs/testing.md`](../testing.md) mục 1. Với backend, mỗi thay đổi hành vi mới tối thiểu phải có unit test; thay đổi chạm HTTP/DI/DB phải có integration test.
+Loại test (Functional, Security, Regression, Performance...) áp dụng theo chiến lược test chung của repo. Với backend, mỗi thay đổi hành vi mới tối thiểu phải có unit test; thay đổi chạm HTTP/DI/DB phải có integration test.
 
 ## 3. Công cụ và package
 
@@ -319,7 +319,7 @@ Hiện trạng: workflow CI chưa có job `dotnet test`; chỉ có job `api_cont
 - Lưu kết quả test và coverage làm artifact.
 - Test fail thuộc gate phải chặn merge.
 
-Chi tiết workflow xem [`docs/ci.md`](../ci.md).
+Chi tiết workflow xem `docs/ci.md`.
 
 ## 11. Checklist cho feature backend
 
@@ -336,10 +336,10 @@ Chi tiết workflow xem [`docs/ci.md`](../ci.md).
 
 ## 12. Liên kết
 
-- Phân loại test toàn repo: [`docs/testing.md`](../testing.md)
-- Quy ước code backend: [`coding-conventions.md`](coding-conventions.md)
-- Workflow backend: [`workflow.md`](workflow.md)
-- Kiến trúc backend: [`architecture.md`](architecture.md)
-- Tech stack backend: [`tech-stack.md`](tech-stack.md)
-- Lệnh trong dự án: [`docs/command.md`](../command.md)
-- CI: [`docs/ci.md`](../ci.md)
+- Phân loại test toàn repo: tài liệu testing chung của repo
+- Quy ước code backend: `coding-conventions.md`
+- Workflow backend: `workflow.md`
+- Kiến trúc backend: `architecture.md`
+- Tech stack backend: `tech-stack.md`
+- Lệnh trong dự án: `docs/command.md`
+- CI: `docs/ci.md`

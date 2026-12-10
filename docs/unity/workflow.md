@@ -2,7 +2,7 @@
 
 Quy trình làm việc hằng ngày cho Unity client `src/Recreate_The_World`.
 
-Quy trình Git, commit, PR và kiểm tra chung của repo theo [`AGENTS.md`](../../AGENTS.md) và [`docs/coding-conventions.md`](../coding-conventions.md). Tài liệu này tập trung vào công việc trong Unity Editor, asset, build và CI/CD của game.
+Tài liệu này tập trung vào công việc trong Unity Editor, asset, build và CI/CD của game.
 
 ## 1. Yêu cầu môi trường
 
@@ -165,7 +165,7 @@ Chỉ xóa `Library/` (thư mục sinh tự động) khi cache hỏng và đã t
 - Kiểm tra Console: không có error, không có `Missing` reference.
 - Kiểm tra Game view ở `1920x1080`; kiểm tra thêm tỉ lệ WebGL `960x600` nếu có UI.
 
-Chi tiết test xem [`testing.md`](testing.md).
+Chi tiết test xem `testing.md`.
 
 ## 7. Build
 
@@ -185,7 +185,7 @@ Chi tiết test xem [`testing.md`](testing.md).
 - Thiếu Unity license thì CD fail, không được xanh giả.
 - Chưa có pipeline build desktop.
 
-Chi tiết CI/CD xem [`docs/ci.md`](../ci.md) và [`docs/cd.md`](../cd.md).
+Chi tiết CI/CD xem `docs/ci.md` và `docs/cd.md`.
 
 ## 8. CI của Unity
 
@@ -305,14 +305,14 @@ git lfs ls-files
 
 ## 12. Liên kết
 
-- Tech stack Unity: [`tech-stack.md`](tech-stack.md)
-- Kiến trúc Unity: [`architecture.md`](architecture.md)
-- Quy ước code Unity: [`coding-conventions.md`](coding-conventions.md)
-- Kiểm thử Unity: [`testing.md`](testing.md)
-- Lệnh trong dự án: [`docs/command.md`](../command.md)
-- CI: [`docs/ci.md`](../ci.md)
-- CD: [`docs/cd.md`](../cd.md)
-- Docs Unity: [`docs/unity/`](../../docs/unity/)
+- Tech stack Unity: `tech-stack.md`
+- Kiến trúc Unity: `architecture.md`
+- Quy ước code Unity: `coding-conventions.md`
+- Kiểm thử Unity: `testing.md`
+- Lệnh trong dự án: `docs/command.md`
+- CI: `docs/ci.md`
+- CD: `docs/cd.md`
+- Docs Unity: `docs/unity/`
   - Kiến trúc: `architecture.md`
   - Quy ước code: `coding-conventions.md`
   - Tech stack: `tech-stack.md`

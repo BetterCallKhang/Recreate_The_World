@@ -1,0 +1,57 @@
+# Phụ lục tài liệu
+
+File này là điểm tham chiếu duy nhất trong `docs/` đến các tài liệu khác. Các file trong `docs/` không tham chiếu chéo lẫn nhau.
+
+## Tài liệu gốc dự án
+
+| File | Tóm tắt |
+|---|---|
+| [../AGENTS.md](../AGENTS.md) | Luật bắt buộc cho AI agent: quy trình làm việc, bất biến kỹ thuật, Git/commit, biến điều khiển `.ai/config.json`, kiểm tra và Definition of Done. |
+
+## Tài liệu gốc (`docs/`)
+
+| File | Tóm tắt |
+|---|---|
+| [api-workflow.md](api-workflow.md) | Quy trình làm API theo hướng code-first: code là nguồn sự thật, Swashbuckle export OpenAPI snapshot, lint contract, test hành vi, tăng version. |
+| [cd.md](cd.md) | Mô tả workflow CD build WebGL: trigger, điều kiện license, cache, build artifact, cách chạy lại và giới hạn hiện tại. |
+| [ci.md](ci.md) | Mô tả workflow CI: trigger, phân loại thay đổi, các job kiểm tra, gate `CI`, lệnh chạy local tương ứng và phạm vi hiện tại. |
+| [command.md](command.md) | Tổng hợp lệnh thường dùng cho setup, database, backend, API contract, kiểm tra chất lượng, format, Git và Unity. |
+| [review.md](review.md) | Checklist review code: điều kiện CI, quy trình review, kiểm tra kiến trúc/SOLID, quy tắc thiết kế và chất lượng. |
+
+## Tài liệu Unity (`docs/unity/`)
+
+| File | Tóm tắt |
+|---|---|
+| [unity/architecture.md](unity/architecture.md) | Kiến trúc Unity: assembly, cấu trúc asset, luồng runtime, scene và dữ liệu cấu hình. |
+| [unity/coding-conventions.md](unity/coding-conventions.md) | Quy ước code Unity: naming, namespace/asmdef, pattern sử dụng, quy tắc tránh trong runtime. |
+| [unity/tech-stack.md](unity/tech-stack.md) | Tech stack Unity: phiên bản Editor/package, công cụ build/test và ràng buộc kỹ thuật. |
+| [unity/testing.md](unity/testing.md) | Chiến lược test Unity: EditMode/PlayMode, cấu trúc test, cách viết test deterministic và giới hạn CI. |
+| [unity/workflow.md](unity/workflow.md) | Workflow Unity: làm việc trong Editor, asset/scene/prefab, build local và liên hệ CI/CD. |
+
+## Tài liệu .NET (`docs/dotnet/`)
+
+| File | Tóm tắt |
+|---|---|
+| [dotnet/architecture.md](dotnet/architecture.md) | Kiến trúc backend .NET: cấu trúc feature, layer, DI, persistence và luồng xử lý. |
+| [dotnet/coding-conventions.md](dotnet/coding-conventions.md) | Quy ước code backend: naming, DTO/validation, controller/service/repository, lỗi và style. |
+| [dotnet/tech-stack.md](dotnet/tech-stack.md) | Tech stack backend: .NET 8, EF Core/Npgsql, Swashbuckle, package và công cụ liên quan. |
+| [dotnet/testing.md](dotnet/testing.md) | Chiến lược test backend: unit/integration, cấu trúc project test, package và cách chạy. |
+| [dotnet/workflow.md](dotnet/workflow.md) | Workflow backend: setup, chạy API, migrate/scaffold DB, test và checklist trước PR. |
+
+## Hiệu năng
+
+| File | Tóm tắt |
+|---|---|
+| [performance-benchmarks/baseline-report.md](performance-benchmarks/baseline-report.md) | Báo cáo baseline hiệu năng theo mốc đo. |
+
+## API Contract (`api-contract/`)
+
+| File | Tóm tắt |
+|---|---|
+| [../api-contract/README.md](../api-contract/README.md) | Điểm vào của thư mục API contract (quy ước, cấu trúc, quy trình); các file con đã được README này liệt kê. |
+
+## Test Docs (`test-docs/`)
+
+| File | Tóm tắt |
+|---|---|
+| [../test-docs/README.md](../test-docs/README.md) | Điểm vào của thư mục test docs (cấu trúc, quy ước, template); các file con đã được README này liệt kê. |

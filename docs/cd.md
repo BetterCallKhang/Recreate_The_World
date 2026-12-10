@@ -1,8 +1,8 @@
 # CD của repo này làm gì
 
-Tài liệu mô tả chi tiết `.github/workflows/cd.yml`: khi nào build, build ra gì, cần cấu hình gì và cách chạy lại. Phần kiểm tra trên PR/push nằm ở [`ci.md`](ci.md).
+Tài liệu mô tả chi tiết `.github/workflows/cd.yml`: khi nào build, build ra gì, cần cấu hình gì và cách chạy lại. Phần kiểm tra trên PR/push nằm ở `ci.md`.
 
-Nguồn luật của dự án vẫn là `AGENTS.md`; bảng tóm tắt pipeline nằm ở [`tech-stack.md`](tech-stack.md) mục 4. File này chỉ giải thích cơ chế của workflow.
+File này chỉ giải thích cơ chế của workflow.
 
 ## 1. Khi nào CD chạy
 
@@ -168,7 +168,7 @@ Build local (không giống 100% môi trường GameCI): mở `src/Recreate_The_
 CD hiện **chưa** làm những việc sau:
 
 - Chưa tạo GitHub Release/tag tự động; artifact chỉ nằm ở tab Actions.
-- Chưa deploy web (`web-cd.yml` vẫn là dự kiến trong [`tech-stack.md`](tech-stack.md) mục 4).
+- Chưa deploy web (workflow web CD vẫn là dự kiến).
 - Chỉ build **WebGL**; chưa build Windows/Linux (có thể mở rộng bằng matrix `targetPlatform`).
 - Chưa chạy PlayMode test trong CD; việc test thuộc CI.
 - Chưa ký hoặc nén file build; chưa kiểm tra dung lượng build.
