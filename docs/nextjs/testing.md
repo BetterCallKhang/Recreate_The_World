@@ -7,19 +7,37 @@ Tài liệu kiểm thử cho 2 web frontend:
 
 ## 1. Trạng thái hiện tại
 
-- 2 project mới khởi tạo Next.js (App Router).
-- Chưa có test framework, chưa có script `test`, chưa có test case.
-- Chưa có cấu hình CI riêng cho lint/build/test web.
-- Đã có sẵn khung thư mục `tests/` để phân loại test theo feature/mức độ.
+- 2 project dùng Next.js (App Router) + TypeScript.
+- Đã có test runner cho unit/integration: Vitest + React Testing Library + `jsdom`.
+- Đã có script `npm run test` (Vitest run) và `npm run test:watch` trong mỗi project web.
+- Đã có cấu hình `vitest.config.mts` và setup `tests/support/setup.ts` (`@testing-library/jest-dom/vitest`).
+- Đã có test smoke mẫu: `tests/core/unit/utils.test.ts`.
+- CI web (`web_user_check`, `web_admin_check`) chạy format + lint + test + build khi có thay đổi web tương ứng.
+- Chưa có E2E/system test (Playwright/Cypress) và chưa có test nghiệp vụ.
 
-Hiện tại kiểm tra tối thiểu là lint/build và kiểm tra thủ công luồng đã sửa.
+## 2. Chạy test
 
-## 2. Kiểm tra tối thiểu
+Chạy trong project có thay đổi:
+
+```bash
+npm run test
+npm run test:watch
+```
+
+Hoặc từ root repo:
+
+```bash
+npm --prefix src/recreate_the_world_user_web run test
+npm --prefix src/recreate_the_world_admin_web run test
+```
+
+## 3. Kiểm tra tối thiểu
 
 Chạy trong project có thay đổi:
 
 ```bash
 npm run lint
+npm run test
 npm run build
 ```
 
@@ -29,7 +47,7 @@ Ngoài ra cần kiểm tra thủ công trên trình duyệt cho luồng bị ả
 - Đã kiểm tra màn hình/luồng nào.
 - Trường hợp nào chưa kiểm tra được.
 
-## 3. Cấu trúc thư mục test
+## 4. Cấu trúc thư mục test
 
 Test đặt ở `tests/` ngang cấp với `features/` và `core/`, mirror theo feature/core.
 
@@ -55,19 +73,21 @@ Quy ước:
 
 Không chia test theo kiểu kỹ thuật toàn cục (`tests/components`, `tests/hooks`, ...).
 
-## 4. Hướng dẫn khi bổ sung test
+## 5. Công cụ
 
-Khi project bắt đầu có logic cần bảo vệ, ưu tiên thêm test theo mức độ:
-
-| Mức | Mục tiêu | Gợi ý công cụ |
+| Mức | Mục tiêu | Công cụ |
 |---|---|---|
-| Unit | Hàm helper, validate, mapping dữ liệu | Vitest (hoặc Jest) |
-| Integration | Component/form/hook ghép trong feature | React Testing Library + Vitest/Jest |
-| System/E2E | Luồng chính xuyên trang/feature | Playwright |
+| Unit | Hàm helper, validate, mapping dữ liệu | Vitest |
+| Integration | Component/form/hook ghép trong feature | React Testing Library + Vitest (`jsdom`) |
+| System/E2E | Luồng chính xuyên trang/feature | Playwright (chưa cài, thêm khi cần) |
 
-Chỉ chọn công cụ khi thực sự bắt đầu viết test; cập nhật `package.json` và tài liệu trong cùng thay đổi.
+Ghi chú:
 
-## 5. Quy tắc đặt test
+- Vitest đang chạy với môi trường `jsdom` và alias `@` trỏ tới root project web.
+- Ưu tiên test hành vi (input/output, UI hiển thị, tương tác) thay vì chi tiết implementation.
+- Với Next.js App Router, ưu tiên unit/integration cho logic client component, hook, utils, service. Luồng server-side/E2E cân nhắc thêm Playwright khi cần.
+
+## 6. Quy tắc đặt test
 
 - Test theo hành vi/đầu ra, không bám chi tiết implementation.
 - Tên file: `*.test.ts` hoặc `*.test.tsx`.

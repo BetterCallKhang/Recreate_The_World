@@ -46,13 +46,18 @@ Ghi chú:
 - Khi cần thêm component: chạy `npx shadcn@latest add <ten-component>` trong đúng thư mục project web.
 - Quy tắc token/UI chi tiết xem `design-system.md`.
 
-## 3. Lint và chất lượng code
+## 3. Lint, format và test
 
 | Thành phần | Phiên bản | Ghi chú |
 |---|---|---|
 | ESLint | `^10` | Script `npm run lint` (`eslint`) |
 | `eslint-config-next` | `16.5.1` | Bộ rule cho Next.js 16 |
-| Prettier | `3.6.2` (root devDependency) | Format/check format cho code web |
+| Prettier | `3.6.2` | Format/check format cho code web |
+| Vitest | `^4` | Test runner cho unit/integration (`npm run test`) |
+| React Testing Library | `^16` (`@testing-library/react`) | Test component/hook theo hành vi |
+| `@testing-library/jest-dom` | `^6` | Matcher DOM cho Vitest |
+| `@testing-library/user-event` | `^14` | Mô phỏng tương tác người dùng |
+| `jsdom` | `^29` | Môi trường DOM cho test component |
 
 Prettier được dùng để format/check format cho 2 project web (`check:format:web`, `format:web`).
 
@@ -84,6 +89,8 @@ npm run start        # chạy production server
 npm run lint         # chạy eslint
 npm run format       # format code bằng Prettier
 npm run check:format # kiểm tra format bằng Prettier
+npm run test         # chạy Vitest một lần
+npm run test:watch   # chạy Vitest ở chế độ watch
 ```
 
 Script chạy nhanh từ root repo:
@@ -93,9 +100,12 @@ npm run web:user
 npm run web:admin
 npm run web:user:lint
 npm run web:admin:lint
+npm run web:user:test
+npm run web:admin:test
 npm run web:user:build
 npm run web:admin:build
 npm run check:web:lint
+npm run check:web:test
 npm run check:web:build
 npm run check:web
 ```
@@ -104,7 +114,7 @@ Ghi chú kiểm tra hiện tại:
 
 - `check:format` ở root kiểm tra cơ bản file `.ts/.tsx` (newline/LF/UTF-8/trailing space/tab).
 - `check:format:web` / `format:web` dùng Prettier cho 2 project web.
-- Chưa có test runner/script test.
+- `npm run test` trong mỗi project web chạy Vitest (unit/integration).
 
 ## 6. Tích hợp với backend
 

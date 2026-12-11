@@ -39,6 +39,7 @@ npm run dev
 npm run build
 npm run start
 npm run lint
+npm run test
 ```
 
 Hoặc chạy nhanh từ root repo:
@@ -123,9 +124,9 @@ Không đặt vào `core/` khi:
 Tối thiểu cho thay đổi web:
 
 - `npm run lint` tại project có thay đổi (hoặc `npm run check:web:lint` từ root).
+- `npm run test` tại project có thay đổi.
 - `npm run check:format` tại project có thay đổi, hoặc `npm run check:format:web` từ root (dùng `npm run format` / `npm run format:web` để tự sửa).
 - `npm run build` nếu thay đổi ảnh hưởng route/build/runtime (hoặc `npm run check:web:build` từ root).
-- Chạy test của project khi đã có test framework/script (`npm run test` hoặc lệnh tương ứng).
 - Kiểm tra thủ công luồng đã sửa trên trình duyệt (ghi rõ đã kiểm tra gì).
 
 Nếu không chạy được (thiếu dependency/môi trường), phải nêu rõ lý do và lệnh cần chạy.
@@ -133,5 +134,6 @@ Nếu không chạy được (thiếu dependency/môi trường), phải nêu r�
 ## 8. Cấu trúc test
 
 - Thư mục `tests/` đã được tạo sẵn: `tests/features/<feature>/{unit,integration}`, `tests/core/<area>/unit`, `tests/system/`, `tests/support/`.
-- Chưa có test framework/script; khi thêm test cần cập nhật `package.json` và tài liệu liên quan.
+- Đã có Vitest + React Testing Library (`npm run test`, `npm run test:watch`).
+- Khi thêm E2E/system test (Playwright/Cypress), cập nhật script và tài liệu liên quan.
 - Chi tiết xem `testing.md`.

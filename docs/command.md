@@ -108,11 +108,14 @@ Không dùng EF Core Migrations, không chạy `dotnet ef migrations add`.
 | `npm run web:admin` | Chạy web admin (`src/recreate_the_world_admin_web`) ở chế độ dev, port `5003` |
 | `npm run web:user:lint` | Lint web user |
 | `npm run web:admin:lint` | Lint web admin |
+| `npm run web:user:test` | Chạy test web user (Vitest) |
+| `npm run web:admin:test` | Chạy test web admin (Vitest) |
 | `npm run web:user:build` | Build web user (gồm typecheck) |
 | `npm run web:admin:build` | Build web admin (gồm typecheck) |
 | `npm run check:web:lint` | Lint cả 2 web |
+| `npm run check:web:test` | Chạy test cả 2 web |
 | `npm run check:web:build` | Build cả 2 web (gồm typecheck) |
-| `npm run check:web` | Chạy lint + build cho cả 2 web |
+| `npm run check:web` | Chạy lint + test + build cho cả 2 web |
 
 Địa chỉ dev:
 

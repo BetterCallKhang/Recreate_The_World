@@ -41,8 +41,8 @@ Hệ quả:
 - Chỉ sửa project test (`src/RecreateTheWorld.Api.Tests`, mà API không đổi) → `api_tests=true`, `api=false`: chạy `api_tests_check` (check format + chạy `dotnet test` cho `RecreateTheWorld.Api.Tests`).
 - Sửa migration Flyway / config Flyway / script DB → `db=true`: chạy `db_migration` (PostgreSQL sạch + `npm run db:migrate` + `npm run db:validate`). Nếu thay đổi nằm trong `src/RecreateTheWorld.Api` thì các job API liên quan cũng có thể chạy theo rule `api`.
 - Có sửa Unity → `unity=true`: chạy song song `unity_project` và `csharp_format`, sau đó tuần tự chạy `unity_compile`.
-- Sửa web user (`src/recreate_the_world_user_web`) → `web_user=true`: chạy `web_user_check` (Prettier check + lint + build).
-- Sửa web admin (`src/recreate_the_world_admin_web`) → `web_admin=true`: chạy `web_admin_check` (Prettier check + lint + build).
+- Sửa web user (`src/recreate_the_world_user_web`) → `web_user=true`: chạy `web_user_check` (Prettier check + lint + test + build).
+- Sửa web admin (`src/recreate_the_world_admin_web`) → `web_admin=true`: chạy `web_admin_check` (Prettier check + lint + test + build).
 - Sửa nhiều nhóm → các nhánh không liên quan chạy song song với nhau.
 
 ## 3. Bảng tổng hợp
@@ -61,8 +61,8 @@ Hệ quả:
 | `api_build_and_test` | API build and test | `api=true` (sau `api_format` + `api_contract`) | 15 phút |
 | `api_tests_check` | API test project format and test | `api_tests=true` và `api!=true` | 15 phút |
 | `db_migration` | DB migration | `db=true` (sau `format_check`) | 10 phút |
-| `web_user_check` | Web user format, lint and build | `web_user=true` | 15 phút |
-| `web_admin_check` | Web admin format, lint and build | `web_admin=true` | 15 phút |
+| `web_user_check` | Web user format, lint, test and build | `web_user=true` | 15 phút |
+| `web_admin_check` | Web admin format, lint, test and build | `web_admin=true` | 15 phút |
 | `unity_compile` | Unity compile and EditMode test | `unity=true` (sau `unity_project` + `csharp_format`) | 45 phút |
 | `ci_result` | CI | Luôn chạy (`always()`) | 5 phút |
 
@@ -250,7 +250,7 @@ Fail khi migration SQL lỗi, sai thứ tự/version, thiếu dependency, hoặc
 
 Artifact: `db-migration-log` (chỉ upload khi fail).
 
-### 4.13 `web_user_check` — Web user format, lint and build
+### 4.13 `web_user_check` — Web user format, lint, test and build
 
 Chỉ khi `web_user=true`.
 
@@ -266,7 +266,7 @@ Fail khi có lỗi format, lint hoặc build/typecheck. Job này không phụ th
 
 Artifact: `web-user-check-log` (chỉ upload khi fail).
 
-### 4.14 `web_admin_check` — Web admin format, lint and build
+### 4.14 `web_admin_check` — Web admin format, lint, test and build
 
 Chỉ khi `web_admin=true`.
 
@@ -483,8 +483,9 @@ always()
 | `npm run check:format:web` | Check format web bằng Prettier (phần format của job web) |
 | `npm run check:format:all` | Check format toàn bộ (text chung + C# + web) |
 | `npm run check:web:lint` | Lint 2 web project (phần lint của job web) |
+| `npm run check:web:test` | Chạy test 2 web project (phần test của job web) |
 | `npm run check:web:build` | Build 2 web project (phần build/typecheck của job web) |
-| `npm run check:web` | Lint + build 2 web project |
+| `npm run check:web` | Lint + test + build 2 web project |
 | `npm run check:ci` | `ci_checks` |
 | `npm run check:api` | `api_contract` |
 | `npm run format:unity` | Sửa format C# Unity |

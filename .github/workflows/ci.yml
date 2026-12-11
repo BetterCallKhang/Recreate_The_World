@@ -790,7 +790,7 @@ jobs:
           if-no-files-found: ignore
 
   web_user_check:
-    name: Web user format, lint and build
+    name: Web user format, lint, test and build
     needs: [commitlint, branch_name, changes]
     if: |
       always() &&
@@ -828,6 +828,13 @@ jobs:
           set -o pipefail
           npm run lint 2>&1 | tee ../../artifacts/web-user-lint.log
 
+      - name: Test
+        working-directory: src/recreate_the_world_user_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run test 2>&1 | tee ../../artifacts/web-user-test.log
+
       - name: Build
         working-directory: src/recreate_the_world_user_web
         run: |
@@ -844,7 +851,7 @@ jobs:
           if-no-files-found: ignore
 
   web_admin_check:
-    name: Web admin format, lint and build
+    name: Web admin format, lint, test and build
     needs: [commitlint, branch_name, changes]
     if: |
       always() &&
@@ -881,6 +888,13 @@ jobs:
           mkdir -p ../../artifacts
           set -o pipefail
           npm run lint 2>&1 | tee ../../artifacts/web-admin-lint.log
+
+      - name: Test
+        working-directory: src/recreate_the_world_admin_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run test 2>&1 | tee ../../artifacts/web-admin-test.log
 
       - name: Build
         working-directory: src/recreate_the_world_admin_web
@@ -1127,8 +1141,8 @@ jobs:
             echo "| API build and test | \`$API_BUILD_TEST\` |"
             echo "| API test project format and test | \`$API_TESTS_CHECK\` |"
             echo "| DB migration | \`$DB_MIGRATION\` |"
-            echo "| Web user format, lint and build | \`$WEB_USER\` |"
-            echo "| Web admin format, lint and build | \`$WEB_ADMIN\` |"
+            echo "| Web user format, lint, test and build | \`$WEB_USER\` |"
+            echo "| Web admin format, lint, test and build | \`$WEB_ADMIN\` |"
             echo "| Unity compile and test (EditMode) | \`$UNITY\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 

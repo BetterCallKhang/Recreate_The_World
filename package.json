@@ -42,12 +42,15 @@
     "web:admin:build": "npm --prefix src/recreate_the_world_admin_web run build",
     "check:web:lint": "npm run web:user:lint && npm run web:admin:lint",
     "check:web:build": "npm run web:user:build && npm run web:admin:build",
-    "check:web": "npm run check:web:lint && npm run check:web:build",
+    "check:web": "npm run check:web:lint && npm run check:web:test && npm run check:web:build",
     "dotnet:testapi": "dotnet test src/RecreateTheWorld.Api.Tests",
     "dotnet:testapi:unit": "dotnet test src/RecreateTheWorld.Api.Tests --filter \"Level=Unit\"",
     "dotnet:testapi:integration": "dotnet test src/RecreateTheWorld.Api.Tests --filter \"Level=Integration\"",
     "dotnet:testapi:coverage": "dotnet test src/RecreateTheWorld.Api.Tests --collect:\"XPlat Code Coverage\" --results-directory src/RecreateTheWorld.Api.Tests/TestResults && dotnet tool run reportgenerator -reports:\"src/RecreateTheWorld.Api.Tests/TestResults/**/coverage.cobertura.xml\" -targetdir:\"src/RecreateTheWorld.Api.Tests/TestResults/coverage-report\" -reporttypes:Html",
-    "prepare": "husky"
+    "prepare": "husky",
+    "web:user:test": "npm --prefix src/recreate_the_world_user_web run test",
+    "web:admin:test": "npm --prefix src/recreate_the_world_admin_web run test",
+    "check:web:test": "npm run web:user:test && npm run web:admin:test"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
