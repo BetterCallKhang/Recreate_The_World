@@ -14,11 +14,13 @@
     "check:format:unity": "node scripts/check-csharp-format.mjs",
     "check:format:api": "dotnet format src/RecreateTheWorld.Api --verify-no-changes",
     "check:format:api-tests": "dotnet format src/RecreateTheWorld.Api.Tests --verify-no-changes",
-    "check:format:all": "npm run check:format && npm run check:format:unity && npm run check:format:api && npm run check:format:api-tests",
+    "check:format:web": "prettier --check \"src/recreate_the_world_user_web/**/*.{ts,tsx,js,mjs,cjs,css,json,md}\" \"src/recreate_the_world_admin_web/**/*.{ts,tsx,js,mjs,cjs,css,json,md}\"",
+    "check:format:all": "npm run check:format && npm run check:format:unity && npm run check:format:api && npm run check:format:api-tests && npm run check:format:web",
     "format:unity": "dotnet csharpier src/Recreate_The_World/Assets",
     "format:api": "dotnet format src/RecreateTheWorld.Api",
     "format:api-tests": "dotnet format src/RecreateTheWorld.Api.Tests",
-    "format:all": "npm run format:unity && npm run format:api && npm run format:api-tests",
+    "format:web": "prettier --write \"src/recreate_the_world_user_web/**/*.{ts,tsx,js,mjs,cjs,css,json,md}\" \"src/recreate_the_world_admin_web/**/*.{ts,tsx,js,mjs,cjs,css,json,md}\"",
+    "format:all": "npm run format:unity && npm run format:api && npm run format:api-tests && npm run format:web",
     "check:api": "node scripts/export-openapi.mjs && redocly lint --config api-contract/redocly.yaml api-contract/openapi.json",
     "check:unity": "node scripts/check-unity-project.mjs",
     "check:csharp": "npm run check:format:unity",
@@ -51,6 +53,7 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@redocly/cli": "^2.87.0",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "prettier": "^3.6.2"
   }
 }

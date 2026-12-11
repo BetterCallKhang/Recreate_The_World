@@ -37,8 +37,9 @@ Ghi chú:
 |---|---|---|
 | ESLint | `^10` | Script `npm run lint` (`eslint`) |
 | `eslint-config-next` | `16.5.1` | Bộ rule cho Next.js 16 |
+| Prettier | `3.6.2` (root devDependency) | Format/check format cho code web |
 
-Không có Prettier riêng cho web trong repo hiện tại. Trước khi thêm tool format/lint mới, cần thống nhất với quy ước repo.
+Prettier được dùng để format/check format cho 2 project web (`check:format:web`, `format:web`).
 
 ## 4. Cấu hình TypeScript
 
@@ -62,10 +63,12 @@ import { apiClient } from "@/core/api/client";
 Mỗi project có các script:
 
 ```bash
-npm run dev     # chạy dev server
-npm run build   # build production (gồm typecheck)
-npm run start   # chạy production server
-npm run lint    # chạy eslint
+npm run dev          # chạy dev server
+npm run build        # build production (gồm typecheck)
+npm run start        # chạy production server
+npm run lint         # chạy eslint
+npm run format       # format code bằng Prettier
+npm run check:format # kiểm tra format bằng Prettier
 ```
 
 Script chạy nhanh từ root repo:
@@ -84,8 +87,9 @@ npm run check:web
 
 Ghi chú kiểm tra hiện tại:
 
-- `check:format` ở root đã kiểm tra cơ bản file `.ts/.tsx` (newline/LF/UTF-8/trailing space/tab).
-- Chưa có Prettier/format riêng cho web và chưa có test runner/script test.
+- `check:format` ở root kiểm tra cơ bản file `.ts/.tsx` (newline/LF/UTF-8/trailing space/tab).
+- `check:format:web` / `format:web` dùng Prettier cho 2 project web.
+- Chưa có test runner/script test.
 
 ## 6. Tích hợp với backend
 

@@ -142,7 +142,8 @@ Lưu ý:
 | `npm run check:format:unity` | Kiểm tra format C# Unity (`src/Recreate_The_World/Assets`, CSharpier) |
 | `npm run check:format:api` | Kiểm tra format C# API (`src/RecreateTheWorld.Api`, dotnet format) |
 | `npm run check:format:api-tests` | Kiểm tra format C# API tests (`src/RecreateTheWorld.Api.Tests`, dotnet format) |
-| `npm run check:format:all` | Kiểm tra format toàn bộ (text chung + 3 project C#) |
+| `npm run check:format:web` | Kiểm tra format web (`src/recreate_the_world_user_web`, `src/recreate_the_world_admin_web`, Prettier) |
+| `npm run check:format:all` | Kiểm tra format toàn bộ (text chung + C# + web) |
 | `npm run check:unity` | Kiểm tra `.meta`, asmdef, `Game.Core` thuần C# |
 | `npm run check:ci` | Kiểm tra cú pháp shell hook/JS và YAML workflow |
 | `npm run check:api` | Export + lint OpenAPI JSON |
@@ -158,6 +159,7 @@ Alias tương thích: `npm run check:csharp` = `npm run check:format:unity`.
 | `npm run format:unity` | Format C# Unity (`src/Recreate_The_World/Assets`, CSharpier) |
 | `npm run format:api` | Format C# API (`src/RecreateTheWorld.Api`, dotnet format) |
 | `npm run format:api-tests` | Format C# API tests (`src/RecreateTheWorld.Api.Tests`, dotnet format) |
+| `npm run format:web` | Format web (`src/recreate_the_world_user_web`, `src/recreate_the_world_admin_web`, Prettier) |
 | `npm run format:all` | Format toàn bộ 3 project C# |
 
 Chạy trước khi mở PR:

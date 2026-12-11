@@ -120,8 +120,9 @@ Không đặt vào `core/` khi:
 
 Tối thiểu cho thay đổi web:
 
-- `npm run lint` tại project có thay đổi.
-- `npm run build` nếu thay đổi ảnh hưởng route/build/runtime.
+- `npm run lint` tại project có thay đổi (hoặc `npm run check:web:lint` từ root).
+- `npm run check:format` tại project có thay đổi, hoặc `npm run check:format:web` từ root (dùng `npm run format` / `npm run format:web` để tự sửa).
+- `npm run build` nếu thay đổi ảnh hưởng route/build/runtime (hoặc `npm run check:web:build` từ root).
 - Chạy test của project khi đã có test framework/script (`npm run test` hoặc lệnh tương ứng).
 - Kiểm tra thủ công luồng đã sửa trên trình duyệt (ghi rõ đã kiểm tra gì).
 
