@@ -94,18 +94,30 @@ Không dùng EF Core Migrations, không chạy `dotnet ef migrations add`.
 | `dotnet run --project src/RecreateTheWorld.Api --launch-profile test-https` | Test API HTTPS, port `5001` |
 | `dotnet test src/RecreateTheWorld.Api.Tests` | Chạy test |
 
-## 4. Web Next.js
-
-| Lệnh | Việc |
-|---|---|
-| `npm run web:user` | Chạy web user (`src/recreate_the_world_user_web`) ở chế độ dev |
-| `npm run web:admin` | Chạy web admin (`src/recreate_the_world_admin_web`) ở chế độ dev |
-
 Địa chỉ dev:
 
 - API HTTP: `http://localhost:5000`
 - Swagger UI: `http://localhost:5000/swagger`
 - Test API: `http://localhost:5001` / `https://localhost:5001`
+
+## 4. Web Next.js
+
+| Lệnh | Việc |
+|---|---|
+| `npm run web:user` | Chạy web user (`src/recreate_the_world_user_web`) ở chế độ dev, port `5002` |
+| `npm run web:admin` | Chạy web admin (`src/recreate_the_world_admin_web`) ở chế độ dev, port `5003` |
+| `npm run web:user:lint` | Lint web user |
+| `npm run web:admin:lint` | Lint web admin |
+| `npm run web:user:build` | Build web user (gồm typecheck) |
+| `npm run web:admin:build` | Build web admin (gồm typecheck) |
+| `npm run check:web:lint` | Lint cả 2 web |
+| `npm run check:web:build` | Build cả 2 web (gồm typecheck) |
+| `npm run check:web` | Chạy lint + build cho cả 2 web |
+
+Địa chỉ dev:
+
+- User web: `http://localhost:5002`
+- Admin web: `http://localhost:5003`
 
 ## 5. API contract (code-first)
 

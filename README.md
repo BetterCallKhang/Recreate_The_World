@@ -27,9 +27,11 @@ Chỉ mô tả các cấp gần nhất. Mỗi thư mục lớn có thư mục ri
 ```text
 Recreate_The_World/
 ├── src/
-│   └── Recreate_The_World/      # Project Unity → đọc README trong thư mục này
+│   ├── Recreate_The_World/      # Project Unity → đọc README trong thư mục này
 │   ├── RecreateTheWorld.Api/    # Backend .NET 8 Web API
-│   └── RecreateTheWorld.Api.Tests/ # Unit/Integration test cho Backend API
+│   ├── RecreateTheWorld.Api.Tests/ # Unit/Integration test cho Backend API
+│   ├── recreate_the_world_user_web/  # Web portal người dùng (Next.js)
+│   └── recreate_the_world_admin_web/ # Web portal quản trị (Next.js)
 ├── api-contract/                # Contract API FE/BE (code-first, design note)
 │   ├── openapi.json             # Snapshot OpenAPI sinh từ code; commit để CI diff
 │   ├── redocly.yaml             # Cấu hình lint snapshot
@@ -37,6 +39,7 @@ Recreate_The_World/
 ├── docs/                        # Tài liệu dự án
 │   ├── unity/                   # Kiến trúc, quy ước, tech stack, testing, workflow cho Unity
 │   ├── dotnet/                  # Kiến trúc, quy ước, tech stack, testing, workflow cho .NET API
+│   ├── nextjs/                  # Kiến trúc, quy ước, tech stack, testing, workflow cho web Next.js
 │   ├── api-workflow.md          # Quy trình làm một API (code-first)
 │   ├── command.md               # Tổng hợp lệnh thường dùng theo mục
 │   ├── ci.md                    # CI kiểm tra gì, chạy khi nào, artifact

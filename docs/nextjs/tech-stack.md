@@ -63,10 +63,29 @@ Mỗi project có các script:
 
 ```bash
 npm run dev     # chạy dev server
-npm run build   # build production
+npm run build   # build production (gồm typecheck)
 npm run start   # chạy production server
 npm run lint    # chạy eslint
 ```
+
+Script chạy nhanh từ root repo:
+
+```bash
+npm run web:user
+npm run web:admin
+npm run web:user:lint
+npm run web:admin:lint
+npm run web:user:build
+npm run web:admin:build
+npm run check:web:lint
+npm run check:web:build
+npm run check:web
+```
+
+Ghi chú kiểm tra hiện tại:
+
+- `check:format` ở root đã kiểm tra cơ bản file `.ts/.tsx` (newline/LF/UTF-8/trailing space/tab).
+- Chưa có Prettier/format riêng cho web và chưa có test runner/script test.
 
 ## 6. Tích hợp với backend
 

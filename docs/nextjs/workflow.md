@@ -39,10 +39,21 @@ npm run start
 npm run lint
 ```
 
+Hoặc chạy nhanh từ root repo:
+
+```bash
+npm run web:user    # port 5002
+npm run web:admin   # port 5003
+npm run check:web:lint
+npm run check:web:build
+npm run check:web
+```
+
 Ghi chú:
 
-- Chạy 2 web cùng lúc cần 2 port khác nhau (ví dụ user `3000`, admin `3001`).
-- Cách set port theo môi trường/shell có thể khác nhau; ưu tiên cấu hình rõ ràng trong script hoặc biến môi trường của team.
+- `web:user` / `web:admin` chạy dev server của từng project với port mặc định đã cấu hình (`5002` cho user, `5003` cho admin).
+- `check:web:build` chạy `next build` nên có cả typecheck.
+- Tránh dùng `3000` (DbGate dev mặc định) và `5000/5001` (API/Test API).
 
 ## 4. Thêm feature mới (package by feature)
 
