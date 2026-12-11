@@ -7,7 +7,7 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "setup": "npm ci && dotnet tool restore && node scripts/setup.mjs",
+    "setup": "npm ci && dotnet tool restore && dotnet restore src/RecreateTheWorld.Api && dotnet restore src/RecreateTheWorld.Api.Tests && npm --prefix src/recreate_the_world_user_web ci && npm --prefix src/recreate_the_world_admin_web ci && node scripts/setup.mjs",
     "commitlint": "commitlint",
     "check:branch": "node scripts/check-branch-name.mjs",
     "check:format": "node scripts/check-format.mjs",

@@ -28,6 +28,8 @@ cd src/recreate_the_world_admin_web
 npm install
 ```
 
+Khi setup toàn repo từ root, `npm run setup` cũng cài dependency cho cả 2 web project.
+
 ## 3. Chạy dev/build/lint
 
 Trong thư mục project tương ứng:

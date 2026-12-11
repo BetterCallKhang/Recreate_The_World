@@ -108,6 +108,10 @@ npm run setup
 Lệnh này sẽ:
 - `npm ci`: cài Node packages theo `package-lock.json` và chạy `prepare` để husky cài hook vào `.husky/`
 - `dotnet tool restore`: cài dotnet tool local (`csharpier`, `dotnet-ef`, `swagger`, `reportgenerator`)
+- `dotnet restore src/RecreateTheWorld.Api`: restore NuGet package cho API
+- `dotnet restore src/RecreateTheWorld.Api.Tests`: restore NuGet package cho test API
+- `npm --prefix src/recreate_the_world_user_web ci`: cài dependency web user
+- `npm --prefix src/recreate_the_world_admin_web ci`: cài dependency web admin
 - Tạo `.env` từ `.env.example` nếu chưa có (không ghi đè file `.env` đang có)
 - Tạo `.ai/config.local.json` từ `.ai/config.json` nếu chưa có (file này đã được gitignore)
 
