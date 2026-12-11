@@ -44,7 +44,7 @@ Ghi chú:
 - `components.json` đã cấu hình alias về `core/` (`@/core/components/ui`, `@/core/lib/utils`, ...).
 - Component dùng chung đặt trong `core/components/ui/` (component shadcn) hoặc `core/components/` (component chung của dự án).
 - Khi cần thêm component: chạy `npx shadcn@latest add <ten-component>` trong đúng thư mục project web.
-- Chưa có design system token/rule riêng đầy đủ; sẽ bổ sung khi làm màn hình thật.
+- Quy tắc token/UI chi tiết xem `design-system.md`.
 
 ## 3. Lint và chất lượng code
 

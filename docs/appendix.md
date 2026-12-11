@@ -45,6 +45,7 @@ File này là điểm tham chiếu duy nhất trong `docs/` đến các tài li�
 | [nextjs/architecture.md](nextjs/architecture.md) | Kiến trúc 2 web portal (user/admin): package-by-feature, ranh giới `app/features/shared`, tích hợp backend. |
 | [nextjs/coding-conventions.md](nextjs/coding-conventions.md) | Quy ước code Next.js: đặt tên, import, cấu trúc feature, xử lý API/type/validate. |
 | [nextjs/tech-stack.md](nextjs/tech-stack.md) | Tech stack web: Next.js 16, React 19, TypeScript, Tailwind, ESLint và tích hợp API. |
+| [nextjs/design-system.md](nextjs/design-system.md) | Token và rule UI cho web: màu, typography, spacing, quy tắc component. |
 | [nextjs/testing.md](nextjs/testing.md) | Trạng thái test web hiện tại và hướng dẫn khi bổ sung unit/component/E2E. |
 | [nextjs/workflow.md](nextjs/workflow.md) | Workflow web: cài đặt, chạy dev/build/lint, thêm feature, tích hợp backend. |
 
