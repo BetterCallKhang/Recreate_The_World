@@ -1,0 +1,99 @@
+# Tech Stack - Next.js Web
+
+Tài liệu tech stack cho 2 web frontend:
+
+- `src/recreate_the_world_user_web/`
+- `src/recreate_the_world_admin_web/`
+
+Khi có mâu thuẫn, quy ước chung của repo thắng cho Git, bảo mật và format chung; tài liệu này thắng cho chi tiết web frontend.
+
+## 1. Runtime và framework
+
+| Thành phần | Phiên bản | Ghi chú |
+|---|---|---|
+| Next.js | `16.5.1` | App Router (`app/`) |
+| React | `19.3.1` | Dùng cùng version `react-dom` |
+| React DOM | `19.3.1` | Khớp React |
+| TypeScript | `^5` | `strict: true` |
+| Node.js | `>= 20.19.0` (theo repo) | Dùng để chạy Next.js/ESLint/tooling |
+| npm | Đi kèm Node.js | Lockfile: `package-lock.json` |
+
+## 2. Styling và UI
+
+| Thành phần | Phiên bản | Ghi chú |
+|---|---|---|
+| Tailwind CSS | `4.3.3` | Đã cấu hình trong template |
+| `@tailwindcss/turbopack` | `4.3.3` | Dev dependency theo template hiện tại |
+| PostCSS config | Có (`postcss.config.mjs`) | Theo cấu hình project |
+
+Ghi chú:
+
+- Hiện dùng template mặc định Next.js + Tailwind.
+- Chưa có design system/component library riêng.
+
+## 3. Lint và chất lượng code
+
+| Thành phần | Phiên bản | Ghi chú |
+|---|---|---|
+| ESLint | `^10` | Script `npm run lint` (`eslint`) |
+| `eslint-config-next` | `16.5.1` | Bộ rule cho Next.js 16 |
+
+Không có Prettier riêng cho web trong repo hiện tại. Trước khi thêm tool format/lint mới, cần thống nhất với quy ước repo.
+
+## 4. Cấu hình TypeScript
+
+Hai project có cấu hình tương tự (`tsconfig.json`):
+
+- `strict: true`
+- `noEmit: true`
+- `moduleResolution: bundler`
+- `jsx: react-jsx`
+- Alias import: `@/*` -> `./*`
+
+Alias này cho phép import theo cấu trúc feature, ví dụ:
+
+```ts
+import { LoginForm } from "@/features/auth/components/LoginForm";
+import { apiClient } from "@/core/api/client";
+```
+
+## 5. Scripts hiện có
+
+Mỗi project có các script:
+
+```bash
+npm run dev     # chạy dev server
+npm run build   # build production
+npm run start   # chạy production server
+npm run lint    # chạy eslint
+```
+
+## 6. Tích hợp với backend
+
+| Hạng mục | Giá trị |
+|---|---|
+| Backend | 1 .NET 8 Web API (`src/RecreateTheWorld.Api`) |
+| Database | 1 PostgreSQL (dùng chung qua backend) |
+| Contract | `api-contract/openapi.json` |
+| Kiểu lỗi API | ProblemDetails (`application/problem+json`) |
+| Kiểu phân trang | `{ items, page, pageSize, total }` |
+
+Quy ước:
+
+- Web gọi backend qua HTTP API; không truy cập DB trực tiếp.
+- Base URL/API endpoint đặt qua biến môi trường, không hard-code theo máy cá nhân.
+- Không commit `.env`.
+
+## 7. Cấu trúc code
+
+- Tổ chức theo package-by-feature: `features/<feature>/...`
+- Phần dùng chung: `core/...`
+- Routing App Router nằm ở `app/`
+
+Chi tiết xem `architecture.md` và `coding-conventions.md`.
+
+## 8. Trạng thái hiện tại
+
+- 2 project mới khởi tạo, chưa có thư viện state management, form, validation, test runner.
+- Đã có khung thư mục `features/`, `core/`, `tests/`.
+- Khi thêm thư viện mới, ưu tiên nhu cầu thật và cập nhật tài liệu trong cùng thay đổi.
