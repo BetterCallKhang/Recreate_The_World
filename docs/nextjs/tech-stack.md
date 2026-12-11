@@ -25,11 +25,26 @@ Khi có mâu thuẫn, quy ước chung của repo thắng cho Git, bảo mật v
 | Tailwind CSS | `4.3.3` | Đã cấu hình trong template |
 | `@tailwindcss/turbopack` | `4.3.3` | Dev dependency theo template hiện tại |
 | PostCSS config | Có (`postcss.config.mjs`) | Theo cấu hình project |
+| shadcn/ui | CLI `shadcn@latest` (init) | Base component system (free/open source), code component nằm trong repo |
+
+Thư viện liên quan do shadcn/ui sử dụng (đã có trong mỗi project web):
+
+| Package | Version | Mục đích |
+|---|---|---|
+| `@base-ui/react` | `^1.9.0` | Primitive/hành vi accessibility cho component |
+| `class-variance-authority` | `^0.7.1` | Khai báo biến thể style (`variant`, `size`) |
+| `cn` | `^0.5.2` | Gộp className |
+| `lucide-react` | `^1.90.0` | Icon React |
+| `tw-animate-css` | `^1.4.0` | Animation CSS cho Tailwind |
+| `shadcn` | `^4.24.1` | CLI/tooling để init/add component |
 
 Ghi chú:
 
-- Hiện dùng template mặc định Next.js + Tailwind.
-- Chưa có design system/component library riêng.
+- Dùng Tailwind + shadcn/ui làm base UI.
+- `components.json` đã cấu hình alias về `core/` (`@/core/components/ui`, `@/core/lib/utils`, ...).
+- Component dùng chung đặt trong `core/components/ui/` (component shadcn) hoặc `core/components/` (component chung của dự án).
+- Khi cần thêm component: chạy `npx shadcn@latest add <ten-component>` trong đúng thư mục project web.
+- Chưa có design system token/rule riêng đầy đủ; sẽ bổ sung khi làm màn hình thật.
 
 ## 3. Lint và chất lượng code
 
@@ -114,9 +129,3 @@ Quy ước:
 - Routing App Router nằm ở `app/`
 
 Chi tiết xem `architecture.md` và `coding-conventions.md`.
-
-## 8. Trạng thái hiện tại
-
-- 2 project mới khởi tạo, chưa có thư viện state management, form, validation, test runner.
-- Đã có khung thư mục `features/`, `core/`, `tests/`.
-- Khi thêm thư viện mới, ưu tiên nhu cầu thật và cập nhật tài liệu trong cùng thay đổi.
