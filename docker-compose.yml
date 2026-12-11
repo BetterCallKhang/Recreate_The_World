@@ -41,5 +41,36 @@ services:
       postgres:
         condition: service_healthy
 
+
+  user-web:
+    build:
+      context: ./src/recreate_the_world_user_web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Can dat NEXT_PUBLIC_API_BASE_URL trong file .env}
+    container_name: recreate-the-world-user-web
+    restart: unless-stopped
+    ports:
+      - "${USER_WEB_BIND_HOST:?Can dat USER_WEB_BIND_HOST trong file .env}:${USER_WEB_PORT:?Can dat USER_WEB_PORT trong file .env}:3000"
+    environment:
+      NODE_ENV: production
+    depends_on:
+      - api
+
+  admin-web:
+    build:
+      context: ./src/recreate_the_world_admin_web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Can dat NEXT_PUBLIC_API_BASE_URL trong file .env}
+    container_name: recreate-the-world-admin-web
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_WEB_BIND_HOST:?Can dat ADMIN_WEB_BIND_HOST trong file .env}:${ADMIN_WEB_PORT:?Can dat ADMIN_WEB_PORT trong file .env}:3000"
+    environment:
+      NODE_ENV: production
+    depends_on:
+      - api
+
 volumes:
   postgres-data:

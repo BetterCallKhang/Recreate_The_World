@@ -151,7 +151,7 @@ Mailpit UI mở tại `http://127.0.0.1:8025` (hoặc theo `MAILPIT_BIND_HOST`/`
 
 #### 3.3.2. Chạy production
 
-Dùng `docker-compose.yml` (chạy `postgres` + `api`, không chạy DbGate/Mailpit).
+Dùng `docker-compose.yml` (chạy `postgres` + `api` + `user-web` + `admin-web`, không chạy DbGate/Mailpit).
 
 ```bash
 docker compose -f docker-compose.yml up -d
@@ -163,6 +163,8 @@ Kiểm tra:
 docker compose -f docker-compose.yml ps
 docker compose -f docker-compose.yml logs -f postgres
 docker compose -f docker-compose.yml logs -f api
+docker compose -f docker-compose.yml logs -f user-web
+docker compose -f docker-compose.yml logs -f admin-web
 ```
 
 Lưu ý:
