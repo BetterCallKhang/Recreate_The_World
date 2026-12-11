@@ -256,7 +256,7 @@ Chỉ khi `web_user=true`.
 
 Các bước:
 
-1. Setup Node.js 20 với cache npm theo `src/recreate_the_world_user_web/package-lock.json`.
+1. Setup Node.js 22 với cache npm theo `src/recreate_the_world_user_web/package-lock.json`.
 2. `npm ci` trong `src/recreate_the_world_user_web`.
 3. `npm run check:format` (Prettier check).
 4. `npm run lint` (ESLint).
@@ -272,7 +272,7 @@ Chỉ khi `web_admin=true`.
 
 Các bước:
 
-1. Setup Node.js 20 với cache npm theo `src/recreate_the_world_admin_web/package-lock.json`.
+1. Setup Node.js 22 với cache npm theo `src/recreate_the_world_admin_web/package-lock.json`.
 2. `npm ci` trong `src/recreate_the_world_admin_web`.
 3. `npm run check:format` (Prettier check).
 4. `npm run lint` (ESLint).
