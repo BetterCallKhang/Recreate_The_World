@@ -94,13 +94,20 @@ Không dùng EF Core Migrations, không chạy `dotnet ef migrations add`.
 | `dotnet run --project src/RecreateTheWorld.Api --launch-profile test-https` | Test API HTTPS, port `5001` |
 | `dotnet test src/RecreateTheWorld.Api.Tests` | Chạy test |
 
+## 4. Web Next.js
+
+| Lệnh | Việc |
+|---|---|
+| `npm run web:user` | Chạy web user (`src/recreate_the_world_user_web`) ở chế độ dev |
+| `npm run web:admin` | Chạy web admin (`src/recreate_the_world_admin_web`) ở chế độ dev |
+
 Địa chỉ dev:
 
 - API HTTP: `http://localhost:5000`
 - Swagger UI: `http://localhost:5000/swagger`
 - Test API: `http://localhost:5001` / `https://localhost:5001`
 
-## 4. API contract (code-first)
+## 5. API contract (code-first)
 
 | Lệnh | Việc |
 |---|---|
@@ -115,7 +122,7 @@ Lưu ý:
 - Commit snapshot sau khi đổi API; CI kiểm tra snapshot có lỗi thời không.
 - Không generate server DTO/controller từ spec; chỉ generate client nếu cần.
 
-## 5. Kiểm tra chất lượng
+## 6. Kiểm tra chất lượng
 
 | Lệnh | Việc |
 |---|---|
@@ -132,7 +139,7 @@ Lưu ý:
 
 Alias tương thích: `npm run check:csharp` = `npm run check:format:unity`.
 
-## 6. Format
+## 7. Format
 
 | Lệnh | Việc |
 |---|---|
@@ -152,7 +159,7 @@ npm run check:ci
 npm run check:api
 ```
 
-## 6. Git và commit
+## 8. Git và commit
 
 | Lệnh | Việc |
 |---|---|
@@ -168,7 +175,7 @@ npm run check:api
 
 Quy tắc nhánh và luồng PR xem quy ước Git của repo.
 
-## 7. Unity
+## 9. Unity
 
 Project Unity nằm ở `src/Recreate_The_World`.
 
@@ -181,7 +188,7 @@ Project Unity nằm ở `src/Recreate_The_World`.
 
 Compile và test Unity cần Unity Editor hoặc Docker (GameCI), không chạy được chỉ bằng lệnh Node.
 
-## 8. CI/CD
+## 10. CI/CD
 
 | Lệnh | Việc |
 |---|---|
@@ -190,7 +197,7 @@ Compile và test Unity cần Unity Editor hoặc Docker (GameCI), không chạy 
 
 Chi tiết job và điều kiện chạy xem `docs/ci.md`, build WebGL sau merge xem `docs/cd.md`.
 
-## 9. Test
+## 11. Test API
 
 Chiến lược theo cấp độ và loại test xem tài liệu testing trong `docs/`.
 

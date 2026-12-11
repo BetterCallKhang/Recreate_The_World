@@ -32,6 +32,8 @@
     "db:repair": "node scripts/db-flyway.mjs repair",
     "db:scaffold": "node scripts/db-scaffold.mjs",
     "dotnet:run": "dotnet watch --project src/RecreateTheWorld.Api run",
+    "web:user": "npm --prefix src/recreate_the_world_user_web run dev",
+    "web:admin": "npm --prefix src/recreate_the_world_admin_web run dev",
     "dotnet:testapi": "dotnet test src/RecreateTheWorld.Api.Tests",
     "dotnet:testapi:unit": "dotnet test src/RecreateTheWorld.Api.Tests --filter \"Level=Unit\"",
     "dotnet:testapi:integration": "dotnet test src/RecreateTheWorld.Api.Tests --filter \"Level=Integration\"",
