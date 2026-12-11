@@ -7,18 +7,20 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "setup": "npm ci && dotnet tool restore && node scripts/setup.mjs",
+    "setup": "npm ci && dotnet tool restore && dotnet restore src/RecreateTheWorld.Api && dotnet restore src/RecreateTheWorld.Api.Tests && npm --prefix src/recreate_the_world_user_web ci && npm --prefix src/recreate_the_world_admin_web ci && node scripts/setup.mjs",
     "commitlint": "commitlint",
     "check:branch": "node scripts/check-branch-name.mjs",
     "check:format": "node scripts/check-format.mjs",
     "check:format:unity": "node scripts/check-csharp-format.mjs",
     "check:format:api": "dotnet format src/RecreateTheWorld.Api --verify-no-changes",
     "check:format:api-tests": "dotnet format src/RecreateTheWorld.Api.Tests --verify-no-changes",
-    "check:format:all": "npm run check:format && npm run check:format:unity && npm run check:format:api && npm run check:format:api-tests",
+    "check:format:web": "prettier --check \"src/recreate_the_world_user_web/**/*.{ts,tsx,js,mjs,cjs,css,json,md}\" \"src/recreate_the_world_admin_web/**/*.{ts,tsx,js,mjs,cjs,css,json,md}\"",
+    "check:format:all": "npm run check:format && npm run check:format:unity && npm run check:format:api && npm run check:format:api-tests && npm run check:format:web",
     "format:unity": "dotnet csharpier src/Recreate_The_World/Assets",
     "format:api": "dotnet format src/RecreateTheWorld.Api",
     "format:api-tests": "dotnet format src/RecreateTheWorld.Api.Tests",
-    "format:all": "npm run format:unity && npm run format:api && npm run format:api-tests",
+    "format:web": "prettier --write \"src/recreate_the_world_user_web/**/*.{ts,tsx,js,mjs,cjs,css,json,md}\" \"src/recreate_the_world_admin_web/**/*.{ts,tsx,js,mjs,cjs,css,json,md}\"",
+    "format:all": "npm run format:unity && npm run format:api && npm run format:api-tests && npm run format:web",
     "check:api": "node scripts/export-openapi.mjs && redocly lint --config api-contract/redocly.yaml api-contract/openapi.json",
     "check:unity": "node scripts/check-unity-project.mjs",
     "check:csharp": "npm run check:format:unity",
@@ -32,16 +34,29 @@
     "db:repair": "node scripts/db-flyway.mjs repair",
     "db:scaffold": "node scripts/db-scaffold.mjs",
     "dotnet:run": "dotnet watch --project src/RecreateTheWorld.Api run",
+    "web:user": "npm --prefix src/recreate_the_world_user_web run dev",
+    "web:admin": "npm --prefix src/recreate_the_world_admin_web run dev",
+    "web:user:lint": "npm --prefix src/recreate_the_world_user_web run lint",
+    "web:admin:lint": "npm --prefix src/recreate_the_world_admin_web run lint",
+    "web:user:build": "npm --prefix src/recreate_the_world_user_web run build",
+    "web:admin:build": "npm --prefix src/recreate_the_world_admin_web run build",
+    "check:web:lint": "npm run web:user:lint && npm run web:admin:lint",
+    "check:web:build": "npm run web:user:build && npm run web:admin:build",
+    "check:web": "npm run check:web:lint && npm run check:web:test && npm run check:web:build",
     "dotnet:testapi": "dotnet test src/RecreateTheWorld.Api.Tests",
     "dotnet:testapi:unit": "dotnet test src/RecreateTheWorld.Api.Tests --filter \"Level=Unit\"",
     "dotnet:testapi:integration": "dotnet test src/RecreateTheWorld.Api.Tests --filter \"Level=Integration\"",
     "dotnet:testapi:coverage": "dotnet test src/RecreateTheWorld.Api.Tests --collect:\"XPlat Code Coverage\" --results-directory src/RecreateTheWorld.Api.Tests/TestResults && dotnet tool run reportgenerator -reports:\"src/RecreateTheWorld.Api.Tests/TestResults/**/coverage.cobertura.xml\" -targetdir:\"src/RecreateTheWorld.Api.Tests/TestResults/coverage-report\" -reporttypes:Html",
-    "prepare": "husky"
+    "prepare": "husky",
+    "web:user:test": "npm --prefix src/recreate_the_world_user_web run test",
+    "web:admin:test": "npm --prefix src/recreate_the_world_admin_web run test",
+    "check:web:test": "npm run web:user:test && npm run web:admin:test"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@redocly/cli": "^2.87.0",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "prettier": "^3.6.2"
   }
 }

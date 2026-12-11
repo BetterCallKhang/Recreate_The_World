@@ -209,7 +209,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   # ---------------------------------------------------------------------------
-  # 3. Phát hiện thay đổi trong project Unity
+  # 3. Phát hiện thay đổi theo phạm vi
   # ---------------------------------------------------------------------------
   changes:
     name: Detect changes
@@ -222,13 +222,15 @@ jobs:
       api: ${{ steps.filter.outputs.api }}
       api_tests: ${{ steps.filter.outputs.api_tests }}
       db: ${{ steps.filter.outputs.db }}
+      web_user: ${{ steps.filter.outputs.web_user }}
+      web_admin: ${{ steps.filter.outputs.web_admin }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Detect changes under Unity, API, contract and CI/tooling
+      - name: Detect changes under Unity, API, contract, web and CI/tooling
         id: filter
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -271,6 +273,12 @@ jobs:
             src/RecreateTheWorld.Api/Core/Persistence/Database/flyway.toml \
             scripts/db-flyway.mjs || true)"
 
+          WEB_USER_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
+            src/recreate_the_world_user_web || true)"
+
+          WEB_ADMIN_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
+            src/recreate_the_world_admin_web || true)"
+
           if [ -n "$UNITY_CHANGED" ]; then
             echo "unity=true" >> "$GITHUB_OUTPUT"
           else
@@ -305,6 +313,18 @@ jobs:
             echo "db=true" >> "$GITHUB_OUTPUT"
           else
             echo "db=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ -n "$WEB_USER_CHANGED" ]; then
+            echo "web_user=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "web_user=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ -n "$WEB_ADMIN_CHANGED" ]; then
+            echo "web_admin=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "web_admin=false" >> "$GITHUB_OUTPUT"
           fi
 
           {
@@ -369,11 +389,32 @@ jobs:
             else
               echo "Không có file nào thay đổi trong Database migration."
             fi
+            echo ""
+            if [ -n "$WEB_USER_CHANGED" ]; then
+              echo "**Web user** (chạy job Web user):"
+              echo ""
+              echo '```text'
+              echo "$WEB_USER_CHANGED"
+              echo '```'
+            else
+              echo "Không có file nào thay đổi trong Web user."
+            fi
+            echo ""
+            if [ -n "$WEB_ADMIN_CHANGED" ]; then
+              echo "**Web admin** (chạy job Web admin):"
+              echo ""
+              echo '```text'
+              echo "$WEB_ADMIN_CHANGED"
+              echo '```'
+            else
+              echo "Không có file nào thay đổi trong Web admin."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
   # ---------------------------------------------------------------------------
   # 4. Các job kiểm tra: format luôn chạy; job Unity chỉ khi có thay đổi Unity;
-  #    job CI/script chỉ khi có thay đổi CI/script/tooling.
+  #    job CI/script chỉ khi có thay đổi CI/script/tooling; job web chỉ khi có
+  #    thay đổi web tương ứng.
   # ---------------------------------------------------------------------------
   format_check:
     name: Format and syntax
@@ -748,6 +789,128 @@ jobs:
           path: artifacts/
           if-no-files-found: ignore
 
+  web_user_check:
+    name: Web user format, lint, test and build
+    needs: [commitlint, branch_name, changes]
+    if: |
+      always() &&
+      needs.changes.outputs.web_user == 'true' &&
+      needs.commitlint.result == 'success' &&
+      (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/recreate_the_world_user_web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: src/recreate_the_world_user_web
+        run: npm ci
+
+      - name: Check format
+        working-directory: src/recreate_the_world_user_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run check:format 2>&1 | tee ../../artifacts/web-user-format.log
+
+      - name: Lint
+        working-directory: src/recreate_the_world_user_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run lint 2>&1 | tee ../../artifacts/web-user-lint.log
+
+      - name: Test
+        working-directory: src/recreate_the_world_user_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run test 2>&1 | tee ../../artifacts/web-user-test.log
+
+      - name: Build
+        working-directory: src/recreate_the_world_user_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run build 2>&1 | tee ../../artifacts/web-user-build.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-user-check-log
+          path: artifacts/
+          if-no-files-found: ignore
+
+  web_admin_check:
+    name: Web admin format, lint, test and build
+    needs: [commitlint, branch_name, changes]
+    if: |
+      always() &&
+      needs.changes.outputs.web_admin == 'true' &&
+      needs.commitlint.result == 'success' &&
+      (needs.branch_name.result == 'success' || needs.branch_name.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/recreate_the_world_admin_web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: src/recreate_the_world_admin_web
+        run: npm ci
+
+      - name: Check format
+        working-directory: src/recreate_the_world_admin_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run check:format 2>&1 | tee ../../artifacts/web-admin-format.log
+
+      - name: Lint
+        working-directory: src/recreate_the_world_admin_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run lint 2>&1 | tee ../../artifacts/web-admin-lint.log
+
+      - name: Test
+        working-directory: src/recreate_the_world_admin_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run test 2>&1 | tee ../../artifacts/web-admin-test.log
+
+      - name: Build
+        working-directory: src/recreate_the_world_admin_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run build 2>&1 | tee ../../artifacts/web-admin-build.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-admin-check-log
+          path: artifacts/
+          if-no-files-found: ignore
+
   unity_compile:
     name: Unity compile and test (EditMode)
     needs: [commitlint, branch_name, changes, unity_project, csharp_format]
@@ -839,7 +1002,7 @@ jobs:
   ci_result:
     name: CI
     if: always()
-    needs: [commitlint, branch_name, changes, format_check, unity_project, csharp_format, ci_checks, api_format, api_contract, api_build_and_test, api_tests_check, db_migration, unity_compile]
+    needs: [commitlint, branch_name, changes, format_check, unity_project, csharp_format, ci_checks, api_format, api_contract, api_build_and_test, api_tests_check, db_migration, web_user_check, web_admin_check, unity_compile]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -854,6 +1017,8 @@ jobs:
           API_CHANGED: ${{ needs.changes.outputs.api }}
           API_TESTS_CHANGED: ${{ needs.changes.outputs.api_tests }}
           DB_CHANGED: ${{ needs.changes.outputs.db }}
+          WEB_USER_CHANGED: ${{ needs.changes.outputs.web_user }}
+          WEB_ADMIN_CHANGED: ${{ needs.changes.outputs.web_admin }}
           FORMAT: ${{ needs.format_check.result }}
           UNITY_PROJECT: ${{ needs.unity_project.result }}
           CSHARP: ${{ needs.csharp_format.result }}
@@ -863,6 +1028,8 @@ jobs:
           API_BUILD_TEST: ${{ needs.api_build_and_test.result }}
           API_TESTS_CHECK: ${{ needs.api_tests_check.result }}
           DB_MIGRATION: ${{ needs.db_migration.result }}
+          WEB_USER: ${{ needs.web_user_check.result }}
+          WEB_ADMIN: ${{ needs.web_admin_check.result }}
           UNITY: ${{ needs.unity_compile.result }}
         run: |
           failed=0
@@ -893,6 +1060,8 @@ jobs:
           check "api_build_and_test" "$API_BUILD_TEST" "success skipped"
           check "api_tests_check" "$API_TESTS_CHECK" "success skipped"
           check "db_migration" "$DB_MIGRATION" "success skipped"
+          check "web_user_check" "$WEB_USER" "success skipped"
+          check "web_admin_check" "$WEB_ADMIN" "success skipped"
           check "unity_compile" "$UNITY" "success skipped"
 
           # Có thay đổi Unity thì các job Unity không được skip.
@@ -943,6 +1112,18 @@ jobs:
             failed=1
           fi
 
+          # Có thay đổi Web user thì job web_user_check không được skip.
+          if [ "$WEB_USER_CHANGED" = "true" ] && [ "$WEB_USER" != "success" ]; then
+            echo "::error title=CI thất bại::web_user_check = '$WEB_USER' dù có thay đổi Web user (không được skip)."
+            failed=1
+          fi
+
+          # Có thay đổi Web admin thì job web_admin_check không được skip.
+          if [ "$WEB_ADMIN_CHANGED" = "true" ] && [ "$WEB_ADMIN" != "success" ]; then
+            echo "::error title=CI thất bại::web_admin_check = '$WEB_ADMIN' dù có thay đổi Web admin (không được skip)."
+            failed=1
+          fi
+
           {
             echo "### Kết quả CI"
             echo ""
@@ -950,7 +1131,7 @@ jobs:
             echo "|---|---|"
             echo "| Commit message | \`$COMMITLINT\` |"
             echo "| Branch name and PR flow | \`$BRANCH_NAME\` |"
-            echo "| Detect changes | \`$CHANGES\` (unity=\`$UNITY_CHANGED\`, ci=\`$CI_CHANGED\`, contract=\`$CONTRACT_CHANGED\`, api=\`$API_CHANGED\`, api_tests=\`$API_TESTS_CHANGED\`, db=\`$DB_CHANGED\`) |"
+            echo "| Detect changes | \`$CHANGES\` (unity=\`$UNITY_CHANGED\`, ci=\`$CI_CHANGED\`, contract=\`$CONTRACT_CHANGED\`, api=\`$API_CHANGED\`, api_tests=\`$API_TESTS_CHANGED\`, db=\`$DB_CHANGED\`, web_user=\`$WEB_USER_CHANGED\`, web_admin=\`$WEB_ADMIN_CHANGED\`) |"
             echo "| Format and syntax | \`$FORMAT\` |"
             echo "| Unity project rules | \`$UNITY_PROJECT\` |"
             echo "| C# format | \`$CSHARP\` |"
@@ -960,6 +1141,8 @@ jobs:
             echo "| API build and test | \`$API_BUILD_TEST\` |"
             echo "| API test project format and test | \`$API_TESTS_CHECK\` |"
             echo "| DB migration | \`$DB_MIGRATION\` |"
+            echo "| Web user format, lint, test and build | \`$WEB_USER\` |"
+            echo "| Web admin format, lint, test and build | \`$WEB_ADMIN\` |"
             echo "| Unity compile and test (EditMode) | \`$UNITY\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 
