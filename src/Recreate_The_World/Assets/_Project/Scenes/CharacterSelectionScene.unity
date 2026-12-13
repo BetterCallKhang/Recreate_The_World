@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2584520025506500444, guid: 735b039232749bd4bba3fe880c548496, type: 3}
+  m_Sprite: {fileID: 7355838887655427085, guid: d50ad5319eb6ca04b8ae161cbe698252, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1236,7 +1236,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 6483976474168379677, guid: a9fbc5d6a086e5b458959dd56541e5eb, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1799,8 +1799,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 934143468}
-  - {fileID: 269955747}
   - {fileID: 1471040281}
+  - {fileID: 269955747}
   m_Father: {fileID: 2144255741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
