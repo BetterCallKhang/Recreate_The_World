@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: ee0665d862e9ada4881b8adccbee80dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 699776651423182810
+    second: Cay1_0
+  - first:
+      213: -7866279453200286303
+    second: Cay1_1
+  - first:
+      213: -1089638745879574899
+    second: Cay1_2
+  - first:
+      213: 1799902221654247209
+    second: Cay1_3
+  - first:
+      213: 2829437313685554714
+    second: Cay1_4
+  - first:
+      213: -6534258579438332789
+    second: Cay1_5
+  - first:
+      213: 2328612815484810768
+    second: Cay1_6
+  - first:
+      213: 1556089100137986567
+    second: Cay1_7
+  - first:
+      213: 1507054001221445671
+    second: Cay1_8
+  - first:
+      213: -3516397099310481149
+    second: Cay1_9
+  - first:
+      213: -1440775093554907907
+    second: Cay1_10
+  - first:
+      213: -2193021203587145003
+    second: Cay1_11
+  - first:
+      213: 3390178387717436977
+    second: Cay1_12
+  - first:
+      213: 2301544536181576888
+    second: Cay1_13
+  - first:
+      213: 341606846297450830
+    second: Cay1_14
+  - first:
+      213: -6461370681078629231
+    second: Cay1_15
+  - first:
+      213: -4095797022890434241
+    second: Cay1_16
+  - first:
+      213: -7652744025791903928
+    second: Cay1_17
+  - first:
+      213: -3316370454020391518
+    second: Cay1_18
+  - first:
+      213: 7542446245066337809
+    second: Cay1_19
+  - first:
+      213: -8489726719556137161
+    second: Cay1_20
+  - first:
+      213: 1190488362691989144
+    second: Cay1_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cay1_0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 696
+        width: 97
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adfe03a282b16b900800000000000000
+      internalID: 699776651423182810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_1
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 671
+        width: 97
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1adfa00c38c55d290800000000000000
+      internalID: -7866279453200286303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_2
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 679
+        width: 96
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8688527553d0e0f0800000000000000
+      internalID: -1089638745879574899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_3
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 720
+        width: 44
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9274328c8898af810800000000000000
+      internalID: 1799902221654247209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_4
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 529
+        width: 220
+        height: 231
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a16867cee3e244720800000000000000
+      internalID: 2829437313685554714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 529
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8497062176a155a0800000000000000
+      internalID: -6534258579438332789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 624
+        width: 139
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016f466a405e05020800000000000000
+      internalID: 2328612815484810768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_7
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 576
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70af494cac6589510800000000000000
+      internalID: 1556089100137986567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_8
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 575
+        width: 96
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728a22021a12ae410800000000000000
+      internalID: 1507054001221445671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_9
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 527
+        width: 145
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3018266087f333fc0800000000000000
+      internalID: -3516397099310481149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_10
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 527
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4fd6b9fa6510ce0800000000000000
+      internalID: -1440775093554907907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_11
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 527
+        width: 48
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d2e94f95d2d091e0800000000000000
+      internalID: -2193021203587145003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_12
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 535
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136ba1d18455c0f20800000000000000
+      internalID: 3390178387717436977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 431
+        width: 190
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b418d1cf8ab0ff10800000000000000
+      internalID: 2301544536181576888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 431
+        width: 145
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49a666ed91adb400800000000000000
+      internalID: 341606846297450830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_15
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 479
+        width: 50
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c3f2079999456a0800000000000000
+      internalID: -6461370681078629231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_16
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 0
+        width: 193
+        height: 481
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f316382ee4ec827c0800000000000000
+      internalID: -4095797022890434241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 191
+        width: 49
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8474ea1caddfbc590800000000000000
+      internalID: -7652744025791903928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_18
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 192
+        width: 188
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad738894a2e9f1d0800000000000000
+      internalID: -3316370454020391518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_19
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 289
+        width: 192
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e68a6f5e62ca860800000000000000
+      internalID: 7542446245066337809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_20
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 145
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fc6b0778e6e2a80800000000000000
+      internalID: -8489726719556137161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cay1_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89e0e7fbbd6758010800000000000000
+      internalID: 1190488362691989144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cay1_0: 699776651423182810
+      Cay1_1: -7866279453200286303
+      Cay1_10: -1440775093554907907
+      Cay1_11: -2193021203587145003
+      Cay1_12: 3390178387717436977
+      Cay1_13: 2301544536181576888
+      Cay1_14: 341606846297450830
+      Cay1_15: -6461370681078629231
+      Cay1_16: -4095797022890434241
+      Cay1_17: -7652744025791903928
+      Cay1_18: -3316370454020391518
+      Cay1_19: 7542446245066337809
+      Cay1_2: -1089638745879574899
+      Cay1_20: -8489726719556137161
+      Cay1_21: 1190488362691989144
+      Cay1_3: 1799902221654247209
+      Cay1_4: 2829437313685554714
+      Cay1_5: -6534258579438332789
+      Cay1_6: 2328612815484810768
+      Cay1_7: 1556089100137986567
+      Cay1_8: 1507054001221445671
+      Cay1_9: -3516397099310481149
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
