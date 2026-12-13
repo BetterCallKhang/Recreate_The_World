@@ -4,23 +4,34 @@ Thư mục này chứa tài liệu test case/plan theo từng feature và chức
 
 ## Tham chiếu
 
-- Chiến lược test chung: `docs/testing.md`
+- Chiến lược test web Nextjs: `docs/nextjs/testing.md`
 - Chiến lược test backend .NET: `docs/dotnet/testing.md`
 
 ## Cấu trúc
 
 ```text
 test-docs/
-  <feature>/
-    <function>/
-      unit-test.md
-      integration-test.md
-      system-test.md
-      acceptance-test.md
+  api/
+    <feature>/
+      <function>/
+        unit-test.md
+        integration-test.md
+        system-test.md
+        acceptance-test.md
+  web_user/
+    <feature>/
+      <function>/...
+  web_admin/
+    <feature>/
+      <function>/...
+  unity/
+    <feature>/
+      <function>/...
 ```
 
 Trong đó:
 
+- `api`, `web_user`, `web_admin`, `unity`: phạm vi hệ thống.
 - `feature`: nhóm nghiệp vụ lớn (ví dụ: `auth`).
 - `function`: chức năng nhỏ trong feature (ví dụ: `register`, `login`, `refresh-token`).
 
