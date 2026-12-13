@@ -15,6 +15,7 @@ namespace Game.Core.Managers
         private readonly GameState _initialState;
         private readonly string _gameplaySceneName;
         private bool _isInitialized;
+        private bool _isStarted;
 
         /// Instance duy nhất của GameManager (Singleton).
 
@@ -27,6 +28,9 @@ namespace Game.Core.Managers
         /// Trình quản lý phiên người chơi (chơi đơn hoặc Co-op).
 
         public PlayerSessionManager SessionManager => _sessionManager;
+
+        /// Trình đọc input tập trung do tầng Unity đăng ký.
+        public IInputReader InputReader { get; private set; }
 
         /// Tỉ lệ thời gian hiện tại (1 = bình thường, 0 = tạm dừng).
 
@@ -113,11 +117,17 @@ namespace Game.Core.Managers
 
         public void Start()
         {
+            if (_isStarted)
+            {
+                return;
+            }
+
             if (!_isInitialized)
             {
                 Initialize();
             }
 
+            _isStarted = true;
             ChangeState(_initialState);
         }
 
@@ -140,11 +150,19 @@ namespace Game.Core.Managers
 
         /// Dọn dẹp tài nguyên và hủy đăng ký sự kiện khi GameManager kết thúc vòng đời.
 
-        public void Shutdown()
+        /// Đăng ký hoặc hủy đăng ký IInputReader tập trung từ tầng Unity.
+        public void RegisterInputReader(IInputReader inputReader)
+        {
+            InputReader = inputReader;
+        }
+
+        private void Shutdown()
         {
             _stateMachine.OnStateChanged -= HandleStateChanged;
             _sessionManager.Clear();
+            InputReader = null;
             _isInitialized = false;
+            _isStarted = false;
         }
 
         /// Chuyển đổi trạng thái game sang trạng thái mới.
@@ -205,6 +223,7 @@ namespace Game.Core.Managers
 
         private void HandleStateChanged(GameState previousState, GameState currentState)
         {
+            TimeScale = currentState == GameState.Paused ? 0f : 1f;
             OnGameStateChanged?.Invoke(previousState, currentState);
         }
     }

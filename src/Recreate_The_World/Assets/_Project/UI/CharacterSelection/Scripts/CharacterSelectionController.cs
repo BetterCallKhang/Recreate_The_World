@@ -1,4 +1,5 @@
 using Game.Core.Common.Enums;
+using Game.Core.Managers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -135,12 +136,25 @@ namespace Game.UI.CharacterSelection
 
         public void Back()
         {
-            SceneManager.LoadScene("MainMenuScene");
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.ChangeState(GameState.MainMenu);
+                GameManager.Instance.LoadScene("MainMenuScene");
+            }
+            else
+            {
+                SceneManager.LoadScene("MainMenuScene");
+            }
         }
 
         public void StartJourney()
         {
             Debug.Log("Selected class: " + _selectedClass);
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.StartGame();
+            }
         }
     }
 }

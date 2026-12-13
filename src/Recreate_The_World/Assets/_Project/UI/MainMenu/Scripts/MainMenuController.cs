@@ -1,3 +1,4 @@
+using Game.Core.Managers;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,11 +9,20 @@ namespace Game.UI.MainMenu
         [SerializeField]
         private string _loginSceneName = "LoginScene";
 
+        //Hàm Chơi Mới
         public void NewGame()
         {
-            SceneManager.LoadScene(_loginSceneName);
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.LoadScene(_loginSceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(_loginSceneName);
+            }
         }
 
+        //Hàm Thoát Game
         public void ExitGame()
         {
             Application.Quit();
