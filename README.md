@@ -27,9 +27,11 @@ Chỉ mô tả các cấp gần nhất. Mỗi thư mục lớn có thư mục ri
 ```text
 Recreate_The_World/
 ├── src/
-│   └── Recreate_The_World/      # Project Unity → đọc README trong thư mục này
+│   ├── Recreate_The_World/      # Project Unity → đọc README trong thư mục này
 │   ├── RecreateTheWorld.Api/    # Backend .NET 8 Web API
-│   └── RecreateTheWorld.Api.Tests/ # Unit/Integration test cho Backend API
+│   ├── RecreateTheWorld.Api.Tests/ # Unit/Integration test cho Backend API
+│   ├── recreate_the_world_user_web/  # Web portal người dùng (Next.js)
+│   └── recreate_the_world_admin_web/ # Web portal quản trị (Next.js)
 ├── api-contract/                # Contract API FE/BE (code-first, design note)
 │   ├── openapi.json             # Snapshot OpenAPI sinh từ code; commit để CI diff
 │   ├── redocly.yaml             # Cấu hình lint snapshot
@@ -37,6 +39,7 @@ Recreate_The_World/
 ├── docs/                        # Tài liệu dự án
 │   ├── unity/                   # Kiến trúc, quy ước, tech stack, testing, workflow cho Unity
 │   ├── dotnet/                  # Kiến trúc, quy ước, tech stack, testing, workflow cho .NET API
+│   ├── nextjs/                  # Kiến trúc, quy ước, tech stack, testing, workflow cho web Next.js
 │   ├── api-workflow.md          # Quy trình làm một API (code-first)
 │   ├── command.md               # Tổng hợp lệnh thường dùng theo mục
 │   ├── ci.md                    # CI kiểm tra gì, chạy khi nào, artifact
@@ -105,6 +108,10 @@ npm run setup
 Lệnh này sẽ:
 - `npm ci`: cài Node packages theo `package-lock.json` và chạy `prepare` để husky cài hook vào `.husky/`
 - `dotnet tool restore`: cài dotnet tool local (`csharpier`, `dotnet-ef`, `swagger`, `reportgenerator`)
+- `dotnet restore src/RecreateTheWorld.Api`: restore NuGet package cho API
+- `dotnet restore src/RecreateTheWorld.Api.Tests`: restore NuGet package cho test API
+- `npm --prefix src/recreate_the_world_user_web ci`: cài dependency web user
+- `npm --prefix src/recreate_the_world_admin_web ci`: cài dependency web admin
 - Tạo `.env` từ `.env.example` nếu chưa có (không ghi đè file `.env` đang có)
 - Tạo `.ai/config.local.json` từ `.ai/config.json` nếu chưa có (file này đã được gitignore)
 
@@ -144,7 +151,7 @@ Mailpit UI mở tại `http://127.0.0.1:8025` (hoặc theo `MAILPIT_BIND_HOST`/`
 
 #### 3.3.2. Chạy production
 
-Dùng `docker-compose.yml` (chạy `postgres` + `api`, không chạy DbGate/Mailpit).
+Dùng `docker-compose.yml` (chạy `postgres` + `api` + `user-web` + `admin-web`, không chạy DbGate/Mailpit).
 
 ```bash
 docker compose -f docker-compose.yml up -d
@@ -156,6 +163,8 @@ Kiểm tra:
 docker compose -f docker-compose.yml ps
 docker compose -f docker-compose.yml logs -f postgres
 docker compose -f docker-compose.yml logs -f api
+docker compose -f docker-compose.yml logs -f user-web
+docker compose -f docker-compose.yml logs -f admin-web
 ```
 
 Lưu ý:
