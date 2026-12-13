@@ -34,7 +34,7 @@ namespace Game.Core.Managers
         /// <returns>True nếu chuyển trạng thái thành công, False nếu bị bỏ qua.</returns>
         public bool ChangeState(GameState nextState)
         {
-            if (CurrentState == nextState)
+            if (CurrentState == nextState || !IsValidTransition(CurrentState, nextState))
             {
                 return false;
             }
@@ -43,6 +43,24 @@ namespace Game.Core.Managers
             CurrentState = nextState;
             OnStateChanged?.Invoke(PreviousState, CurrentState);
             return true;
+        }
+
+        /// <summary>
+        /// Kiểm tra quy tắc chuyển trạng thái hợp lệ (ví dụ không cho Boot/MainMenu/GameOver -> Paused).
+        /// </summary>
+        public static bool IsValidTransition(GameState from, GameState to)
+        {
+            return from switch
+            {
+                GameState.Boot => to == GameState.MainMenu || to == GameState.Playing,
+                GameState.MainMenu => to == GameState.Playing,
+                GameState.Playing => to == GameState.Paused
+                    || to == GameState.GameOver
+                    || to == GameState.MainMenu,
+                GameState.Paused => to == GameState.Playing || to == GameState.MainMenu,
+                GameState.GameOver => to == GameState.MainMenu || to == GameState.Playing,
+                _ => false,
+            };
         }
 
         /// Tạm dừng game nếu đang ở trạng thái Playing.

@@ -88,5 +88,30 @@ namespace Game.Tests.Core
             Assert.AreEqual(GameState.Playing, manager.CurrentState);
             Assert.AreEqual(1f, manager.TimeScale);
         }
+
+        [Test]
+        public void Start_CalledTwice_DoesNotResetStateBackToInitial()
+        {
+            var manager = GameManager.CreateInstance(initialState: GameState.MainMenu);
+            manager.Start();
+            manager.ChangeState(GameState.Playing);
+
+            manager.Start();
+
+            Assert.AreEqual(GameState.Playing, manager.CurrentState);
+        }
+
+        [Test]
+        public void ChangeState_FromPausedToMainMenu_RestoresTimeScaleToOne()
+        {
+            var manager = GameManager.CreateInstance(initialState: GameState.MainMenu);
+            manager.Start();
+            manager.ChangeState(GameState.Playing);
+            manager.PauseGame();
+            Assert.AreEqual(0f, manager.TimeScale);
+
+            Assert.IsTrue(manager.ChangeState(GameState.MainMenu));
+            Assert.AreEqual(1f, manager.TimeScale);
+        }
     }
 }

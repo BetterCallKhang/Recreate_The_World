@@ -1,19 +1,19 @@
+using Game.Core.Interfaces;
+using Game.Core.Managers;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Game.Modules.Player.Shared
 {
     /// <summary>
-    /// Điều khiển di chuyển 8 hướng cho Raito bằng Unity Input System (PlayerInput)
-    /// và đồng bộ animation 4 hướng qua CharacterAnimator.
+    /// Điều khiển di chuyển 8 hướng cho nhân vật thông qua IInputReader tập trung
+    /// (không tự đọc phím hay gắn PlayerInput riêng) và đồng bộ animation 4 hướng qua CharacterAnimator.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(CharacterAnimator))]
-    [RequireComponent(typeof(PlayerInput))]
     public sealed class PlayerMovement : MonoBehaviour
     {
         [Header("Cấu hình di chuyển")]
-        [Tooltip("Tốc độ di chuyển cơ bản (theo GDD v2.0, Raito có Speed = 10).")]
+        [Tooltip("Tốc độ di chuyển cơ bản (theo GDD v2.0, Raito = 10, Yuui = 9, Zakor = 8).")]
         [SerializeField]
         private float _moveSpeed = 10f;
 
@@ -23,15 +23,17 @@ namespace Game.Modules.Player.Shared
         [SerializeField]
         private CharacterAnimator _characterAnimator;
 
-        [SerializeField]
-        private PlayerInput _playerInput;
-
-        private InputAction _moveAction;
+        private IInputReader _inputReader;
         private Vector2 _moveInput;
 
         /// <summary>
-        /// Cache các component cần thiết và lấy Action "Move" từ PlayerInput.
+        /// Tiêm IInputReader trực tiếp (ưu tiên dùng khi khởi tạo qua Bootstrap hoặc Unit/PlayMode test).
         /// </summary>
+        public void BindInput(IInputReader inputReader)
+        {
+            _inputReader = inputReader;
+        }
+
         private void Awake()
         {
             if (_body == null)
@@ -43,33 +45,19 @@ namespace Game.Modules.Player.Shared
             {
                 _characterAnimator = GetComponent<CharacterAnimator>();
             }
-
-            if (_playerInput == null)
-            {
-                _playerInput = GetComponent<PlayerInput>();
-            }
-
-            if (_playerInput != null && _playerInput.actions != null)
-            {
-                _moveAction = _playerInput.actions.FindAction(
-                    "Gameplay/Move",
-                    throwIfNotFound: false
-                );
-            }
         }
 
-        /// <summary>
-        /// Đọc input di chuyển mỗi frame và cập nhật hướng + tốc độ cho CharacterAnimator.
-        /// </summary>
         private void Update()
         {
-            if (_moveAction == null || !_moveAction.enabled)
+            IInputReader reader = _inputReader ?? GameManager.Instance?.InputReader;
+
+            if (reader == null || !reader.IsGameplayInputEnabled)
             {
                 _moveInput = Vector2.zero;
             }
             else
             {
-                Vector2 rawInput = _moveAction.ReadValue<Vector2>();
+                Vector2 rawInput = new Vector2(reader.MoveX, reader.MoveY);
                 _moveInput = rawInput.sqrMagnitude > 1f ? rawInput.normalized : rawInput;
             }
 
@@ -79,9 +67,6 @@ namespace Game.Modules.Player.Shared
             }
         }
 
-        /// <summary>
-        /// Áp dụng vận tốc di chuyển vào Rigidbody2D theo chu kỳ vật lý cố định.
-        /// </summary>
         private void FixedUpdate()
         {
             if (_body != null)

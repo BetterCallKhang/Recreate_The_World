@@ -60,6 +60,7 @@ namespace Game.Tests.Core
 
             Assert.IsFalse(machine.Pause());
             Assert.IsFalse(machine.Resume());
+            Assert.IsFalse(machine.ChangeState(GameState.Paused));
 
             machine.ChangeState(GameState.Playing);
             Assert.IsTrue(machine.Pause());
@@ -67,6 +68,17 @@ namespace Game.Tests.Core
 
             Assert.IsTrue(machine.Resume());
             Assert.AreEqual(GameState.Playing, machine.CurrentState);
+        }
+
+        [Test]
+        public void ChangeState_RejectsInvalidTransitions()
+        {
+            var bootMachine = new GameStateMachine(GameState.Boot);
+            Assert.IsFalse(bootMachine.ChangeState(GameState.Paused));
+            Assert.IsFalse(bootMachine.ChangeState(GameState.GameOver));
+
+            var gameOverMachine = new GameStateMachine(GameState.GameOver);
+            Assert.IsFalse(gameOverMachine.ChangeState(GameState.Paused));
         }
     }
 }

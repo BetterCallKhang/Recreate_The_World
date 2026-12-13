@@ -312,3 +312,18 @@ Nguyên tắc:
   - Kiểm thử: `testing.md`
   - Workflow: `workflow.md`
 - File README đã di chuyển sang docs/unity (nguồn info tham khảo).
+
+---
+
+## Quy tắc khởi tạo & vòng đời (Awake / Start / Update / FixedUpdate)
+
+Dự án chốt **Phương án tách Core thuần C# + Unity Host (`GameManagerHost`)** theo kiến trúc `noEngineReferences: true` của `Game.Core`:
+
+- **Điểm khởi chạy:** `Assets/_Project/Scenes/BootstrapScene.unity` (index `0` trong `EditorBuildSettings.asset`) chứa duy nhất `GameManagerHost` (`Game.World.Bootstrap`).
+- **Tách trách nhiệm vòng đời:**
+  - `Awake()`: Kiểm tra trùng lặp instance (`Destroy(gameObject)` nếu đã tồn tại), gọi `DontDestroyOnLoad(gameObject)`, tạo `GameManager` với `UnitySceneLoader`, đăng ký `OnGameStateChanged` và gọi `GameManager.Initialize()`.
+  - `Start()`: Chạy sau khi mọi `Awake()` hoàn tất; gọi `GameManager.Start()` (chỉ chuyển `Boot → _initialState` đúng 1 lần nhờ cờ `_isStarted`) và nạp scene đầu tiên (`MainMenuScene`) qua `GameManager.LoadScene(...)`.
+  - `Update()`: Chuyển tiếp `GameManager.Tick(Time.deltaTime)` cho điều phối cấp hệ thống theo frame (không chứa logic Player/Enemy/World).
+  - `FixedUpdate()`: Chuyển tiếp `GameManager.FixedTick(Time.fixedDeltaTime)` cho chu kỳ vật lý cố định (không chứa vật lý Player/Enemy/World).
+  - `OnDestroy()`: Chỉ gọi `GameManager.ResetInstance()` và khôi phục `Time.timeScale = 1f` khi chính host đang giữ quyền sở hữu bị hủy.
+- **Đồng bộ `TimeScale`:** `GameManager` tự động đặt `TimeScale = currentState == GameState.Paused ? 0f : 1f` trong `HandleStateChanged` và `GameManagerHost` đồng bộ ngay sang `Time.timeScale`, tránh kẹt `TimeScale = 0f` khi rời `Paused`.
