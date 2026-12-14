@@ -18,9 +18,49 @@ namespace Game.UI.Network
                 : baseUrl.TrimEnd('/');
         }
 
+        public async Task<ApiResult<TResponse>> GetJsonAsync<TResponse>(
+            string path,
+            string bearerToken = null
+        )
+        {
+            string url = _baseUrl + path;
+
+            using (var webRequest = UnityWebRequest.Get(url))
+            {
+                webRequest.SetRequestHeader("Accept", "application/json");
+                if (!string.IsNullOrWhiteSpace(bearerToken))
+                {
+                    webRequest.SetRequestHeader("Authorization", "Bearer " + bearerToken);
+                }
+
+                UnityWebRequestAsyncOperation operation = webRequest.SendWebRequest();
+                var tcs = new TaskCompletionSource<bool>();
+                operation.completed += _ => tcs.TrySetResult(true);
+                await tcs.Task;
+
+                long statusCode = webRequest.responseCode;
+                string responseText =
+                    webRequest.downloadHandler != null
+                        ? webRequest.downloadHandler.text
+                        : string.Empty;
+
+                if (webRequest.result == UnityWebRequest.Result.Success)
+                {
+                    TResponse data = string.IsNullOrWhiteSpace(responseText)
+                        ? default(TResponse)
+                        : JsonUtility.FromJson<TResponse>(responseText);
+                    return ApiResult<TResponse>.Success(statusCode, data);
+                }
+
+                string errorMessage = ExtractErrorMessage(responseText, webRequest.error);
+                return ApiResult<TResponse>.Failure(statusCode, errorMessage);
+            }
+        }
+
         public async Task<ApiResult<TResponse>> PostJsonAsync<TRequest, TResponse>(
             string path,
-            TRequest request
+            TRequest request,
+            string bearerToken = null
         )
         {
             if (request == null)
@@ -38,6 +78,10 @@ namespace Game.UI.Network
                 webRequest.downloadHandler = new DownloadHandlerBuffer();
                 webRequest.SetRequestHeader("Content-Type", "application/json");
                 webRequest.SetRequestHeader("Accept", "application/json");
+                if (!string.IsNullOrWhiteSpace(bearerToken))
+                {
+                    webRequest.SetRequestHeader("Authorization", "Bearer " + bearerToken);
+                }
 
                 UnityWebRequestAsyncOperation operation = webRequest.SendWebRequest();
                 var tcs = new TaskCompletionSource<bool>();

@@ -10,6 +10,7 @@ using RecreateTheWorld.Api.Core.Extensions;
 using RecreateTheWorld.Api.Core.Middleware;
 using RecreateTheWorld.Api.Core.Persistence;
 using RecreateTheWorld.Api.Features.Auth;
+using RecreateTheWorld.Api.Features.SaveSlots;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -148,6 +149,7 @@ public partial class Program
         );
 
         builder.Services.AddAuthFeature();
+        builder.Services.AddSaveSlotsFeature();
 
         builder
             .Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

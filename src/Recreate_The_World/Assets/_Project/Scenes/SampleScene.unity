@@ -167,7 +167,7 @@ MonoBehaviour:
   _initialState: 2
   _firstSceneName: MainMenuScene
   _gameplaySceneName: SampleScene
-  _autoLoadFirstScene: 1
+  _autoLoadFirstScene: 0
   _initialMode: 0
   _maxCoopPlayers: 3
 --- !u!114 &900004

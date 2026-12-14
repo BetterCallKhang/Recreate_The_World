@@ -1,6 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using Game.Core.Common.DTOs;
+using Game.Core.Common.Enums;
 using Game.Core.Common.Responses;
 using Game.Core.Interfaces;
 using Game.Core.Managers;
@@ -20,6 +21,9 @@ namespace Game.UI.Login
         [Header("Navigation")]
         [SerializeField]
         private string _characterSceneName = "CharacterSelectionScene";
+
+        [SerializeField]
+        private string _gameplaySceneName = "SampleScene";
 
         [SerializeField]
         private GameObject _loginCanvas;
@@ -55,6 +59,7 @@ namespace Game.UI.Login
         private TMP_Text _errorText;
 
         private IAuthApiClient _authApiClient;
+        private ISaveSlotApiClient _saveSlotApiClient;
         private bool _isSubmitting;
 
         private void Awake()
@@ -62,6 +67,11 @@ namespace Game.UI.Login
             if (_authApiClient == null)
             {
                 _authApiClient = new AuthApiClient(_apiBaseUrl);
+            }
+
+            if (_saveSlotApiClient == null)
+            {
+                _saveSlotApiClient = new SaveSlotApiClient(_apiBaseUrl);
             }
 
             ApplyInputTextColor(_emailInput);
@@ -217,13 +227,20 @@ namespace Game.UI.Login
                         result.Data.tokenType
                     );
 
+                    string targetScene = await ResolvePostLoginSceneAsync(result.Data.accessToken);
+
                     if (GameManager.Instance != null)
                     {
-                        GameManager.Instance.LoadScene(_characterSceneName);
+                        if (targetScene == _gameplaySceneName)
+                        {
+                            GameManager.Instance.ChangeState(GameState.Playing);
+                        }
+
+                        GameManager.Instance.LoadScene(targetScene);
                     }
                     else
                     {
-                        SceneManager.LoadScene(_characterSceneName);
+                        SceneManager.LoadScene(targetScene);
                     }
 
                     return;
@@ -244,6 +261,45 @@ namespace Game.UI.Login
             {
                 SetSubmitting(false);
             }
+        }
+
+        private async Task<string> ResolvePostLoginSceneAsync(string accessToken)
+        {
+            if (_saveSlotApiClient == null || string.IsNullOrWhiteSpace(accessToken))
+            {
+                return _characterSceneName;
+            }
+
+            try
+            {
+                ApiResult<SaveSlotResponseDto> saveResult = await _saveSlotApiClient.GetMySaveAsync(
+                    accessToken
+                );
+
+                if (
+                    saveResult != null
+                    && saveResult.IsSuccess
+                    && saveResult.Data != null
+                    && saveResult.Data.TryParseClass(out CharacterClass savedClass)
+                )
+                {
+                    CharacterSelectionSession.Instance.SelectClass(savedClass);
+                    CharacterSelectionSession.Instance.SetDatabaseRecord(
+                        savedClass,
+                        saveResult.Data.ToCharacterRecord()
+                    );
+                    GameManager.Instance?.SelectCharacterClass(savedClass);
+                    return _gameplaySceneName;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning(
+                    $"[LoginController] Không kiểm tra được save slot, chuyển về chọn nhân vật: {ex.Message}"
+                );
+            }
+
+            return _characterSceneName;
         }
 
         private void SetSubmitting(bool isSubmitting)

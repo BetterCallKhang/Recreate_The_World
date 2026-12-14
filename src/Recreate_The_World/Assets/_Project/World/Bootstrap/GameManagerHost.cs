@@ -1,6 +1,8 @@
+using System;
 using Game.Core.Common.Enums;
 using Game.Core.Managers;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Game.World.Bootstrap
 {
@@ -78,7 +80,15 @@ namespace Game.World.Bootstrap
 
             GameManager.Instance.Start();
 
-            if (_autoLoadFirstScene && !string.IsNullOrWhiteSpace(_firstSceneName))
+            if (
+                _autoLoadFirstScene
+                && !string.IsNullOrWhiteSpace(_firstSceneName)
+                && !string.Equals(
+                    SceneManager.GetActiveScene().name,
+                    _gameplaySceneName,
+                    StringComparison.Ordinal
+                )
+            )
             {
                 GameManager.Instance.LoadScene(_firstSceneName);
             }

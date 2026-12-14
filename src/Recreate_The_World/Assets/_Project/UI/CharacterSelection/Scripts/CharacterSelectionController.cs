@@ -1,6 +1,12 @@
+using System;
+using System.Threading.Tasks;
+using Game.Core.Common.DTOs;
 using Game.Core.Common.Enums;
+using Game.Core.Common.Responses;
+using Game.Core.Interfaces;
 using Game.Core.Managers;
 using Game.Core.Services;
+using Game.UI.Network;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -13,6 +19,10 @@ namespace Game.UI.CharacterSelection
         [Header("Navigation")]
         [SerializeField]
         private string _gameplaySceneName = "SampleScene";
+
+        [Header("API")]
+        [SerializeField]
+        private string _apiBaseUrl = "http://localhost:5000";
 
         [Header("Class Information")]
         [SerializeField]
@@ -68,6 +78,16 @@ namespace Game.UI.CharacterSelection
         private Outline _mageOutline;
 
         private CharacterClass _selectedClass;
+        private ISaveSlotApiClient _saveSlotApiClient;
+        private bool _isStarting;
+
+        private void Awake()
+        {
+            if (_saveSlotApiClient == null)
+            {
+                _saveSlotApiClient = new SaveSlotApiClient(_apiBaseUrl);
+            }
+        }
 
         private void Start()
         {
@@ -163,7 +183,53 @@ namespace Game.UI.CharacterSelection
 
         public void StartJourney()
         {
+            if (_isStarting)
+            {
+                return;
+            }
+
+            _ = HandleStartJourneyAsync();
+        }
+
+        private async Task HandleStartJourneyAsync()
+        {
+            _isStarting = true;
             CharacterSelectionSession.Instance.SelectClass(_selectedClass);
+
+            try
+            {
+                if (AuthSession.Instance.IsAuthenticated && _saveSlotApiClient != null)
+                {
+                    var request = new CreateSaveSlotRequestDto
+                    {
+                        className = _selectedClass.ToString(),
+                        slotIndex = 1,
+                    };
+                    ApiResult<SaveSlotResponseDto> result =
+                        await _saveSlotApiClient.CreateMySaveAsync(
+                            AuthSession.Instance.AccessToken,
+                            request
+                        );
+
+                    if (result != null && result.IsSuccess && result.Data != null)
+                    {
+                        CharacterSelectionSession.Instance.SetDatabaseRecord(
+                            _selectedClass,
+                            result.Data.ToCharacterRecord()
+                        );
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning(
+                    $"[CharacterSelectionController] Không lưu được nhân vật lên DB: {ex.Message}"
+                );
+            }
+            finally
+            {
+                _isStarting = false;
+            }
 
             if (GameManager.Instance != null)
             {
