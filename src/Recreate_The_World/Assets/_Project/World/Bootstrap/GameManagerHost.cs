@@ -32,7 +32,7 @@ namespace Game.World.Bootstrap
         private GameMode _initialMode = GameMode.SinglePlayer;
 
         [SerializeField]
-        private int _maxCoopPlayers = 4;
+        private int _maxCoopPlayers = 3;
 
         private bool _ownsGameManager;
 

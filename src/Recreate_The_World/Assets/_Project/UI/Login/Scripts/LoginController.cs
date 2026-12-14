@@ -1,5 +1,11 @@
+using System;
+using System.Threading.Tasks;
+using Game.Core.Common.DTOs;
+using Game.Core.Common.Responses;
+using Game.Core.Interfaces;
 using Game.Core.Managers;
 using Game.Core.Services;
+using Game.UI.Network;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,18 +14,25 @@ using UnityEngine.UI;
 
 namespace Game.UI.Login
 {
-    /// Điều khiển màn hình Đăng nhập (LoginScene): xác thực đầu vào, gọi API /api/auth/login,
-    /// lưu JWT vào AuthSession và chuyển sang scene tiếp theo qua GameManager.
+    // Điều khiển form đăng nhập trong MainMenu, gọi POST /api/auth/login (bảng users) qua IAuthApiClient.
     public sealed class LoginController : MonoBehaviour
     {
-        [Header("Cấu hình API & Scene")]
-        [Tooltip("Địa chỉ Backend API (ví dụ http://localhost:5000 hoặc https://localhost:5001).")]
+        [Header("Navigation")]
+        [SerializeField]
+        private string _characterSceneName = "CharacterSelectionScene";
+
+        [SerializeField]
+        private GameObject _loginCanvas;
+
+        [SerializeField]
+        private GameObject _registerCanvas;
+
+        [SerializeField]
+        private GameObject _forgotPasswordCanvas;
+
+        [Header("API")]
         [SerializeField]
         private string _apiBaseUrl = "http://localhost:5000";
-
-        [Tooltip("Scene sẽ mở sau khi đăng nhập thành công.")]
-        [SerializeField]
-        private string _nextSceneName = "CharacterSelectionScene";
 
         [Header("UI References")]
         [FormerlySerializedAs("_usernameInput")]
@@ -30,17 +43,30 @@ namespace Game.UI.Login
         private TMP_InputField _passwordInput;
 
         [SerializeField]
-        private TMP_Text _statusText;
-
-        [SerializeField]
         private Button _loginButton;
 
+        [SerializeField]
+        private Button _registerButton;
+
+        [SerializeField]
+        private Button _forgotPasswordButton;
+
+        [SerializeField]
+        private TMP_Text _errorText;
+
+        private IAuthApiClient _authApiClient;
         private bool _isSubmitting;
 
         private void Awake()
         {
+            if (_authApiClient == null)
+            {
+                _authApiClient = new AuthApiClient(_apiBaseUrl);
+            }
+
             ApplyInputTextColor(_emailInput);
             ApplyInputTextColor(_passwordInput);
+            SetError(string.Empty);
         }
 
         private static void ApplyInputTextColor(TMP_InputField inputField)
@@ -59,62 +85,168 @@ namespace Game.UI.Login
             inputField.caretColor = Color.white;
         }
 
-        // Gán hàm này vào sự kiện OnClick() của nút Đăng nhập trong Inspector.
-        public void OnClickLogin()
+        private void OnEnable()
+        {
+            if (_loginButton != null)
+            {
+                _loginButton.onClick.AddListener(OnLoginClicked);
+            }
+
+            if (_registerButton != null)
+            {
+                _registerButton.onClick.AddListener(OnRegisterClicked);
+            }
+
+            if (_forgotPasswordButton != null)
+            {
+                _forgotPasswordButton.onClick.AddListener(OnForgotPasswordClicked);
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_loginButton != null)
+            {
+                _loginButton.onClick.RemoveListener(OnLoginClicked);
+            }
+
+            if (_registerButton != null)
+            {
+                _registerButton.onClick.RemoveListener(OnRegisterClicked);
+            }
+
+            if (_forgotPasswordButton != null)
+            {
+                _forgotPasswordButton.onClick.RemoveListener(OnForgotPasswordClicked);
+            }
+        }
+
+        public void SetAuthApiClient(IAuthApiClient authApiClient)
+        {
+            _authApiClient = authApiClient;
+        }
+
+        public void OnLoginClicked()
         {
             if (_isSubmitting)
             {
                 return;
             }
 
-            string email = _emailInput != null ? _emailInput.text : string.Empty;
+            _ = HandleLoginAsync();
+        }
+
+        // Chuyển sang Canvas Register khi người chơi chưa có tài khoản.
+        public void OnRegisterClicked()
+        {
+            if (_isSubmitting)
+            {
+                return;
+            }
+
+            SetError(string.Empty);
+
+            if (_registerCanvas != null)
+            {
+                GameObject currentLogin = _loginCanvas != null ? _loginCanvas : gameObject;
+                currentLogin.SetActive(false);
+                if (_forgotPasswordCanvas != null)
+                {
+                    _forgotPasswordCanvas.SetActive(false);
+                }
+
+                _registerCanvas.SetActive(true);
+            }
+            else
+            {
+                SetError("Chưa gán Register Canvas để mở màn hình Đăng ký.");
+            }
+        }
+
+        // Chuyển sang Canvas Forgot Password.
+        public void OnForgotPasswordClicked()
+        {
+            if (_isSubmitting)
+            {
+                return;
+            }
+
+            SetError(string.Empty);
+
+            if (_forgotPasswordCanvas != null)
+            {
+                GameObject currentLogin = _loginCanvas != null ? _loginCanvas : gameObject;
+                currentLogin.SetActive(false);
+                if (_registerCanvas != null)
+                {
+                    _registerCanvas.SetActive(false);
+                }
+
+                _forgotPasswordCanvas.SetActive(true);
+            }
+            else
+            {
+                SetError("Chưa gán Forgot Password Canvas.");
+            }
+        }
+
+        private async Task HandleLoginAsync()
+        {
+            string email = _emailInput != null ? _emailInput.text.Trim() : string.Empty;
             string password = _passwordInput != null ? _passwordInput.text : string.Empty;
 
             if (!AuthSession.ValidateLoginInput(email, password, out string validationError))
             {
-                SetStatus(validationError);
+                SetError(validationError);
                 return;
             }
 
-            SetSubmitting(true, "Đang đăng nhập...");
-            StartCoroutine(
-                AuthApiClient.LoginCoroutine(
-                    _apiBaseUrl,
-                    email,
-                    password,
-                    HandleLoginSuccess,
-                    HandleLoginError
-                )
-            );
-        }
+            SetSubmitting(true);
+            SetError(string.Empty);
 
-        // Hàm thông báo trạng thái login thành công
-        private void HandleLoginSuccess(AuthTokenResponseDto response)
-        {
-            AuthSession.Instance.SetTokens(
-                response.accessToken,
-                response.refreshToken,
-                response.tokenType
-            );
-            SetSubmitting(false, "Đăng nhập thành công!");
-
-            if (GameManager.Instance != null)
+            try
             {
-                GameManager.Instance.LoadScene(_nextSceneName);
+                var request = new LoginRequestDto { email = email, password = password };
+                ApiResult<AuthTokenResponseDto> result = await _authApiClient.LoginAsync(request);
+
+                if (result != null && result.IsSuccess && result.Data != null)
+                {
+                    AuthSession.Instance.SetTokens(
+                        result.Data.accessToken,
+                        result.Data.refreshToken,
+                        result.Data.tokenType
+                    );
+
+                    if (GameManager.Instance != null)
+                    {
+                        GameManager.Instance.LoadScene(_characterSceneName);
+                    }
+                    else
+                    {
+                        SceneManager.LoadScene(_characterSceneName);
+                    }
+
+                    return;
+                }
+
+                string errorMessage =
+                    result != null && !string.IsNullOrWhiteSpace(result.ErrorMessage)
+                        ? result.ErrorMessage
+                        : "Đăng nhập thất bại. Vui lòng kiểm tra email và mật khẩu.";
+                SetError(errorMessage);
             }
-            else
+            catch (Exception ex)
             {
-                SceneManager.LoadScene(_nextSceneName);
+                Debug.LogError($"[LoginController] Login error: {ex.Message}");
+                SetError("Không thể kết nối tới server.");
+            }
+            finally
+            {
+                SetSubmitting(false);
             }
         }
 
-        // Hàm show lỗi đưa ra thông báo cho user
-        private void HandleLoginError(string errorMessage)
-        {
-            SetSubmitting(false, errorMessage);
-        }
-
-        private void SetSubmitting(bool isSubmitting, string statusMessage)
+        private void SetSubmitting(bool isSubmitting)
         {
             _isSubmitting = isSubmitting;
             if (_loginButton != null)
@@ -122,14 +254,22 @@ namespace Game.UI.Login
                 _loginButton.interactable = !isSubmitting;
             }
 
-            SetStatus(statusMessage);
+            if (_registerButton != null)
+            {
+                _registerButton.interactable = !isSubmitting;
+            }
+
+            if (_forgotPasswordButton != null)
+            {
+                _forgotPasswordButton.interactable = !isSubmitting;
+            }
         }
 
-        private void SetStatus(string message)
+        private void SetError(string message)
         {
-            if (_statusText != null)
+            if (_errorText != null)
             {
-                _statusText.text = message;
+                _errorText.text = message;
             }
         }
     }
