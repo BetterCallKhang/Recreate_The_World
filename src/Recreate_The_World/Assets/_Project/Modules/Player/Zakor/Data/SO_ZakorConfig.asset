@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 334b5b2b7b7734512eb1e4bdd9820913, type: 3}
+  m_Name: SO_ZakorConfig
+  m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.PlayerCharacterConfig
+  _id: char_zakor_archer
+  _characterName: Zakor
+  _description: Xạ thủ tầm xa dùng cung tên với tốc độ đánh nhanh và bộc phát chí mạng.
+  _icon: {fileID: 21300000, guid: 970f6908b2816984886a756baab59b2e, type: 3}
+  _characterSprite: {fileID: 7355838887655427085, guid: d50ad5319eb6ca04b8ae161cbe698252, type: 3}
+  _characterClass: 1
+  _weaponType: 1
+  _damageCategory: 0
+  _hp: 120
+  _mana: 120
+  _attack: 20
+  _defense: 70
+  _moveSpeed: 9
+  _attackSpeed: 1.5
+  _criticalRate: 0.05
+  _criticalDamage: 1.5

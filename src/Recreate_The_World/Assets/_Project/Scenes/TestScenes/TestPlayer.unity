@@ -266,11 +266,12 @@ GameObject:
   m_Component:
   - component: {fileID: 1186030058}
   - component: {fileID: 1186030057}
-  - component: {fileID: 1186030056}
   - component: {fileID: 1186030055}
   - component: {fileID: 1186030054}
   - component: {fileID: 1186030053}
   - component: {fileID: 1186030052}
+  - component: {fileID: 1186030059}
+  - component: {fileID: 1186030060}
   m_Layer: 0
   m_Name: CHR_Zakor_Idle_0
   m_TagString: Untagged
@@ -291,9 +292,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.PlayerMovement
   _moveSpeed: 7
+  _isLocalControlled: 1
   _body: {fileID: 1186030053}
   _characterAnimator: {fileID: 1186030054}
-  _playerInput: {fileID: 1186030056}
 --- !u!50 &1186030053
 Rigidbody2D:
   serializedVersion: 5
@@ -356,36 +357,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1186030056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1186030051}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: fe1be1ac96a247718b8f2694696d8cb7, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Gameplay
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!212 &1186030057
 SpriteRenderer:
   serializedVersion: 2
@@ -460,6 +431,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1186030059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186030051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783d3031fbe84a259914f0c66b3c3c0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.World::Game.World.Bootstrap.GameManagerHost
+  _initialState: 2
+  _firstSceneName: MainMenuSence
+  _gameplaySceneName: SampleScene
+  _autoLoadFirstScene: 0
+  _initialMode: 0
+  _maxCoopPlayers: 1
+--- !u!114 &1186030060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186030051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 021de0e5b206486da58463789e57cf86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.World::Game.World.Input.GameInputReader
+  _inputActions: {fileID: -944628639613478452, guid: fe1be1ac96a247718b8f2694696d8cb7, type: 3}
 --- !u!1 &1345211869
 GameObject:
   m_ObjectHideFlags: 0
@@ -473,7 +475,6 @@ GameObject:
   - component: {fileID: 1345211871}
   - component: {fileID: 1345211870}
   - component: {fileID: 1345211876}
-  - component: {fileID: 1345211875}
   - component: {fileID: 1345211874}
   m_Layer: 0
   m_Name: CHR_Raito_Idle_0
@@ -481,7 +482,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1345211870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -604,39 +605,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Raito.Script.PlayerMovement
   _moveSpeed: 7
+  _isLocalControlled: 0
   _body: {fileID: 1345211876}
   _characterAnimator: {fileID: 1345211870}
-  _playerInput: {fileID: 1345211875}
---- !u!114 &1345211875
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1345211869}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: fe1be1ac96a247718b8f2694696d8cb7, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Gameplay
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!50 &1345211876
 Rigidbody2D:
   serializedVersion: 5
@@ -677,7 +648,6 @@ GameObject:
   - component: {fileID: 1676846374}
   - component: {fileID: 1676846380}
   - component: {fileID: 1676846379}
-  - component: {fileID: 1676846378}
   - component: {fileID: 1676846377}
   m_Layer: 0
   m_Name: CHR_Yuui_Idle_0
@@ -685,7 +655,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!95 &1676846374
 Animator:
   serializedVersion: 7
@@ -776,7 +746,7 @@ Transform:
   m_GameObject: {fileID: 1676846373}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.2021852, y: -3.7391915, z: 0}
+  m_LocalPosition: {x: -4.03, y: -3.7391915, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -795,39 +765,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.PlayerMovement
   _moveSpeed: 7
+  _isLocalControlled: 0
   _body: {fileID: 1676846379}
   _characterAnimator: {fileID: 1676846380}
-  _playerInput: {fileID: 1676846378}
---- !u!114 &1676846378
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1676846373}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: fe1be1ac96a247718b8f2694696d8cb7, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Gameplay
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!50 &1676846379
 Rigidbody2D:
   serializedVersion: 5

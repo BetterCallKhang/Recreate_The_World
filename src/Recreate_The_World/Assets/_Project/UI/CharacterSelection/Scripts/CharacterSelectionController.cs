@@ -1,5 +1,6 @@
 using Game.Core.Common.Enums;
 using Game.Core.Managers;
+using Game.Core.Services;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,6 +10,10 @@ namespace Game.UI.CharacterSelection
 {
     public sealed class CharacterSelectionController : MonoBehaviour
     {
+        [Header("Navigation")]
+        [SerializeField]
+        private string _gameplaySceneName = "SampleScene";
+
         [Header("Class Information")]
         [SerializeField]
         private Image _classIcon;
@@ -108,11 +113,20 @@ namespace Game.UI.CharacterSelection
         {
             _selectedClass = characterClass;
 
-            _classIcon.sprite = icon;
-            _className.text = characterClass.ToString();
-            _description.text = description;
+            Sprite displayIcon = stats != null && stats.Icon != null ? stats.Icon : icon;
+            string displayDesc =
+                stats != null && !string.IsNullOrWhiteSpace(stats.Description)
+                    ? stats.Description
+                    : description;
 
-            UpdateStats(stats.Hp, stats.Mana, stats.Attack, stats.Defense);
+            _classIcon.sprite = displayIcon;
+            _className.text = characterClass.ToString();
+            _description.text = displayDesc;
+
+            if (stats != null)
+            {
+                UpdateStats(stats.Hp, stats.Mana, stats.Attack, stats.Defense);
+            }
 
             UpdateSelectedOutline();
         }
@@ -149,11 +163,17 @@ namespace Game.UI.CharacterSelection
 
         public void StartJourney()
         {
-            Debug.Log("Selected class: " + _selectedClass);
+            CharacterSelectionSession.Instance.SelectClass(_selectedClass);
 
             if (GameManager.Instance != null)
             {
-                GameManager.Instance.StartGame();
+                GameManager.Instance.SelectCharacterClass(_selectedClass);
+                GameManager.Instance.ChangeState(GameState.Playing);
+                GameManager.Instance.LoadScene(_gameplaySceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(_gameplaySceneName);
             }
         }
     }

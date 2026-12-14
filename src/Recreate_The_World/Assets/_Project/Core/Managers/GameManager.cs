@@ -1,6 +1,7 @@
 using System;
 using Game.Core.Common.Enums;
 using Game.Core.Interfaces;
+using Game.Core.Services;
 
 namespace Game.Core.Managers
 {
@@ -31,6 +32,10 @@ namespace Game.Core.Managers
 
         /// Trình đọc input tập trung do tầng Unity đăng ký.
         public IInputReader InputReader { get; private set; }
+
+        // Class nhân vật người chơi đã chọn cho lượt chơi hiện tại.
+        public CharacterClass SelectedCharacterClass =>
+            CharacterSelectionSession.Instance.SelectedClass;
 
         /// Tỉ lệ thời gian hiện tại (1 = bình thường, 0 = tạm dừng).
 
@@ -196,6 +201,12 @@ namespace Game.Core.Managers
             }
 
             return false;
+        }
+
+        // Lưu class nhân vật người chơi đã chọn trước khi vào scene gameplay.
+        public void SelectCharacterClass(CharacterClass characterClass)
+        {
+            CharacterSelectionSession.Instance.SelectClass(characterClass);
         }
 
         /// Bắt đầu lượt chơi mới: khôi phục TimeScale, chuyển sang Playing và nạp scene gameplay mặc định.

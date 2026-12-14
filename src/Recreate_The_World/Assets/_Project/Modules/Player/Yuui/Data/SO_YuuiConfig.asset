@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 334b5b2b7b7734512eb1e4bdd9820913, type: 3}
+  m_Name: SO_YuuiConfig
+  m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.PlayerCharacterConfig
+  _id: char_yuui_mage
+  _characterName: Yuui
+  _description: Pháp sư sử dụng trượng ma pháp và kỹ năng khắc chế 3 nguyên tố Hỏa/Thủy/Băng.
+  _icon: {fileID: 21300000, guid: 6fc23f585987b0f4db0dc7c4d7f91aa6, type: 3}
+  _characterSprite: {fileID: 2584520025506500444, guid: 735b039232749bd4bba3fe880c548496, type: 3}
+  _characterClass: 2
+  _weaponType: 2
+  _damageCategory: 1
+  _hp: 100
+  _mana: 200
+  _attack: 25
+  _defense: 60
+  _moveSpeed: 8
+  _attackSpeed: 0.5
+  _criticalRate: 0
+  _criticalDamage: 1.5

@@ -12,7 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fd4f487996fa1e4b96f804b5f663e8f, type: 3}
   m_Name: SO_MageStats
   m_EditorClassIdentifier: Game.UI::Game.UI.CharacterSelection.CharacterStatsConfig
+  _id: char_yuui_mage
+  _characterName: Yuui
+  _description: Spellcaster with elemental magic.
+  _icon: {fileID: 21300000, guid: 6fc23f585987b0f4db0dc7c4d7f91aa6, type: 3}
+  _characterSprite: {fileID: 2584520025506500444, guid: 735b039232749bd4bba3fe880c548496, type: 3}
+  _characterClass: 2
+  _weaponType: 2
+  _damageCategory: 1
   _hp: 100
   _mana: 200
   _attack: 25
   _defense: 60
+  _moveSpeed: 8
+  _attackSpeed: 0.5
+  _criticalRate: 0
+  _criticalDamage: 1.5
