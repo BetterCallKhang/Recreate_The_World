@@ -21,5 +21,13 @@ namespace Game.UI.Network
                 request
             );
         }
+
+        public Task<ApiResult<AuthTokenResponseDto>> LoginAsync(LoginRequestDto request)
+        {
+            return _httpClient.PostJsonAsync<LoginRequestDto, AuthTokenResponseDto>(
+                "/api/auth/login",
+                request
+            );
+        }
     }
 }
