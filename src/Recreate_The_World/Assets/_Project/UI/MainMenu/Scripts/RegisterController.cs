@@ -123,7 +123,9 @@ namespace Game.UI.MainMenu
                     confirmPassword = confirmPassword,
                 };
 
-                ApiResult<AuthTokenResponseDto> result = await _authApiClient.RegisterAsync(request);
+                ApiResult<AuthTokenResponseDto> result = await _authApiClient.RegisterAsync(
+                    request
+                );
                 if (result.IsSuccess)
                 {
                     LoadCharacterSelectionScene();

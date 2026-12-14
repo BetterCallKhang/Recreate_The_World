@@ -45,9 +45,10 @@ namespace Game.UI.Network
                 await tcs.Task;
 
                 long statusCode = webRequest.responseCode;
-                string responseText = webRequest.downloadHandler != null
-                    ? webRequest.downloadHandler.text
-                    : string.Empty;
+                string responseText =
+                    webRequest.downloadHandler != null
+                        ? webRequest.downloadHandler.text
+                        : string.Empty;
 
                 if (webRequest.result == UnityWebRequest.Result.Success)
                 {
