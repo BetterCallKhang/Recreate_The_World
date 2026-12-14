@@ -480,6 +480,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4797173745801959965}
   - component: {fileID: 1328329916499609601}
+  - component: {fileID: 1066359518637061744}
   m_Layer: 5
   m_Name: UI_Register_Form
   m_TagString: Untagged
@@ -537,6 +538,26 @@ MonoBehaviour:
   m_Spacing: {x: 0, y: 10}
   m_Constraint: 0
   m_ConstraintCount: 2
+--- !u!114 &1066359518637061744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1120617751140190281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d56d7781eb40edc98e1f04a524a2bf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.UI::Game.UI.MainMenu.RegisterController
+  _characterSceneName: CharacterSelectionScene
+  _apiBaseUrl: http://localhost:5000
+  _usernameInput: {fileID: 4989355477254658303}
+  _emailInput: {fileID: 5227995565676640456}
+  _passwordInput: {fileID: 7250090991454830724}
+  _confirmPasswordInput: {fileID: 6859201239767778489}
+  _registerButton: {fileID: 6536284302682049098}
+  _errorText: {fileID: 0}
 --- !u!1 &1128965290151215491
 GameObject:
   m_ObjectHideFlags: 0
