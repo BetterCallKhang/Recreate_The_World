@@ -18,4 +18,6 @@ public partial class User
     public DateTime? LastLoginAt { get; set; }
 
     public DateTime CreatedAt { get; set; }
+
+    public virtual ICollection<SaveSlot> SaveSlots { get; set; } = new List<SaveSlot>();
 }

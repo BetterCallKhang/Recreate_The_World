@@ -7,5 +7,6 @@ namespace Game.Core.Interfaces
     public interface IAuthApiClient
     {
         Task<ApiResult<AuthTokenResponseDto>> RegisterAsync(RegisterRequestDto request);
+        Task<ApiResult<AuthTokenResponseDto>> LoginAsync(LoginRequestDto request);
     }
 }
