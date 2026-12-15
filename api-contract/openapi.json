@@ -454,6 +454,25 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
+                  "instance": "/api/save-slots/me",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
           }
         }
       },
@@ -532,6 +551,25 @@
                   "status": 401,
                   "code": "AUTH_INVALID_CREDENTIALS",
                   "detail": "Email hoặc mật khẩu không đúng.",
+                  "instance": "/api/save-slots/me",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
                   "instance": "/api/save-slots/me",
                   "traceId": "0af7651916cd43dd8448eb211c80319c"
                 }

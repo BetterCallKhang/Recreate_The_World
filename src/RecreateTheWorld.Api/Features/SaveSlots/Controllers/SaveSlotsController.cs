@@ -1,6 +1,8 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RecreateTheWorld.Api.Core.Common.Constants;
+using RecreateTheWorld.Api.Core.Common.Exceptions;
 using RecreateTheWorld.Api.Core.Common.Responses;
 using RecreateTheWorld.Api.Features.SaveSlots.DTOs;
 using RecreateTheWorld.Api.Features.SaveSlots.Services;
@@ -29,11 +31,17 @@ public sealed class SaveSlotsController : ControllerBase
     [ProducesResponseType(typeof(SaveSlotResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ApiProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ApiProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<SaveSlotResponse>> GetMySave(CancellationToken cancellationToken)
     {
         if (!TryGetUserId(out Guid userId))
         {
-            return Unauthorized();
+            throw new ApiException(
+                StatusCodes.Status401Unauthorized,
+                ErrorCodes.AuthUnauthenticated,
+                "Unauthenticated",
+                "Token không hợp lệ hoặc không chứa thông tin người dùng."
+            );
         }
 
         SaveSlotResponse? slot = await _saveSlotService.GetCurrentSaveAsync(
@@ -42,7 +50,12 @@ public sealed class SaveSlotsController : ControllerBase
         );
         if (slot is null)
         {
-            return NotFound();
+            throw new ApiException(
+                StatusCodes.Status404NotFound,
+                ErrorCodes.ResourceNotFound,
+                "Save slot not found",
+                "Tài khoản hiện chưa có nhân vật hoặc save slot nào."
+            );
         }
 
         return Ok(slot);
@@ -57,6 +70,7 @@ public sealed class SaveSlotsController : ControllerBase
     [ProducesResponseType(typeof(SaveSlotResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ApiProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ApiProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<SaveSlotResponse>> CreateMySave(
         [FromBody] CreateSaveSlotRequest request,
         CancellationToken cancellationToken
@@ -64,7 +78,12 @@ public sealed class SaveSlotsController : ControllerBase
     {
         if (!TryGetUserId(out Guid userId))
         {
-            return Unauthorized();
+            throw new ApiException(
+                StatusCodes.Status401Unauthorized,
+                ErrorCodes.AuthUnauthenticated,
+                "Unauthenticated",
+                "Token không hợp lệ hoặc không chứa thông tin người dùng."
+            );
         }
 
         SaveSlotResponse response = await _saveSlotService.CreateOrUpdateSaveAsync(
