@@ -4,7 +4,7 @@ Tổng hợp các lệnh thường dùng, chia theo mục. Chạy từ thư mụ
 
 - Tooling repo: Node.js `>=20.19.0`, khai báo trong `package.json`.
 - Backend: .NET SDK `8.0.x`, local tool khai báo trong `.config/dotnet-tools.json`.
-- Docker Compose chính: `docker-compose.yml` (PostgreSQL + API).
+- Docker Compose chính: `docker-compose.yml` (PostgreSQL + API + user-web + admin-web).
 - Docker Compose dev: `docker-compose.dev.yml` (PostgreSQL + DbGate + Mailpit).
 
 ## 1. Cài đặt ban đầu
@@ -14,7 +14,11 @@ Tổng hợp các lệnh thường dùng, chia theo mục. Chạy từ thư mụ
 | `npm ci` | Cài dependency Node đúng theo `package-lock.json` |
 | `dotnet tool restore` | Cài local tool: CSharpier, Swashbuckle CLI, `dotnet-ef` |
 | `cp .env.example .env` | Tạo file môi trường dev, sửa `POSTGRES_PASSWORD` nếu cần |
-| `docker compose -f docker-compose.yml up -d` | Chạy stack chính (PostgreSQL + API) |
+| `npm run docker:prod:up` | Chạy stack chính (PostgreSQL + API + web), build/up rồi tự chạy migration |
+| `npm run docker:prod:down` | Dừng stack chính, giữ volume |
+| `npm run docker:prod:down:clean` | Dừng stack chính và xóa volume/data |
+| `npm run docker:prod:logs` | Xem log stack chính |
+| `docker compose -f docker-compose.yml up -d` | Chạy stack chính (PostgreSQL + API + web) |
 | `docker compose -f docker-compose.dev.yml up -d` | Chạy stack dev (PostgreSQL + DbGate + Mailpit) |
 | `docker compose -f docker-compose.yml ps` | Xem trạng thái stack chính |
 | `docker compose -f docker-compose.dev.yml ps` | Xem trạng thái stack dev |

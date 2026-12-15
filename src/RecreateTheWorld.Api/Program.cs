@@ -31,6 +31,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors();
+
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -92,32 +94,7 @@ public partial class Program
             );
 
             options.AddServer(
-                new OpenApiServer
-                {
-                    Url = "http://localhost:5000",
-                    Description = "Dev local (HTTP)",
-                }
-            );
-            options.AddServer(
-                new OpenApiServer
-                {
-                    Url = "https://localhost:5000",
-                    Description = "Dev local (HTTPS)",
-                }
-            );
-            options.AddServer(
-                new OpenApiServer
-                {
-                    Url = "http://localhost:5001",
-                    Description = "Test API local (HTTP)",
-                }
-            );
-            options.AddServer(
-                new OpenApiServer
-                {
-                    Url = "https://localhost:5001",
-                    Description = "Test API local (HTTPS)",
-                }
+                new OpenApiServer { Url = "/", Description = "Same origin (current host/port)" }
             );
 
             var apiAssembly = typeof(Program).Assembly;
@@ -135,6 +112,38 @@ public partial class Program
         builder.Services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(builder.Configuration.GetConnectionString("DBConnection"))
         );
+
+        var corsAllowedOrigins = builder
+            .Configuration.GetSection("Cors:AllowedOrigins")
+            .Get<string[]>()
+            ?.Where(origin => !string.IsNullOrWhiteSpace(origin))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        if (corsAllowedOrigins is null || corsAllowedOrigins.Length == 0)
+        {
+            var corsAllowedOriginsRaw = builder.Configuration["Cors:AllowedOrigins"];
+            corsAllowedOrigins = string.IsNullOrWhiteSpace(corsAllowedOriginsRaw)
+                ? []
+                : corsAllowedOriginsRaw
+                    .Split(
+                        ',',
+                        StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries
+                    )
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToArray();
+        }
+
+        if (corsAllowedOrigins.Length > 0)
+        {
+            builder.Services.AddCors(options =>
+            {
+                options.AddDefaultPolicy(policy =>
+                {
+                    policy.WithOrigins(corsAllowedOrigins).AllowAnyHeader().AllowAnyMethod();
+                });
+            });
+        }
 
         var jwtOptions =
             builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
