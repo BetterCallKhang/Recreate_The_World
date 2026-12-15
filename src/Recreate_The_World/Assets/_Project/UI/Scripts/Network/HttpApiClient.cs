@@ -14,7 +14,7 @@ namespace Game.UI.Network
         public HttpApiClient(string baseUrl)
         {
             _baseUrl = string.IsNullOrWhiteSpace(baseUrl)
-                ? "http://localhost:5000"
+                ? "http://localhost:8080"
                 : baseUrl.TrimEnd('/');
         }
 

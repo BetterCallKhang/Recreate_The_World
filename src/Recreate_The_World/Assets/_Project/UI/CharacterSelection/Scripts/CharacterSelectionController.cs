@@ -22,7 +22,7 @@ namespace Game.UI.CharacterSelection
 
         [Header("API")]
         [SerializeField]
-        private string _apiBaseUrl = "http://localhost:5000";
+        private string _apiBaseUrl = "http://localhost:8080";
 
         [Header("Class Information")]
         [SerializeField]
