@@ -83,8 +83,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1834535011
+  m_SortingLayer: 15
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2584520025506500444, guid: 735b039232749bd4bba3fe880c548496, type: 3}
@@ -159,22 +159,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &100006
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d701bbf9e122405088b1827aad190cdd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.PlayerMovement
-  _moveSpeed: 8
-  _isLocalControlled: 1
-  _body: {fileID: 100005}
-  _characterAnimator: {fileID: 100004}
 --- !u!61 &100007
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -221,6 +205,22 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.5, y: 0.4}
   m_EdgeRadius: 0
+--- !u!114 &100006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d701bbf9e122405088b1827aad190cdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.PlayerMovement
+  _moveSpeed: 8
+  _isLocalControlled: 1
+  _body: {fileID: 100005}
+  _characterAnimator: {fileID: 100004}
 --- !u!114 &100008
 MonoBehaviour:
   m_ObjectHideFlags: 0

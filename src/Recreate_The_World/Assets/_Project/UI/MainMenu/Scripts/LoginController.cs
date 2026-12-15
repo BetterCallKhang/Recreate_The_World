@@ -36,7 +36,7 @@ namespace Game.UI.MainMenu
 
         [Header("API")]
         [SerializeField]
-        private string _apiBaseUrl = "http://localhost:8080";
+        private string _apiBaseUrl = "http://localhost:5000";
 
         [Header("UI References")]
         [FormerlySerializedAs("_usernameInput")]

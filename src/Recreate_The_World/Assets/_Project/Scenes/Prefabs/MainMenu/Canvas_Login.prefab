@@ -121,7 +121,7 @@ MonoBehaviour:
   _loginCanvas: {fileID: 163601521148793033}
   _registerCanvas: {fileID: 0}
   _forgotPasswordCanvas: {fileID: 0}
-  _apiBaseUrl: http://localhost:8080
+  _apiBaseUrl: http://localhost:5000
   _emailInput: {fileID: 2515847730959884876}
   _passwordInput: {fileID: 3116783994189515009}
   _loginButton: {fileID: 5223454518710189025}
@@ -470,7 +470,7 @@ MonoBehaviour:
   _loginCanvas: {fileID: 0}
   _registerCanvas: {fileID: 0}
   _forgotPasswordCanvas: {fileID: 0}
-  _apiBaseUrl: http://localhost:8080
+  _apiBaseUrl: http://localhost:5000
   _emailInput: {fileID: 0}
   _passwordInput: {fileID: 3116783994189515009}
   _loginButton: {fileID: 0}

@@ -929,7 +929,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.UI::Game.UI.MainMenu.RegisterController
   _characterSceneName: CharacterSelectionScene
-  _apiBaseUrl: http://localhost:8080
+  _apiBaseUrl: http://localhost:5000
   _usernameInput: {fileID: 8328084618105181741}
   _emailInput: {fileID: 3342088878224420969}
   _passwordInput: {fileID: 2192060326186020570}
@@ -949,7 +949,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.UI::Game.UI.MainMenu.RegisterController
   _characterSceneName: CharacterSelectionScene
-  _apiBaseUrl: http://localhost:8080
+  _apiBaseUrl: http://localhost:5000
   _usernameInput: {fileID: 8328084618105181741}
   _emailInput: {fileID: 3342088878224420969}
   _passwordInput: {fileID: 2192060326186020570}
