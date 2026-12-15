@@ -22,7 +22,7 @@ Mô hình đang dùng: **modular monolith theo feature**, dùng chung `Core` và
 | API contract test server | `http://localhost:5001/api` và `https://localhost:5001/api` |
 | PostgreSQL (Docker) | `127.0.0.1:5432`, database `recreate_the_world` (đổi qua `.env`) |
 | Container database (main/dev) | `recreate-the-world-postgres` / `recreate-the-world-postgres-dev` |
-| API container (Docker main) | Service `api` trong `docker-compose.yml`, map `${API_BIND_HOST}:${API_PORT}:8080` (đọc từ `.env`) |
+| API container (Docker main) | Service `api` trong `docker-compose.yml`, map `${API_BIND_HOST}:${API_PORT}:5000` (đọc từ `.env`) |
 | DB UI (Docker dev) | Service `dbgate` trong `docker-compose.dev.yml`, map `${DBGATE_PORT}:3000` (đọc từ `.env`) |
 | Mailpit (Docker dev) | Service `mailpit` trong `docker-compose.dev.yml`, SMTP `${MAILPIT_SMTP_PORT}:1025`, UI `${MAILPIT_UI_PORT}:8025` (đọc từ `.env`) |
 | Migration | Flyway qua Docker, chạy bằng `npm run db:*` |
@@ -31,9 +31,9 @@ Lưu ý về port:
 
 - API luôn chạy trên port `5000` (cả HTTP và HTTPS, tách profile vì không thể bind hai scheme cùng lúc trên một port).
 - Test API luôn chạy trên port `5001` (cả HTTP và HTTPS).
-- Port `5000` và `5001` được khai báo làm `servers` trong Swashbuckle (`Program.cs`), nên OpenAPI sinh ra cũng phản ánh đúng port dev/test.
+- Swagger/OpenAPI dùng server same-origin (`/`) để tránh lệch cổng giữa local (`5000/5001`) và Docker (`${API_PORT}`).
 - Database dev chỉ bind `127.0.0.1` theo mặc định; service khác trong cùng compose network kết nối qua `postgres:5432`.
-- `docker-compose.yml` (chính) có `postgres` + `api` (container API listen `8080`, host map theo `API_BIND_HOST`/`API_PORT` trong `.env`).
+- `docker-compose.yml` (chính) có `postgres` + `api` (container API listen `5000`, host map theo `API_BIND_HOST`/`API_PORT` trong `.env`).
 - `docker-compose.dev.yml` (dev) có `postgres` + `dbgate` + `mailpit` (UI xem DB + SMTP giả lập local; host map theo `.env`).
 - Chưa có cấu hình triển khai production trong repo; URL production trong contract chỉ là placeholder.
 
