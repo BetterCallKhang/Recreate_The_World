@@ -4,13 +4,14 @@
 
 import { execFileSync } from "node:child_process";
 
-// main: nhánh production, chỉ nhận PR từ dev
+// main: nhánh production, chỉ nhận PR từ test
 // dev: nhánh tích hợp, nhận PR từ các nhánh <type>/*
+// test: nhánh kiểm thử, nhận PR từ dev
 // release/x.y.z: nhánh ổn định phát hành, cắt từ dev
 // <type>/<ten-ngan>: type giống Conventional Commits, tên lowercase + số/gạch
 // dependabot/*, renovate/*: bot tự động
 const PATTERN =
-    /^(main|dev|release\/[0-9]+\.[0-9]+\.[0-9]+|(feat|fix|refactor|perf|test|docs|chore|build|ci|revert)\/[a-z0-9][a-z0-9._-]*|(dependabot|renovate)\/.*)$/;
+    /^(main|dev|test|release\/[0-9]+\.[0-9]+\.[0-9]+|(feat|fix|refactor|perf|test|docs|chore|build|ci|revert)\/[a-z0-9][a-z0-9._-]*|(dependabot|renovate)\/.*)$/;
 
 function currentBranch() {
     try {
@@ -39,6 +40,7 @@ console.error(`Ten nhanh khong hop le: ${branch}`);
 console.error("Quy uoc:");
 console.error("  main");
 console.error("  dev");
+console.error("  test");
 console.error("  release/<major>.<minor>.<patch>");
 console.error(
     "  <type>/<ten-ngan>   (feat, fix, refactor, perf, test, docs, chore, build, ci, revert)"
