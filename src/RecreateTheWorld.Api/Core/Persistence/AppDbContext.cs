@@ -12,12 +12,52 @@ public partial class AppDbContext : DbContext
     {
     }
 
+    public virtual DbSet<Character> Characters { get; set; }
+
     public virtual DbSet<FlywaySchemaHistory> FlywaySchemaHistories { get; set; }
+
+    public virtual DbSet<SaveSlot> SaveSlots { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Character>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("characters_pkey");
+
+            entity.ToTable("characters");
+
+            entity.HasIndex(e => e.Name, "uq_characters_name").IsUnique();
+
+            entity.Property(e => e.Id)
+                .ValueGeneratedNever()
+                .HasColumnName("id");
+            entity.Property(e => e.Attack).HasColumnName("attack");
+            entity.Property(e => e.AttackSpeed)
+                .HasPrecision(5, 2)
+                .HasColumnName("attack_speed");
+            entity.Property(e => e.ClassName)
+                .HasMaxLength(30)
+                .HasColumnName("class_name");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnName("created_at");
+            entity.Property(e => e.CriticalDamage)
+                .HasPrecision(6, 2)
+                .HasColumnName("critical_damage");
+            entity.Property(e => e.CriticalRate)
+                .HasPrecision(5, 2)
+                .HasColumnName("critical_rate");
+            entity.Property(e => e.Defense).HasColumnName("defense");
+            entity.Property(e => e.Hp).HasColumnName("hp");
+            entity.Property(e => e.Mana).HasColumnName("mana");
+            entity.Property(e => e.Name)
+                .HasMaxLength(50)
+                .HasColumnName("name");
+            entity.Property(e => e.Speed).HasColumnName("speed");
+        });
+
         modelBuilder.Entity<FlywaySchemaHistory>(entity =>
         {
             entity.HasKey(e => e.InstalledRank).HasName("flyway_schema_history_pk");
@@ -51,6 +91,57 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Version)
                 .HasMaxLength(50)
                 .HasColumnName("version");
+        });
+
+        modelBuilder.Entity<SaveSlot>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("save_slots_pkey");
+
+            entity.ToTable("save_slots");
+
+            entity.HasIndex(e => new { e.UserId, e.SlotIndex }, "uq_save_slots_user_id_slot_index").IsUnique();
+
+            entity.Property(e => e.Id)
+                .ValueGeneratedNever()
+                .HasColumnName("id");
+            entity.Property(e => e.CharacterId).HasColumnName("character_id");
+            entity.Property(e => e.Coins)
+                .HasDefaultValue(0)
+                .HasColumnName("coins");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnName("created_at");
+            entity.Property(e => e.CurrentAttack).HasColumnName("current_attack");
+            entity.Property(e => e.CurrentDefense).HasColumnName("current_defense");
+            entity.Property(e => e.CurrentHp).HasColumnName("current_hp");
+            entity.Property(e => e.CurrentMana).HasColumnName("current_mana");
+            entity.Property(e => e.Level)
+                .HasDefaultValue(1)
+                .HasColumnName("level");
+            entity.Property(e => e.Payload)
+                .HasDefaultValueSql("'{}'::jsonb")
+                .HasColumnType("jsonb")
+                .HasColumnName("payload");
+            entity.Property(e => e.PlayTimeSeconds)
+                .HasDefaultValue(0)
+                .HasColumnName("play_time_seconds");
+            entity.Property(e => e.SaveName)
+                .HasMaxLength(100)
+                .HasColumnName("save_name");
+            entity.Property(e => e.SlotIndex).HasColumnName("slot_index");
+            entity.Property(e => e.UpdatedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnName("updated_at");
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+
+            entity.HasOne(d => d.Character).WithMany(p => p.SaveSlots)
+                .HasForeignKey(d => d.CharacterId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("fk_save_slots_character_id");
+
+            entity.HasOne(d => d.User).WithMany(p => p.SaveSlots)
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("fk_save_slots_user_id");
         });
 
         modelBuilder.Entity<User>(entity =>

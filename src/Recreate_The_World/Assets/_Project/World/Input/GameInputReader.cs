@@ -7,11 +7,11 @@ using UnityEngine.InputSystem;
 
 namespace Game.World.Input
 {
-    /// <summary>
+    ///
     /// Triển khai IInputReader ở tầng Unity từ IA_GameInput.inputactions.
     /// Quản lý chuyển đổi độc quyền giữa 4 Action Maps (Gameplay, UI, Dialogue, Spectator)
     /// và chặn click xuyên UI khi người chơi bấm Attack.
-    /// </summary>
+    ///
     public sealed class GameInputReader : MonoBehaviour, IInputReader
     {
         [Tooltip(
@@ -186,38 +186,38 @@ namespace Game.World.Input
             }
         }
 
-        /// <summary>Bật độc quyền Action Map Gameplay và tắt 3 map còn lại.</summary>
+        /// Bật độc quyền Action Map Gameplay và tắt 3 map còn lại.
         public void EnableGameplayInput()
         {
             DisableAllMaps();
             _gameplayMap?.Enable();
         }
 
-        /// <summary>Bật độc quyền Action Map UI và tắt 3 map còn lại.</summary>
+        /// Bật độc quyền Action Map UI và tắt 3 map còn lại.
         public void EnableUiInput()
         {
             DisableAllMaps();
             _uiMap?.Enable();
         }
 
-        /// <summary>Bật độc quyền Action Map Dialogue và tắt 3 map còn lại.</summary>
+        /// Bật độc quyền Action Map Dialogue và tắt 3 map còn lại.
         public void EnableDialogueInput()
         {
             DisableAllMaps();
             _dialogueMap?.Enable();
         }
 
-        /// <summary>Bật độc quyền Action Map Spectator và tắt 3 map còn lại.</summary>
+        /// Bật độc quyền Action Map Spectator và tắt 3 map còn lại.
         public void EnableSpectatorInput()
         {
             DisableAllMaps();
             _spectatorMap?.Enable();
         }
 
-        /// <summary>
+        ///
         /// Tính vector hướng Aim chuẩn hóa từ vị trí nhân vật tới con trỏ chuột trong thế giới 2D.
-        /// </summary>
-        public Vector2 GetAimDirection(Vector2 originWorldPosition, Camera targetCamera)
+        ///
+        public Vector2 GetAimDirection(Vector2 originWorldPosition, UnityEngine.Camera targetCamera)
         {
             if (targetCamera == null)
             {

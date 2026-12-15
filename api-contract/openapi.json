@@ -398,6 +398,148 @@
           }
         }
       }
+    },
+    "/api/save-slots/me": {
+      "get": {
+        "tags": [
+          "SaveSlots"
+        ],
+        "summary": "Lấy nhân vật/save slot hiện tại của tài khoản đang đăng nhập.",
+        "operationId": "getMySaveSlot",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveSlotResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/auth-invalid-credentials",
+                  "title": "Invalid credentials",
+                  "status": 401,
+                  "code": "AUTH_INVALID_CREDENTIALS",
+                  "detail": "Email hoặc mật khẩu không đúng.",
+                  "instance": "/api/save-slots/me",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/resource-not-found",
+                  "title": "Not found",
+                  "status": 404,
+                  "code": "RESOURCE_NOT_FOUND",
+                  "detail": "Không tìm thấy tài nguyên.",
+                  "instance": "/api/save-slots/me",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SaveSlots"
+        ],
+        "summary": "Tạo hoặc cập nhật nhân vật/save slot cho tài khoản đang đăng nhập.",
+        "operationId": "createMySaveSlot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSaveSlotRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSaveSlotRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSaveSlotRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveSlotResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/validation-invalid-request",
+                  "title": "Invalid request",
+                  "status": 400,
+                  "code": "VALIDATION_INVALID_REQUEST",
+                  "detail": "Dữ liệu gửi lên không hợp lệ.",
+                  "instance": "/api/save-slots/me",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c",
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "INVALID_FORMAT",
+                      "message": "Email không hợp lệ."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/auth-invalid-credentials",
+                  "title": "Invalid credentials",
+                  "status": 401,
+                  "code": "AUTH_INVALID_CREDENTIALS",
+                  "detail": "Email hoặc mật khẩu không đúng.",
+                  "instance": "/api/save-slots/me",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -482,6 +624,31 @@
         },
         "additionalProperties": false,
         "description": "Cặp token trả về sau khi đăng nhập thành công."
+      },
+      "CreateSaveSlotRequest": {
+        "required": [
+          "className"
+        ],
+        "type": "object",
+        "properties": {
+          "className": {
+            "maxLength": 30,
+            "minLength": 1,
+            "type": "string"
+          },
+          "slotIndex": {
+            "maximum": 5,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "saveName": {
+            "maxLength": 100,
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "LoginRequest": {
         "required": [
@@ -597,6 +764,114 @@
         },
         "additionalProperties": false,
         "description": "Thông tin tạo tài khoản mới bằng username, email và mật khẩu."
+      },
+      "SaveSlotResponse": {
+        "required": [
+          "attackSpeed",
+          "baseAttack",
+          "baseDefense",
+          "baseHp",
+          "baseMana",
+          "characterId",
+          "characterName",
+          "className",
+          "coins",
+          "criticalDamage",
+          "criticalRate",
+          "currentAttack",
+          "currentDefense",
+          "currentHp",
+          "currentMana",
+          "id",
+          "level",
+          "playTimeSeconds",
+          "slotIndex",
+          "speed"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slotIndex": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "characterId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "characterName": {
+            "type": "string",
+            "nullable": true
+          },
+          "className": {
+            "type": "string",
+            "nullable": true
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentHp": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentMana": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentAttack": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentDefense": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "coins": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "playTimeSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "baseHp": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "baseMana": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "baseAttack": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "attackSpeed": {
+            "type": "number",
+            "format": "double"
+          },
+          "baseDefense": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "speed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "criticalRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "criticalDamage": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
       },
       "ValidationError": {
         "type": "object",

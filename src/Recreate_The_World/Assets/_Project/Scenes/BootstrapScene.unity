@@ -118,6 +118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100002}
   - component: {fileID: 100003}
+  - component: {fileID: 100004}
   m_Layer: 0
   m_Name: GameManagerHost
   m_TagString: Untagged
@@ -158,6 +159,19 @@ MonoBehaviour:
   _autoLoadFirstScene: 1
   _initialMode: 0
   _maxCoopPlayers: 4
+--- !u!114 &100004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 021de0e5b206486da58463789e57cf86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.World::Game.World.Input.GameInputReader
+  _inputActions: {fileID: -944628639613478452, guid: fe1be1ac96a247718b8f2694696d8cb7, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
