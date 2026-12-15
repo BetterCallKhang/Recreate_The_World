@@ -10,20 +10,8 @@
   },
   "servers": [
     {
-      "url": "http://localhost:5000",
-      "description": "Dev local (HTTP)"
-    },
-    {
-      "url": "https://localhost:5000",
-      "description": "Dev local (HTTPS)"
-    },
-    {
-      "url": "http://localhost:5001",
-      "description": "Test API local (HTTP)"
-    },
-    {
-      "url": "https://localhost:5001",
-      "description": "Test API local (HTTPS)"
+      "url": "/",
+      "description": "Same origin (current host/port)"
     }
   ],
   "paths": {
