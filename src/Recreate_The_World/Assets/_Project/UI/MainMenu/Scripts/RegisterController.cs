@@ -4,6 +4,7 @@ using Game.Core.Common.DTOs;
 using Game.Core.Common.Responses;
 using Game.Core.Interfaces;
 using Game.Core.Managers;
+using Game.Core.Services;
 using Game.UI.Network;
 using TMPro;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace Game.UI.MainMenu
 
         [Header("API")]
         [SerializeField]
-        private string _apiBaseUrl = "http://localhost:5000";
+        private string _apiBaseUrl = "http://localhost:8080";
 
         [Header("UI References")]
         [SerializeField]
@@ -126,8 +127,13 @@ namespace Game.UI.MainMenu
                 ApiResult<AuthTokenResponseDto> result = await _authApiClient.RegisterAsync(
                     request
                 );
-                if (result.IsSuccess)
+                if (result != null && result.IsSuccess && result.Data != null)
                 {
+                    AuthSession.Instance.SetTokens(
+                        result.Data.accessToken,
+                        result.Data.refreshToken,
+                        result.Data.tokenType
+                    );
                     LoadCharacterSelectionScene();
                     return;
                 }
