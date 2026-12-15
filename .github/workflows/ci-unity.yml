@@ -1,0 +1,217 @@
+name: CI Unity
+
+on:
+  pull_request:
+    paths:
+      - "src/Recreate_The_World/Assets/**"
+      - "src/Recreate_The_World/ProjectSettings/**"
+      - "src/Recreate_The_World/Packages/**"
+      - ".github/workflows/ci-unity.yml"
+      - "scripts/check-unity-project.mjs"
+      - "scripts/check-csharp-format.mjs"
+      - ".csharpierrc.json"
+      - ".csharpierignore"
+      - ".config/dotnet-tools.json"
+  push:
+    branches: [dev, test, main]
+    paths:
+      - "src/Recreate_The_World/Assets/**"
+      - "src/Recreate_The_World/ProjectSettings/**"
+      - "src/Recreate_The_World/Packages/**"
+      - ".github/workflows/ci-unity.yml"
+      - "scripts/check-unity-project.mjs"
+      - "scripts/check-csharp-format.mjs"
+      - ".csharpierrc.json"
+      - ".csharpierignore"
+      - ".config/dotnet-tools.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: read
+
+concurrency:
+  group: ci-unity-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unity_project:
+    name: Unity project rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check .meta, asmdef and Game.Core purity
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node scripts/check-unity-project.mjs 2>&1 | tee artifacts/unity-project.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-project-log
+          path: artifacts/
+          if-no-files-found: ignore
+
+  csharp_format:
+    name: C# format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dotnet tools
+        run: dotnet tool restore
+
+      - name: Check C# formatting
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node scripts/check-csharp-format.mjs 2>&1 | tee artifacts/csharp-format.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csharp-format-log
+          path: artifacts/
+          if-no-files-found: ignore
+
+  unity_compile:
+    name: Unity compile and test (EditMode)
+    needs: [unity_project, csharp_format]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 1
+
+      - name: Check Unity license
+        id: license
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ] || [ -n "$UNITY_SERIAL" ] \
+            || { [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ]; }; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "Đã có Unity license."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Chưa cấu hình Unity license::Thêm secrets UNITY_LICENSE (hoặc UNITY_EMAIL + UNITY_PASSWORD) để bật compile và EditMode test."
+            {
+              echo "### Chưa cấu hình Unity license"
+              echo ""
+              echo "Bước compile/test đã bị bỏ qua. Các bước format, .meta, asmdef vẫn chạy bình thường."
+              echo ""
+              echo "Thêm một trong các bộ secrets sau trong **Settings ▸ Secrets and variables ▸ Actions**:"
+              echo ""
+              echo "- \`UNITY_LICENSE\` (nội dung file license), hoặc"
+              echo "- \`UNITY_EMAIL\` + \`UNITY_PASSWORD\`, hoặc"
+              echo "- \`UNITY_SERIAL\` + \`UNITY_EMAIL\` + \`UNITY_PASSWORD\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Cache Unity Library
+        if: steps.license.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: src/Recreate_The_World/Library
+          key: Library-${{ runner.os }}-${{ hashFiles('src/Recreate_The_World/ProjectSettings/ProjectVersion.txt') }}-${{ hashFiles('src/Recreate_The_World/Packages/manifest.json', 'src/Recreate_The_World/Packages/packages-lock.json') }}
+          restore-keys: |
+            Library-${{ runner.os }}-${{ hashFiles('src/Recreate_The_World/ProjectSettings/ProjectVersion.txt') }}-
+
+      - name: Check Unity docker image
+        if: steps.license.outputs.ready == 'true'
+        run: docker pull unityci/editor:ubuntu-6000.3.29f1-linux-il2cpp-4
+
+      - name: Compile and run EditMode tests
+        if: steps.license.outputs.ready == 'true'
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: "6000.3.29f1"
+          projectPath: src/Recreate_The_World
+          testMode: editmode
+          artifactsPath: artifacts/editmode
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          checkName: Unity compile and test (EditMode)
+          containerRegistryImageVersion: 4
+
+      - name: Upload test artifacts
+        if: always() && steps.license.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-editmode-results
+          path: artifacts/
+          if-no-files-found: ignore
+
+  unity_ci_result:
+    name: Unity CI Result
+    if: always()
+    needs: [unity_project, csharp_format, unity_compile]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check job results
+        env:
+          UNITY_PROJECT: ${{ needs.unity_project.result }}
+          CSHARP: ${{ needs.csharp_format.result }}
+          UNITY: ${{ needs.unity_compile.result }}
+        run: |
+          failed=0
+          check() {
+            name="$1"
+            result="$2"
+            echo "$name = $result"
+            if [ "$result" != "success" ]; then
+              echo "::error title=Unity CI thất bại::$name trả về '$result'."
+              failed=1
+            fi
+          }
+
+          check "unity_project" "$UNITY_PROJECT"
+          check "csharp_format" "$CSHARP"
+          check "unity_compile" "$UNITY"
+
+          {
+            echo "### Kết quả Unity CI"
+            echo ""
+            echo "| Job | Kết quả |"
+            echo "|---|---|"
+            echo "| Unity project rules | \`$UNITY_PROJECT\` |"
+            echo "| C# format | \`$CSHARP\` |"
+            echo "| Unity compile and test (EditMode) | \`$UNITY\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          exit $failed

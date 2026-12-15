@@ -319,7 +319,7 @@ Hiện trạng: workflow CI chưa có job `dotnet test`; chỉ có job `api_cont
 - Lưu kết quả test và coverage làm artifact.
 - Test fail thuộc gate phải chặn merge.
 
-Chi tiết workflow xem `docs/ci.md`.
+Chi tiết workflow xem `docs/ci/README.md`.
 
 ## 11. Checklist cho feature backend
 
@@ -342,4 +342,4 @@ Chi tiết workflow xem `docs/ci.md`.
 - Kiến trúc backend: `architecture.md`
 - Tech stack backend: `tech-stack.md`
 - Lệnh trong dự án: `docs/command.md`
-- CI: `docs/ci.md`
+- CI: `docs/ci/README.md`

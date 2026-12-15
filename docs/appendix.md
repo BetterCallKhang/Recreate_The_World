@@ -14,9 +14,21 @@ File này là điểm tham chiếu duy nhất trong `docs/` đến các tài li�
 |---|---|
 | [api-workflow.md](api-workflow.md) | Quy trình làm API theo hướng code-first: code là nguồn sự thật, Swashbuckle export OpenAPI snapshot, lint contract, test hành vi, tăng version. |
 | [cd.md](cd.md) | Mô tả workflow CD build WebGL: trigger, điều kiện license, cache, build artifact, cách chạy lại và giới hạn hiện tại. |
-| [ci.md](ci.md) | Mô tả workflow CI: trigger, phân loại thay đổi, các job kiểm tra, gate `CI`, lệnh chạy local tương ứng và phạm vi hiện tại. |
 | [command.md](command.md) | Tổng hợp lệnh thường dùng cho setup, database, backend, API contract, kiểm tra chất lượng, format, Git và Unity. |
 | [review.md](review.md) | Checklist review code: điều kiện CI, quy trình review, kiểm tra kiến trúc/SOLID, quy tắc thiết kế và chất lượng. |
+
+## Tài liệu CI (`docs/ci/`)
+
+| File | Tóm tắt |
+|---|---|
+| [ci/README.md](ci/README.md) | Tổng quan cấu trúc CI tách theo workflow và nguyên tắc vận hành chung. |
+| [ci/policy.md](ci/policy.md) | Kiểm tra commit message, PR title, tên nhánh và luồng PR. |
+| [ci/format.md](ci/format.md) | Kiểm tra format và cú pháp text (editorconfig/JSON/YAML/asmdef). |
+| [ci/scripts.md](ci/scripts.md) | Kiểm tra script/workflow/tooling (shell, JS, YAML workflow). |
+| [ci/unity.md](ci/unity.md) | Kiểm tra Unity project rules, C# format, compile và EditMode test. |
+| [ci/api.md](ci/api.md) | Kiểm tra API format, OpenAPI contract, build/test API và DB migration. |
+| [ci/web-user.md](ci/web-user.md) | Kiểm tra format/lint/test/build cho web user. |
+| [ci/web-admin.md](ci/web-admin.md) | Kiểm tra format/lint/test/build cho web admin. |
 
 ## Tài liệu Unity (`docs/unity/`)
 

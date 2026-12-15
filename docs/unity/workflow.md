@@ -185,7 +185,7 @@ Chi tiết test xem `testing.md`.
 - Thiếu Unity license thì CD fail, không được xanh giả.
 - Chưa có pipeline build desktop.
 
-Chi tiết CI/CD xem `docs/ci.md` và `docs/cd.md`.
+Chi tiết CI/CD xem `docs/ci/README.md` và `docs/cd.md`.
 
 ## 8. CI của Unity
 
@@ -310,7 +310,7 @@ git lfs ls-files
 - Quy ước code Unity: `coding-conventions.md`
 - Kiểm thử Unity: `testing.md`
 - Lệnh trong dự án: `docs/command.md`
-- CI: `docs/ci.md`
+- CI: `docs/ci/README.md`
 - CD: `docs/cd.md`
 - Docs Unity: `docs/unity/`
   - Kiến trúc: `architecture.md`

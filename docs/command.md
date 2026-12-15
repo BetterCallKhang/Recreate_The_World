@@ -217,7 +217,7 @@ Compile và test Unity cần Unity Editor hoặc Docker (GameCI), không chạy 
 | `npm run check:*` | Chạy lại các kiểm tra tương ứng job CI local |
 | `npm run check:ci` | Kiểm tra workflow/script trước khi push |
 
-Chi tiết job và điều kiện chạy xem `docs/ci.md`, build WebGL sau merge xem `docs/cd.md`.
+Chi tiết job và điều kiện chạy xem `docs/ci/README.md`, build WebGL sau merge xem `docs/cd.md`.
 
 ## 11. Test API
 

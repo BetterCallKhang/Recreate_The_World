@@ -1,6 +1,6 @@
 # CD của repo này làm gì
 
-Tài liệu mô tả chi tiết `.github/workflows/cd.yml`: khi nào build, build ra gì, cần cấu hình gì và cách chạy lại. Phần kiểm tra trên PR/push nằm ở `ci.md`.
+Tài liệu mô tả chi tiết `.github/workflows/cd.yml`: khi nào build, build ra gì, cần cấu hình gì và cách chạy lại. Phần kiểm tra trên PR/push nằm ở `ci/README.md`.
 
 File này chỉ giải thích cơ chế của workflow.
 
@@ -8,7 +8,7 @@ File này chỉ giải thích cơ chế của workflow.
 
 | Sự kiện | Điều kiện |
 |---|---|
-| `workflow_run` của workflow **CI** | `types: [completed]`, `branches: [main]`, và chỉ build khi `conclusion == 'success'`, `event == 'push'`, `head_branch == 'main'` |
+| `workflow_run` của workflow **CI Policy** | `types: [completed]`, `branches: [main]`, và chỉ build khi `conclusion == 'success'`, `event == 'push'`, `head_branch == 'main'` |
 | `workflow_dispatch` | Chạy tay từ tab Actions, nhập `ref` (branch/tag/SHA, mặc định `main`) |
 
 Hệ quả:
