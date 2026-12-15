@@ -163,11 +163,12 @@ Alias tương thích: `npm run check:csharp` = `npm run check:format:unity`.
 
 | Lệnh | Việc |
 |---|---|
+| `npm run format:text` | Tự sửa lỗi format text cơ bản (newline cuối file, CRLF, trailing space) cho file text tracked |
 | `npm run format:unity` | Format C# Unity (`src/Recreate_The_World/Assets`, CSharpier) |
 | `npm run format:api` | Format C# API (`src/RecreateTheWorld.Api`, dotnet format) |
 | `npm run format:api-tests` | Format C# API tests (`src/RecreateTheWorld.Api.Tests`, dotnet format) |
 | `npm run format:web` | Format web (`src/recreate_the_world_user_web`, `src/recreate_the_world_admin_web`, Prettier) |
-| `npm run format:all` | Format toàn bộ 3 project C# |
+| `npm run format:all` | Format toàn bộ (text + C# + web) |
 
 Chạy trước khi mở PR:
 
