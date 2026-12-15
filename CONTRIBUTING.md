@@ -22,6 +22,7 @@ Tên nhánh hợp lệ:
 |---|---|
 | `main` | Nhánh production |
 | `dev` | Nhánh tích hợp |
+| `test` | Nhánh kiểm thử, nhận PR từ `dev` |
 | `release/<major>.<minor>.<patch>` | Nhánh ổn định phát hành (ví dụ: `release/1.2.0`) |
 | `<type>/<ten-ngan>` | Nhánh làm việc từ `dev` |
 | `dependabot/*` | Nhánh bot Dependabot |
@@ -107,7 +108,7 @@ echo "feat(x): mo ta" | npx commitlint
 Mở PR chỉ được phép khi đủ các điều kiện sau:
 
 - [ ] **Commit message đúng format**: `<type>(<scope>): <mô tả>` và pass `npx commitlint`
-- [ ] **Tên nhánh đúng quy ước**: `main`, `dev`, `release/x.y.z`, hoặc `<type>/<ten-ngan>` (`feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `build`, `ci`, `revert`); kiểm tra bằng `npm run check:branch`
+- [ ] **Tên nhánh đúng quy ước**: `main`, `dev`, `test`, `release/x.y.z`, hoặc `<type>/<ten-ngan>` (`feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `build`, `ci`, `revert`); kiểm tra bằng `npm run check:branch`
 - [ ] **Rebase lên dev mới nhất**: `git rebase origin/dev` đã thực hiện
 - [ ] **Push an toàn**: `git push --force-with-lease` đã thực hiện
 - [ ] **CI local pass**: Chạy `npm run check:csharp`, `npm run check:unity`, `npm run check:format` tất cả green

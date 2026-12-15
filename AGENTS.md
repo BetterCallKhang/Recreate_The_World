@@ -28,7 +28,7 @@ Không được tự suy đoán kiến trúc khi đã có tài liệu. Nếu tà
 - **Không commit secret**: `.env`, khóa, token, đường dẫn tuyệt đối của máy cá nhân.
 - **Không đọc secret**: `.env`, không bao giờ đọc `.env` file môi trường của người dùng, đọc thì đọc qua `.env.example`. 
 - **Format C# bằng CSharpier** (`.csharpierrc.json`); không tự đổi style hoặc reformat file ngoài phạm vi task.
-- **Không push trực tiếp `main` hoặc `dev`.** Mọi thay đổi đi qua nhánh + PR; `main` chỉ nhận PR từ `dev`.
+- **Không push trực tiếp `main`, `test` hoặc `dev`.** Mọi thay đổi đi qua nhánh + PR; `main` chỉ nhận PR từ `test`.
 
 ## 3. Quy trình làm việc
 
@@ -50,7 +50,7 @@ Quy tắc an toàn:
 **Nhánh** phải khớp:
 
 ```text
-^(main|dev|release/\d+\.\d+\.\d+|(feat|fix|refactor|perf|test|docs|chore|build|ci|revert)/[a-z0-9][a-z0-9._-]*|(dependabot|renovate)/.*)$
+^(main|dev|test|release/\d+\.\d+\.\d+|(feat|fix|refactor|perf|test|docs|chore|build|ci|revert)/[a-z0-9][a-z0-9._-]*|(dependabot|renovate)/.*)$
 ```
 
 Kiểm tra: `npm run check:branch`
@@ -58,9 +58,10 @@ Kiểm tra: `npm run check:branch`
 **Luồng nhánh:**
 
 - `<type>/*` → PR vào `dev`
-- `dev` → PR vào `main` (promotion)
+- `dev` → PR vào `test`
+- `test` → PR vào `main` (promotion/release)
 - `release/x.y.z` (tùy chọn) → PR vào `dev`
-- Không PR trực tiếp từ nhánh cá nhân vào `main`; không PR ngược `main` → `dev`.
+- Không PR trực tiếp từ nhánh cá nhân vào `main`; không PR ngược `main` → `dev` hoặc `test` → `dev`.
 
 **Commit** theo Conventional Commits, type lowercase:
 
@@ -160,7 +161,7 @@ Quy tắc bổ sung:
 
 - Chỉ tạo PR khi task đã hoàn thành và đã chạy kiểm tra theo mục 6 (hoặc nêu rõ phần chưa kiểm tra được).
 - PR phải tạo ở dạng **draft**.
-- Phải nhắm đúng nhánh theo flow (`<type>/*` -> `dev`, `dev` -> `main`) và không tạo PR trực tiếp vào `main` từ nhánh cá nhân.
+- Phải nhắm đúng nhánh theo flow (`<type>/*` -> `dev`, `dev` -> `test`, `test` -> `main`) và không tạo PR trực tiếp vào `main` từ nhánh cá nhân.
 - Không tự merge PR.
 - Thiếu key `pullRequest` → mặc định `false`.
 
