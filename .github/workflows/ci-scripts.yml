@@ -1,0 +1,64 @@
+name: CI Scripts
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+      - "scripts/**"
+      - ".husky/**"
+      - ".config/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".commitlintrc.cjs"
+      - ".csharpierrc.json"
+      - ".csharpierignore"
+      - ".editorconfig"
+  push:
+    branches: [dev, test, main]
+    paths:
+      - ".github/workflows/**"
+      - "scripts/**"
+      - ".husky/**"
+      - ".config/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".commitlintrc.cjs"
+      - ".csharpierrc.json"
+      - ".csharpierignore"
+      - ".editorconfig"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-scripts-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci_scripts:
+    name: CI and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check CI, scripts and tooling
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node scripts/check-ci-scripts.mjs 2>&1 | tee artifacts/ci-scripts.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-scripts-log
+          path: artifacts/
+          if-no-files-found: ignore

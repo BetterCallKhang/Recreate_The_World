@@ -1,0 +1,221 @@
+name: CI Policy
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  push:
+    branches: [dev, test, main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-policy-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  commitlint:
+    name: Commit message
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve commit range
+        id: range
+        if: ${{ !(github.event_name == 'pull_request' && ((github.base_ref == 'test' && github.head_ref == 'dev') || (github.base_ref == 'main' && github.head_ref == 'test'))) }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            FROM="$(git rev-parse "${HEAD_SHA}^" 2>/dev/null || echo "$HEAD_SHA")"
+            echo "Không xác định được base commit, kiểm tra commit HEAD."
+          elif ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            FROM="$(git rev-parse "${HEAD_SHA}^" 2>/dev/null || echo "$HEAD_SHA")"
+            echo "Base commit ${BASE_SHA} không tồn tại, chuyển sang kiểm tra commit HEAD."
+          else
+            FROM="$BASE_SHA"
+          fi
+
+          echo "from=$FROM" >> "$GITHUB_OUTPUT"
+          echo "to=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Commit trong phạm vi kiểm tra"
+            echo ""
+            git log --format='- `%h` %s' "$FROM..$HEAD_SHA" 2>/dev/null || echo "- (không có commit)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Skip commit range lint for promotion PR
+        if: ${{ github.event_name == 'pull_request' && ((github.base_ref == 'test' && github.head_ref == 'dev') || (github.base_ref == 'main' && github.head_ref == 'test')) }}
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          {
+            echo "### Bỏ qua lint lịch sử commit"
+            echo ""
+            echo "PR promotion \`$HEAD_REF\` → \`$BASE_REF\`: các commit đã được kiểm tra ở PR trước đó, chỉ kiểm tra PR title."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Lint commit messages
+        if: ${{ !(github.event_name == 'pull_request' && ((github.base_ref == 'test' && github.head_ref == 'dev') || (github.base_ref == 'main' && github.head_ref == 'test'))) }}
+        env:
+          FROM: ${{ steps.range.outputs.from }}
+          TO: ${{ steps.range.outputs.to }}
+        run: |
+          set -o pipefail
+
+          if ./node_modules/.bin/commitlint --from "$FROM" --to "$TO" --verbose 2>&1 | tee commitlint.log; then
+            echo "### Commit message hợp lệ" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "::error title=Commit message không hợp lệ::Sửa theo Conventional Commits: <type>(scope): mô tả. Xem chi tiết trong log của step này."
+          {
+            echo "### Commit message không hợp lệ"
+            echo ""
+            echo "Quy ước: \`<type>(scope): mô tả\` — type: feat, fix, refactor, perf, test, docs, chore, build, ci, revert."
+            echo ""
+            echo "<details><summary>Chi tiết lỗi commitlint</summary>"
+            echo ""
+            echo '```text'
+            cat commitlint.log
+            echo '```'
+            echo ""
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      - name: Lint PR title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if printf '%s\n' "$PR_TITLE" | ./node_modules/.bin/commitlint --verbose; then
+            echo "### PR title hợp lệ" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "::error title=PR title không hợp lệ::PR title cần theo Conventional Commits để thống nhất danh sách PR và release note."
+          {
+            echo "### PR title không hợp lệ"
+            echo ""
+            echo "\`$PR_TITLE\`"
+            echo ""
+            echo "Giữ format \`<type>(scope): mô tả\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  branch_name:
+    name: Branch name and PR flow
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          set -o pipefail
+
+          if [ -z "$BRANCH" ]; then
+            echo "::error title=Thiếu tên nhánh::Không đọc được github.head_ref."
+            exit 1
+          fi
+
+          if node scripts/check-branch-name.mjs "$BRANCH" 2>&1 | tee branch-name.log; then
+            {
+              echo "### Tên nhánh hợp lệ"
+              echo ""
+              echo "\`$BRANCH\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "::error title=Tên nhánh không hợp lệ::'$BRANCH' không khớp quy ước. Xem CONTRIBUTING.md."
+          {
+            echo "### Tên nhánh không hợp lệ"
+            echo ""
+            echo "\`$BRANCH\`"
+            echo ""
+            echo "Quy ước: \`main\`, \`dev\`, \`test\`, \`release/x.y.z\`, \`<type>/<ten-ngan>\` (chữ thường, gạch ngang)."
+            echo ""
+            echo '```text'
+            cat branch-name.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      - name: Validate PR target flow
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          fail() {
+            echo "::error title=Luồng PR không hợp lệ::$1"
+            {
+              echo "### Luồng PR không hợp lệ"
+              echo ""
+              echo "\`$HEAD_REF\` → \`$BASE_REF\`"
+              echo ""
+              echo "$1"
+              echo ""
+              echo "Luồng đúng: \`<type>/*\` → \`dev\`; \`release/x.y.z\` → \`dev\`; \`dev\` → \`test\`; \`test\` → \`main\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+
+          case "$BASE_REF" in
+            main)
+              if [ "$HEAD_REF" != "test" ]; then
+                fail "Chỉ nhánh \`test\` được PR vào \`main\`."
+              fi
+              ;;
+            test)
+              if [ "$HEAD_REF" != "dev" ]; then
+                fail "Chỉ nhánh \`dev\` được PR vào \`test\`."
+              fi
+              ;;
+            dev)
+              if [ "$HEAD_REF" = "main" ] || [ "$HEAD_REF" = "test" ] || [ "$HEAD_REF" = "dev" ]; then
+                fail "Không PR ngược từ \`$HEAD_REF\` vào \`dev\`; tạo nhánh mới từ \`dev\`."
+              fi
+              ;;
+            release/*)
+              if [ "$HEAD_REF" = "main" ] || [ "$HEAD_REF" = "test" ]; then
+                fail "Không PR từ \`$HEAD_REF\` vào nhánh release."
+              fi
+              ;;
+            *)
+              fail "PR phải nhắm vào \`dev\` (tính năng/sửa lỗi), \`test\` (chỉ từ \`dev\`) hoặc \`main\` (chỉ từ \`test\`)."
+              ;;
+          esac
+
+          {
+            echo "### Luồng PR hợp lệ"
+            echo ""
+            echo "\`$HEAD_REF\` → \`$BASE_REF\`"
+          } >> "$GITHUB_STEP_SUMMARY"
