@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-namespace Game.UI.Login
+namespace Game.UI.MainMenu
 {
     // Điều khiển form đăng nhập trong MainMenu, gọi POST /api/auth/login (bảng users) qua IAuthApiClient.
     public sealed class LoginController : MonoBehaviour
@@ -36,7 +36,7 @@ namespace Game.UI.Login
 
         [Header("API")]
         [SerializeField]
-        private string _apiBaseUrl = "http://localhost:5000";
+        private string _apiBaseUrl = "http://localhost:8080";
 
         [Header("UI References")]
         [FormerlySerializedAs("_usernameInput")]
@@ -74,25 +74,7 @@ namespace Game.UI.Login
                 _saveSlotApiClient = new SaveSlotApiClient(_apiBaseUrl);
             }
 
-            ApplyInputTextColor(_emailInput);
-            ApplyInputTextColor(_passwordInput);
             SetError(string.Empty);
-        }
-
-        private static void ApplyInputTextColor(TMP_InputField inputField)
-        {
-            if (inputField == null)
-            {
-                return;
-            }
-
-            if (inputField.textComponent != null)
-            {
-                inputField.textComponent.color = Color.white;
-            }
-
-            inputField.customCaretColor = true;
-            inputField.caretColor = Color.white;
         }
 
         private void OnEnable()
