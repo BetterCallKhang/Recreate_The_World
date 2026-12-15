@@ -75,6 +75,7 @@ Chỉ liệt kê mã lỗi riêng của feature; mã nền xem `README.md` mục
 |---|---|---|---|
 | `400` | `VALIDATION_INVALID_REQUEST` | `className` không tồn tại hoặc `slotIndex` ngoài phạm vi `1..3` | Ghi log cảnh báo / hiển thị thông báo lỗi cho người chơi |
 | `401` | `AUTH_UNAUTHENTICATED` | Token thiếu, sai hoặc hết hạn | Xóa phiên đăng nhập, yêu cầu người chơi đăng nhập lại |
+| `500` | `INTERNAL_ERROR` | Lỗi server | Hiện lỗi chung, ghi log kèm `traceId` |
 
 ## 7. Ví dụ luồng
 
@@ -96,3 +97,12 @@ Nếu người chơi đang test offline (chưa có access token), client bỏ qu
 | Thời gian lưu key | Không áp dụng |
 | Retry an toàn | Có thể retry khi lỗi mạng, `429`, `500`, `503` theo `README.md` mục 10 |
 | Rate limit | Mặc định theo hệ thống |
+
+## 9. Version và migration
+
+Đây là version đầu tiên, chưa có thay đổi breaking.
+
+| Thay đổi dự kiến | Loại | Xử lý |
+|---|---|---|
+| Thêm operation `createMySaveSlot` | Tương thích ngược | Tăng `MINOR` |
+| Thêm field tùy chọn vào request/response | Tương thích ngược | Tăng `MINOR` |

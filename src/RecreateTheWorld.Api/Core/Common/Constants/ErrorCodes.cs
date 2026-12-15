@@ -5,7 +5,11 @@ public static class ErrorCodes
 {
     public const string ValidationInvalidRequest = "VALIDATION_INVALID_REQUEST";
 
+    public const string ResourceNotFound = "RESOURCE_NOT_FOUND";
+
     public const string ResourceConflict = "RESOURCE_CONFLICT";
+
+    public const string AuthUnauthenticated = "AUTH_UNAUTHENTICATED";
 
     public const string AuthInvalidCredentials = "AUTH_INVALID_CREDENTIALS";
 

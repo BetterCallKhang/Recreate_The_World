@@ -72,6 +72,7 @@ Chỉ liệt kê mã lỗi riêng của feature; mã nền xem `README.md` mục
 |---|---|---|---|
 | `401` | `AUTH_UNAUTHENTICATED` | Token thiếu, sai hoặc hết hạn | Xóa phiên đăng nhập hoặc yêu cầu đăng nhập lại |
 | `404` | `RESOURCE_NOT_FOUND` | Tài khoản chưa từng chọn/tạo nhân vật | Không báo lỗi; điều hướng sang `CharacterSelectionScene` |
+| `500` | `INTERNAL_ERROR` | Lỗi server | Fallback về `CharacterSelectionScene`, ghi log kèm `traceId` |
 
 ## 7. Ví dụ luồng
 
@@ -95,3 +96,12 @@ Client nên gọi `getMySaveSlot` ngay sau khi `login` thành công và trước
 | Thời gian lưu key | Không áp dụng |
 | Retry an toàn | Có thể retry khi lỗi mạng, `429`, `500`, `503` theo `README.md` mục 10 |
 | Rate limit | Mặc định theo hệ thống |
+
+## 9. Version và migration
+
+Đây là version đầu tiên, chưa có thay đổi breaking.
+
+| Thay đổi dự kiến | Loại | Xử lý |
+|---|---|---|
+| Thêm operation `getMySaveSlot` | Tương thích ngược | Tăng `MINOR` |
+| Thêm field tùy chọn vào response (ví dụ vị trí, inventory) | Tương thích ngược | Tăng `MINOR` |
