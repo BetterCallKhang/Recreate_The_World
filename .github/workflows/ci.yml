@@ -4,7 +4,7 @@ on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
   push:
-    branches: [dev, main]
+    branches: [dev, test, main]
 
 permissions:
   contents: read
@@ -112,7 +112,7 @@ jobs:
           exit 1
 
   # ---------------------------------------------------------------------------
-  # 2. Branch name + luồng PR (feature -> dev -> main)
+  # 2. Branch name + luồng PR (feature -> dev -> test -> main)
   # ---------------------------------------------------------------------------
   branch_name:
     name: Branch name and PR flow
@@ -154,7 +154,7 @@ jobs:
             echo ""
             echo "\`$BRANCH\`"
             echo ""
-            echo "Quy ước: \`main\`, \`dev\`, \`release/x.y.z\`, \`<type>/<ten-ngan>\` (chữ thường, gạch ngang)."
+            echo "Quy ước: \`main\`, \`dev\`, \`test\`, \`release/x.y.z\`, \`<type>/<ten-ngan>\` (chữ thường, gạch ngang)."
             echo ""
             echo '```text'
             cat branch-name.log
@@ -176,29 +176,34 @@ jobs:
               echo ""
               echo "$1"
               echo ""
-              echo "Luồng đúng: \`<type>/*\` → \`dev\`; \`release/x.y.z\` → \`dev\`; \`dev\` → \`main\`."
+              echo "Luồng đúng: \`<type>/*\` → \`dev\`; \`release/x.y.z\` → \`dev\`; \`dev\` → \`test\`; \`test\` → \`main\`."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
 
           case "$BASE_REF" in
             main)
+              if [ "$HEAD_REF" != "test" ]; then
+                fail "Chỉ nhánh \`test\` được PR vào \`main\`."
+              fi
+              ;;
+            test)
               if [ "$HEAD_REF" != "dev" ]; then
-                fail "Chỉ nhánh \`dev\` được PR vào \`main\`."
+                fail "Chỉ nhánh \`dev\` được PR vào \`test\`."
               fi
               ;;
             dev)
-              if [ "$HEAD_REF" = "main" ]; then
-                fail "Không PR ngược từ \`main\` vào \`dev\`; tạo nhánh mới từ \`dev\`."
+              if [ "$HEAD_REF" = "main" ] || [ "$HEAD_REF" = "test" ] || [ "$HEAD_REF" = "dev" ]; then
+                fail "Không PR ngược từ \`$HEAD_REF\` vào \`dev\`; tạo nhánh mới từ \`dev\`."
               fi
               ;;
             release/*)
-              if [ "$HEAD_REF" = "main" ]; then
-                fail "Không PR từ \`main\` vào nhánh release."
+              if [ "$HEAD_REF" = "main" ] || [ "$HEAD_REF" = "test" ]; then
+                fail "Không PR từ \`$HEAD_REF\` vào nhánh release."
               fi
               ;;
             *)
-              fail "PR phải nhắm vào \`dev\` (tính năng/sửa lỗi) hoặc \`main\` (chỉ từ \`dev\`)."
+              fail "PR phải nhắm vào \`dev\` (tính năng/sửa lỗi), \`test\` (chỉ từ \`dev\`) hoặc \`main\` (chỉ từ \`test\`)."
               ;;
           esac
 
