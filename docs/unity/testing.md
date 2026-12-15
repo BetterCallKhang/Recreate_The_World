@@ -316,7 +316,7 @@ namespace Game.Tests.PlayMode
 - Kiến trúc Unity: `architecture.md`
 - Quy ước code Unity: `coding-conventions.md`
 - Workflow Unity: `workflow.md`
-- CI: `docs/ci.md`
+- CI: `docs/ci/README.md`
 - Docs Unity: `docs/unity/`
   - Kiến trúc: `architecture.md`
   - Quy ước code: `coding-conventions.md`

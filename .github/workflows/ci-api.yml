@@ -1,0 +1,374 @@
+name: CI API
+
+on:
+  pull_request:
+    paths:
+      - "src/RecreateTheWorld.Api/**"
+      - "src/RecreateTheWorld.Api.Tests/**"
+      - "api-contract/**"
+      - "scripts/db-flyway.mjs"
+      - ".github/workflows/ci-api.yml"
+      - ".config/dotnet-tools.json"
+  push:
+    branches: [dev, test, main]
+    paths:
+      - "src/RecreateTheWorld.Api/**"
+      - "src/RecreateTheWorld.Api.Tests/**"
+      - "api-contract/**"
+      - "scripts/db-flyway.mjs"
+      - ".github/workflows/ci-api.yml"
+      - ".config/dotnet-tools.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-api-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Detect API changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      contract: ${{ steps.filter.outputs.contract }}
+      api: ${{ steps.filter.outputs.api }}
+      api_tests: ${{ steps.filter.outputs.api_tests }}
+      db: ${{ steps.filter.outputs.db }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changes
+        id: filter
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            BASE_SHA="$(git rev-parse "${HEAD_SHA}^" 2>/dev/null || echo "$HEAD_SHA")"
+          fi
+
+          MERGE_BASE="$(git merge-base "$BASE_SHA" "$HEAD_SHA" 2>/dev/null || echo "$BASE_SHA")"
+
+          CONTRACT_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- api-contract || true)"
+          API_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- src/RecreateTheWorld.Api || true)"
+          API_TESTS_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- src/RecreateTheWorld.Api.Tests || true)"
+          DB_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
+            src/RecreateTheWorld.Api/Core/Persistence/Database/migrations \
+            src/RecreateTheWorld.Api/Core/Persistence/Database/flyway.toml \
+            scripts/db-flyway.mjs || true)"
+
+          [ -n "$CONTRACT_CHANGED" ] && echo "contract=true" >> "$GITHUB_OUTPUT" || echo "contract=false" >> "$GITHUB_OUTPUT"
+          [ -n "$API_CHANGED" ] && echo "api=true" >> "$GITHUB_OUTPUT" || echo "api=false" >> "$GITHUB_OUTPUT"
+          [ -n "$API_TESTS_CHANGED" ] && echo "api_tests=true" >> "$GITHUB_OUTPUT" || echo "api_tests=false" >> "$GITHUB_OUTPUT"
+          [ -n "$DB_CHANGED" ] && echo "db=true" >> "$GITHUB_OUTPUT" || echo "db=false" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Phạm vi thay đổi API"
+            echo ""
+            echo "- contract: \`$([ -n "$CONTRACT_CHANGED" ] && echo true || echo false)\`"
+            echo "- api: \`$([ -n "$API_CHANGED" ] && echo true || echo false)\`"
+            echo "- api_tests: \`$([ -n "$API_TESTS_CHANGED" ] && echo true || echo false)\`"
+            echo "- db: \`$([ -n "$DB_CHANGED" ] && echo true || echo false)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  api_format:
+    name: API format
+    needs: [changes]
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore API
+        run: dotnet restore src/RecreateTheWorld.Api
+
+      - name: Check API format
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet format src/RecreateTheWorld.Api --verify-no-changes --no-restore 2>&1 | tee artifacts/api-format.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-format-log
+          path: artifacts/
+          if-no-files-found: ignore
+
+  api_contract:
+    name: OpenAPI contract
+    needs: [changes]
+    if: needs.changes.outputs.contract == 'true' || needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dotnet tools
+        run: dotnet tool restore
+
+      - name: Export and lint OpenAPI (code-first)
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          npm run check:api 2>&1 | tee artifacts/api-contract.log
+
+      - name: Check committed OpenAPI snapshot
+        run: |
+          if ! git diff --exit-code -- api-contract/openapi.json; then
+            echo "::error title=OpenAPI snapshot lỗi thời::Chạy 'npm run api:export' và commit api-contract/openapi.json."
+            exit 1
+          fi
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-contract-log
+          path: artifacts/
+          if-no-files-found: ignore
+
+  api_build_and_test:
+    name: API build and test
+    needs: [changes, api_format, api_contract]
+    if: |
+      always() &&
+      needs.changes.outputs.api == 'true' &&
+      needs.api_format.result == 'success' &&
+      needs.api_contract.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore src/RecreateTheWorld.Api.Tests
+
+      - name: Build API
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet build src/RecreateTheWorld.Api --no-restore -c Release 2>&1 | tee artifacts/api-build.log
+
+      - name: Run API tests
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet test src/RecreateTheWorld.Api.Tests --no-restore -c Release 2>&1 | tee artifacts/api-test.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-build-test-log
+          path: artifacts/
+          if-no-files-found: ignore
+
+  api_tests_check:
+    name: API test project format and test
+    needs: [changes]
+    if: needs.changes.outputs.api_tests == 'true' && needs.changes.outputs.api != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore test project
+        run: dotnet restore src/RecreateTheWorld.Api.Tests
+
+      - name: Check test project format
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet format src/RecreateTheWorld.Api.Tests --verify-no-changes --no-restore 2>&1 | tee artifacts/api-tests-format.log
+
+      - name: Run API tests
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          dotnet test src/RecreateTheWorld.Api.Tests --no-restore -c Release 2>&1 | tee artifacts/api-tests.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-tests-check-log
+          path: artifacts/
+          if-no-files-found: ignore
+
+  db_migration:
+    name: DB migration
+    needs: [changes]
+    if: needs.changes.outputs.db == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: recreate_the_world
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d recreate_the_world"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: recreate_the_world
+      POSTGRES_PORT: 5432
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run Flyway migrations
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          npm run db:migrate 2>&1 | tee artifacts/db-migrate.log
+
+      - name: Validate Flyway migrations
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          npm run db:validate 2>&1 | tee artifacts/db-validate.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-migration-log
+          path: artifacts/
+          if-no-files-found: ignore
+
+  api_ci_result:
+    name: API CI Result
+    if: always()
+    needs: [changes, api_format, api_contract, api_build_and_test, api_tests_check, db_migration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check job results
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          CONTRACT_CHANGED: ${{ needs.changes.outputs.contract }}
+          API_CHANGED: ${{ needs.changes.outputs.api }}
+          API_TESTS_CHANGED: ${{ needs.changes.outputs.api_tests }}
+          DB_CHANGED: ${{ needs.changes.outputs.db }}
+          API_FORMAT: ${{ needs.api_format.result }}
+          API_CONTRACT: ${{ needs.api_contract.result }}
+          API_BUILD_TEST: ${{ needs.api_build_and_test.result }}
+          API_TESTS_CHECK: ${{ needs.api_tests_check.result }}
+          DB_MIGRATION: ${{ needs.db_migration.result }}
+        run: |
+          failed=0
+          check() {
+            name="$1"
+            result="$2"
+            allowed="$3"
+            echo "$name = $result"
+            case " $allowed " in
+              *" $result "*) ;;
+              *)
+                echo "::error title=API CI thất bại::$name trả về '$result'."
+                failed=1
+                ;;
+            esac
+          }
+
+          check "changes" "$CHANGES" "success"
+          check "api_format" "$API_FORMAT" "success skipped"
+          check "api_contract" "$API_CONTRACT" "success skipped"
+          check "api_build_and_test" "$API_BUILD_TEST" "success skipped"
+          check "api_tests_check" "$API_TESTS_CHECK" "success skipped"
+          check "db_migration" "$DB_MIGRATION" "success skipped"
+
+          if [ "$API_CHANGED" = "true" ]; then
+            for pair in "api_format:$API_FORMAT" "api_contract:$API_CONTRACT" "api_build_and_test:$API_BUILD_TEST"; do
+              job="${pair%%:*}"; result="${pair#*:}"
+              if [ "$result" != "success" ]; then
+                echo "::error title=API CI thất bại::$job = '$result' dù có thay đổi API."
+                failed=1
+              fi
+            done
+          fi
+
+          if [ "$CONTRACT_CHANGED" = "true" ] && [ "$API_CHANGED" != "true" ] && [ "$API_CONTRACT" != "success" ]; then
+            echo "::error title=API CI thất bại::api_contract = '$API_CONTRACT' dù có thay đổi API contract."
+            failed=1
+          fi
+
+          if [ "$API_TESTS_CHANGED" = "true" ] && [ "$API_CHANGED" != "true" ] && [ "$API_TESTS_CHECK" != "success" ]; then
+            echo "::error title=API CI thất bại::api_tests_check = '$API_TESTS_CHECK' dù có thay đổi API Tests."
+            failed=1
+          fi
+
+          if [ "$DB_CHANGED" = "true" ] && [ "$DB_MIGRATION" != "success" ]; then
+            echo "::error title=API CI thất bại::db_migration = '$DB_MIGRATION' dù có thay đổi DB migration."
+            failed=1
+          fi
+
+          {
+            echo "### Kết quả API CI"
+            echo ""
+            echo "| Job | Kết quả |"
+            echo "|---|---|"
+            echo "| Detect changes | \`$CHANGES\` (api=\`$API_CHANGED\`, contract=\`$CONTRACT_CHANGED\`, api_tests=\`$API_TESTS_CHANGED\`, db=\`$DB_CHANGED\`) |"
+            echo "| API format | \`$API_FORMAT\` |"
+            echo "| OpenAPI contract | \`$API_CONTRACT\` |"
+            echo "| API build and test | \`$API_BUILD_TEST\` |"
+            echo "| API test project format and test | \`$API_TESTS_CHECK\` |"
+            echo "| DB migration | \`$DB_MIGRATION\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          exit $failed

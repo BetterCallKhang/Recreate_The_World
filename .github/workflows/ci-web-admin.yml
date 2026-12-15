@@ -1,0 +1,76 @@
+name: CI Web Admin
+
+on:
+  pull_request:
+    paths:
+      - "src/recreate_the_world_admin_web/**"
+      - ".github/workflows/ci-web-admin.yml"
+  push:
+    branches: [dev, test, main]
+    paths:
+      - "src/recreate_the_world_admin_web/**"
+      - ".github/workflows/ci-web-admin.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-web-admin-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web_admin_check:
+    name: Web admin format, lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/recreate_the_world_admin_web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: src/recreate_the_world_admin_web
+        run: npm ci
+
+      - name: Check format
+        working-directory: src/recreate_the_world_admin_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run check:format 2>&1 | tee ../../artifacts/web-admin-format.log
+
+      - name: Lint
+        working-directory: src/recreate_the_world_admin_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run lint 2>&1 | tee ../../artifacts/web-admin-lint.log
+
+      - name: Test
+        working-directory: src/recreate_the_world_admin_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run test 2>&1 | tee ../../artifacts/web-admin-test.log
+
+      - name: Build
+        working-directory: src/recreate_the_world_admin_web
+        run: |
+          mkdir -p ../../artifacts
+          set -o pipefail
+          npm run build 2>&1 | tee ../../artifacts/web-admin-build.log
+
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-admin-check-log
+          path: artifacts/
+          if-no-files-found: ignore
