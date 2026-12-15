@@ -42,7 +42,7 @@ Recreate_The_World/
 │   ├── nextjs/                  # Kiến trúc, quy ước, tech stack, testing, workflow cho web Next.js
 │   ├── api-workflow.md          # Quy trình làm một API (code-first)
 │   ├── command.md               # Tổng hợp lệnh thường dùng theo mục
-│   ├── ci.md                    # CI kiểm tra gì, chạy khi nào, artifact
+│   ├── ci/                      # CI tách theo workflow/job (policy, format, scripts, unity, api, web)
 │   ├── cd.md                    # CD build WebGL sau khi merge main
 │   ├── review.md                # Hướng dẫn review code (SOLID, YAGNI, ...)
 │   └── performance-benchmarks/  # Báo cáo hiệu năng theo mốc
