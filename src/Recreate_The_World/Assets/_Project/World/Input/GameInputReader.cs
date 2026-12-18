@@ -48,6 +48,8 @@ namespace Game.World.Input
         private InputAction _spectatorNextAction;
         private InputAction _spectatorPauseAction;
 
+        private bool _isPointerOverUi;
+
         public float MoveX { get; private set; }
         public float MoveY { get; private set; }
         public float AimScreenX { get; private set; }
@@ -107,6 +109,12 @@ namespace Game.World.Input
             _spectatorPrevAction = _spectatorMap.FindAction("PrevTeammate", throwIfNotFound: true);
             _spectatorNextAction = _spectatorMap.FindAction("NextTeammate", throwIfNotFound: true);
             _spectatorPauseAction = _spectatorMap.FindAction("Pause", throwIfNotFound: true);
+        }
+
+        private void Update()
+        {
+            _isPointerOverUi =
+                EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         }
 
         private void OnEnable()
@@ -257,7 +265,7 @@ namespace Game.World.Input
 
         private void HandleAttack(InputAction.CallbackContext context)
         {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            if (_isPointerOverUi)
             {
                 return;
             }

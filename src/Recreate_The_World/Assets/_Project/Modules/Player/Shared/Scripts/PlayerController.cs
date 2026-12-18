@@ -29,9 +29,13 @@ namespace Game.Modules.Player.Shared
         [SerializeField]
         private CharacterAnimator _characterAnimator;
 
+        [SerializeField]
+        private PlayerAttack _playerAttack;
+
         public PlayerState State { get; private set; }
         public CharacterStatsSource StatsSource { get; private set; }
 
+        //Bắt đầu với Awake theo kiến trúc của Monobihavior
         private void Awake()
         {
             if (_playerMovement == null)
@@ -44,9 +48,15 @@ namespace Game.Modules.Player.Shared
                 _characterAnimator = GetComponent<CharacterAnimator>();
             }
 
+            if (_playerAttack == null)
+            {
+                TryGetComponent(out _playerAttack);
+            }
+
             InitializePlayerState();
         }
 
+        // Update theo vòng đời
         private void Update()
         {
             if (State != null && !State.IsDead)
@@ -122,6 +132,11 @@ namespace Game.Modules.Player.Shared
             {
                 _playerMovement.SetMoveSpeed(State.Stats.MoveSpeed);
             }
+
+            if (_playerAttack != null)
+            {
+                _playerAttack.SetAttackSpeed(State.Stats.AttackSpeed);
+            }
         }
 
         public void TakeDamage(float amount)
@@ -141,6 +156,11 @@ namespace Game.Modules.Player.Shared
                     _playerMovement.SetLocalControlled(false);
                 }
 
+                if (_playerAttack != null)
+                {
+                    _playerAttack.SetLocalControlled(false);
+                }
+
                 if (_characterAnimator != null)
                 {
                     _characterAnimator.SetDead(true);
@@ -152,6 +172,7 @@ namespace Game.Modules.Player.Shared
             }
         }
 
+        //Hàm hồi máu cho player
         public void Heal(float amount)
         {
             if (State == null || State.IsDead || amount <= 0f)
@@ -168,6 +189,7 @@ namespace Game.Modules.Player.Shared
             return State != null && State.TryConsumeMana(amount);
         }
 
+        //Hàm cập nhật level cho player
         public void SetLevel(int newLevel)
         {
             if (State == null)
@@ -179,6 +201,11 @@ namespace Game.Modules.Player.Shared
             if (_playerMovement != null)
             {
                 _playerMovement.SetMoveSpeed(State.Stats.MoveSpeed);
+            }
+
+            if (_playerAttack != null)
+            {
+                _playerAttack.SetAttackSpeed(State.Stats.AttackSpeed);
             }
 
             GameEventBus.PublishHealthChanged(

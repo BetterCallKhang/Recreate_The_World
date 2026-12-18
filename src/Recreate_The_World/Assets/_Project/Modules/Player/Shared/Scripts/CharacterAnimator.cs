@@ -23,6 +23,9 @@ namespace Game.Modules.Player.Shared
         private Animator _animator;
 
         private Vector2 _lastFacingDirection = Vector2.down;
+        private float _facingLockUntilTime;
+
+        public Vector2 LastFacingDirection => _lastFacingDirection;
 
         ///
         /// Cache component Animator ngay trong Awake().
@@ -47,7 +50,7 @@ namespace Game.Modules.Player.Shared
                 return;
             }
 
-            if (moveDirection.sqrMagnitude > 0.001f)
+            if (moveDirection.sqrMagnitude > 0.001f && Time.time >= _facingLockUntilTime)
             {
                 _lastFacingDirection = SnapToFourDirections(moveDirection);
                 _animator.SetFloat(MoveXHash, _lastFacingDirection.x);
@@ -55,6 +58,23 @@ namespace Game.Modules.Player.Shared
             }
 
             _animator.SetFloat(SpeedHash, speed);
+        }
+
+        public void SetFacingDirection(Vector2 direction, float lockDuration = 0f)
+        {
+            if (_animator == null || direction.sqrMagnitude <= 0.001f)
+            {
+                return;
+            }
+
+            _lastFacingDirection = SnapToFourDirections(direction);
+            _animator.SetFloat(MoveXHash, _lastFacingDirection.x);
+            _animator.SetFloat(MoveYHash, _lastFacingDirection.y);
+
+            if (lockDuration > 0f)
+            {
+                _facingLockUntilTime = Time.time + lockDuration;
+            }
         }
 
         /// Kích hoạt trạng thái Attack.
