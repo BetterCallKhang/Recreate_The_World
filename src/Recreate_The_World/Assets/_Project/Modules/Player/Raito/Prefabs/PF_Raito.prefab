@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 100007}
   - component: {fileID: 100006}
   - component: {fileID: 100008}
+  - component: {fileID: 939876931462964151}
   m_Layer: 0
   m_Name: PF_Raito
   m_TagString: Player
@@ -35,7 +36,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5835638562771231545}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &100002
@@ -85,7 +87,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1834535011
   m_SortingLayer: 15
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1390331731352012721, guid: 149646d2add520943b79cd8eb7d63196, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -193,7 +195,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.2}
+  m_Offset: {x: 0, y: -0.065991096}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -203,7 +205,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.5, y: 0.4}
+  m_Size: {x: 0.5, y: 0.625515}
   m_EdgeRadius: 0
 --- !u!114 &100006
 MonoBehaviour:
@@ -237,3 +239,67 @@ MonoBehaviour:
   _initialLevel: 1
   _playerMovement: {fileID: 100006}
   _characterAnimator: {fileID: 100004}
+  _playerAttack: {fileID: 0}
+--- !u!114 &939876931462964151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8c2a91b7d34e6aa15c9e30d8b27f41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.PlayerAttack
+  _isLocalControlled: 1
+  _attackCooldown: 0.35
+  _scaleVfxSpeedWithAttackSpeed: 0
+  _spawnVfxOnTrigger: 1
+  _triggerCharacterAttackWhenMoving: 0
+  _defaultSlashPrefab: {fileID: 100001, guid: a1b2c3d4e5f64789901234567890ab04, type: 3}
+  _slashUpPrefab: {fileID: 0}
+  _slashDownPrefab: {fileID: 0}
+  _slashLeftPrefab: {fileID: 0}
+  _slashRightPrefab: {fileID: 0}
+  _vfxSpawnOrigin: {fileID: 5835638562771231545}
+  _offsetUp: {x: 0, y: 0.6}
+  _offsetDown: {x: 0, y: -0.4}
+  _offsetLeft: {x: -0.4, y: 0}
+  _offsetRight: {x: 0.4, y: 0}
+  _vfxLifetime: 0.26
+  _attachVfxToPlayer: 1
+  _characterAnimator: {fileID: 100004}
+  _playerSpriteRenderer: {fileID: 100002}
+  _aimCamera: {fileID: 0}
+--- !u!1 &4209049264370543798
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5835638562771231545}
+  m_Layer: 0
+  m_Name: Weapon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5835638562771231545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4209049264370543798}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.241, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

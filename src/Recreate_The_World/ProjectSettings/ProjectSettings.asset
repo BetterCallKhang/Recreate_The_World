@@ -670,7 +670,13 @@ PlayerSettings:
   XboxOneOverrideIdentityName: 
   XboxOneOverrideIdentityPublisher: 
   vrEditorSettings: {}
-  cloudServicesEnabled: {}
+  cloudServicesEnabled:
+    Build: 0
+    Game Performance: 0
+    Legacy Analytics: 0
+    Purchasing: 0
+    UDP: 0
+    Unity Ads: 0
   luminIcon:
     m_Name: 
     m_ModelFolderPath: 
@@ -692,11 +698,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
-  cloudProjectId: d9c9563a-3d28-4f12-a0e5-a2532f887ab8
+  cloudProjectId: 300e28ff-8fa4-4477-8195-dcbe5d6ee906
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
   projectName: Recreate_The_World
-  organizationId: khangnghien
+  organizationId: nbahung526
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
