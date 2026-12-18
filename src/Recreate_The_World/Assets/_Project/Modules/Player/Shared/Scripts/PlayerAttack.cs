@@ -1,3 +1,4 @@
+using System;
 using Game.Core.Interfaces;
 using Game.Core.Managers;
 using UnityEngine;
@@ -80,6 +81,8 @@ namespace Game.Modules.Player.Shared
 
         public float AttackSpeed { get; private set; }
         public float AttackCooldown => _attackCooldown;
+
+        public event Action<Vector2> OnLocalAttackExecuted;
 
         // Cập nhật tốc độ đánh (đòn/giây) từ PlayerState (Hybrid DB > SO > JSON).
         public void SetAttackSpeed(float attacksPerSecond)
@@ -186,6 +189,21 @@ namespace Game.Modules.Player.Shared
             {
                 SpawnAttackVfx();
             }
+
+            Vector2 attackDir =
+                _characterAnimator != null ? _characterAnimator.LastFacingDirection : Vector2.down;
+            OnLocalAttackExecuted?.Invoke(attackDir);
+        }
+
+        // Phát VFX tấn công theo hướng nhận từ mạng (dùng cho remote player trong Co-op Online).
+        public void PlayRemoteAttackVfx(Vector2 direction)
+        {
+            if (_characterAnimator != null && direction.sqrMagnitude > 0.001f)
+            {
+                _characterAnimator.SetFacingDirection(direction, _vfxLifetime);
+            }
+
+            SpawnAttackVfx();
         }
 
         // Gọi từ Animation Event tại frame vung vũ khí trong 4 clip Attack_up/down/left/right.
