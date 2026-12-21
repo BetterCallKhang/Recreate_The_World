@@ -6,6 +6,7 @@ on:
       - "src/RecreateTheWorld.Api/**"
       - "src/RecreateTheWorld.Api.Tests/**"
       - "api-contract/**"
+      - "database/**"
       - "scripts/db-flyway.mjs"
       - ".github/workflows/ci-api.yml"
       - ".config/dotnet-tools.json"
@@ -15,6 +16,7 @@ on:
       - "src/RecreateTheWorld.Api/**"
       - "src/RecreateTheWorld.Api.Tests/**"
       - "api-contract/**"
+      - "database/**"
       - "scripts/db-flyway.mjs"
       - ".github/workflows/ci-api.yml"
       - ".config/dotnet-tools.json"
@@ -59,8 +61,8 @@ jobs:
           API_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- src/RecreateTheWorld.Api || true)"
           API_TESTS_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- src/RecreateTheWorld.Api.Tests || true)"
           DB_CHANGED="$(git diff --name-only "$MERGE_BASE" "$HEAD_SHA" -- \
-            src/RecreateTheWorld.Api/Core/Persistence/Database/migrations \
-            src/RecreateTheWorld.Api/Core/Persistence/Database/flyway.toml \
+            database/migrations \
+            database/flyway.toml \
             scripts/db-flyway.mjs || true)"
 
           [ -n "$CONTRACT_CHANGED" ] && echo "contract=true" >> "$GITHUB_OUTPUT" || echo "contract=false" >> "$GITHUB_OUTPUT"
