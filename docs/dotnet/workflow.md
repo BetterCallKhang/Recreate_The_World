@@ -299,6 +299,12 @@ Không dùng trên database dùng chung hoặc production.
 Dùng database riêng cho từng feature, hoặc tạo lại database local:
 
 ```bash
+npm run db:reset
+```
+
+Hoặc chạy tay:
+
+```bash
 docker exec recreate-the-world-postgres-dev \
   psql -U postgres -d postgres -c "DROP DATABASE IF EXISTS recreate_the_world WITH (FORCE);"
 ```

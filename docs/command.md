@@ -51,6 +51,7 @@ Các lệnh `db:*` chạy Flyway qua Docker và đọc `.env`.
 | `npm run db:migrate` | Chạy migration còn thiếu |
 | `npm run db:validate` | Kiểm tra checksum/trạng thái migration |
 | `npm run db:repair` | Sửa lịch sử migration khi cần |
+| `npm run db:reset` | Drop, tạo lại database dev rồi chạy migrate (xóa toàn bộ dữ liệu dev) |
 | `npm run db:scaffold` | Scaffold entity/DbContext từ database dev (chạy sau migrate) |
 
 Lệnh gốc của `db:scaffold`:
@@ -74,7 +75,13 @@ docker compose -f docker-compose.dev.yml down  # stack dev, giữ volume
 docker compose -f docker-compose.dev.yml down -v
 ```
 
-Tạo lại database rỗng (khi cần, dùng tên container theo stack đang chạy):
+Tạo lại database rỗng:
+
+```bash
+npm run db:reset
+```
+
+Hoặc chạy tay (dùng tên container theo stack đang chạy):
 
 ```bash
 docker exec recreate-the-world-postgres \
