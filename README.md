@@ -36,6 +36,7 @@ Recreate_The_World/
 │   ├── openapi.json             # Snapshot OpenAPI sinh từ code; commit để CI diff
 │   ├── redocly.yaml             # Cấu hình lint snapshot
 │   └── <domain>/                # Business rule Markdown, không chứa schema
+├── database/                    # Flyway project: cấu hình + migration SQL
 ├── docs/                        # Tài liệu dự án
 │   ├── unity/                   # Kiến trúc, quy ước, tech stack, testing, workflow cho Unity
 │   ├── dotnet/                  # Kiến trúc, quy ước, tech stack, testing, workflow cho .NET API

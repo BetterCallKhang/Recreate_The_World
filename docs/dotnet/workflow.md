@@ -146,7 +146,7 @@ builder.Services.AddAuthFeature();
 Mỗi thay đổi schema là một file migration mới:
 
 ```text
-Core/Persistence/Database/migrations/V5__mo_ta_ngan.sql
+database/migrations/V5__mo_ta_ngan.sql
 ```
 
 Các bước:

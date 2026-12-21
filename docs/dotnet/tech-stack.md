@@ -27,7 +27,7 @@ Quy ước chung của repo vẫn áp dụng: nhánh, commit, format text, OpenA
 | Công cụ migration | Flyway `13.13.0` | Pin trong `scripts/db-flyway.mjs` |
 | Flyway image | `redgate/flyway:13.13.0` | Chạy qua Docker, không cần cài Java local |
 | Lịch sử migration | `flyway_schema_history` | Do Flyway tạo trong database |
-| Script | `Core/Persistence/Database/migrations/V<n>__*.sql` | Mỗi thay đổi schema là một file mới |
+| Script | `database/migrations/V<n>__*.sql` | Mỗi thay đổi schema là một file mới |
 | Sinh entity | `dotnet ef dbcontext scaffold` | Chỉ đọc schema, không quản lý version |
 | EF Core Migrations | **Không dùng** | Không chạy `dotnet ef migrations add` |
 | Client kiểm tra DB | `psql` trong container `postgres` | Không bắt buộc cài local |

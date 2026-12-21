@@ -78,7 +78,7 @@ public sealed class AuthService
 | Enum | `Core/Domain/Enums/` | `PlayerState.cs` |
 | DbContext | `Core/Persistence/` | `AppDbContext.cs` |
 | EF configuration | `Core/Persistence/Configurations/` | `PlayerConfiguration.cs` |
-| Migration | `Core/Persistence/Database/migrations/` | `V5__add_inventory.sql` |
+| Migration | `database/migrations/` | `V5__add_inventory.sql` |
 | Response dùng chung | `Core/Common/Responses/` | `PagedResponse.cs` |
 | Options dùng chung | `Core/Common/Configuration/` | `JwtOptions.cs` |
 | Middleware | `Core/Middleware/` | `ExceptionHandlingMiddleware.cs` |

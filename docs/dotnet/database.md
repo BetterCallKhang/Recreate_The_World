@@ -13,8 +13,8 @@ Mục tiêu: giúp người đọc biết database đang có những bảng nào
 
 ## 2. Quản lý schema (Flyway)
 
-- Thư mục migration: `src/RecreateTheWorld.Api/Core/Persistence/Database/migrations/`
-- File config Flyway: `src/RecreateTheWorld.Api/Core/Persistence/Database/flyway.toml`
+- Thư mục migration: `database/migrations/`
+- File config Flyway: `database/flyway.toml`
 - Quy tắc:
   - Mỗi thay đổi schema tạo file migration mới `V<n>__mo_ta.sql`.
   - Không sửa migration đã chạy trên môi trường dùng chung.

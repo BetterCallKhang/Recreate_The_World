@@ -256,7 +256,7 @@ public sealed class PostgresFixture : IAsyncLifetime
 Quy tắc database test:
 
 - Mỗi test run dùng database/container riêng; không trỏ vào database dev dùng chung.
-- Áp schema bằng chính file `Core/Persistence/Database/migrations/V*.sql` theo thứ tự, hoặc chạy Flyway nếu muốn giống production. Không dùng `EnsureCreated()`.
+- Áp schema bằng chính file `database/migrations/V*.sql` theo thứ tự, hoặc chạy Flyway nếu muốn giống production. Không dùng `EnsureCreated()`.
 - Seed dữ liệu tối thiểu ngay trong test/fixture; không dùng dữ liệu production.
 - Cô lập test bằng transaction rollback hoặc `Respawn`; tránh test phụ thuộc dữ liệu còn lại.
 - Test cả constraint, kiểu dữ liệu và transaction quan trọng, vì đây là phần InMemory không mô phỏng được.
