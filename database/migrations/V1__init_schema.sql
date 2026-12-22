@@ -135,3 +135,21 @@ CREATE TABLE IF NOT EXISTS save_slot (
     CONSTRAINT chk_save_slot_save_name_len
         CHECK (save_name IS NULL OR char_length(save_name) >= 1)
 );
+
+-- ============================================================================
+-- Player saves table
+-- ============================================================================
+-- Mỗi save_slot có thể có nhiều bản lưu; nếu chơi co-op thì tạo thêm player_save.
+-- Trạng thái nhân vật chi tiết nằm ở player_characters (1 - 1).
+CREATE TABLE IF NOT EXISTS player_saves (
+    id           UUID PRIMARY KEY,
+    save_slot_id UUID         NOT NULL,
+    created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_player_saves_save_slot_id
+        FOREIGN KEY (save_slot_id) REFERENCES save_slot (id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_player_saves_save_slot_id
+    ON player_saves (save_slot_id);
