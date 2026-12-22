@@ -365,3 +365,38 @@ CREATE TABLE IF NOT EXISTS enemies (
     CONSTRAINT chk_enemies_element_resistance
         CHECK (element_resistance BETWEEN 0 AND 100)
 );
+
+-- ============================================================================
+-- Bosses table
+-- ============================================================================
+-- Mỗi map có tối đa 1 boss.
+CREATE TABLE IF NOT EXISTS bosses (
+    id                 UUID PRIMARY KEY,
+    map_id             UUID         NOT NULL,
+    name               VARCHAR(100) NOT NULL,
+    element            VARCHAR(20)  NOT NULL DEFAULT 'PHYSICAL',
+    hp                 INTEGER      NOT NULL,
+    attack             INTEGER      NOT NULL,
+    attack_speed       NUMERIC(5,2) NOT NULL DEFAULT 1.00,
+    defense            INTEGER      NOT NULL,
+    movement_speed     INTEGER      NOT NULL,
+    element_resistance SMALLINT     NOT NULL DEFAULT 0,
+    behavior           TEXT,
+    created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_bosses_map_id
+        FOREIGN KEY (map_id) REFERENCES maps (id) ON DELETE CASCADE,
+    CONSTRAINT uq_bosses_map_id UNIQUE (map_id),
+    CONSTRAINT uq_bosses_name UNIQUE (name),
+    CONSTRAINT chk_bosses_name_len CHECK (char_length(name) >= 1),
+    CONSTRAINT chk_bosses_element
+        CHECK (element IN ('PHYSICAL', 'FIRE', 'WATER', 'ICE')),
+    CONSTRAINT chk_bosses_hp CHECK (hp >= 0),
+    CONSTRAINT chk_bosses_attack CHECK (attack >= 0),
+    CONSTRAINT chk_bosses_attack_speed CHECK (attack_speed >= 0),
+    CONSTRAINT chk_bosses_defense CHECK (defense >= 0),
+    CONSTRAINT chk_bosses_movement_speed CHECK (movement_speed >= 0),
+    CONSTRAINT chk_bosses_element_resistance
+        CHECK (element_resistance BETWEEN 0 AND 100)
+);
