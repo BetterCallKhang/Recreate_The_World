@@ -153,3 +153,61 @@ CREATE TABLE IF NOT EXISTS player_saves (
 
 CREATE INDEX IF NOT EXISTS idx_player_saves_save_slot_id
     ON player_saves (save_slot_id);
+
+-- ============================================================================
+-- Player characters table
+-- ============================================================================
+-- Mỗi player_save gắn đúng 1 nhân vật đang chơi và trạng thái tiến trình.
+CREATE TABLE IF NOT EXISTS player_characters (
+    id                 UUID PRIMARY KEY,
+    player_save_id     UUID         NOT NULL,
+    character_id       UUID         NOT NULL,
+    level              INTEGER      NOT NULL DEFAULT 1,
+    current_exp        INTEGER      NOT NULL DEFAULT 0,
+    current_hp         INTEGER      NOT NULL,
+    current_mana       INTEGER      NOT NULL,
+    gold               INTEGER      NOT NULL DEFAULT 0,
+    lives_remaining    SMALLINT     NOT NULL DEFAULT 3,
+    ng_plus_cycle      SMALLINT     NOT NULL DEFAULT 0,
+    is_bad_end_locked  BOOLEAN      NOT NULL DEFAULT FALSE,
+    current_scene_name VARCHAR(100),
+    spawn_point_id     VARCHAR(100),
+    position_x         REAL         NOT NULL DEFAULT 0,
+    position_y         REAL         NOT NULL DEFAULT 0,
+    play_time_seconds  INTEGER      NOT NULL DEFAULT 0,
+    created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_player_characters_player_save_id
+        FOREIGN KEY (player_save_id) REFERENCES player_saves (id) ON DELETE CASCADE,
+    CONSTRAINT fk_player_characters_character_id
+        FOREIGN KEY (character_id) REFERENCES characters (id),
+    CONSTRAINT uq_player_characters_player_save_id
+        UNIQUE (player_save_id),
+    CONSTRAINT chk_player_characters_level
+        CHECK (level BETWEEN 1 AND 60),
+    CONSTRAINT chk_player_characters_current_exp
+        CHECK (current_exp >= 0),
+    CONSTRAINT chk_player_characters_current_hp
+        CHECK (current_hp >= 0),
+    CONSTRAINT chk_player_characters_current_mana
+        CHECK (current_mana >= 0),
+    CONSTRAINT chk_player_characters_gold
+        CHECK (gold >= 0),
+    CONSTRAINT chk_player_characters_lives_remaining
+        CHECK (lives_remaining BETWEEN 0 AND 3),
+    CONSTRAINT chk_player_characters_ng_plus_cycle
+        CHECK (ng_plus_cycle BETWEEN 0 AND 3),
+    CONSTRAINT chk_player_characters_scene_name_len
+        CHECK (
+            current_scene_name IS NULL
+            OR char_length(current_scene_name) >= 1
+        ),
+    CONSTRAINT chk_player_characters_spawn_point_len
+        CHECK (spawn_point_id IS NULL OR char_length(spawn_point_id) >= 1),
+    CONSTRAINT chk_player_characters_play_time_seconds
+        CHECK (play_time_seconds >= 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_player_characters_character_id
+    ON player_characters (character_id);
