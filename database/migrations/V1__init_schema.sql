@@ -69,6 +69,8 @@ CREATE TABLE IF NOT EXISTS characters (
 -- ============================================================================
 -- Bảng lưu slot save game của người chơi.
 -- Mỗi user tối đa 5 slot, mỗi slot đi kèm 1 character mẫu trong game.
+-- Tạm giữ schema cũ để API SaveSlots hiện tại tiếp tục chạy;
+-- sẽ refactor sang save_slot / player_saves / player_characters sau khi xong schema.
 CREATE TABLE IF NOT EXISTS save_slots (
     id                UUID PRIMARY KEY,
     user_id           UUID         NOT NULL,
@@ -108,4 +110,28 @@ CREATE TABLE IF NOT EXISTS save_slots (
         CHECK (coins >= 0),
     CONSTRAINT chk_save_slots_play_time_seconds
         CHECK (play_time_seconds >= 0)
+);
+
+-- ============================================================================
+-- Save slot table (new schema)
+-- ============================================================================
+-- Bảng mới (tên không có s) dùng làm bảng chính sau khi refactor API.
+-- Mỗi user tối đa 3 slot; chỉ lưu metadata của slot.
+-- Trạng thái chơi chi tiết sẽ nằm ở player_saves / player_characters.
+CREATE TABLE IF NOT EXISTS save_slot (
+    id         UUID PRIMARY KEY,
+    user_id    UUID         NOT NULL,
+    slot_index SMALLINT     NOT NULL,
+    save_name  VARCHAR(100),
+    created_at TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_save_slot_user_id
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT uq_save_slot_user_id_slot_index
+        UNIQUE (user_id, slot_index),
+    CONSTRAINT chk_save_slot_slot_index
+        CHECK (slot_index BETWEEN 1 AND 3),
+    CONSTRAINT chk_save_slot_save_name_len
+        CHECK (save_name IS NULL OR char_length(save_name) >= 1)
 );
