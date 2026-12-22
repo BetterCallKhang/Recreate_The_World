@@ -307,3 +307,25 @@ CREATE TABLE IF NOT EXISTS scenes (
         UNIQUE (map_id, name),
     CONSTRAINT chk_scenes_name_len CHECK (char_length(name) >= 1)
 );
+
+-- ============================================================================
+-- NPCs table
+-- ============================================================================
+-- NPC thuộc một scene; role là vai trò/chức năng (Trưởng Làng, Thợ Rèn...).
+CREATE TABLE IF NOT EXISTS npcs (
+    id               UUID PRIMARY KEY,
+    scene_id         UUID         NOT NULL,
+    name             VARCHAR(100) NOT NULL,
+    role             VARCHAR(100) NOT NULL,
+    description      TEXT,
+    default_dialogue TEXT,
+    created_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_npcs_scene_id
+        FOREIGN KEY (scene_id) REFERENCES scenes (id) ON DELETE CASCADE,
+    CONSTRAINT uq_npcs_scene_id_name
+        UNIQUE (scene_id, name),
+    CONSTRAINT chk_npcs_name_len CHECK (char_length(name) >= 1),
+    CONSTRAINT chk_npcs_role_len CHECK (char_length(role) >= 1)
+);
