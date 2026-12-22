@@ -243,3 +243,33 @@ CREATE TABLE IF NOT EXISTS skills (
     CONSTRAINT chk_skills_damage_multiplier
         CHECK (damage_multiplier >= 0)
 );
+
+-- ============================================================================
+-- Player skills table
+-- ============================================================================
+-- Kỹ năng nhân vật đã mở khóa; equipped_slot NULL nghĩa là chưa gắn vào khe nào.
+CREATE TABLE IF NOT EXISTS player_skills (
+    id                  UUID PRIMARY KEY,
+    player_character_id UUID        NOT NULL,
+    skill_id            UUID        NOT NULL,
+    equipped_slot       SMALLINT,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_player_skills_player_character_id
+        FOREIGN KEY (player_character_id) REFERENCES player_characters (id) ON DELETE CASCADE,
+    CONSTRAINT fk_player_skills_skill_id
+        FOREIGN KEY (skill_id) REFERENCES skills (id) ON DELETE CASCADE,
+    CONSTRAINT uq_player_skills_player_character_id_skill_id
+        UNIQUE (player_character_id, skill_id),
+    CONSTRAINT chk_player_skills_equipped_slot
+        CHECK (equipped_slot IS NULL OR equipped_slot BETWEEN 1 AND 3)
+);
+
+-- Mỗi nhân vật chỉ gắn tối đa 1 kỹ năng cho mỗi khe 1..3
+CREATE UNIQUE INDEX IF NOT EXISTS uq_player_skills_equipped_slot
+    ON player_skills (player_character_id, equipped_slot)
+    WHERE equipped_slot IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_player_skills_skill_id
+    ON player_skills (skill_id);
