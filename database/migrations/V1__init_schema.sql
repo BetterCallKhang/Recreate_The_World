@@ -273,3 +273,18 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_player_skills_equipped_slot
 
 CREATE INDEX IF NOT EXISTS idx_player_skills_skill_id
     ON player_skills (skill_id);
+
+-- ============================================================================
+-- Maps table
+-- ============================================================================
+-- Các khu vực lớn: Làng Tị Nạn và 3 Map theo Chapter.
+CREATE TABLE IF NOT EXISTS maps (
+    id          UUID PRIMARY KEY,
+    name        VARCHAR(100) NOT NULL,
+    description TEXT,
+    created_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT uq_maps_name UNIQUE (name),
+    CONSTRAINT chk_maps_name_len CHECK (char_length(name) >= 1)
+);
