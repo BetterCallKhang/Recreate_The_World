@@ -211,3 +211,35 @@ CREATE TABLE IF NOT EXISTS player_characters (
 
 CREATE INDEX IF NOT EXISTS idx_player_characters_character_id
     ON player_characters (character_id);
+
+-- ============================================================================
+-- Skills table
+-- ============================================================================
+-- Danh sách kỹ năng chủ động của từng nhân vật/class.
+CREATE TABLE IF NOT EXISTS skills (
+    id                UUID PRIMARY KEY,
+    character_id      UUID          NOT NULL,
+    name              VARCHAR(100)  NOT NULL,
+    description       TEXT,
+    element           VARCHAR(20)   NOT NULL DEFAULT 'PHYSICAL',
+    mana_cost         INTEGER       NOT NULL DEFAULT 0,
+    cooldown_seconds  NUMERIC(5,2)  NOT NULL DEFAULT 0,
+    damage_multiplier NUMERIC(5,2)  NOT NULL DEFAULT 1.00,
+    created_at        TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+    updated_at        TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_skills_character_id
+        FOREIGN KEY (character_id) REFERENCES characters (id) ON DELETE CASCADE,
+    CONSTRAINT uq_skills_character_id_name
+        UNIQUE (character_id, name),
+    CONSTRAINT chk_skills_name_len
+        CHECK (char_length(name) >= 1),
+    CONSTRAINT chk_skills_element
+        CHECK (element IN ('PHYSICAL', 'FIRE', 'WATER', 'ICE')),
+    CONSTRAINT chk_skills_mana_cost
+        CHECK (mana_cost >= 0),
+    CONSTRAINT chk_skills_cooldown_seconds
+        CHECK (cooldown_seconds >= 0),
+    CONSTRAINT chk_skills_damage_multiplier
+        CHECK (damage_multiplier >= 0)
+);
