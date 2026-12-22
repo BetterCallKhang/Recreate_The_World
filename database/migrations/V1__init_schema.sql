@@ -288,3 +288,22 @@ CREATE TABLE IF NOT EXISTS maps (
     CONSTRAINT uq_maps_name UNIQUE (name),
     CONSTRAINT chk_maps_name_len CHECK (char_length(name) >= 1)
 );
+
+-- ============================================================================
+-- Scenes table
+-- ============================================================================
+-- Các màn/phòng thuộc một map.
+CREATE TABLE IF NOT EXISTS scenes (
+    id          UUID PRIMARY KEY,
+    map_id      UUID         NOT NULL,
+    name        VARCHAR(100) NOT NULL,
+    description TEXT,
+    created_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_scenes_map_id
+        FOREIGN KEY (map_id) REFERENCES maps (id) ON DELETE CASCADE,
+    CONSTRAINT uq_scenes_map_id_name
+        UNIQUE (map_id, name),
+    CONSTRAINT chk_scenes_name_len CHECK (char_length(name) >= 1)
+);
