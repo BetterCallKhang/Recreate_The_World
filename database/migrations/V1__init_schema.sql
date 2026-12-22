@@ -329,3 +329,39 @@ CREATE TABLE IF NOT EXISTS npcs (
     CONSTRAINT chk_npcs_name_len CHECK (char_length(name) >= 1),
     CONSTRAINT chk_npcs_role_len CHECK (char_length(role) >= 1)
 );
+
+-- ============================================================================
+-- Enemies table
+-- ============================================================================
+-- Quái thường và quái tinh anh thuộc từng map.
+CREATE TABLE IF NOT EXISTS enemies (
+    id                 UUID PRIMARY KEY,
+    map_id             UUID         NOT NULL,
+    name               VARCHAR(100) NOT NULL,
+    is_elite           BOOLEAN      NOT NULL DEFAULT FALSE,
+    hp                 INTEGER      NOT NULL,
+    attack             INTEGER      NOT NULL,
+    attack_speed       NUMERIC(5,2) NOT NULL DEFAULT 1.00,
+    defense            INTEGER      NOT NULL,
+    movement_speed     INTEGER      NOT NULL,
+    element            VARCHAR(20)  NOT NULL DEFAULT 'PHYSICAL',
+    element_resistance SMALLINT     NOT NULL DEFAULT 0,
+    behavior           TEXT,
+    created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_enemies_map_id
+        FOREIGN KEY (map_id) REFERENCES maps (id) ON DELETE CASCADE,
+    CONSTRAINT uq_enemies_map_id_name
+        UNIQUE (map_id, name),
+    CONSTRAINT chk_enemies_name_len CHECK (char_length(name) >= 1),
+    CONSTRAINT chk_enemies_hp CHECK (hp >= 0),
+    CONSTRAINT chk_enemies_attack CHECK (attack >= 0),
+    CONSTRAINT chk_enemies_attack_speed CHECK (attack_speed >= 0),
+    CONSTRAINT chk_enemies_defense CHECK (defense >= 0),
+    CONSTRAINT chk_enemies_movement_speed CHECK (movement_speed > 0),
+    CONSTRAINT chk_enemies_element
+        CHECK (element IN ('PHYSICAL', 'FIRE', 'WATER', 'ICE')),
+    CONSTRAINT chk_enemies_element_resistance
+        CHECK (element_resistance BETWEEN 0 AND 100)
+);
