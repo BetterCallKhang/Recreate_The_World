@@ -1,18 +1,27 @@
 -- Schema khoi tao: users, characters, save_slots.
 
 -- ============================================================================
--- Users table (Auth / Login)
+-- Users table (Auth / Role / Portal progress)
 -- ============================================================================
 CREATE TABLE IF NOT EXISTS users (
-    id            UUID PRIMARY KEY,
-    username      VARCHAR(32)  NOT NULL,
-    email         VARCHAR(255) NOT NULL,
-    password_hash TEXT         NOT NULL,
-    is_active     BOOLEAN      NOT NULL DEFAULT TRUE,
-    last_login_at TIMESTAMPTZ,
-    created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    id                       UUID PRIMARY KEY,
+    username                 VARCHAR(32)  NOT NULL,
+    email                    VARCHAR(255) NOT NULL,
+    password_hash            TEXT         NOT NULL,
+    role                     VARCHAR(20)  NOT NULL DEFAULT 'PLAYER',
+    is_active                BOOLEAN      NOT NULL DEFAULT TRUE,
+    last_login_at            TIMESTAMPTZ,
+    best_clear_time_seconds  INTEGER,
+    highest_ng_plus_cycle    SMALLINT     NOT NULL DEFAULT 0,
+    created_at               TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at               TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
 
-    CONSTRAINT chk_users_username_len CHECK (char_length(username) >= 3)
+    CONSTRAINT chk_users_role CHECK (role IN ('PLAYER', 'ADMIN')),
+    CONSTRAINT chk_users_username_len CHECK (char_length(username) >= 3),
+    CONSTRAINT chk_users_best_clear_time
+        CHECK (best_clear_time_seconds IS NULL OR best_clear_time_seconds >= 0),
+    CONSTRAINT chk_users_highest_ng_plus_cycle
+        CHECK (highest_ng_plus_cycle BETWEEN 0 AND 3)
 );
 
 -- Unique index không phân biệt hoa/thường để chặn trùng email tài khoản
