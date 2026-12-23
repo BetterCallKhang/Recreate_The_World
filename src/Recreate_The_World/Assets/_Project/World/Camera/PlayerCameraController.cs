@@ -1,5 +1,6 @@
 using Game.Core.Utilities;
 using Unity.Cinemachine;
+using Unity.Netcode;
 using UnityEngine;
 
 namespace Game.World.Camera
@@ -68,8 +69,45 @@ namespace Game.World.Camera
             ApplyMapBounds(_mapBoundsCollider);
         }
 
+        // Gán mục tiêu follow ban đầu khi scene khởi chạy.
         private void Start()
         {
+            TryBindFollowTarget();
+        }
+
+        // Đảm bảo camera luôn bám đúng nhân vật của màn hình hiện tại (LocalClient.PlayerObject khi Co-op).
+        private void LateUpdate()
+        {
+            if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+            {
+                NetworkObject localPlayer = NetworkManager.Singleton.LocalClient?.PlayerObject;
+                if (localPlayer != null && _followTarget != localPlayer.transform)
+                {
+                    SetFollowTarget(localPlayer.transform);
+                }
+
+                return;
+            }
+
+            if (_followTarget == null)
+            {
+                TryBindFollowTarget();
+            }
+        }
+
+        // Tìm và gán nhân vật mục tiêu ưu tiên LocalClient khi chơi Online, fallback về tag Player khi chơi đơn.
+        private void TryBindFollowTarget()
+        {
+            if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+            {
+                NetworkObject localPlayer = NetworkManager.Singleton.LocalClient?.PlayerObject;
+                if (localPlayer != null)
+                {
+                    SetFollowTarget(localPlayer.transform);
+                    return;
+                }
+            }
+
             if (_followTarget == null)
             {
                 GameObject playerObj = GameObject.FindWithTag("Player");
