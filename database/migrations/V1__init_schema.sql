@@ -612,3 +612,31 @@ CREATE TABLE IF NOT EXISTS player_consumables (
         FOREIGN KEY (player_item_id) REFERENCES player_items (id) ON DELETE CASCADE,
     CONSTRAINT uq_player_consumables_player_item_id UNIQUE (player_item_id)
 );
+
+-- ============================================================================
+-- Crafting recipes table
+-- ============================================================================
+-- Công thức chế tạo. Nguyên liệu nằm ở recipe_items.
+CREATE TABLE IF NOT EXISTS crafting_recipes (
+    id              UUID PRIMARY KEY,
+    name            VARCHAR(100) NOT NULL,
+    result_item_id  UUID         NOT NULL,
+    result_quantity INTEGER      NOT NULL DEFAULT 1,
+    gold_cost       INTEGER      NOT NULL DEFAULT 0,
+    description     TEXT,
+    created_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_crafting_recipes_result_item_id
+        FOREIGN KEY (result_item_id) REFERENCES items (id),
+    CONSTRAINT uq_crafting_recipes_name UNIQUE (name),
+    CONSTRAINT chk_crafting_recipes_name_len
+        CHECK (char_length(name) >= 1),
+    CONSTRAINT chk_crafting_recipes_result_quantity
+        CHECK (result_quantity > 0),
+    CONSTRAINT chk_crafting_recipes_gold_cost
+        CHECK (gold_cost >= 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_crafting_recipes_result_item_id
+    ON crafting_recipes (result_item_id);
