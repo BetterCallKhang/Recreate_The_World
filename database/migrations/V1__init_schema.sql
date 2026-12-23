@@ -437,3 +437,41 @@ CREATE TABLE IF NOT EXISTS weapons (
     CONSTRAINT chk_weapons_mana_regen_bonus
         CHECK (mana_regen_bonus >= 0)
 );
+
+-- ============================================================================
+-- Armors table
+-- ============================================================================
+-- Phân nhánh 1-1 của items cho category = 'ARMOR'; chỉ chứa thuộc tính riêng
+-- của giáp (HP, Mana, DEF, CR cộng thêm).
+CREATE TABLE IF NOT EXISTS armors (
+    id                     UUID PRIMARY KEY,
+    item_id                UUID         NOT NULL,
+    rarity                 VARCHAR(20)  NOT NULL,
+    required_level         SMALLINT     NOT NULL DEFAULT 1,
+    hp_bonus               INTEGER      NOT NULL DEFAULT 0,
+    mana_bonus             INTEGER      NOT NULL DEFAULT 0,
+    defense_bonus          INTEGER      NOT NULL DEFAULT 0,
+    critical_rate_bonus    NUMERIC(5,2) NOT NULL DEFAULT 0,
+    critical_damage_bonus  NUMERIC(6,2) NOT NULL DEFAULT 0,
+    image_url              TEXT,
+    created_at             TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at             TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_armors_item_id
+        FOREIGN KEY (item_id) REFERENCES items (id) ON DELETE CASCADE,
+    CONSTRAINT uq_armors_item_id UNIQUE (item_id),
+    CONSTRAINT chk_armors_rarity
+        CHECK (rarity IN ('COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC')),
+    CONSTRAINT chk_armors_required_level
+        CHECK (required_level BETWEEN 1 AND 120),
+    CONSTRAINT chk_armors_hp_bonus
+        CHECK (hp_bonus >= 0),
+    CONSTRAINT chk_armors_mana_bonus
+        CHECK (mana_bonus >= 0),
+    CONSTRAINT chk_armors_defense_bonus
+        CHECK (defense_bonus >= 0),
+    CONSTRAINT chk_armors_critical_rate_bonus
+        CHECK (critical_rate_bonus >= 0),
+    CONSTRAINT chk_armors_critical_damage_bonus
+        CHECK (critical_damage_bonus >= 0)
+);
