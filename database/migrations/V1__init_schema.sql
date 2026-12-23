@@ -372,3 +372,23 @@ CREATE TABLE IF NOT EXISTS enemies (
 CREATE UNIQUE INDEX IF NOT EXISTS uq_enemies_map_id_boss
     ON enemies (map_id)
     WHERE enemy_type = 'BOSS';
+
+-- ============================================================================
+-- Items table
+-- ============================================================================
+-- Catalog vật phẩm; phân loại bằng category. WEAPON/ARMOR/CONSUMABLE có bảng
+-- phân nhánh riêng (IS_A), MATERIAL/QUEST_ITEM nằm trực tiếp ở bảng này.
+CREATE TABLE IF NOT EXISTS items (
+    id          UUID PRIMARY KEY,
+    name        VARCHAR(100) NOT NULL,
+    category    VARCHAR(20)  NOT NULL,
+    description TEXT,
+    image_url   TEXT,
+    created_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT uq_items_name UNIQUE (name),
+    CONSTRAINT chk_items_name_len CHECK (char_length(name) >= 1),
+    CONSTRAINT chk_items_category
+        CHECK (category IN ('WEAPON', 'ARMOR', 'CONSUMABLE', 'MATERIAL', 'QUEST_ITEM'))
+);
