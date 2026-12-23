@@ -384,13 +384,18 @@ CREATE TABLE IF NOT EXISTS items (
     category    VARCHAR(20)  NOT NULL,
     description TEXT,
     image_url   TEXT,
+    buy_price   INTEGER      NOT NULL DEFAULT 0,
+    sell_price  INTEGER      NOT NULL DEFAULT 0,
+    is_sellable BOOLEAN      NOT NULL DEFAULT TRUE,
     created_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     updated_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
 
     CONSTRAINT uq_items_name UNIQUE (name),
     CONSTRAINT chk_items_name_len CHECK (char_length(name) >= 1),
     CONSTRAINT chk_items_category
-        CHECK (category IN ('WEAPON', 'ARMOR', 'CONSUMABLE', 'MATERIAL', 'QUEST_ITEM'))
+        CHECK (category IN ('WEAPON', 'ARMOR', 'CONSUMABLE', 'MATERIAL', 'QUEST_ITEM')),
+    CONSTRAINT chk_items_buy_price CHECK (buy_price >= 0),
+    CONSTRAINT chk_items_sell_price CHECK (sell_price >= 0)
 );
 
 -- ============================================================================
