@@ -562,3 +562,53 @@ CREATE TABLE IF NOT EXISTS player_items (
 
 CREATE INDEX IF NOT EXISTS idx_player_items_item_id
     ON player_items (item_id);
+
+-- ============================================================================
+-- Player weapons table
+-- ============================================================================
+-- Phân nhánh của player_items cho item thuộc loại WEAPON; is_equipped đánh dấu
+-- vũ khí đang mặc (mỗi nhân vật tối đa 1 vũ khí đang mặc, validate ở tầng app).
+CREATE TABLE IF NOT EXISTS player_weapons (
+    id             UUID PRIMARY KEY,
+    player_item_id UUID        NOT NULL,
+    is_equipped    BOOLEAN     NOT NULL DEFAULT FALSE,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_player_weapons_player_item_id
+        FOREIGN KEY (player_item_id) REFERENCES player_items (id) ON DELETE CASCADE,
+    CONSTRAINT uq_player_weapons_player_item_id UNIQUE (player_item_id)
+);
+
+-- ============================================================================
+-- Player armors table
+-- ============================================================================
+-- Phân nhánh của player_items cho item thuộc loại ARMOR; is_equipped đánh dấu
+-- giáp đang mặc (mỗi nhân vật tối đa 1 giáp đang mặc, validate ở tầng app).
+CREATE TABLE IF NOT EXISTS player_armors (
+    id             UUID PRIMARY KEY,
+    player_item_id UUID        NOT NULL,
+    is_equipped    BOOLEAN     NOT NULL DEFAULT FALSE,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_player_armors_player_item_id
+        FOREIGN KEY (player_item_id) REFERENCES player_items (id) ON DELETE CASCADE,
+    CONSTRAINT uq_player_armors_player_item_id UNIQUE (player_item_id)
+);
+
+-- ============================================================================
+-- Player consumables table
+-- ============================================================================
+-- Phân nhánh của player_items cho item thuộc loại CONSUMABLE; số lượng dùng
+-- chung từ player_items, bảng này chỉ xác nhận item là consumable.
+CREATE TABLE IF NOT EXISTS player_consumables (
+    id             UUID PRIMARY KEY,
+    player_item_id UUID        NOT NULL,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_player_consumables_player_item_id
+        FOREIGN KEY (player_item_id) REFERENCES player_items (id) ON DELETE CASCADE,
+    CONSTRAINT uq_player_consumables_player_item_id UNIQUE (player_item_id)
+);
