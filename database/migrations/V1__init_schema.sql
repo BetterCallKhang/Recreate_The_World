@@ -537,3 +537,28 @@ CREATE TABLE IF NOT EXISTS consumables (
     CONSTRAINT chk_consumables_duration_seconds
         CHECK (duration_seconds >= 0)
 );
+
+-- ============================================================================
+-- Player items table
+-- ============================================================================
+-- Vật phẩm trong túi nhân vật; mỗi item gộp stack theo số lượng.
+CREATE TABLE IF NOT EXISTS player_items (
+    id                  UUID PRIMARY KEY,
+    player_character_id UUID        NOT NULL,
+    item_id             UUID        NOT NULL,
+    quantity            INTEGER     NOT NULL DEFAULT 1,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_player_items_player_character_id
+        FOREIGN KEY (player_character_id) REFERENCES player_characters (id) ON DELETE CASCADE,
+    CONSTRAINT fk_player_items_item_id
+        FOREIGN KEY (item_id) REFERENCES items (id),
+    CONSTRAINT uq_player_items_player_character_id_item_id
+        UNIQUE (player_character_id, item_id),
+    CONSTRAINT chk_player_items_quantity
+        CHECK (quantity > 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_player_items_item_id
+    ON player_items (item_id);
