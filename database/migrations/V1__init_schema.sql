@@ -665,3 +665,55 @@ CREATE TABLE IF NOT EXISTS recipe_items (
 
 CREATE INDEX IF NOT EXISTS idx_recipe_items_item_id
     ON recipe_items (item_id);
+
+-- ============================================================================
+-- Enemy drops table
+-- ============================================================================
+-- Bảng drop dùng chung cho MOB/ELITE/BOSS (phân loại qua enemies.enemy_type).
+-- Mỗi enemy có tối đa 1 dòng cấu hình phần thưởng cố định khi chết: vàng và EXP.
+-- Các item rơi kèm (có xác suất) nằm ở enemy_drop_items.
+CREATE TABLE IF NOT EXISTS enemy_drops (
+    id          UUID PRIMARY KEY,
+    enemy_id    UUID        NOT NULL,
+    gold_amount INTEGER     NOT NULL DEFAULT 0,
+    exp_amount  INTEGER     NOT NULL DEFAULT 0,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_enemy_drops_enemy_id
+        FOREIGN KEY (enemy_id) REFERENCES enemies (id) ON DELETE CASCADE,
+    CONSTRAINT uq_enemy_drops_enemy_id UNIQUE (enemy_id),
+    CONSTRAINT chk_enemy_drops_gold_amount
+        CHECK (gold_amount >= 0),
+    CONSTRAINT chk_enemy_drops_exp_amount
+        CHECK (exp_amount >= 0)
+);
+
+-- ============================================================================
+-- Enemy drop items table
+-- ============================================================================
+-- Danh sách item có thể rơi của một enemy_drops; số lượng cố định, xác suất
+-- rơi tính theo phần trăm (0..100).
+CREATE TABLE IF NOT EXISTS enemy_drop_items (
+    id            UUID PRIMARY KEY,
+    enemy_drop_id UUID         NOT NULL,
+    item_id       UUID         NOT NULL,
+    drop_chance   NUMERIC(5,2) NOT NULL DEFAULT 100,
+    quantity      INTEGER      NOT NULL DEFAULT 1,
+    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_enemy_drop_items_enemy_drop_id
+        FOREIGN KEY (enemy_drop_id) REFERENCES enemy_drops (id) ON DELETE CASCADE,
+    CONSTRAINT fk_enemy_drop_items_item_id
+        FOREIGN KEY (item_id) REFERENCES items (id),
+    CONSTRAINT uq_enemy_drop_items_enemy_drop_id_item_id
+        UNIQUE (enemy_drop_id, item_id),
+    CONSTRAINT chk_enemy_drop_items_drop_chance
+        CHECK (drop_chance BETWEEN 0 AND 100),
+    CONSTRAINT chk_enemy_drop_items_quantity
+        CHECK (quantity > 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_enemy_drop_items_item_id
+    ON enemy_drop_items (item_id);
