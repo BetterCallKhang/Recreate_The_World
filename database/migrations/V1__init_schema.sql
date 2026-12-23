@@ -862,3 +862,69 @@ CREATE TABLE IF NOT EXISTS player_quest_objectives (
 
 CREATE INDEX IF NOT EXISTS idx_player_quest_objectives_quest_objective_id
     ON player_quest_objectives (quest_objective_id);
+
+-- ============================================================================
+-- Game versions table
+-- ============================================================================
+-- Phiên bản game phát hành cho web portal/download.
+CREATE TABLE IF NOT EXISTS game_versions (
+    id            UUID PRIMARY KEY,
+    version       VARCHAR(50)  NOT NULL,
+    release_notes TEXT,
+    released_at   TIMESTAMPTZ,
+    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT uq_game_versions_version UNIQUE (version),
+    CONSTRAINT chk_game_versions_version_len
+        CHECK (char_length(version) >= 1)
+);
+
+-- ============================================================================
+-- News table
+-- ============================================================================
+-- Bài viết/thông báo trên web portal.
+CREATE TABLE IF NOT EXISTS news (
+    id              UUID PRIMARY KEY,
+    game_version_id UUID,
+    author_id       UUID,
+    title           VARCHAR(200) NOT NULL,
+    content         TEXT         NOT NULL,
+    created_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_news_game_version_id
+        FOREIGN KEY (game_version_id) REFERENCES game_versions (id),
+    CONSTRAINT fk_news_author_id
+        FOREIGN KEY (author_id) REFERENCES users (id),
+    CONSTRAINT chk_news_title_len
+        CHECK (char_length(title) >= 1)
+);
+
+CREATE INDEX IF NOT EXISTS idx_news_game_version_id
+    ON news (game_version_id);
+
+CREATE INDEX IF NOT EXISTS idx_news_author_id
+    ON news (author_id);
+
+-- ============================================================================
+-- Guides table
+-- ============================================================================
+-- Bài hướng dẫn trên web portal.
+CREATE TABLE IF NOT EXISTS guides (
+    id         UUID PRIMARY KEY,
+    author_id  UUID,
+    title      VARCHAR(200) NOT NULL,
+    content    TEXT         NOT NULL,
+    created_at TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_guides_author_id
+        FOREIGN KEY (author_id) REFERENCES users (id),
+    CONSTRAINT chk_guides_title_len
+        CHECK (char_length(title) >= 1)
+);
+
+CREATE INDEX IF NOT EXISTS idx_guides_author_id
+    ON guides (author_id);
+
