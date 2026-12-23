@@ -185,7 +185,7 @@ CREATE TABLE IF NOT EXISTS player_characters (
     CONSTRAINT uq_player_characters_player_save_id
         UNIQUE (player_save_id),
     CONSTRAINT chk_player_characters_level
-        CHECK (level BETWEEN 1 AND 60),
+        CHECK (level BETWEEN 1 AND 120),
     CONSTRAINT chk_player_characters_current_exp
         CHECK (current_exp >= 0),
     CONSTRAINT chk_player_characters_current_hp
