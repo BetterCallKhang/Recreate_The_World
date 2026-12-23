@@ -928,3 +928,29 @@ CREATE TABLE IF NOT EXISTS guides (
 CREATE INDEX IF NOT EXISTS idx_guides_author_id
     ON guides (author_id);
 
+-- ============================================================================
+-- Activity logs table
+-- ============================================================================
+-- Nhật ký hành động admin/portal để audit.
+CREATE TABLE IF NOT EXISTS activity_logs (
+    id          UUID PRIMARY KEY,
+    user_id     UUID,
+    action      VARCHAR(100) NOT NULL,
+    entity_type VARCHAR(100),
+    entity_id   UUID,
+    description TEXT,
+    metadata    JSONB        NOT NULL DEFAULT '{}'::jsonb,
+    created_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_activity_logs_user_id
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL,
+    CONSTRAINT chk_activity_logs_action_len
+        CHECK (char_length(action) >= 1)
+);
+
+CREATE INDEX IF NOT EXISTS idx_activity_logs_user_id
+    ON activity_logs (user_id);
+
+CREATE INDEX IF NOT EXISTS idx_activity_logs_created_at
+    ON activity_logs (created_at);
