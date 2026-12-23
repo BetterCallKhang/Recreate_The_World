@@ -480,3 +480,60 @@ CREATE TABLE IF NOT EXISTS armors (
     CONSTRAINT chk_armors_critical_damage_bonus
         CHECK (critical_damage_bonus >= 0)
 );
+
+-- ============================================================================
+-- Consumables table
+-- ============================================================================
+-- Phân nhánh 1-1 của items cho category = 'CONSUMABLE'; lưu hiệu ứng hồi HP/Mana
+-- và mô tả hiệu ứng buff/đặc biệt (ví dụ Thuốc Vệ Sĩ, Dược Thủy Tái Sinh).
+CREATE TABLE IF NOT EXISTS consumables (
+    id                    UUID PRIMARY KEY,
+    item_id               UUID         NOT NULL,
+    hp_restore                  INTEGER      NOT NULL DEFAULT 0,
+    mana_restore                INTEGER      NOT NULL DEFAULT 0,
+    hp_restore_percent          NUMERIC(5,2) NOT NULL DEFAULT 0,
+    mana_restore_percent        NUMERIC(5,2) NOT NULL DEFAULT 0,
+    hp_buff_percent             NUMERIC(5,2) NOT NULL DEFAULT 0,
+    mana_buff_percent           NUMERIC(5,2) NOT NULL DEFAULT 0,
+    attack_buff_percent         NUMERIC(5,2) NOT NULL DEFAULT 0,
+    attack_speed_buff_percent   NUMERIC(5,2) NOT NULL DEFAULT 0,
+    defense_buff_percent        NUMERIC(5,2) NOT NULL DEFAULT 0,
+    speed_buff_percent          NUMERIC(5,2) NOT NULL DEFAULT 0,
+    critical_rate_buff_percent  NUMERIC(5,2) NOT NULL DEFAULT 0,
+    critical_damage_buff_percent NUMERIC(5,2) NOT NULL DEFAULT 0,
+    duration_seconds            INTEGER      NOT NULL DEFAULT 0,
+    effect_description          TEXT,
+    image_url                   TEXT,
+    created_at                  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at                  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_consumables_item_id
+        FOREIGN KEY (item_id) REFERENCES items (id) ON DELETE CASCADE,
+    CONSTRAINT uq_consumables_item_id UNIQUE (item_id),
+    CONSTRAINT chk_consumables_hp_restore
+        CHECK (hp_restore >= 0),
+    CONSTRAINT chk_consumables_mana_restore
+        CHECK (mana_restore >= 0),
+    CONSTRAINT chk_consumables_hp_restore_percent
+        CHECK (hp_restore_percent BETWEEN 0 AND 100),
+    CONSTRAINT chk_consumables_mana_restore_percent
+        CHECK (mana_restore_percent BETWEEN 0 AND 100),
+    CONSTRAINT chk_consumables_hp_buff_percent
+        CHECK (hp_buff_percent >= 0),
+    CONSTRAINT chk_consumables_mana_buff_percent
+        CHECK (mana_buff_percent >= 0),
+    CONSTRAINT chk_consumables_attack_buff_percent
+        CHECK (attack_buff_percent >= 0),
+    CONSTRAINT chk_consumables_attack_speed_buff_percent
+        CHECK (attack_speed_buff_percent >= 0),
+    CONSTRAINT chk_consumables_defense_buff_percent
+        CHECK (defense_buff_percent >= 0),
+    CONSTRAINT chk_consumables_speed_buff_percent
+        CHECK (speed_buff_percent >= 0),
+    CONSTRAINT chk_consumables_critical_rate_buff_percent
+        CHECK (critical_rate_buff_percent >= 0),
+    CONSTRAINT chk_consumables_critical_damage_buff_percent
+        CHECK (critical_damage_buff_percent >= 0),
+    CONSTRAINT chk_consumables_duration_seconds
+        CHECK (duration_seconds >= 0)
+);
