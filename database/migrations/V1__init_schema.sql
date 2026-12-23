@@ -717,3 +717,148 @@ CREATE TABLE IF NOT EXISTS enemy_drop_items (
 
 CREATE INDEX IF NOT EXISTS idx_enemy_drop_items_item_id
     ON enemy_drop_items (item_id);
+
+-- ============================================================================
+-- Quests table
+-- ============================================================================
+-- Catalog nhiệm vụ (Main/Side/Hidden). Thưởng EXP/Vàng lưu trực tiếp; thưởng
+-- item nằm ở quest_rewards.
+CREATE TABLE IF NOT EXISTS quests (
+    id            UUID PRIMARY KEY,
+    name          VARCHAR(150) NOT NULL,
+    description   TEXT,
+    quest_type    VARCHAR(20)  NOT NULL,
+    npc_giver_id  UUID,
+    exp_reward    INTEGER      NOT NULL DEFAULT 0,
+    gold_reward   INTEGER      NOT NULL DEFAULT 0,
+    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT uq_quests_name UNIQUE (name),
+    CONSTRAINT fk_quests_npc_giver_id
+        FOREIGN KEY (npc_giver_id) REFERENCES npcs (id),
+    CONSTRAINT chk_quests_name_len
+        CHECK (char_length(name) >= 1),
+    CONSTRAINT chk_quests_quest_type
+        CHECK (quest_type IN ('MAIN', 'SIDE', 'COOP')),
+    CONSTRAINT chk_quests_exp_reward
+        CHECK (exp_reward >= 0),
+    CONSTRAINT chk_quests_gold_reward
+        CHECK (gold_reward >= 0)
+);
+
+-- ============================================================================
+-- Quest objectives table
+-- ============================================================================
+-- Mục tiêu của quest. Mỗi dòng là 1 mục tiêu; nếu quest yêu cầu nhiều loại
+-- quái/item khác nhau thì tạo nhiều dòng. Các cột target có thể NULL.
+CREATE TABLE IF NOT EXISTS quest_objectives (
+    id               UUID PRIMARY KEY,
+    quest_id         UUID         NOT NULL,
+    description      TEXT,
+    target_quantity  INTEGER      NOT NULL DEFAULT 1,
+    target_item_id   UUID,
+    target_enemy_id  UUID,
+    target_npc_id    UUID,
+    target_scene_id  UUID,
+    sort_order       SMALLINT     NOT NULL DEFAULT 1,
+    created_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_quest_objectives_quest_id
+        FOREIGN KEY (quest_id) REFERENCES quests (id) ON DELETE CASCADE,
+    CONSTRAINT fk_quest_objectives_target_item_id
+        FOREIGN KEY (target_item_id) REFERENCES items (id),
+    CONSTRAINT fk_quest_objectives_target_enemy_id
+        FOREIGN KEY (target_enemy_id) REFERENCES enemies (id),
+    CONSTRAINT fk_quest_objectives_target_npc_id
+        FOREIGN KEY (target_npc_id) REFERENCES npcs (id),
+    CONSTRAINT fk_quest_objectives_target_scene_id
+        FOREIGN KEY (target_scene_id) REFERENCES scenes (id),
+    CONSTRAINT chk_quest_objectives_target_quantity
+        CHECK (target_quantity > 0),
+    CONSTRAINT chk_quest_objectives_sort_order
+        CHECK (sort_order >= 1)
+);
+
+CREATE INDEX IF NOT EXISTS idx_quest_objectives_quest_id
+    ON quest_objectives (quest_id);
+
+-- ============================================================================
+-- Quest rewards table
+-- ============================================================================
+-- Phần thưởng item của quest; EXP/Vàng lưu trực tiếp ở bảng quests.
+CREATE TABLE IF NOT EXISTS quest_rewards (
+    id         UUID PRIMARY KEY,
+    quest_id   UUID        NOT NULL,
+    item_id    UUID        NOT NULL,
+    quantity   INTEGER     NOT NULL DEFAULT 1,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_quest_rewards_quest_id
+        FOREIGN KEY (quest_id) REFERENCES quests (id) ON DELETE CASCADE,
+    CONSTRAINT fk_quest_rewards_item_id
+        FOREIGN KEY (item_id) REFERENCES items (id),
+    CONSTRAINT uq_quest_rewards_quest_id_item_id
+        UNIQUE (quest_id, item_id),
+    CONSTRAINT chk_quest_rewards_quantity
+        CHECK (quantity > 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_quest_rewards_item_id
+    ON quest_rewards (item_id);
+
+-- ============================================================================
+-- Player quests table
+-- ============================================================================
+-- Quest người chơi đã nhận theo save_slot (schema mới); tạo record khi nhận quest.
+CREATE TABLE IF NOT EXISTS player_quests (
+    id           UUID PRIMARY KEY,
+    save_slot_id UUID        NOT NULL,
+    quest_id     UUID        NOT NULL,
+    status       VARCHAR(20) NOT NULL DEFAULT 'IN_PROGRESS',
+    is_pinned    BOOLEAN     NOT NULL DEFAULT FALSE,
+    completed_at TIMESTAMPTZ,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_player_quests_save_slot_id
+        FOREIGN KEY (save_slot_id) REFERENCES save_slot (id) ON DELETE CASCADE,
+    CONSTRAINT fk_player_quests_quest_id
+        FOREIGN KEY (quest_id) REFERENCES quests (id) ON DELETE CASCADE,
+    CONSTRAINT uq_player_quests_save_slot_id_quest_id
+        UNIQUE (save_slot_id, quest_id),
+    CONSTRAINT chk_player_quests_status
+        CHECK (status IN ('LOCKED', 'IN_PROGRESS', 'COMPLETED'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_player_quests_quest_id
+    ON player_quests (quest_id);
+
+-- ============================================================================
+-- Player quest objectives table
+-- ============================================================================
+-- Tiến trình từng mục tiêu của quest đã nhận; 1 dòng tương ứng 1 objective.
+CREATE TABLE IF NOT EXISTS player_quest_objectives (
+    id                   UUID PRIMARY KEY,
+    player_quest_id      UUID        NOT NULL,
+    quest_objective_id   UUID        NOT NULL,
+    current_quantity     INTEGER     NOT NULL DEFAULT 0,
+    is_completed         BOOLEAN     NOT NULL DEFAULT FALSE,
+    completed_at         TIMESTAMPTZ,
+    created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_player_quest_objectives_player_quest_id
+        FOREIGN KEY (player_quest_id) REFERENCES player_quests (id) ON DELETE CASCADE,
+    CONSTRAINT fk_player_quest_objectives_quest_objective_id
+        FOREIGN KEY (quest_objective_id) REFERENCES quest_objectives (id) ON DELETE CASCADE,
+    CONSTRAINT uq_player_quest_objectives_player_quest_id_objective_id
+        UNIQUE (player_quest_id, quest_objective_id),
+    CONSTRAINT chk_player_quest_objectives_current_quantity
+        CHECK (current_quantity >= 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_player_quest_objectives_quest_objective_id
+    ON player_quest_objectives (quest_objective_id);
