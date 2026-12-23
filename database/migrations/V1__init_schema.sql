@@ -392,3 +392,48 @@ CREATE TABLE IF NOT EXISTS items (
     CONSTRAINT chk_items_category
         CHECK (category IN ('WEAPON', 'ARMOR', 'CONSUMABLE', 'MATERIAL', 'QUEST_ITEM'))
 );
+
+-- ============================================================================
+-- Weapons table
+-- ============================================================================
+-- Phân nhánh 1-1 của items cho category = 'WEAPON'; chỉ chứa thuộc tính riêng
+-- của vũ khí. Hiệu ứng nội tại phức tạp lưu dạng mô tả text.
+CREATE TABLE IF NOT EXISTS weapons (
+    id                    UUID PRIMARY KEY,
+    item_id               UUID         NOT NULL,
+    rarity                VARCHAR(20)  NOT NULL,
+    required_level        SMALLINT     NOT NULL DEFAULT 1,
+    attack_bonus          INTEGER      NOT NULL DEFAULT 0,
+    attack_speed_bonus    NUMERIC(5,2) NOT NULL DEFAULT 0,
+    attack_range          NUMERIC(5,2) NOT NULL DEFAULT 0,
+    critical_rate_bonus   NUMERIC(5,2) NOT NULL DEFAULT 0,
+    critical_damage_bonus NUMERIC(6,2) NOT NULL DEFAULT 0,
+    mana_bonus            INTEGER      NOT NULL DEFAULT 0,
+    mana_regen_bonus      NUMERIC(5,2) NOT NULL DEFAULT 0,
+    image_url             TEXT,
+    passive_effect        TEXT,
+    created_at            TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at            TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_weapons_item_id
+        FOREIGN KEY (item_id) REFERENCES items (id) ON DELETE CASCADE,
+    CONSTRAINT uq_weapons_item_id UNIQUE (item_id),
+    CONSTRAINT chk_weapons_rarity
+        CHECK (rarity IN ('COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC')),
+    CONSTRAINT chk_weapons_required_level
+        CHECK (required_level BETWEEN 1 AND 120),
+    CONSTRAINT chk_weapons_attack_bonus
+        CHECK (attack_bonus >= 0),
+    CONSTRAINT chk_weapons_attack_speed_bonus
+        CHECK (attack_speed_bonus >= 0),
+    CONSTRAINT chk_weapons_attack_range
+        CHECK (attack_range >= 0),
+    CONSTRAINT chk_weapons_critical_rate_bonus
+        CHECK (critical_rate_bonus >= 0),
+    CONSTRAINT chk_weapons_critical_damage_bonus
+        CHECK (critical_damage_bonus >= 0),
+    CONSTRAINT chk_weapons_mana_bonus
+        CHECK (mana_bonus >= 0),
+    CONSTRAINT chk_weapons_mana_regen_bonus
+        CHECK (mana_regen_bonus >= 0)
+);
