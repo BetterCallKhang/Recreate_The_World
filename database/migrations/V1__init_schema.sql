@@ -640,3 +640,28 @@ CREATE TABLE IF NOT EXISTS crafting_recipes (
 
 CREATE INDEX IF NOT EXISTS idx_crafting_recipes_result_item_id
     ON crafting_recipes (result_item_id);
+
+-- ============================================================================
+-- Recipe items table
+-- ============================================================================
+-- Nguyên liệu cần cho một công thức chế tạo.
+CREATE TABLE IF NOT EXISTS recipe_items (
+    id                 UUID PRIMARY KEY,
+    crafting_recipe_id UUID        NOT NULL,
+    item_id            UUID        NOT NULL,
+    quantity           INTEGER     NOT NULL,
+    created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_recipe_items_crafting_recipe_id
+        FOREIGN KEY (crafting_recipe_id) REFERENCES crafting_recipes (id) ON DELETE CASCADE,
+    CONSTRAINT fk_recipe_items_item_id
+        FOREIGN KEY (item_id) REFERENCES items (id),
+    CONSTRAINT uq_recipe_items_crafting_recipe_id_item_id
+        UNIQUE (crafting_recipe_id, item_id),
+    CONSTRAINT chk_recipe_items_quantity
+        CHECK (quantity > 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_recipe_items_item_id
+    ON recipe_items (item_id);
