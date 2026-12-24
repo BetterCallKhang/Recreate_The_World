@@ -146,7 +146,7 @@ builder.Services.AddAuthFeature();
 Mỗi thay đổi schema là một file migration mới:
 
 ```text
-Core/Persistence/Database/migrations/V5__mo_ta_ngan.sql
+database/migrations/V5__mo_ta_ngan.sql
 ```
 
 Các bước:
@@ -297,6 +297,12 @@ Không dùng trên database dùng chung hoặc production.
 ### Schema local cao hơn phiên bản code hiện tại
 
 Dùng database riêng cho từng feature, hoặc tạo lại database local:
+
+```bash
+npm run db:reset
+```
+
+Hoặc chạy tay:
 
 ```bash
 docker exec recreate-the-world-postgres-dev \

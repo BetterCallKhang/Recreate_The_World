@@ -33,6 +33,7 @@
     "db:migrate": "node scripts/db-flyway.mjs migrate",
     "db:validate": "node scripts/db-flyway.mjs validate",
     "db:repair": "node scripts/db-flyway.mjs repair",
+    "db:reset": "node scripts/db-reset.mjs",
     "db:scaffold": "node scripts/db-scaffold.mjs",
     "docker:prod:up": "docker compose -f docker-compose.yml up -d --build && npm run db:migrate",
     "docker:prod:down": "docker compose -f docker-compose.yml down",

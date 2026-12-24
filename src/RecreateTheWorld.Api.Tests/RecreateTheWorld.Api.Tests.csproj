@@ -32,7 +32,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\RecreateTheWorld.Api\Core\Persistence\Database\migrations\*.sql">
+    <Content Include="..\..\database\migrations\*.sql">
       <Link>migrations\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

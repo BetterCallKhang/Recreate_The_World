@@ -9,10 +9,7 @@ import path from "node:path";
 import { REPO_ROOT, commandExists } from "./ci-report.mjs";
 
 const FLYWAY_IMAGE = "redgate/flyway:13.13.0";
-const PROJECT_DIR = path.join(
-    REPO_ROOT,
-    "src/RecreateTheWorld.Api/Core/Persistence/Database"
-);
+const PROJECT_DIR = path.join(REPO_ROOT, "database");
 const ALLOWED_COMMANDS = new Set(["info", "migrate", "validate", "repair"]);
 
 function readDotEnv() {

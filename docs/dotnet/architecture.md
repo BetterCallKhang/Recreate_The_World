@@ -82,10 +82,7 @@ src/RecreateTheWorld.Api/
 │   │   ├── Entities/              # entity scaffold từ database
 │   │   └── Enums/
 │   ├── Persistence/
-│   │   ├── Configurations/        # IEntityTypeConfiguration
-│   │   └── Database/
-│   │       ├── flyway.toml
-│   │       └── migrations/        # V<n>__*.sql
+│   │   └── Configurations/        # IEntityTypeConfiguration
 │   ├── Extensions/
 │   └── Middleware/
 ├── Features/
@@ -187,7 +184,7 @@ Quy tắc:
 
 ```text
 1. Viết migration SQL
-   Core/Persistence/Database/migrations/V5__add_inventory.sql
+   database/migrations/V5__add_inventory.sql
         ↓
 2. Flyway chạy script
    npm run db:migrate
@@ -204,7 +201,7 @@ Vai trò:
 
 | Thành phần | Vai trò |
 |---|---|
-| `migrations/*.sql` | Nguồn sự thật của schema |
+| `database/migrations/*.sql` | Nguồn sự thật của schema |
 | `flyway_schema_history` | Biết script nào đã chạy |
 | `AppDbContext` | Cấu hình EF Core, đọc schema hiện tại |
 | Entity scaffold | Đại diện C# của bảng/view |

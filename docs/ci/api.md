@@ -9,6 +9,7 @@ Chạy khi có thay đổi:
 - `src/RecreateTheWorld.Api/**`
 - `src/RecreateTheWorld.Api.Tests/**`
 - `api-contract/**`
+- `database/**`
 - `scripts/db-flyway.mjs`
 - `.github/workflows/ci-api.yml`
 - `.config/dotnet-tools.json`
@@ -22,7 +23,7 @@ Workflow có job `changes` để xác định:
 - `api`: `src/RecreateTheWorld.Api`
 - `contract`: `api-contract`
 - `api_tests`: `src/RecreateTheWorld.Api.Tests`
-- `db`: migration/config Flyway hoặc `scripts/db-flyway.mjs`
+- `db`: `database/migrations`, `database/flyway.toml` hoặc `scripts/db-flyway.mjs`
 
 ## Jobs
 
