@@ -182,74 +182,92 @@ ALTER TABLE quests
         CHECK (quest_type IN ('MAIN', 'SIDE', 'HIDDEN', 'COOP'));
 
 -- ============================================================================
+-- Portal master table
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS portal (
+    id              UUID PRIMARY KEY,
+    code            VARCHAR(100) NOT NULL,
+    name            VARCHAR(100) NOT NULL,
+    from_scene_id   UUID         NOT NULL,
+    to_scene_id     UUID         NOT NULL,
+    to_position_x   REAL,
+    to_position_y   REAL,
+    description     TEXT,
+    sort_order      INTEGER      NOT NULL DEFAULT 0,
+    is_active       BOOLEAN      NOT NULL DEFAULT TRUE,
+    created_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT uq_portal_code UNIQUE (code),
+    CONSTRAINT fk_portal_from_scene_id
+        FOREIGN KEY (from_scene_id) REFERENCES scenes (id),
+    CONSTRAINT fk_portal_to_scene_id
+        FOREIGN KEY (to_scene_id) REFERENCES scenes (id),
+    CONSTRAINT chk_portal_code_len
+        CHECK (char_length(code) >= 1),
+    CONSTRAINT chk_portal_name_len
+        CHECK (char_length(name) >= 1),
+    CONSTRAINT chk_portal_sort_order
+        CHECK (sort_order >= 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_portal_from_scene_id
+    ON portal (from_scene_id);
+
+CREATE INDEX IF NOT EXISTS idx_portal_to_scene_id
+    ON portal (to_scene_id);
+
+-- ============================================================================
 -- Save slot world progress
 -- ============================================================================
-CREATE TABLE IF NOT EXISTS world_boss_defeat (
-    id           UUID PRIMARY KEY,
-    save_slot_id UUID        NOT NULL,
-    enemy_id     UUID        NOT NULL,
-    defeated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+CREATE TABLE IF NOT EXISTS world_chapter_progress (
+    id                UUID PRIMARY KEY,
+    save_slot_id      UUID        NOT NULL,
+    map_id            UUID        NOT NULL,
+    boss_enemy_id     UUID,
+    boss_defeated_at  TIMESTAMPTZ,
+    rune_item_id      UUID,
+    rune_collected_at TIMESTAMPTZ,
+    created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
-    CONSTRAINT fk_world_boss_defeat_save_slot_id
+    CONSTRAINT fk_world_chapter_progress_save_slot_id
         FOREIGN KEY (save_slot_id) REFERENCES save_slot (id) ON DELETE CASCADE,
-    CONSTRAINT fk_world_boss_defeat_enemy_id
-        FOREIGN KEY (enemy_id) REFERENCES enemies (id),
-    CONSTRAINT uq_world_boss_defeat_save_slot_id_enemy_id
-        UNIQUE (save_slot_id, enemy_id)
+    CONSTRAINT fk_world_chapter_progress_map_id
+        FOREIGN KEY (map_id) REFERENCES maps (id),
+    CONSTRAINT fk_world_chapter_progress_boss_enemy_id
+        FOREIGN KEY (boss_enemy_id) REFERENCES enemies (id),
+    CONSTRAINT fk_world_chapter_progress_rune_item_id
+        FOREIGN KEY (rune_item_id) REFERENCES items (id),
+    CONSTRAINT uq_world_chapter_progress_save_slot_id_map_id
+        UNIQUE (save_slot_id, map_id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_world_boss_defeat_enemy_id
-    ON world_boss_defeat (enemy_id);
+CREATE INDEX IF NOT EXISTS idx_world_chapter_progress_map_id
+    ON world_chapter_progress (map_id);
 
-CREATE TABLE IF NOT EXISTS world_rune_stone (
-    id           UUID PRIMARY KEY,
-    save_slot_id UUID        NOT NULL,
-    item_id      UUID        NOT NULL,
-    collected_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+CREATE INDEX IF NOT EXISTS idx_world_chapter_progress_boss_enemy_id
+    ON world_chapter_progress (boss_enemy_id);
 
-    CONSTRAINT fk_world_rune_stone_save_slot_id
-        FOREIGN KEY (save_slot_id) REFERENCES save_slot (id) ON DELETE CASCADE,
-    CONSTRAINT fk_world_rune_stone_item_id
-        FOREIGN KEY (item_id) REFERENCES items (id),
-    CONSTRAINT uq_world_rune_stone_save_slot_id_item_id
-        UNIQUE (save_slot_id, item_id)
-);
-
-CREATE INDEX IF NOT EXISTS idx_world_rune_stone_item_id
-    ON world_rune_stone (item_id);
+CREATE INDEX IF NOT EXISTS idx_world_chapter_progress_rune_item_id
+    ON world_chapter_progress (rune_item_id);
 
 CREATE TABLE IF NOT EXISTS world_portal_unlock (
     id           UUID PRIMARY KEY,
-    save_slot_id UUID         NOT NULL,
-    portal_code  VARCHAR(100) NOT NULL,
-    unlocked_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    save_slot_id UUID        NOT NULL,
+    portal_id    UUID        NOT NULL,
+    unlocked_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
     CONSTRAINT fk_world_portal_unlock_save_slot_id
         FOREIGN KEY (save_slot_id) REFERENCES save_slot (id) ON DELETE CASCADE,
-    CONSTRAINT uq_world_portal_unlock_save_slot_id_portal_code
-        UNIQUE (save_slot_id, portal_code),
-    CONSTRAINT chk_world_portal_unlock_portal_code_len
-        CHECK (char_length(portal_code) >= 1)
+    CONSTRAINT fk_world_portal_unlock_portal_id
+        FOREIGN KEY (portal_id) REFERENCES portal (id),
+    CONSTRAINT uq_world_portal_unlock_save_slot_id_portal_id
+        UNIQUE (save_slot_id, portal_id)
 );
 
-CREATE TABLE IF NOT EXISTS world_opened_chest (
-    id           UUID PRIMARY KEY,
-    save_slot_id UUID         NOT NULL,
-    chest_code   VARCHAR(100) NOT NULL,
-    opened_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+CREATE INDEX IF NOT EXISTS idx_world_portal_unlock_portal_id
+    ON world_portal_unlock (portal_id);
 
-    CONSTRAINT fk_world_opened_chest_save_slot_id
-        FOREIGN KEY (save_slot_id) REFERENCES save_slot (id) ON DELETE CASCADE,
-    CONSTRAINT uq_world_opened_chest_save_slot_id_chest_code
-        UNIQUE (save_slot_id, chest_code),
-    CONSTRAINT chk_world_opened_chest_chest_code_len
-        CHECK (char_length(chest_code) >= 1)
-);
