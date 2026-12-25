@@ -97,8 +97,11 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `id` | `UUID` | Có | Không | Khóa chính của nhân vật |
 | `name` | `VARCHAR(50)` | Có | Không | Tên nhân vật |
 | `class_name` | `VARCHAR(30)` | Có | Không | Lớp/nhóm nhân vật |
+| `description` | `TEXT` | Không | `NULL` | Mô tả nhân vật |
+| `image_url` | `TEXT` | Không | `NULL` | Ảnh nhân vật |
 | `hp` | `INTEGER` | Có | Không | HP cơ bản |
 | `mana` | `INTEGER` | Có | Không | Mana cơ bản |
+| `mana_gen` | `INTEGER` | Có | `0` | Hồi mana/tốc độ hồi mana |
 | `attack` | `INTEGER` | Có | Không | Tấn công cơ bản |
 | `attack_speed` | `NUMERIC(5,2)` | Có | Không | Tốc độ đánh cơ bản |
 | `defense` | `INTEGER` | Có | Không | Phòng thủ cơ bản |
@@ -111,7 +114,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 **Ràng buộc / index:**
 - Primary key: `id`
 - Unique: `uq_characters_name`
-- Check: `name` không rỗng, `hp > 0`, `mana >= 0`, `attack > 0`, `attack_speed > 0`, `defense >= 0`, `speed > 0`, `critical_rate` 0..100, `critical_damage > 0`
+- Check: `name` không rỗng, `hp > 0`, `mana >= 0`, `mana_gen >= 0`, `attack > 0`, `attack_speed > 0`, `defense >= 0`, `speed > 0`, `critical_rate` 0..100, `critical_damage > 0`
 
 ### 3.4. `save_slots` (legacy, API hiện tại)
 
@@ -161,18 +164,20 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 
 ### 3.6. `player_saves`
 
-**Mục đích:** bản lưu thuộc một `save_slot`. Mỗi slot có thể có nhiều bản lưu (hỗ trợ mở rộng co-op).
+**Mục đích:** bản lưu thuộc một `save_slot`. Mỗi slot có thể có nhiều bản lưu (hỗ trợ mở rộng co-op); mỗi người chơi trong slot có một `player_save` riêng.
 
 | Cột | Kiểu | Bắt buộc | Mặc định | Ý nghĩa |
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `save_slot_id` | `UUID` | Có | Không | Slot sở hữu bản lưu |
+| `user_id` | `UUID` | Có | Không | User sở hữu bản lưu này |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
-- FK: `save_slot_id -> save_slot(id) ON DELETE CASCADE`
-- Index: `idx_player_saves_save_slot_id`
+- FK: `save_slot_id -> save_slot(id) ON DELETE CASCADE`, `user_id -> users(id) ON DELETE CASCADE`
+- Unique: `(save_slot_id, user_id)` (mỗi user chỉ có 1 player_save trong 1 slot)
+- Index: `idx_player_saves_save_slot_id`, `idx_player_saves_user_id`
 
 ### 3.7. `player_characters`
 
@@ -255,6 +260,8 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `name` | `VARCHAR(100)` | Có | Không | Tên map |
+| `chapter_no` | `SMALLINT` | Không | `NULL` | Số chapter (null nếu không thuộc chapter) |
+| `sort_order` | `INTEGER` | Có | `0` | Thứ tự hiển thị |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
@@ -262,7 +269,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 **Ràng buộc / index:**
 - Primary key: `id`
 - Unique: `name`
-- Check: `name` không rỗng
+- Check: `name` không rỗng, `chapter_no IS NULL OR chapter_no >= 0`, `sort_order >= 0`
 
 ### 3.11. `scenes`
 
@@ -273,6 +280,8 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `map_id` | `UUID` | Có | Không | Map chứa scene |
 | `name` | `VARCHAR(100)` | Có | Không | Tên scene |
+| `scene_type` | `VARCHAR(30)` | Không | `NULL` | Loại scene (town/field/dungeon/boss/...) |
+| `sort_order` | `INTEGER` | Có | `0` | Thứ tự hiển thị trong map |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
@@ -280,7 +289,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 **Ràng buộc / index:**
 - FK: `map_id -> maps(id) ON DELETE CASCADE`
 - Unique: `(map_id, name)`
-- Check: `name` không rỗng
+- Check: `name` không rỗng, `sort_order >= 0`
 
 ### 3.12. `npcs`
 
@@ -343,11 +352,14 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `buy_price` | `INTEGER` | Có | `0` | Giá mua |
 | `sell_price` | `INTEGER` | Có | `0` | Giá bán |
 | `is_sellable` | `BOOLEAN` | Có | `TRUE` | Có thể bán hay không |
+| `sold_by_npc_id` | `UUID` | Không | `NULL` | NPC bán item (nếu có) |
+| `is_npc_sellable` | `BOOLEAN` | Có | `FALSE` | Có được NPC bán hay không |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - Unique: `name`
+- FK: `sold_by_npc_id -> npcs(id)`
 - Check: `name` không rỗng, `category` hợp lệ, `buy_price >= 0`, `sell_price >= 0`
 
 ### 3.15. `weapons`
@@ -510,6 +522,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `name` | `VARCHAR(100)` | Có | Không | Tên công thức |
+| `craft_type` | `VARCHAR(20)` | Có | Không | Loại chế tạo (`FORGE`, `ALCHEMY`) |
 | `result_item_id` | `UUID` | Có | Không | Item kết quả |
 | `result_quantity` | `INTEGER` | Có | `1` | Số lượng kết quả |
 | `gold_cost` | `INTEGER` | Có | `0` | Phí vàng |
@@ -520,7 +533,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 **Ràng buộc / index:**
 - FK: `result_item_id -> items(id)`
 - Unique: `name`
-- Check: `name` không rỗng, `result_quantity > 0`, `gold_cost >= 0`
+- Check: `name` không rỗng, `craft_type` hợp lệ (`FORGE`,`ALCHEMY`), `result_quantity > 0`, `gold_cost >= 0`
 - Index: `result_item_id`
 
 ### 3.23. `recipe_items`
@@ -591,7 +604,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `name` | `VARCHAR(150)` | Có | Không | Tên quest |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
-| `quest_type` | `VARCHAR(20)` | Có | Không | Loại (`MAIN`, `SIDE`, `HIDDEN`) |
+| `quest_type` | `VARCHAR(20)` | Có | Không | Loại (`MAIN`, `SIDE`, `HIDDEN`, `COOP`) |
 | `npc_giver_id` | `UUID` | Không | `NULL` | NPC giao quest |
 | `exp_reward` | `INTEGER` | Có | `0` | Thưởng EXP |
 | `gold_reward` | `INTEGER` | Có | `0` | Thưởng vàng |
@@ -689,7 +702,71 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `current_quantity >= 0`
 - Index: `quest_objective_id`
 
-### 3.31. `game_versions`
+### 3.31. `portal`
+
+**Mục đích:** bảng master cấu hình portal (admin config), dùng để game/backend biết portal nối scene nào.
+
+| Cột | Kiểu | Bắt buộc | Mặc định | Ý nghĩa |
+|---|---|---|---|---|
+| `id` | `UUID` | Có | Không | Khóa chính |
+| `code` | `VARCHAR(100)` | Có | Không | Mã portal ổn định (dùng cho logic game) |
+| `name` | `VARCHAR(100)` | Có | Không | Tên portal |
+| `from_scene_id` | `UUID` | Có | Không | Scene đi từ |
+| `to_scene_id` | `UUID` | Có | Không | Scene đi đến |
+| `to_position_x` | `REAL` | Không | `NULL` | Tọa độ X đích (fallback khi không dùng spawn point) |
+| `to_position_y` | `REAL` | Không | `NULL` | Tọa độ Y đích (fallback khi không dùng spawn point) |
+| `description` | `TEXT` | Không | `NULL` | Mô tả |
+| `sort_order` | `INTEGER` | Có | `0` | Thứ tự hiển thị |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Bật/tắt portal |
+| `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
+| `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
+
+**Ràng buộc / index:**
+- Unique: `code`
+- FK: `from_scene_id -> scenes(id)`, `to_scene_id -> scenes(id)`
+- Check: `code` không rỗng, `name` không rỗng, `sort_order >= 0`
+- Index: `from_scene_id`, `to_scene_id`
+
+### 3.32. `world_chapter_progress`
+
+**Mục đích:** lưu tiến trình chapter/map theo `save_slot` (boss đã đánh bại, rune đã thu thập).
+
+| Cột | Kiểu | Bắt buộc | Mặc định | Ý nghĩa |
+|---|---|---|---|---|
+| `id` | `UUID` | Có | Không | Khóa chính |
+| `save_slot_id` | `UUID` | Có | Không | Slot world sở hữu tiến trình |
+| `map_id` | `UUID` | Có | Không | Map/chapter của tiến trình |
+| `boss_enemy_id` | `UUID` | Không | `NULL` | Boss của map/chapter (tham chiếu `enemies`) |
+| `boss_defeated_at` | `TIMESTAMPTZ` | Không | `NULL` | Thời điểm đánh bại boss |
+| `rune_item_id` | `UUID` | Không | `NULL` | Rune stone của map/chapter (tham chiếu `items`) |
+| `rune_collected_at` | `TIMESTAMPTZ` | Không | `NULL` | Thời điểm thu thập rune |
+| `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
+| `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
+
+**Ràng buộc / index:**
+- FK: `save_slot_id -> save_slot(id) ON DELETE CASCADE`, `map_id -> maps(id)`, `boss_enemy_id -> enemies(id)`, `rune_item_id -> items(id)`
+- Unique: `(save_slot_id, map_id)`
+- Index: `map_id`, `boss_enemy_id`, `rune_item_id`
+
+### 3.33. `world_portal_unlock`
+
+**Mục đích:** lưu portal đã mở trong world của `save_slot`.
+
+| Cột | Kiểu | Bắt buộc | Mặc định | Ý nghĩa |
+|---|---|---|---|---|
+| `id` | `UUID` | Có | Không | Khóa chính |
+| `save_slot_id` | `UUID` | Có | Không | Slot world sở hữu tiến trình |
+| `portal_id` | `UUID` | Có | Không | Portal đã mở |
+| `unlocked_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm mở |
+| `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
+| `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
+
+**Ràng buộc / index:**
+- FK: `save_slot_id -> save_slot(id) ON DELETE CASCADE`, `portal_id -> portal(id)`
+- Unique: `(save_slot_id, portal_id)`
+- Index: `portal_id`
+
+### 3.34. `game_versions`
 
 **Mục đích:** phiên bản game phát hành cho web portal/download.
 
@@ -708,7 +785,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique: `version`
 - Check: `version` không rỗng
 
-### 3.32. `news`
+### 3.35. `news`
 
 **Mục đích:** bài viết/thông báo trên web portal.
 
@@ -729,7 +806,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `title` không rỗng
 - Index: `game_version_id`, `author_id`
 
-### 3.33. `guides`
+### 3.36. `guides`
 
 **Mục đích:** bài hướng dẫn trên web portal.
 
@@ -747,7 +824,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `title` không rỗng
 - Index: `author_id`
 
-### 3.34. `activity_logs`
+### 3.37. `activity_logs`
 
 **Mục đích:** nhật ký hành động admin/portal để audit/tra soát.
 
@@ -775,8 +852,10 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 ## 4. Ghi chú thiết kế
 
 - `save_slots` là bảng legacy cho API SaveSlots hiện tại; hướng schema mới là `save_slot` -> `player_saves` -> `player_characters`.
+- `save_slot` là slot world của user; `player_saves` là bản lưu của từng user tham gia slot đó (co-op tạo thêm record và tham chiếu `user_id` + `save_slot_id`), `player_characters` là trạng thái nhân vật riêng của từng `player_save`.
+- `portal` là bảng master (admin config); world progress chung của slot lưu normalized theo `save_slot`: `world_chapter_progress` (boss/rune theo chapter) và `world_portal_unlock`. Chest xử lý ở runtime, không lưu DB.
+- Quest catalog hỗ trợ `MAIN/SIDE/HIDDEN/COOP`; tiến trình quest lưu normalized (`player_quests` + `player_quest_objectives`) và gắn theo `save_slot`.
 - `enemies` gộp MOB/ELITE/BOSS bằng `enemy_type`; mỗi map tối đa 1 boss (partial unique index).
 - `enemy_drops` lưu vàng/EXP cố định; `enemy_drop_items` lưu item rơi xác suất.
-- Tiến trình quest lưu normalized (`player_quests` + `player_quest_objectives`), không dùng JSON.
 - Không lưu dữ liệu trùng lặp giữa cột và JSON; chỉ dùng JSONB khi cần linh hoạt (`save_slots.payload`, `activity_logs.metadata`).
 - Cột ảnh dùng `TEXT` (`image_url`) để linh hoạt URL/path.
