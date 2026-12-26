@@ -55,25 +55,30 @@ if (!fs.existsSync(path.join(PROJECT_DIR, "flyway.toml"))) {
 }
 
 const dotenv = readDotEnv();
+const useHostNetwork = process.platform === "linux";
+const defaultHost = useHostNetwork ? "127.0.0.1" : "host.docker.internal";
 const env = {
     ...dotenv,
     ...process.env,
+    POSTGRES_HOST: process.env.POSTGRES_HOST ?? dotenv.POSTGRES_HOST ?? defaultHost,
     POSTGRES_PORT: process.env.POSTGRES_PORT ?? dotenv.POSTGRES_PORT ?? "5432",
     POSTGRES_DB: process.env.POSTGRES_DB ?? dotenv.POSTGRES_DB ?? "recreate_the_world",
     POSTGRES_USER: process.env.POSTGRES_USER ?? dotenv.POSTGRES_USER ?? "postgres",
+    POSTGRES_SSLMODE: process.env.POSTGRES_SSLMODE ?? dotenv.POSTGRES_SSLMODE ?? "disable",
 };
 
 if (!env.POSTGRES_PASSWORD) {
-    console.error("Thieu POSTGRES_PASSWORD. Tao .env tu .env.example hoac export bien moi truong.");
+    console.error("Thieu POSTGRES_PASSWORD. Tao .env tu .env.local.example (local) hoac .env.example (deploy) roi export bien moi truong.");
     process.exit(1);
 }
 
-const useHostNetwork = process.platform === "linux";
 const dockerArgs = [
     "run",
     "--rm",
     "-v",
     `${PROJECT_DIR}:/flyway/project:ro`,
+    "-e",
+    "POSTGRES_HOST",
     "-e",
     "POSTGRES_PORT",
     "-e",
@@ -82,18 +87,15 @@ const dockerArgs = [
     "POSTGRES_USER",
     "-e",
     "POSTGRES_PASSWORD",
+    "-e",
+    "POSTGRES_SSLMODE",
 ];
 
 if (useHostNetwork) {
     dockerArgs.push("--network", "host");
 }
 
-dockerArgs.push(
-    FLYWAY_IMAGE,
-    "-workingDirectory=project",
-    `-environment=${useHostNetwork ? "local" : "docker"}`,
-    command
-);
+dockerArgs.push(FLYWAY_IMAGE, "-workingDirectory=project", "-environment=default", command);
 
 const result = spawnSync("docker", dockerArgs, {
     cwd: REPO_ROOT,

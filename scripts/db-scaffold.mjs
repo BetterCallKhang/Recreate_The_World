@@ -107,9 +107,10 @@ const port = process.env.POSTGRES_PORT ?? dotenv.POSTGRES_PORT ?? "5432";
 const database = process.env.POSTGRES_DB ?? dotenv.POSTGRES_DB ?? "recreate_the_world";
 const username = process.env.POSTGRES_USER ?? dotenv.POSTGRES_USER ?? "postgres";
 const password = process.env.POSTGRES_PASSWORD ?? dotenv.POSTGRES_PASSWORD;
+const sslMode = process.env.POSTGRES_SSLMODE ?? dotenv.POSTGRES_SSLMODE ?? "";
 
 if (!password) {
-    console.error("Thieu POSTGRES_PASSWORD. Tao .env tu .env.example hoac export bien moi truong.");
+    console.error("Thieu POSTGRES_PASSWORD. Tao .env tu .env.local.example (local) hoac .env.example (deploy) roi export bien moi truong.");
     process.exit(1);
 }
 
@@ -126,13 +127,17 @@ if (!commandExists("dotnet", ["--version"])) {
 // Dam bao tool dotnet-ef co trong manifest duoc restore truoc khi goi.
 run("dotnet", ["tool", "restore"]);
 
-const connectionString = [
+const connectionParts = [
     `Host=${host}`,
     `Port=${port}`,
     `Database=${database}`,
     `Username=${username}`,
     `Password=${password}`,
-].join(";");
+];
+if (sslMode) {
+    connectionParts.push(`SSL Mode=${sslMode}`);
+}
+const connectionString = connectionParts.join(";");
 
 console.log(`Scaffold tu ${host}:${port}/${database} vao Core/Domain/Entities...`);
 
