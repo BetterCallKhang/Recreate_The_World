@@ -1,24 +1,35 @@
 # Flyway project cho database dev. DB-first: migrations là SQL script.
 # Chạy từ repo root: npm run db:migrate
 # Hoặc Flyway CLI:
-#   flyway -workingDirectory=database -environment=local migrate
+#   flyway -workingDirectory=database -environment=default migrate
+#
+# Bien moi truong (doc tu .env qua scripts/db-flyway.mjs):
+#   POSTGRES_HOST, POSTGRES_PORT, POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD
+#   POSTGRES_SSLMODE (JDBC): disable cho local, require cho Neon
+
+[environments.default]
+url = "jdbc:postgresql://${env.POSTGRES_HOST}:${env.POSTGRES_PORT}/${env.POSTGRES_DB}?sslmode=${env.POSTGRES_SSLMODE}"
+user = "${env.POSTGRES_USER}"
+password = "${env.POSTGRES_PASSWORD}"
+connectRetries = 10
+connectRetriesInterval = 2
 
 [environments.local]
-url = "jdbc:postgresql://127.0.0.1:${env.POSTGRES_PORT}/${env.POSTGRES_DB}"
+url = "jdbc:postgresql://${env.POSTGRES_HOST}:${env.POSTGRES_PORT}/${env.POSTGRES_DB}?sslmode=${env.POSTGRES_SSLMODE}"
 user = "${env.POSTGRES_USER}"
 password = "${env.POSTGRES_PASSWORD}"
 connectRetries = 10
 connectRetriesInterval = 2
 
 [environments.docker]
-url = "jdbc:postgresql://host.docker.internal:${env.POSTGRES_PORT}/${env.POSTGRES_DB}"
+url = "jdbc:postgresql://${env.POSTGRES_HOST}:${env.POSTGRES_PORT}/${env.POSTGRES_DB}?sslmode=${env.POSTGRES_SSLMODE}"
 user = "${env.POSTGRES_USER}"
 password = "${env.POSTGRES_PASSWORD}"
 connectRetries = 10
 connectRetriesInterval = 2
 
 [flyway]
-environment = "local"
+environment = "default"
 locations = ["filesystem:migrations"]
 baselineOnMigrate = true
 baselineVersion = "0"
