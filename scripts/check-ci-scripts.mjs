@@ -94,6 +94,8 @@ if (shellFiles.length > 0 && commandExists("shellcheck", ["--version"])) {
 // ---------------------------------------------------------------------------
 // 3. Cú pháp JavaScript / Node config
 // ---------------------------------------------------------------------------
+// Kiem tra syntax bang `node --check` cho file JS/MJS/CJS duoc git quan ly.
+// Day la check nhanh, khong chay logic script.
 const jsFiles = gitLsFiles([
     "--cached",
     "--others",
