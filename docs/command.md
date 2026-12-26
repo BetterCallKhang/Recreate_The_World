@@ -13,15 +13,20 @@ Tổng hợp các lệnh thường dùng, chia theo mục. Chạy từ thư mụ
 |---|---|
 | `npm ci` | Cài dependency Node đúng theo `package-lock.json` |
 | `dotnet tool restore` | Cài local tool: CSharpier, Swashbuckle CLI, `dotnet-ef` |
-| `cp .env.example .env` | Tạo file môi trường dev, sửa `POSTGRES_PASSWORD` nếu cần |
+| `cp .env.local.example .env.local` | Tạo file môi trường local dev, sửa giá trị nếu cần |
+| `cp .env.example .env` | Tạo file môi trường deploy/prod (khi cần chạy stack chính) |
+| `npm run docker:dev:up` | Chạy stack dev (PostgreSQL + DbGate + Mailpit) với `.env.local` |
+| `npm run docker:dev:down` | Dừng stack dev, giữ volume |
+| `npm run docker:dev:down:clean` | Dừng stack dev và xóa volume/data |
+| `npm run docker:dev:logs` | Xem log stack dev |
 | `npm run docker:prod:up` | Chạy stack chính (PostgreSQL + API + web), build/up rồi tự chạy migration |
 | `npm run docker:prod:down` | Dừng stack chính, giữ volume |
 | `npm run docker:prod:down:clean` | Dừng stack chính và xóa volume/data |
 | `npm run docker:prod:logs` | Xem log stack chính |
-| `docker compose -f docker-compose.yml up -d` | Chạy stack chính (PostgreSQL + API + web) |
-| `docker compose -f docker-compose.dev.yml up -d` | Chạy stack dev (PostgreSQL + DbGate + Mailpit) |
+| `docker compose --env-file .env.local -f docker-compose.dev.yml up -d` | Chạy stack dev (PostgreSQL + DbGate + Mailpit) |
+| `docker compose -f docker-compose.yml up -d` | Chạy stack chính (PostgreSQL + API + web), đọc `.env` |
+| `docker compose --env-file .env.local -f docker-compose.dev.yml ps` | Xem trạng thái stack dev |
 | `docker compose -f docker-compose.yml ps` | Xem trạng thái stack chính |
-| `docker compose -f docker-compose.dev.yml ps` | Xem trạng thái stack dev |
 | `dotnet restore src/RecreateTheWorld.Api` | Restore package .NET |
 
 Kiểm tra database đã lên (dùng tên container theo compose đang chạy):
@@ -43,7 +48,7 @@ Mailpit (dev, chạy trong `docker-compose.dev.yml`):
 
 ## 2. Database (Flyway, DB-first)
 
-Các lệnh `db:*` chạy Flyway qua Docker và đọc `.env`.
+Các lệnh `db:*` chạy Flyway qua Docker và đọc `.env.local` (ưu tiên) hoặc `.env`.
 
 | Lệnh | Việc |
 |---|---|
@@ -69,10 +74,10 @@ dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=recreate_the_wor
 Dừng stack:
 
 ```bash
-docker compose -f docker-compose.yml down      # stack chính, giữ volume
-docker compose -f docker-compose.yml down -v   # stack chính, xóa volume
-docker compose -f docker-compose.dev.yml down  # stack dev, giữ volume
-docker compose -f docker-compose.dev.yml down -v
+docker compose -f docker-compose.yml down                          # stack chính, giữ volume
+docker compose -f docker-compose.yml down -v                       # stack chính, xóa volume
+docker compose --env-file .env.local -f docker-compose.dev.yml down      # stack dev, giữ volume
+docker compose --env-file .env.local -f docker-compose.dev.yml down -v   # stack dev, xóa volume
 ```
 
 Tạo lại database rỗng:
