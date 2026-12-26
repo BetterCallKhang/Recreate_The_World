@@ -1,3 +1,4 @@
+using Game.Core.Common.Entities;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -37,6 +38,24 @@ namespace Game.Modules.Player.Shared
         );
 
         private readonly NetworkVariable<float> _netSpeed = new NetworkVariable<float>(
+            0f,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Owner
+        );
+
+        private readonly NetworkVariable<float> _netWeaponAttack = new NetworkVariable<float>(
+            12f,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Owner
+        );
+
+        private readonly NetworkVariable<float> _netWeaponCritRate = new NetworkVariable<float>(
+            0f,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Owner
+        );
+
+        private readonly NetworkVariable<float> _netWeaponCritDamage = new NetworkVariable<float>(
             0f,
             NetworkVariableReadPermission.Everyone,
             NetworkVariableWritePermission.Owner
@@ -82,6 +101,8 @@ namespace Game.Modules.Player.Shared
                 if (isLocalOwner)
                 {
                     _playerAttack.OnLocalAttackExecuted += HandleLocalAttackExecuted;
+                    _playerAttack.OnEquippedWeaponChanged += HandleEquippedWeaponChanged;
+                    SyncWeaponStatsToNetwork(_playerAttack.EquippedWeapon);
                 }
             }
 
@@ -106,6 +127,7 @@ namespace Game.Modules.Player.Shared
             if (_playerAttack != null)
             {
                 _playerAttack.OnLocalAttackExecuted -= HandleLocalAttackExecuted;
+                _playerAttack.OnEquippedWeaponChanged -= HandleEquippedWeaponChanged;
             }
         }
 
@@ -146,7 +168,29 @@ namespace Game.Modules.Player.Shared
             }
         }
 
-        // Khi local player tung đòn đánh, gửi hướng đánh lên Server để phát VFX cho các máy khác.
+        // Đồng bộ chỉ số vũ khí (nạp từ Database) của Owner lên NetworkVariable để Host tính sát thương chuẩn.
+        private void HandleEquippedWeaponChanged(WeaponRecord weapon)
+        {
+            if (IsSpawned && IsOwner)
+            {
+                SyncWeaponStatsToNetwork(weapon);
+            }
+        }
+
+        // Ghi chỉ số vũ khí hiện tại vào các NetworkVariable.
+        private void SyncWeaponStatsToNetwork(WeaponRecord weapon)
+        {
+            if (weapon == null)
+            {
+                return;
+            }
+
+            _netWeaponAttack.Value = weapon.AttackBonus;
+            _netWeaponCritRate.Value = weapon.NormalizedCritRateBonus;
+            _netWeaponCritDamage.Value = weapon.NormalizedCritDamageBonus;
+        }
+
+        // Khi local player tung đòn đánh, gửi hướng đánh lên Server để Host xử lý Hitbox và phát VFX cho máy khác.
         private void HandleLocalAttackExecuted(Vector2 direction)
         {
             if (IsSpawned && IsOwner)
@@ -155,17 +199,32 @@ namespace Game.Modules.Player.Shared
             }
         }
 
-        // RPC nhận yêu cầu tấn công từ Owner trên Server rồi chuyển tiếp cho các client khác.
+        // RPC nhận yêu cầu tấn công trên Host: nếu là đòn từ Client thì Host bật Hitbox gây damage, rồi phát VFX tới các Client khác.
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
         private void NotifyAttackServerRpc(Vector2 direction)
         {
+            if (!IsOwner && _playerAttack != null)
+            {
+                _playerAttack.PlayServerAuthoritativeAttack(
+                    direction,
+                    _netWeaponAttack.Value,
+                    _netWeaponCritRate.Value,
+                    _netWeaponCritDamage.Value
+                );
+            }
+
             PlayAttackVfxClientRpc(direction);
         }
 
-        // RPC phát hiệu ứng vệt chém VFX 4 hướng trên tất cả máy không phải Owner.
+        // RPC phát hiệu ứng vệt chém VFX 4 hướng trên các Client khác (không chạy lại trên Host đã spawn Hitbox).
         [Rpc(SendTo.NotOwner)]
         private void PlayAttackVfxClientRpc(Vector2 direction)
         {
+            if (IsServer)
+            {
+                return;
+            }
+
             if (_playerAttack != null)
             {
                 _playerAttack.PlayRemoteAttackVfx(direction);

@@ -1,6 +1,7 @@
 using System;
 using Game.Core.Common.Enums;
 using Game.Core.Managers;
+using Game.World.Networking;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -36,6 +37,10 @@ namespace Game.World.Bootstrap
         [SerializeField]
         private int _maxCoopPlayers = 3;
 
+        [Header("Cấu hình API")]
+        [SerializeField]
+        private string _apiBaseUrl = "http://localhost:5000";
+
         private bool _ownsGameManager;
 
         ///Instance duy nhất của GameManagerHost trong runtime.
@@ -63,6 +68,7 @@ namespace Game.World.Bootstrap
                 initialMode: _initialMode,
                 maxCoopPlayers: _maxCoopPlayers
             );
+            manager.RegisterWeaponApiClient(new WeaponApiClient(_apiBaseUrl));
             manager.OnGameStateChanged += HandleGameStateChanged;
             manager.Initialize();
             Time.timeScale = manager.TimeScale;

@@ -18,6 +18,8 @@ GameObject:
   - component: {fileID: 100008}
   - component: {fileID: 8354525233204709841}
   - component: {fileID: 6423674609465140766}
+  - component: {fileID: 100009}
+  - component: {fileID: 100010}
   m_Layer: 0
   m_Name: PF_Zakor
   m_TagString: Player
@@ -85,9 +87,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1834535011
+  m_SortingLayer: 15
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7355838887655427085, guid: d50ad5319eb6ca04b8ae161cbe698252, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -239,7 +241,7 @@ MonoBehaviour:
   _initialLevel: 1
   _playerMovement: {fileID: 100006}
   _characterAnimator: {fileID: 100004}
-  _playerAttack: {fileID: 0}
+  _playerAttack: {fileID: 100009}
 --- !u!114 &8354525233204709841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280,8 +282,76 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.NetworkPlayerSync
   ShowTopMostFoldoutHeaderGroup: 1
-  _playerMovement: {fileID: 0}
-  _playerAttack: {fileID: 0}
-  _characterAnimator: {fileID: 0}
-  _body: {fileID: 0}
+  _playerMovement: {fileID: 100006}
+  _playerAttack: {fileID: 100009}
+  _characterAnimator: {fileID: 100004}
+  _body: {fileID: 100005}
   _remotePositionLerpSpeed: 15
+--- !u!114 &100009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8c2a91b7d34e6aa15c9e30d8b27f41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.PlayerAttack
+  _isLocalControlled: 1
+  _attackCooldown: 0.67
+  _scaleVfxSpeedWithAttackSpeed: 0
+  _spawnVfxOnTrigger: 1
+  _triggerCharacterAttackWhenMoving: 0
+  _defaultSlashPrefab: {fileID: 0}
+  _slashUpPrefab: {fileID: 0}
+  _slashDownPrefab: {fileID: 0}
+  _slashLeftPrefab: {fileID: 0}
+  _slashRightPrefab: {fileID: 0}
+  _vfxSpawnOrigin: {fileID: 0}
+  _offsetUp: {x: 0, y: 0.35}
+  _offsetDown: {x: 0, y: -0.35}
+  _offsetLeft: {x: -0.35, y: 0}
+  _offsetRight: {x: 0.35, y: 0}
+  _vfxLifetime: 0.35
+  _attachVfxToPlayer: 0
+  _characterAnimator: {fileID: 100004}
+  _playerSpriteRenderer: {fileID: 100002}
+  _playerController: {fileID: 100008}
+  _aimCamera: {fileID: 0}
+--- !u!114 &100010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1c2d3e4f5a64789901234567890ac06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Modules.Player::Game.Modules.Player.Shared.RangedAttackExecutor
+  _projectilePrefab: {fileID: 100000, guid: b1c2d3e4f5a64789901234567890ac07, type: 3}
+  _projectileSpeed: 16
+  _maxRange: 8.5
+  _spawnOffsetDistance: 0.5
+  _projectileRotationOffset: 0
+  _spawnOrigin: {fileID: 0}
+  _ownerSpriteRenderer: {fileID: 100002}
+  _weaponVisualMode: 1
+  _weaponShowDuration: 0.3
+  _weaponVisualDistance: 0.35
+  _weaponVisualScale: 0.85
+  _weaponRotationOffset: 0
+  _flipWeaponYWhenAimingLeft: 1
+  _weaponSequenceFrames:
+  - {fileID: 8232383241261126065, guid: 1618efd18cf0a774ea8c7063618eb36f, type: 3}
+  - {fileID: -5338683295414347984, guid: 1618efd18cf0a774ea8c7063618eb36f, type: 3}
+  - {fileID: 4895516868229296319, guid: 1618efd18cf0a774ea8c7063618eb36f, type: 3}
+  - {fileID: 3891290829809998428, guid: 1618efd18cf0a774ea8c7063618eb36f, type: 3}
+  _weaponSequenceFps: 16
+  _weaponDownSprite: {fileID: 0}
+  _weaponUpSprite: {fileID: 0}
+  _weaponLeftSprite: {fileID: 0}
+  _weaponRightSprite: {fileID: 0}
