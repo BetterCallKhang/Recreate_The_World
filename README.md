@@ -58,9 +58,10 @@ Recreate_The_World/
 ├── AGENTS.md                    # Luật bắt buộc cho AI agent
 ├── .editorconfig                # Format code (UTF-8, LF, 4 space)
 ├── .gitattributes               # Git LFS cho asset binary
-├── .env.example                 # Cấu hình mẫu cho môi trường dev (DB/API/JWT/Mailpit)
-├── docker-compose.yml            # Docker Compose chính (PostgreSQL + API)
-├── docker-compose.dev.yml        # Docker Compose dev (PostgreSQL + DbGate + Mailpit)
+├── .env.local.example           # Cấu hình mẫu cho local dev (DB/API/JWT/Mailpit)
+├── .env.example                 # Cấu hình mẫu cho deploy/prod (Neon/secret manager)
+├── docker-compose.yml           # Docker Compose chính (PostgreSQL + API)
+├── docker-compose.dev.yml       # Docker Compose dev (PostgreSQL + DbGate + Mailpit)
 ├── package.json                 # husky + commitlint + OpenAPI lint (Node tooling)
 └── README.md
 ```
@@ -113,7 +114,7 @@ Lệnh này sẽ:
 - `dotnet restore src/RecreateTheWorld.Api.Tests`: restore NuGet package cho test API
 - `npm --prefix src/recreate_the_world_user_web ci`: cài dependency web user
 - `npm --prefix src/recreate_the_world_admin_web ci`: cài dependency web admin
-- Tạo `.env` từ `.env.example` nếu chưa có (không ghi đè file `.env` đang có)
+- Tạo `.env.local` từ `.env.local.example` nếu chưa có (không ghi đè file `.env.local` đang có)
 - Tạo `.ai/config.local.json` từ `.ai/config.json` nếu chưa có (file này đã được gitignore)
 
 Không có bước này, commit sai format có thể không bị chặn ở local (CI vẫn bắt), và các lệnh format/EF/coverage có thể thiếu tool.
@@ -133,39 +134,39 @@ dotnet tool list            # kiểm tra dotnet tool local
 
 #### 3.3.1. Chạy local
 
-Dùng `docker-compose.dev.yml` (chạy `postgres` + `dbgate` + `mailpit`, không chạy API container). API chạy local bằng `dotnet run`/`dotnet watch` khi cần.
+Dùng `docker-compose.dev.yml` với `.env.local` (chạy `postgres` + `dbgate` + `mailpit`, không chạy API container). API chạy local bằng `dotnet run`/`dotnet watch` khi cần.
 
 ```bash
-docker compose -f docker-compose.dev.yml up -d
+docker compose --env-file .env.local -f docker-compose.dev.yml up -d
 ```
 
 Kiểm tra:
 
 ```bash
-docker compose -f docker-compose.dev.yml ps
-docker compose -f docker-compose.dev.yml logs -f postgres
-docker compose -f docker-compose.dev.yml logs -f mailpit
+docker compose --env-file .env.local -f docker-compose.dev.yml ps
+docker compose --env-file .env.local -f docker-compose.dev.yml logs -f postgres
+docker compose --env-file .env.local -f docker-compose.dev.yml logs -f mailpit
 ```
 
-DbGate mở tại `http://127.0.0.1:3000` (hoặc theo `DBGATE_BIND_HOST`/`DBGATE_PORT` trong `.env`).
-Mailpit UI mở tại `http://127.0.0.1:8025` (hoặc theo `MAILPIT_BIND_HOST`/`MAILPIT_UI_PORT` trong `.env`), SMTP tại `127.0.0.1:1025` (`MAILPIT_SMTP_PORT`).
+DbGate mở tại `http://127.0.0.1:3000` (hoặc theo `DBGATE_BIND_HOST`/`DBGATE_PORT` trong `.env.local`).
+Mailpit UI mở tại `http://127.0.0.1:8025` (hoặc theo `MAILPIT_BIND_HOST`/`MAILPIT_UI_PORT` trong `.env.local`), SMTP tại `127.0.0.1:1025` (`MAILPIT_SMTP_PORT`).
 
 #### 3.3.2. Chạy production
 
-Dùng `docker-compose.yml` (chạy `postgres` + `api` + `user-web` + `admin-web`, không chạy DbGate/Mailpit).
+Dùng `docker-compose.yml` với `.env` (chạy `postgres` + `api` + `user-web` + `admin-web`, không chạy DbGate/Mailpit).
 
 ```bash
-docker compose -f docker-compose.yml up -d
+docker compose --env-file .env -f docker-compose.yml up -d
 ```
 
 Kiểm tra:
 
 ```bash
-docker compose -f docker-compose.yml ps
-docker compose -f docker-compose.yml logs -f postgres
-docker compose -f docker-compose.yml logs -f api
-docker compose -f docker-compose.yml logs -f user-web
-docker compose -f docker-compose.yml logs -f admin-web
+docker compose --env-file .env -f docker-compose.yml ps
+docker compose --env-file .env -f docker-compose.yml logs -f postgres
+docker compose --env-file .env -f docker-compose.yml logs -f api
+docker compose --env-file .env -f docker-compose.yml logs -f user-web
+docker compose --env-file .env -f docker-compose.yml logs -f admin-web
 ```
 
 Lưu ý:
@@ -176,8 +177,8 @@ Lưu ý:
 Dừng và xóa (dùng đúng file compose đã chạy):
 
 ```bash
-docker compose -f docker-compose.dev.yml down      # giữ volume
-docker compose -f docker-compose.dev.yml down -v   # xóa cả volume, mất dữ liệu
+docker compose --env-file .env.local -f docker-compose.dev.yml down      # giữ volume
+docker compose --env-file .env.local -f docker-compose.dev.yml down -v   # xóa cả volume, mất dữ liệu
 ```
 
 ### 3.4. Chạy migrate và test backend
@@ -196,7 +197,7 @@ npm run dotnet:testapi
 ```
 
 Ghi chú:
-- `db:migrate` áp dụng migration Flyway vào database đang cấu hình trong `.env`.
+- `db:migrate` áp dụng migration Flyway vào database đang cấu hình trong `.env.local` (local) hoặc `.env` (deploy).
 - Test integration backend dùng Testcontainers/PostgreSQL theo cấu hình test project; không dùng chung dữ liệu với DB dev.
 - Nếu chỉ muốn chạy nhanh: `npm run dotnet:testapi:unit` hoặc `npm run dotnet:testapi:integration`.
 
@@ -225,7 +226,7 @@ Hiện chưa có test case — chỉ mới có asmdef và khung thư mục.
 - [ ] Scene `SampleScene` chạy được
 - [ ] `npm run check:branch` chạy được
 - [ ] Commit thử sai format bị hook chặn
-- [ ] `.env` không xuất hiện trong `git status`
+- [ ] `.env` / `.env.local` không xuất hiện trong `git status`
 - [ ] `git status` không thấy `Library/`, `Temp/`, `Logs/`, `UserSettings/`
 
 ---

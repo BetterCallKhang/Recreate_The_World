@@ -12,7 +12,9 @@ import { Reporter, REPO_ROOT, commandExists, gitLsFiles, toPosix } from "./ci-re
 const report = new Reporter("Format và cú pháp");
 
 // Chỉ kiểm tra file text trong repo, bỏ qua Library/, node_modules/, file ignore.
-// --cached: file đã track; --others: file mới chưa add (bắt lỗi trước khi commit).
+// --cached: file đã track trong index.
+// --others + --exclude-standard: file mới chưa add nhung khong bi ignore (de bat loi truoc khi commit).
+// Su dung git ls-files giup script khong quet nham thu muc sinh ra/build.
 const TEXT_PATTERNS = [
     "*.cs",
     "*.asmdef",
@@ -55,12 +57,14 @@ for (const rel of textFiles) {
     const display = toPosix(rel);
     const buffer = fs.readFileSync(abs);
 
-    // 1. Kết thúc bằng newline
+    // 1. Kết thúc bằng newline.
+    // Kiem tra tren byte cuoi de khong phu thuoc decode/line splitting.
     if (buffer.length === 0 || buffer[buffer.length - 1] !== 0x0a) {
         report.addError(display, 0, "Thiếu newline ở cuối file");
     }
 
-    // 2. Chỉ LF, không CRLF
+    // 2. Chỉ LF, không CRLF.
+    // Tim byte CR (0x0d). Neu co, tinh so dong de annotation tro dung cho de sua.
     const crIndex = buffer.indexOf(0x0d);
     if (crIndex !== -1) {
         let line = 1;
@@ -107,7 +111,8 @@ for (const rel of textFiles) {
 
 report.setChecked(checked);
 
-// 6. JSON / asmdef hợp lệ
+// 6. JSON / asmdef hợp lệ.
+// Parse truc tiep bang JSON.parse de bat loi cu phap som (thieu dau phay, thua dau phay, ...).
 const jsonFiles = gitLsFiles([
     "--cached",
     "--others",
@@ -128,7 +133,8 @@ for (const rel of jsonFiles) {
     }
 }
 
-// 7. YAML hợp lệ (dùng Ruby nếu có; runner GitHub Actions đã cài sẵn)
+// 7. YAML hợp lệ (dùng Ruby nếu có; runner GitHub Actions đã cài sẵn).
+// Ruby co san tren runner Ubuntu mac dinh nen khong can them dependency Node de parse YAML.
 const hasRuby = commandExists("ruby", ["-ryaml", "-e", "exit 0"]);
 if (hasRuby) {
     const yamlFiles = gitLsFiles([
