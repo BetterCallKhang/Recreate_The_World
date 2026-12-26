@@ -145,7 +145,7 @@ Không dùng EF Core Migrations, không chạy `dotnet ef migrations add`.
 | `npm run api:export` | Build API và export `api-contract/openapi.json` |
 | `npm run check:api` | Export + lint JSON bằng Redocly |
 | `npm run api:preview` | Preview tài liệu API từ JSON |
-| `npm run api:docs` | Build HTML vào `api-contract/docs/` |
+| `npm run api:docs` | Build HTML vào `artifacts/api-docs/` |
 
 Lưu ý:
 
@@ -240,7 +240,7 @@ Chiến lược theo cấp độ và loại test xem tài liệu testing trong `
 | `npm run dotnet:testapi` | Chạy toàn bộ test backend |
 | `npm run dotnet:testapi:unit` | Chỉ chạy unit test |
 | `npm run dotnet:testapi:integration` | Chỉ chạy integration test |
-| `npm run dotnet:testapi:coverage` | Chạy test + coverage + xuất HTML report (`TestResults/coverage-report`) |
+| `npm run dotnet:testapi:coverage` | Chạy test + coverage + xuất HTML report (`artifacts/test-results/dotnet/coverage-report/`) |
 | Unity Test Runner (EditMode) | Unit test logic Unity |
 | Unity Test Runner (PlayMode) | Integration/UI test trong scene |
 

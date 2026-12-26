@@ -292,14 +292,14 @@ dotnet test src/RecreateTheWorld.Api.Tests --filter "Level=Integration"
 # Coverage dạng Cobertura
 dotnet test src/RecreateTheWorld.Api.Tests \
   --collect:"XPlat Code Coverage" \
-  --results-directory TestResults
+  --results-directory artifacts/test-results/dotnet
 ```
 
 Quy ước coverage:
 
 - Chưa đặt ngưỡng coverage cứng; ưu tiên test hành vi quan trọng và nhánh lỗi.
 - Coverage dùng để tìm vùng chưa test, không phải mục tiêu để viết test hình thức.
-- Không commit `TestResults/`, `bin/`, `obj/`.
+- Output sinh ra để ở `artifacts/test-results/dotnet/` (đã bị gitignore), không commit `TestResults/`, `bin/`, `obj/`.
 
 ## 10. CI/CD
 
@@ -332,7 +332,7 @@ Chi tiết workflow xem `docs/ci/README.md`.
 - [ ] Test có `[Trait]` đúng `Level` và `Type`
 - [ ] `dotnet test src/RecreateTheWorld.Api.Tests` pass local
 - [ ] `dotnet csharpier src/RecreateTheWorld.Api --check` pass
-- [ ] Không commit `TestResults/`, `bin/`, `obj/`, secret hoặc dữ liệu production
+- [ ] Không commit `artifacts/`, `TestResults/`, `bin/`, `obj/`, secret hoặc dữ liệu production
 
 ## 12. Liên kết
 
