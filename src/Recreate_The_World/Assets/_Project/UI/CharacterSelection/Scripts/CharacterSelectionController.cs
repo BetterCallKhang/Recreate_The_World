@@ -1,6 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using Game.Core.Common.DTOs;
+using Game.Core.Common.Entities;
 using Game.Core.Common.Enums;
 using Game.Core.Common.Responses;
 using Game.Core.Interfaces;
@@ -56,6 +57,23 @@ namespace Game.UI.CharacterSelection
 
         [SerializeField]
         private Image _defBar;
+
+        [Header("Stats Values")]
+        [SerializeField]
+        private TMP_Text _hpValue;
+
+        [SerializeField]
+        private TMP_Text _mpValue;
+
+        [SerializeField]
+        private TMP_Text _atkValue;
+
+        [SerializeField]
+        private TMP_Text _defValue;
+
+        [Header("Signature Skills")]
+        [SerializeField]
+        private Image[] _skillIcons = new Image[3];
 
         [Header("Stats Config")]
         [SerializeField]
@@ -148,6 +166,8 @@ namespace Game.UI.CharacterSelection
                 UpdateStats(stats.Hp, stats.Mana, stats.Attack, stats.Defense);
             }
 
+            UpdateSkillIcons(stats);
+
             UpdateSelectedOutline();
         }
 
@@ -157,6 +177,29 @@ namespace Game.UI.CharacterSelection
             _mpBar.fillAmount = mana / 200f;
             _atkBar.fillAmount = attack / 25f;
             _defBar.fillAmount = defense / 150f;
+
+            _hpValue.text = hp.ToString("0.##");
+            _mpValue.text = mana.ToString("0.##");
+            _atkValue.text = attack.ToString("0.##");
+            _defValue.text = defense.ToString("0.##");
+        }
+
+        private void UpdateSkillIcons(CharacterStatsConfig stats)
+        {
+            Sprite[] icons = stats != null ? stats.SkillIcons : null;
+
+            for (int i = 0; i < _skillIcons.Length; i++)
+            {
+                Image icon = _skillIcons[i];
+
+                if (icon == null)
+                {
+                    continue;
+                }
+
+                icon.sprite = icons != null && i < icons.Length ? icons[i] : null;
+                icon.transform.parent.gameObject.SetActive(icon.sprite != null);
+            }
         }
 
         private void UpdateSelectedOutline()

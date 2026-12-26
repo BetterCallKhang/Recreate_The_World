@@ -59,6 +59,12 @@ namespace Game.UI.CharacterSelection
         [SerializeField, Min(1f)]
         private float _criticalDamage = 1.50f;
 
+        [Header("Skill Icons")]
+        [SerializeField]
+        private Sprite[] _skillIcons;
+
+        public Sprite[] SkillIcons => _skillIcons;
+
         public string Id => _id;
         public string CharacterName => _characterName;
         public string Description => _description;
