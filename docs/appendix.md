@@ -6,7 +6,10 @@ File này là điểm tham chiếu duy nhất trong `docs/` đến các tài li�
 
 | File | Tóm tắt |
 |---|---|
+| [../README.md](../README.md) | Tổng quan repo, cấu trúc dự án, hướng dẫn setup/chạy local và liên kết tài liệu chính. |
 | [../AGENTS.md](../AGENTS.md) | Luật bắt buộc cho AI agent: quy trình làm việc, bất biến kỹ thuật, Git/commit, biến điều khiển `.ai/config.json`, kiểm tra và Definition of Done. |
+| [../CONTRIBUTING.md](../CONTRIBUTING.md) | Quy ước đóng góp: nhánh, commit, PR, review và checklist trước khi gửi thay đổi. |
+| [../CLAUDE.md](../CLAUDE.md) | Chỉ dẫn cho Claude Code; trỏ về `AGENTS.md` và các tài liệu trong `docs/`. |
 
 ## Tài liệu gốc (`docs/`)
 
@@ -67,11 +70,19 @@ File này là điểm tham chiếu duy nhất trong `docs/` đến các tài li�
 |---|---|
 | [performance-benchmarks/baseline-report.md](performance-benchmarks/baseline-report.md) | Báo cáo baseline hiệu năng theo mốc đo. |
 
+## Database (`database/`)
+
+| File | Tóm tắt |
+|---|---|
+| [../database/README.md](../database/README.md) | Hướng dẫn thư mục database: cấu trúc migration/Flyway, cách chạy migrate/reset/scaffold. |
+| [../database/database.md](../database/database.md) | Tài liệu mô tả schema database hiện tại (bảng, cột, ràng buộc, quan hệ). |
+
 ## API Contract (`api-contract/`)
 
 | File | Tóm tắt |
 |---|---|
 | [../api-contract/README.md](../api-contract/README.md) | Điểm vào của thư mục API contract (quy ước, cấu trúc, quy trình); các file con đã được README này liệt kê. |
+| [../api-contract/api-list.md](../api-contract/api-list.md) | Danh sách endpoint API đề xuất/theo dõi theo nhóm chức năng và phân quyền. |
 
 ## Test Docs (`test-docs/`)
 
