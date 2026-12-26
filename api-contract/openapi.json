@@ -387,6 +387,356 @@
         }
       }
     },
+    "/api/player-saves/{playerSaveId}/inventory": {
+      "get": {
+        "tags": [
+          "Inventory"
+        ],
+        "summary": "Lấy danh sách vật phẩm và trạng thái trang bị vũ khí/giáp của player save.",
+        "operationId": "getPlayerInventory",
+        "parameters": [
+          {
+            "name": "playerSaveId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerInventoryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/auth-invalid-credentials",
+                  "title": "Invalid credentials",
+                  "status": 401,
+                  "code": "AUTH_INVALID_CREDENTIALS",
+                  "detail": "Email hoặc mật khẩu không đúng.",
+                  "instance": "/api/player-saves/{playerSaveId}/inventory",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/resource-not-found",
+                  "title": "Not found",
+                  "status": 404,
+                  "code": "RESOURCE_NOT_FOUND",
+                  "detail": "Không tìm thấy tài nguyên.",
+                  "instance": "/api/player-saves/{playerSaveId}/inventory",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
+                  "instance": "/api/player-saves/{playerSaveId}/inventory",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Inventory"
+        ],
+        "summary": "Đồng bộ túi đồ và trạng thái trang bị vũ khí/giáp cho player save.",
+        "operationId": "syncPlayerInventory",
+        "parameters": [
+          {
+            "name": "playerSaveId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncInventoryRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncInventoryRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncInventoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerInventoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/validation-invalid-request",
+                  "title": "Invalid request",
+                  "status": 400,
+                  "code": "VALIDATION_INVALID_REQUEST",
+                  "detail": "Dữ liệu gửi lên không hợp lệ.",
+                  "instance": "/api/player-saves/{playerSaveId}/inventory",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c",
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "INVALID_FORMAT",
+                      "message": "Email không hợp lệ."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/auth-invalid-credentials",
+                  "title": "Invalid credentials",
+                  "status": 401,
+                  "code": "AUTH_INVALID_CREDENTIALS",
+                  "detail": "Email hoặc mật khẩu không đúng.",
+                  "instance": "/api/player-saves/{playerSaveId}/inventory",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/resource-not-found",
+                  "title": "Not found",
+                  "status": 404,
+                  "code": "RESOURCE_NOT_FOUND",
+                  "detail": "Không tìm thấy tài nguyên.",
+                  "instance": "/api/player-saves/{playerSaveId}/inventory",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
+                  "instance": "/api/player-saves/{playerSaveId}/inventory",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/items": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "summary": "Lấy danh sách item từ database (hỗ trợ lọc theo category và rarity).",
+        "operationId": "listItems",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rarity",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ItemSummaryResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
+                  "instance": "/api/items",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/items/{itemId}/weapon": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "summary": "Lấy chi tiết chỉ số vũ khí theo itemId từ database.",
+        "operationId": "getItemWeapon",
+        "parameters": [
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeaponDetailResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/resource-not-found",
+                  "title": "Not found",
+                  "status": 404,
+                  "code": "RESOURCE_NOT_FOUND",
+                  "detail": "Không tìm thấy tài nguyên.",
+                  "instance": "/api/items/{itemId}/weapon",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
+                  "instance": "/api/items/{itemId}/weapon",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/save-slots/me": {
       "get": {
         "tags": [
@@ -676,6 +1026,108 @@
         },
         "additionalProperties": false
       },
+      "InventoryItemResponse": {
+        "required": [
+          "buyPrice",
+          "category",
+          "isEquipped",
+          "isSellable",
+          "itemId",
+          "name",
+          "playerItemId",
+          "quantity",
+          "sellPrice"
+        ],
+        "type": "object",
+        "properties": {
+          "playerItemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isEquipped": {
+            "type": "boolean"
+          },
+          "buyPrice": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sellPrice": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isSellable": {
+            "type": "boolean"
+          },
+          "weapon": {
+            "$ref": "#/components/schemas/WeaponDetailResponse"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ItemSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "buyPrice": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sellPrice": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isSellable": {
+            "type": "boolean"
+          },
+          "weapon": {
+            "$ref": "#/components/schemas/WeaponDetailResponse"
+          }
+        },
+        "additionalProperties": false
+      },
       "LoginRequest": {
         "required": [
           "email",
@@ -699,6 +1151,42 @@
         },
         "additionalProperties": false,
         "description": "Thông tin đăng nhập bằng email và mật khẩu."
+      },
+      "PlayerInventoryResponse": {
+        "required": [
+          "items",
+          "playerCharacterId",
+          "playerSaveId"
+        ],
+        "type": "object",
+        "properties": {
+          "playerSaveId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "playerCharacterId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "equippedWeaponItemId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "equippedArmorItemId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventoryItemResponse"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "RefreshTokenRequest": {
         "required": [
@@ -899,6 +1387,44 @@
         },
         "additionalProperties": false
       },
+      "SyncInventoryItemRequest": {
+        "required": [
+          "itemId",
+          "quantity"
+        ],
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "isEquipped": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SyncInventoryRequest": {
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SyncInventoryItemRequest"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "ValidationError": {
         "type": "object",
         "properties": {
@@ -917,6 +1443,76 @@
         },
         "additionalProperties": false,
         "description": "Một lỗi validation theo field trong ValidationProblemDetails."
+      },
+      "WeaponDetailResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "rarity": {
+            "type": "string",
+            "nullable": true
+          },
+          "requiredLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "attackBonus": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "attackSpeedBonus": {
+            "type": "number",
+            "format": "double"
+          },
+          "attackRange": {
+            "type": "number",
+            "format": "double"
+          },
+          "criticalRateBonus": {
+            "type": "number",
+            "format": "double"
+          },
+          "criticalDamageBonus": {
+            "type": "number",
+            "format": "double"
+          },
+          "manaBonus": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "manaRegenBonus": {
+            "type": "number",
+            "format": "double"
+          },
+          "buyPrice": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sellPrice": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "passiveEffect": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       }
     },
     "securitySchemes": {

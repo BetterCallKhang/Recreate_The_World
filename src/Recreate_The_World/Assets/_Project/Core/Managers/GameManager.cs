@@ -33,6 +33,9 @@ namespace Game.Core.Managers
         /// Trình đọc input tập trung do tầng Unity đăng ký.
         public IInputReader InputReader { get; private set; }
 
+        // Client API vũ khí do tầng World/Infrastructure đăng ký để gameplay không tự gọi HTTP.
+        public IWeaponApiClient WeaponApiClient { get; private set; }
+
         // Class nhân vật người chơi đã chọn cho lượt chơi hiện tại.
         public CharacterClass SelectedCharacterClass =>
             CharacterSelectionSession.Instance.SelectedClass;
@@ -161,11 +164,18 @@ namespace Game.Core.Managers
             InputReader = inputReader;
         }
 
+        // Đăng ký hoặc hủy đăng ký IWeaponApiClient từ tầng Unity (Game.World).
+        public void RegisterWeaponApiClient(IWeaponApiClient weaponApiClient)
+        {
+            WeaponApiClient = weaponApiClient;
+        }
+
         private void Shutdown()
         {
             _stateMachine.OnStateChanged -= HandleStateChanged;
             _sessionManager.Clear();
             InputReader = null;
+            WeaponApiClient = null;
             _isInitialized = false;
             _isStarted = false;
         }

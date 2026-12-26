@@ -29,5 +29,17 @@ public partial class Character
 
     public DateTime CreatedAt { get; set; }
 
+    public DateTime UpdatedAt { get; set; }
+
+    public string? Description { get; set; }
+
+    public string? ImageUrl { get; set; }
+
+    public int ManaGen { get; set; }
+
+    public virtual ICollection<PlayerCharacter> PlayerCharacters { get; set; } = new List<PlayerCharacter>();
+
     public virtual ICollection<SaveSlot> SaveSlots { get; set; } = new List<SaveSlot>();
+
+    public virtual ICollection<Skill> Skills { get; set; } = new List<Skill>();
 }

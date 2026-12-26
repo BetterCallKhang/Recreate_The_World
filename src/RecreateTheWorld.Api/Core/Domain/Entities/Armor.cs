@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+
+namespace RecreateTheWorld.Api.Core.Domain.Entities;
+
+public partial class Armor
+{
+    public Guid Id { get; set; }
+
+    public Guid ItemId { get; set; }
+
+    public string Rarity { get; set; } = null!;
+
+    public short RequiredLevel { get; set; }
+
+    public int HpBonus { get; set; }
+
+    public int ManaBonus { get; set; }
+
+    public int DefenseBonus { get; set; }
+
+    public decimal CriticalRateBonus { get; set; }
+
+    public decimal CriticalDamageBonus { get; set; }
+
+    public string? ImageUrl { get; set; }
+
+    public DateTime CreatedAt { get; set; }
+
+    public DateTime UpdatedAt { get; set; }
+
+    public virtual Item Item { get; set; } = null!;
+}

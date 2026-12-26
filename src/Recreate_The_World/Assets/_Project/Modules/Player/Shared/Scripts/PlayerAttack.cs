@@ -1,17 +1,19 @@
 using System;
+using Game.Core.Common.Entities;
+using Game.Core.Common.Enums;
+using Game.Core.Common.Responses;
 using Game.Core.Interfaces;
 using Game.Core.Managers;
+using Game.Core.Services;
+using Unity.Netcode;
 using UnityEngine;
 
 namespace Game.Modules.Player.Shared
 {
-    // Xử lý tấn công và spawn VFX 4 hướng cho nhân vật (vẫn cho phép vừa chạy vừa đánh).
+    // Điều phối Input, Cooldown, nạp vũ khí qua IWeaponApiClient và ủy quyền thực thi đòn đánh cho IAttackExecutor.
     [RequireComponent(typeof(CharacterAnimator))]
     public sealed class PlayerAttack : MonoBehaviour
     {
-        private static readonly int MoveXHash = Animator.StringToHash("MoveX");
-        private static readonly int MoveYHash = Animator.StringToHash("MoveY");
-
         [Header("Cấu hình tấn công")]
         [SerializeField]
         private bool _isLocalControlled = true;
@@ -73,21 +75,63 @@ namespace Game.Modules.Player.Shared
         private SpriteRenderer _playerSpriteRenderer;
 
         [SerializeField]
+        private PlayerController _playerController;
+
+        [SerializeField]
         private Camera _aimCamera;
 
         private IInputReader _inputReader;
         private IInputReader _subscribedReader;
+        private IWeaponApiClient _weaponApiClient;
+        private IAttackExecutor _attackExecutor;
         private float _nextAttackTime;
+        private float _baseAttackSpeed = 1f;
+        private Vector2 _lastAimDirection = Vector2.down;
+        private bool _isDestroyed;
 
         public float AttackSpeed { get; private set; }
         public float AttackCooldown => _attackCooldown;
+        public WeaponRecord EquippedWeapon { get; private set; }
 
         public event Action<Vector2> OnLocalAttackExecuted;
+        public event Action<WeaponRecord> OnEquippedWeaponChanged;
 
-        // Cập nhật tốc độ đánh (đòn/giây) từ PlayerState (Hybrid DB > SO > JSON).
+        // Cập nhật tốc độ đánh gốc (đòn/giây) từ PlayerState (Hybrid DB > SO > JSON).
         public void SetAttackSpeed(float attacksPerSecond)
         {
-            AttackSpeed = Mathf.Max(0.05f, attacksPerSecond);
+            _baseAttackSpeed = Mathf.Max(0.05f, attacksPerSecond);
+            RecalculateAttackSpeed();
+        }
+
+        // Gán vũ khí đang trang bị (nạp từ Database hoặc đổi vũ khí từ Inventory).
+        public void SetEquippedWeapon(WeaponRecord weapon)
+        {
+            if (weapon == null)
+            {
+                return;
+            }
+
+            EquippedWeapon = weapon;
+            RecalculateAttackSpeed();
+            OnEquippedWeaponChanged?.Invoke(weapon);
+        }
+
+        // Cho phép inject IWeaponApiClient từ bên ngoài (DI hoặc unit test).
+        public void BindWeaponApiClient(IWeaponApiClient weaponApiClient)
+        {
+            _weaponApiClient = weaponApiClient;
+        }
+
+        // Cho phép đổi chiến lược thực thi đòn đánh theo Composition (Melee / Ranged / Magic).
+        public void SetAttackExecutor(IAttackExecutor attackExecutor)
+        {
+            _attackExecutor = attackExecutor;
+        }
+
+        private void RecalculateAttackSpeed()
+        {
+            float bonusSpeed = EquippedWeapon != null ? EquippedWeapon.AttackSpeedBonus : 0f;
+            AttackSpeed = Mathf.Max(0.05f, _baseAttackSpeed + bonusSpeed);
             _attackCooldown = 1f / AttackSpeed;
         }
 
@@ -115,9 +159,28 @@ namespace Game.Modules.Player.Shared
                 _playerSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
             }
 
+            if (_playerController == null)
+            {
+                TryGetComponent(out _playerController);
+            }
+
             if (_aimCamera == null)
             {
                 _aimCamera = Camera.main;
+            }
+
+            EnsureAttackExecutor();
+
+            CharacterClass playerClass = ResolvePlayerClass();
+            SetEquippedWeapon(WeaponSession.Instance.GetEquippedWeapon(playerClass));
+        }
+
+        private void Start()
+        {
+            CharacterClass playerClass = ResolvePlayerClass();
+            if (!WeaponSession.Instance.HasDatabaseWeapon(playerClass))
+            {
+                LoadStarterWeaponFromDatabaseAsync(playerClass);
             }
         }
 
@@ -137,6 +200,50 @@ namespace Game.Modules.Player.Shared
         private void OnDisable()
         {
             UnsubscribeInput();
+        }
+
+        private void OnDestroy()
+        {
+            _isDestroyed = true;
+        }
+
+        private void EnsureAttackExecutor()
+        {
+            if (_attackExecutor != null)
+            {
+                return;
+            }
+
+            _attackExecutor = GetComponent<IAttackExecutor>();
+            if (_attackExecutor == null)
+            {
+                MeleeAttackExecutor meleeExecutor = gameObject.AddComponent<MeleeAttackExecutor>();
+                meleeExecutor.Initialize(BuildMeleeVisualConfig());
+                _attackExecutor = meleeExecutor;
+            }
+            else if (_attackExecutor is MeleeAttackExecutor existingMelee)
+            {
+                existingMelee.Initialize(BuildMeleeVisualConfig());
+            }
+        }
+
+        private MeleeAttackVisualConfig BuildMeleeVisualConfig()
+        {
+            return new MeleeAttackVisualConfig
+            {
+                DefaultSlashPrefab = _defaultSlashPrefab,
+                SlashUpPrefab = _slashUpPrefab,
+                SlashDownPrefab = _slashDownPrefab,
+                SlashLeftPrefab = _slashLeftPrefab,
+                SlashRightPrefab = _slashRightPrefab,
+                SpawnOrigin = _vfxSpawnOrigin,
+                OffsetUp = _offsetUp,
+                OffsetDown = _offsetDown,
+                OffsetLeft = _offsetLeft,
+                OffsetRight = _offsetRight,
+                AttachVfxToPlayer = _attachVfxToPlayer,
+                OwnerSpriteRenderer = _playerSpriteRenderer,
+            };
         }
 
         private void SubscribeInput()
@@ -175,9 +282,17 @@ namespace Game.Modules.Player.Shared
 
             _nextAttackTime = Time.time + Mathf.Max(0.05f, _attackCooldown);
 
-            if (TryGetMouseAimDirection(out Vector2 aimDirection) && _characterAnimator != null)
+            if (TryGetMouseAimDirection(out Vector2 aimDirection))
             {
-                _characterAnimator.SetFacingDirection(aimDirection, _vfxLifetime);
+                _lastAimDirection = aimDirection;
+                if (_characterAnimator != null)
+                {
+                    _characterAnimator.SetFacingDirection(aimDirection, _vfxLifetime);
+                }
+            }
+            else if (_characterAnimator != null)
+            {
+                _lastAimDirection = _characterAnimator.LastFacingDirection;
             }
 
             if (_characterAnimator != null && _triggerCharacterAttackWhenMoving)
@@ -191,65 +306,186 @@ namespace Game.Modules.Player.Shared
             }
 
             Vector2 attackDir =
-                _characterAnimator != null ? _characterAnimator.LastFacingDirection : Vector2.down;
+                _lastAimDirection.sqrMagnitude > 0.0001f
+                    ? _lastAimDirection
+                    : (
+                        _characterAnimator != null
+                            ? _characterAnimator.LastFacingDirection
+                            : Vector2.down
+                    );
             OnLocalAttackExecuted?.Invoke(attackDir);
         }
 
-        // Phát VFX tấn công theo hướng nhận từ mạng (dùng cho remote player trong Co-op Online).
+        // Phát VFX tấn công theo hướng nhận từ mạng trên Client (chỉ hiển thị hình ảnh, không tính sát thương cục bộ).
         public void PlayRemoteAttackVfx(Vector2 direction)
         {
-            if (_characterAnimator != null && direction.sqrMagnitude > 0.001f)
+            if (direction.sqrMagnitude > 0.001f)
             {
-                _characterAnimator.SetFacingDirection(direction, _vfxLifetime);
+                _lastAimDirection = direction.normalized;
+                if (_characterAnimator != null)
+                {
+                    _characterAnimator.SetFacingDirection(direction, _vfxLifetime);
+                }
             }
 
-            SpawnAttackVfx();
+            ExecuteAttackInternal(canDealDamage: false);
+        }
+
+        // Chạy trên Host (Server) khi nhận RPC tấn công từ Client: bật Hitbox gây sát thương chuẩn Host-Authoritative.
+        public void PlayServerAuthoritativeAttack(
+            Vector2 direction,
+            float weaponAttackBonus,
+            float weaponCritRateBonus,
+            float weaponCritDamageBonus
+        )
+        {
+            if (direction.sqrMagnitude > 0.001f)
+            {
+                _lastAimDirection = direction.normalized;
+                if (_characterAnimator != null)
+                {
+                    _characterAnimator.SetFacingDirection(direction, _vfxLifetime);
+                }
+            }
+
+            ExecuteAttackInternal(
+                canDealDamage: true,
+                overrideWeaponStats: true,
+                weaponAttackBonus: weaponAttackBonus,
+                weaponCritRateBonus: weaponCritRateBonus,
+                weaponCritDamageBonus: weaponCritDamageBonus
+            );
         }
 
         // Gọi từ Animation Event tại frame vung vũ khí trong 4 clip Attack_up/down/left/right.
         public void SpawnAttackVfx()
         {
-            Vector2 dir =
-                _characterAnimator != null ? _characterAnimator.LastFacingDirection : Vector2.down;
+            // Single-player: tự tính sát thương. Co-op Online: chỉ Host (IsServer) tính sát thương trực tiếp.
+            bool isOnline =
+                NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+            bool canDealDamage =
+                _isLocalControlled && (!isOnline || NetworkManager.Singleton.IsServer);
+            ExecuteAttackInternal(canDealDamage);
+        }
 
-            GameObject prefab = ResolvePrefabForDirection(dir, out bool shouldRotateDefault);
-            if (prefab == null)
+        // Đóng gói AttackExecutionRequest và ủy quyền cho IAttackExecutor hiện tại.
+        private void ExecuteAttackInternal(
+            bool canDealDamage,
+            bool overrideWeaponStats = false,
+            float weaponAttackBonus = 0f,
+            float weaponCritRateBonus = 0f,
+            float weaponCritDamageBonus = 0f
+        )
+        {
+            EnsureAttackExecutor();
+            if (_attackExecutor == null)
             {
                 return;
             }
 
-            Vector3 origin =
-                _vfxSpawnOrigin != null ? _vfxSpawnOrigin.position : transform.position;
-            Vector2 dirOffset = GetOffsetForDirection(dir);
-            Vector3 spawnPos = origin + new Vector3(dirOffset.x, dirOffset.y, 0f);
+            Vector2 dir =
+                _lastAimDirection.sqrMagnitude > 0.0001f
+                    ? _lastAimDirection
+                    : (
+                        _characterAnimator != null
+                            ? _characterAnimator.LastFacingDirection
+                            : Vector2.down
+                    );
 
-            Transform parent = _attachVfxToPlayer ? transform : null;
-            GameObject vfx = Instantiate(prefab, spawnPos, prefab.transform.localRotation, parent);
-
-            bool usesDirectionalAnimator = TryApplyAnimatorDirection(vfx, dir);
-            if (!usesDirectionalAnimator && shouldRotateDefault)
+            AttackExecutionRequest request = new AttackExecutionRequest
             {
-                vfx.transform.localRotation =
-                    Quaternion.Euler(0f, 0f, GetAngleForDirection(dir))
-                    * prefab.transform.localRotation;
+                Direction = dir,
+                SpeedMultiplier = ResolveVfxSpeedMultiplier(),
+                VfxLifetime = _vfxLifetime,
+                HitboxContext = BuildHitboxContext(
+                    canDealDamage,
+                    overrideWeaponStats,
+                    weaponAttackBonus,
+                    weaponCritRateBonus,
+                    weaponCritDamageBonus
+                ),
+            };
 
-                if (dir.x < -0.5f || dir.y < -0.5f)
-                {
-                    Vector3 scale = vfx.transform.localScale;
-                    scale.y = -Mathf.Abs(scale.y);
-                    vfx.transform.localScale = scale;
-                }
+            _attackExecutor.Execute(in request);
+        }
+
+        private WeaponHitboxContext BuildHitboxContext(
+            bool canDealDamage,
+            bool overrideWeaponStats,
+            float overrideWeaponAttack,
+            float overrideWeaponCritRate,
+            float overrideWeaponCritDamage
+        )
+        {
+            CharacterClass playerClass = ResolvePlayerClass();
+            WeaponRecord weapon =
+                EquippedWeapon ?? WeaponSession.Instance.GetEquippedWeapon(playerClass);
+            PlayerState state = _playerController != null ? _playerController.State : null;
+
+            float baseAtk = state != null ? state.Stats.BaseAtk : 15f;
+            float baseCritRate = state != null ? state.Stats.CritRate : 0.10f;
+            float baseCritDamage = state != null ? state.Stats.CritDamage : 1.50f;
+            int attackerLevel = state != null ? state.Level : 1;
+
+            float weaponAtk = overrideWeaponStats
+                ? overrideWeaponAttack
+                : (weapon != null ? weapon.AttackBonus : 0f);
+            float weaponCritRate = overrideWeaponStats
+                ? overrideWeaponCritRate
+                : (weapon != null ? weapon.NormalizedCritRateBonus : 0f);
+            float weaponCritDamage = overrideWeaponStats
+                ? overrideWeaponCritDamage
+                : (weapon != null ? weapon.NormalizedCritDamageBonus : 0f);
+
+            ElementType attackElement =
+                playerClass == CharacterClass.Mage ? ElementType.Neutral : ElementType.Physical;
+
+            return new WeaponHitboxContext
+            {
+                OwnerRoot = transform,
+                BaseAttack = baseAtk,
+                WeaponAttack = weaponAtk,
+                BonusAttackPct = 0f,
+                SkillMultiplier = 1f,
+                ElementalDamagePct = 0f,
+                CritRate = baseCritRate + weaponCritRate,
+                CritDamageMultiplier = baseCritDamage + weaponCritDamage,
+                AttackerLevel = attackerLevel,
+                ArmorPenPct = 0f,
+                AttackElement = attackElement,
+                CanDealDamage = canDealDamage,
+            };
+        }
+
+        // Xác định class nhân vật hiện tại từ PlayerState hoặc CharacterSelectionSession.
+        private CharacterClass ResolvePlayerClass()
+        {
+            if (_playerController != null && _playerController.State != null)
+            {
+                return _playerController.State.CharacterClass;
             }
 
-            ApplySortingOrder(vfx, dir);
+            return CharacterSelectionSession.Instance.SelectedClass;
+        }
 
-            float speedMultiplier = ResolveVfxSpeedMultiplier();
-            ApplyVfxAnimatorSpeed(vfx, speedMultiplier);
-
-            if (_vfxLifetime > 0f)
+        // Nạp vũ khí khởi đầu từ Backend thông qua IWeaponApiClient (tách biệt hoàn toàn khỏi UnityWebRequest).
+        private async void LoadStarterWeaponFromDatabaseAsync(CharacterClass playerClass)
+        {
+            IWeaponApiClient apiClient = _weaponApiClient ?? GameManager.Instance?.WeaponApiClient;
+            if (apiClient == null)
             {
-                Destroy(vfx, _vfxLifetime / speedMultiplier);
+                return;
             }
+
+            string starterItemId = WeaponRecord.GetStarterItemId(playerClass);
+            ApiResult<WeaponRecord> result = await apiClient.GetWeaponByItemIdAsync(starterItemId);
+            if (_isDestroyed || result == null || !result.IsSuccess || result.Data == null)
+            {
+                return;
+            }
+
+            WeaponSession.Instance.SetEquippedWeapon(playerClass, result.Data);
+            SetEquippedWeapon(result.Data);
         }
 
         private float ResolveVfxSpeedMultiplier()
@@ -261,20 +497,6 @@ namespace Game.Modules.Player.Shared
 
             // Nếu đánh nhanh hơn thời lượng clip VFX thì tăng tốc clip để không bị chồng đòn.
             return _vfxLifetime > _attackCooldown ? _vfxLifetime / _attackCooldown : 1f;
-        }
-
-        private static void ApplyVfxAnimatorSpeed(GameObject vfx, float speedMultiplier)
-        {
-            if (Mathf.Approximately(speedMultiplier, 1f))
-            {
-                return;
-            }
-
-            Animator[] animators = vfx.GetComponentsInChildren<Animator>();
-            for (int i = 0; i < animators.Length; i++)
-            {
-                animators[i].speed = speedMultiplier;
-            }
         }
 
         private bool TryGetMouseAimDirection(out Vector2 direction)
@@ -311,134 +533,6 @@ namespace Game.Modules.Player.Shared
 
             direction = delta.normalized;
             return true;
-        }
-
-        private static bool TryApplyAnimatorDirection(GameObject vfx, Vector2 dir)
-        {
-            Animator[] animators = vfx.GetComponentsInChildren<Animator>();
-            bool appliedAny = false;
-
-            for (int a = 0; a < animators.Length; a++)
-            {
-                Animator animator = animators[a];
-                bool hasMoveX = false;
-                bool hasMoveY = false;
-                AnimatorControllerParameter[] parameters = animator.parameters;
-                for (int i = 0; i < parameters.Length; i++)
-                {
-                    if (parameters[i].nameHash == MoveXHash)
-                    {
-                        hasMoveX = true;
-                    }
-                    else if (parameters[i].nameHash == MoveYHash)
-                    {
-                        hasMoveY = true;
-                    }
-                }
-
-                if (hasMoveX && hasMoveY)
-                {
-                    animator.SetFloat(MoveXHash, dir.x);
-                    animator.SetFloat(MoveYHash, dir.y);
-                    appliedAny = true;
-                }
-            }
-
-            return appliedAny;
-        }
-
-        private GameObject ResolvePrefabForDirection(Vector2 dir, out bool shouldRotateDefault)
-        {
-            shouldRotateDefault = false;
-
-            if (dir.y > 0.5f && _slashUpPrefab != null)
-            {
-                return _slashUpPrefab;
-            }
-
-            if (dir.y < -0.5f && _slashDownPrefab != null)
-            {
-                return _slashDownPrefab;
-            }
-
-            if (dir.x < -0.5f && _slashLeftPrefab != null)
-            {
-                return _slashLeftPrefab;
-            }
-
-            if (dir.x > 0.5f && _slashRightPrefab != null)
-            {
-                return _slashRightPrefab;
-            }
-
-            shouldRotateDefault = true;
-            return _defaultSlashPrefab;
-        }
-
-        private Vector2 GetOffsetForDirection(Vector2 dir)
-        {
-            if (dir.y > 0.5f)
-            {
-                return _offsetUp;
-            }
-
-            if (dir.y < -0.5f)
-            {
-                return _offsetDown;
-            }
-
-            if (dir.x < -0.5f)
-            {
-                return _offsetLeft;
-            }
-
-            return _offsetRight;
-        }
-
-        private static float GetAngleForDirection(Vector2 dir)
-        {
-            if (dir.y > 0.5f)
-            {
-                return 90f;
-            }
-
-            if (dir.y < -0.5f)
-            {
-                return -90f;
-            }
-
-            if (dir.x < -0.5f)
-            {
-                return 180f;
-            }
-
-            return 0f;
-        }
-
-        private void ApplySortingOrder(GameObject vfx, Vector2 dir)
-        {
-            if (_playerSpriteRenderer == null)
-            {
-                return;
-            }
-
-            int baseOrder = _playerSpriteRenderer.sortingOrder - 1;
-
-            SpriteRenderer[] renderers = vfx.GetComponentsInChildren<SpriteRenderer>();
-            int minOrder = int.MaxValue;
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                if (renderers[i].sortingOrder < minOrder)
-                {
-                    minOrder = renderers[i].sortingOrder;
-                }
-            }
-
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                renderers[i].sortingLayerID = _playerSpriteRenderer.sortingLayerID;
-                renderers[i].sortingOrder = baseOrder + (renderers[i].sortingOrder - minOrder);
-            }
         }
     }
 }
