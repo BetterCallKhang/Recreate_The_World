@@ -58,9 +58,10 @@ Recreate_The_World/
 ├── AGENTS.md                    # Luật bắt buộc cho AI agent
 ├── .editorconfig                # Format code (UTF-8, LF, 4 space)
 ├── .gitattributes               # Git LFS cho asset binary
-├── .env.example                 # Cấu hình mẫu cho môi trường dev (DB/API/JWT/Mailpit)
-├── docker-compose.yml            # Docker Compose chính (PostgreSQL + API)
-├── docker-compose.dev.yml        # Docker Compose dev (PostgreSQL + DbGate + Mailpit)
+├── .env.local.example           # Cấu hình mẫu cho local dev (DB/API/JWT/Mailpit)
+├── .env.example                 # Cấu hình mẫu cho deploy/prod (Neon/secret manager)
+├── docker-compose.yml           # Docker Compose chính (PostgreSQL + API)
+├── docker-compose.dev.yml       # Docker Compose dev (PostgreSQL + DbGate + Mailpit)
 ├── package.json                 # husky + commitlint + OpenAPI lint (Node tooling)
 └── README.md
 ```
@@ -113,7 +114,7 @@ Lệnh này sẽ:
 - `dotnet restore src/RecreateTheWorld.Api.Tests`: restore NuGet package cho test API
 - `npm --prefix src/recreate_the_world_user_web ci`: cài dependency web user
 - `npm --prefix src/recreate_the_world_admin_web ci`: cài dependency web admin
-- Tạo `.env` từ `.env.example` nếu chưa có (không ghi đè file `.env` đang có)
+- Tạo `.env` từ `.env.local.example` nếu chưa có (không ghi đè file `.env` đang có)
 - Tạo `.ai/config.local.json` từ `.ai/config.json` nếu chưa có (file này đã được gitignore)
 
 Không có bước này, commit sai format có thể không bị chặn ở local (CI vẫn bắt), và các lệnh format/EF/coverage có thể thiếu tool.
