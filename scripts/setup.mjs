@@ -18,7 +18,7 @@ function copyIfMissing(sourcePath, targetPath, label) {
   console.log(`Da tao ${label}.`);
 }
 
-copyIfMissing(resolve(root, ".env.local.example"), resolve(root, ".env"), ".env");
+copyIfMissing(resolve(root, ".env.local.example"), resolve(root, ".env.local"), ".env.local");
 copyIfMissing(
   resolve(root, ".ai/config.json"),
   resolve(root, ".ai/config.local.json"),

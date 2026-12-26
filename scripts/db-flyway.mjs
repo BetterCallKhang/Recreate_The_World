@@ -13,8 +13,12 @@ const PROJECT_DIR = path.join(REPO_ROOT, "database");
 const ALLOWED_COMMANDS = new Set(["info", "migrate", "validate", "repair"]);
 
 function readDotEnv() {
-    const file = path.join(REPO_ROOT, ".env");
-    if (!fs.existsSync(file)) {
+    const envFiles = [".env.local", ".env"];
+    const file = envFiles
+        .map((name) => path.join(REPO_ROOT, name))
+        .find((candidate) => fs.existsSync(candidate));
+
+    if (!file) {
         return {};
     }
 
@@ -68,7 +72,7 @@ const env = {
 };
 
 if (!env.POSTGRES_PASSWORD) {
-    console.error("Thieu POSTGRES_PASSWORD. Tao .env tu .env.local.example (local) hoac .env.example (deploy) roi export bien moi truong.");
+    console.error("Thieu POSTGRES_PASSWORD. Tao .env.local tu .env.local.example (local) hoac .env tu .env.example (deploy), hoac export bien moi truong.");
     process.exit(1);
 }
 

@@ -1,6 +1,6 @@
 // Scaffold DbContext + entity tu database dev (DB-first).
 // Chay: npm run db:scaffold
-// Yeu cau: Docker database dang chay, da chay migration, .env co POSTGRES_PASSWORD.
+// Yeu cau: Docker database dang chay, da chay migration, .env.local/.env co POSTGRES_PASSWORD.
 
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -13,8 +13,12 @@ const ENTITIES_DIR = path.join(PROJECT_DIR, "Core/Domain/Entities");
 const DB_CONTEXT_FILE = path.join(PROJECT_DIR, "Core/Persistence/AppDbContext.cs");
 
 function readDotEnv() {
-    const file = path.join(REPO_ROOT, ".env");
-    if (!fs.existsSync(file)) {
+    const envFiles = [".env.local", ".env"];
+    const file = envFiles
+        .map((name) => path.join(REPO_ROOT, name))
+        .find((candidate) => fs.existsSync(candidate));
+
+    if (!file) {
         return {};
     }
 
@@ -110,7 +114,7 @@ const password = process.env.POSTGRES_PASSWORD ?? dotenv.POSTGRES_PASSWORD;
 const sslMode = process.env.POSTGRES_SSLMODE ?? dotenv.POSTGRES_SSLMODE ?? "";
 
 if (!password) {
-    console.error("Thieu POSTGRES_PASSWORD. Tao .env tu .env.local.example (local) hoac .env.example (deploy) roi export bien moi truong.");
+    console.error("Thieu POSTGRES_PASSWORD. Tao .env.local tu .env.local.example (local) hoac .env tu .env.example (deploy), hoac export bien moi truong.");
     process.exit(1);
 }
 
