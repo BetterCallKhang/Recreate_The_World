@@ -22,7 +22,7 @@
 
 ## 2. Mục đích và use case
 
-Lưu lựa chọn class nhân vật của người chơi vào bảng `save_slots` trong PostgreSQL khi người chơi hoàn tất chọn nhân vật ở `CharacterSelectionScene`, để các lần đăng nhập sau có thể vào thẳng gameplay.
+Lưu lựa chọn class nhân vật của người chơi vào bộ bảng mới `save_slot` -> `player_saves` -> `player_characters` trong PostgreSQL khi người chơi hoàn tất chọn nhân vật ở `CharacterSelectionScene`, để các lần đăng nhập sau có thể vào thẳng gameplay.
 
 Use case:
 
@@ -49,7 +49,7 @@ Không chép schema ở đây. Chi tiết field xem Swagger UI (`/swagger`).
 |---|---|---|
 | 1 | Bắt buộc có JWT hợp lệ chứa `sub` / `NameIdentifier` dạng UUID | Nếu thiếu hoặc sai định dạng trả `401 Unauthorized` |
 | 2 | Chuẩn hóa `className` (`Trim().ToLowerInvariant()`) và tra cứu trong bảng `characters` | Không tìm thấy class tương ứng -> trả `400 Bad Request` (`VALIDATION_INVALID_REQUEST`) |
-| 3 | Kiểm tra bản ghi tồn tại trong `save_slots` theo cặp `(user_id, slot_index)` | Chưa có: tạo mới bản ghi với `level = 1`, `coins = 0`, `play_time_seconds = 0`, `payload = "{}"`, chỉ số hiện tại bằng chỉ số gốc của `Character`. Đã có: ghi đè `character_id`, `save_name`, reset `level = 1` và các chỉ số hiện tại theo `Character` mới, cập nhật `updated_at` |
+| 3 | Kiểm tra bản ghi tồn tại trong `save_slot` theo cặp `(user_id, slot_index)` | Chưa có: tạo mới đồng bộ `save_slot`, `player_saves` và `player_characters` (`level = 1`, `gold = 0`, `lives_remaining = 3`, `play_time_seconds = 0`, HP/Mana bằng chỉ số gốc của `Character`). Đã có: ghi đè `save_name` và cập nhật `player_characters` theo `Character` mới, cập nhật `updated_at` |
 | 4 | Nếu `saveName` rỗng hoặc toàn khoảng trắng | Mặc định lấy `character.Name` |
 
 Ghi chú:

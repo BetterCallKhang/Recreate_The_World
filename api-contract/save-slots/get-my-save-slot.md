@@ -10,8 +10,8 @@
 |---|---|
 | Trạng thái | `draft` |
 | Tên feature | Lấy nhân vật / save slot hiện tại của tài khoản |
-| Operation ID | `getMySaveSlot` |
-| Endpoint | `GET /api/save-slots/me` |
+| Operation ID | `getMySaveSlot`, `listMySaveSlots`, `deleteMySaveSlot` |
+| Endpoint | `GET /api/save-slots/me`, `GET /api/save-slots`, `DELETE /api/save-slots/{slotId}` |
 | Module / domain | `SAVE_SLOTS` |
 | Owner FE | Unity Client |
 | Owner BE | Backend API |
@@ -48,8 +48,8 @@ Không chép schema ở đây. Chi tiết field xem Swagger UI (`/swagger`).
 | # | Quy tắc | Kết quả / side effect |
 |---|---|---|
 | 1 | Bắt buộc có JWT hợp lệ chứa `sub` / `NameIdentifier` dạng UUID | Nếu thiếu hoặc sai định dạng trả `401 Unauthorized` |
-| 2 | Truy vấn bảng `save_slots` theo `user_id`, sắp xếp tăng dần theo `slot_index` và lấy bản ghi đầu tiên kèm `Character` | Trả `200 OK` với dữ liệu save + chỉ số gốc của class nhân vật |
-| 3 | User chưa có bất kỳ bản ghi nào trong `save_slots` | Trả `404 Not Found` |
+| 2 | Truy vấn chuỗi `save_slot` -> `player_saves` -> `player_characters` -> `characters` theo `user_id`, ưu tiên bản ghi mới cập nhật nhất (`updated_at DESC, slot_index ASC`) | Trả `200 OK` kèm `playerSaveId`, `playerCharacterId`, dữ liệu save và chỉ số gốc của class nhân vật |
+| 3 | User chưa có bất kỳ bản ghi nào trong `save_slot` | Trả `404 Not Found` |
 
 Ghi chú:
 

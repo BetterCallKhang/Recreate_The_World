@@ -13,25 +13,46 @@ public sealed class SaveSlotRepository : ISaveSlotRepository
         _dbContext = dbContext;
     }
 
-    public Task<SaveSlot?> GetPrimaryByUserIdAsync(Guid userId, CancellationToken cancellationToken)
+    public Task<SaveSlot1?> GetPrimaryByUserIdAsync(Guid userId, CancellationToken cancellationToken)
     {
-        return _dbContext
-            .SaveSlots.AsNoTracking()
-            .Include(slot => slot.Character)
+        return BuildSlotWithCharacterQuery(asNoTracking: true)
             .Where(slot => slot.UserId == userId)
             .OrderByDescending(slot => slot.UpdatedAt)
             .ThenBy(slot => slot.SlotIndex)
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    public Task<SaveSlot?> GetByUserAndSlotAsync(
+    public Task<List<SaveSlot1>> GetAllByUserIdAsync(
+        Guid userId,
+        CancellationToken cancellationToken
+    )
+    {
+        return BuildSlotWithCharacterQuery(asNoTracking: true)
+            .Where(slot => slot.UserId == userId)
+            .OrderBy(slot => slot.SlotIndex)
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<SaveSlot1?> GetByIdAndUserAsync(
+        Guid slotId,
+        Guid userId,
+        CancellationToken cancellationToken
+    )
+    {
+        return BuildSlotWithCharacterQuery(asNoTracking: false)
+            .FirstOrDefaultAsync(
+                slot => slot.Id == slotId && slot.UserId == userId,
+                cancellationToken
+            );
+    }
+
+    public Task<SaveSlot1?> GetByUserAndSlotAsync(
         Guid userId,
         short slotIndex,
         CancellationToken cancellationToken
     )
     {
-        return _dbContext
-            .SaveSlots.Include(slot => slot.Character)
+        return BuildSlotWithCharacterQuery(asNoTracking: false)
             .FirstOrDefaultAsync(
                 slot => slot.UserId == userId && slot.SlotIndex == slotIndex,
                 cancellationToken
@@ -51,8 +72,20 @@ public sealed class SaveSlotRepository : ISaveSlotRepository
             );
     }
 
-    public void Add(SaveSlot saveSlot) => _dbContext.SaveSlots.Add(saveSlot);
+    public void Add(SaveSlot1 saveSlot) => _dbContext.SaveSlots1.Add(saveSlot);
+
+    public void Remove(SaveSlot1 saveSlot) => _dbContext.SaveSlots1.Remove(saveSlot);
 
     public Task SaveChangesAsync(CancellationToken cancellationToken) =>
         _dbContext.SaveChangesAsync(cancellationToken);
+
+    private IQueryable<SaveSlot1> BuildSlotWithCharacterQuery(bool asNoTracking)
+    {
+        IQueryable<SaveSlot1> query = _dbContext
+            .SaveSlots1.Include(slot => slot.PlayerSaves)
+                .ThenInclude(ps => ps.PlayerCharacter)
+                    .ThenInclude(pc => pc!.Character);
+
+        return asNoTracking ? query.AsNoTracking() : query;
+    }
 }
