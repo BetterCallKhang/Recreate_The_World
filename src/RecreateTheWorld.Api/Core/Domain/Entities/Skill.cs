@@ -25,6 +25,10 @@ public partial class Skill
 
     public DateTime UpdatedAt { get; set; }
 
+    public bool IsActive { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public virtual Character Character { get; set; } = null!;
 
     public virtual ICollection<PlayerSkill> PlayerSkills { get; set; } = new List<PlayerSkill>();

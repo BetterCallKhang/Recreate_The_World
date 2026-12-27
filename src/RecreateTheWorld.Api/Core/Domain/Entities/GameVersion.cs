@@ -17,5 +17,7 @@ public partial class GameVersion
 
     public DateTime UpdatedAt { get; set; }
 
+    public bool IsActive { get; set; }
+
     public virtual ICollection<News> News { get; set; } = new List<News>();
 }

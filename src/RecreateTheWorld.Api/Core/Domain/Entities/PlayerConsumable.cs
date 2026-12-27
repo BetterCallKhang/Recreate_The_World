@@ -13,5 +13,7 @@ public partial class PlayerConsumable
 
     public DateTime UpdatedAt { get; set; }
 
+    public short? EquippedSlot { get; set; }
+
     public virtual PlayerItem PlayerItem { get; set; } = null!;
 }

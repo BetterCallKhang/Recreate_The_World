@@ -19,6 +19,10 @@ public partial class Map
 
     public int SortOrder { get; set; }
 
+    public bool IsActive { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public virtual Enemy? Enemy { get; set; }
 
     public virtual ICollection<Scene> Scenes { get; set; } = new List<Scene>();

@@ -17,33 +17,30 @@ public sealed class SaveSlotServiceTests
     public async Task GetCurrentSaveAsync_ExistingSlot_ReturnsMappedResponse()
     {
         var userId = Guid.NewGuid();
-        var warrior = CreateWarrior();
-        var slot = new SaveSlot
-        {
-            Id = Guid.NewGuid(),
-            UserId = userId,
-            CharacterId = warrior.Id,
-            Character = warrior,
-            SlotIndex = 1,
-            SaveName = "Raito",
-            Level = 5,
-            CurrentHp = 264,
-            CurrentMana = 120,
-            CurrentAttack = 19,
-            CurrentDefense = 180,
-            Coins = 500,
-            PlayTimeSeconds = 360,
-            Payload = "{}",
-            CreatedAt = Now.UtcDateTime,
-            UpdatedAt = Now.UtcDateTime,
-        };
+        Character warrior = CreateWarrior();
+        SaveSlot1 slot = CreateSaveSlotWithCharacter(
+            userId,
+            warrior,
+            slotIndex: 1,
+            saveName: "Raito",
+            level: 5,
+            currentHp: 264,
+            currentMana: 120,
+            gold: 500,
+            playTimeSeconds: 360
+        );
         var repository = new FakeSaveSlotRepository { PrimarySlot = slot };
         var service = new SaveSlotService(repository, new FixedTimeProvider(Now));
 
-        var response = await service.GetCurrentSaveAsync(userId, CancellationToken.None);
+        SaveSlotResponse? response = await service.GetCurrentSaveAsync(
+            userId,
+            CancellationToken.None
+        );
 
         Assert.NotNull(response);
         Assert.Equal(slot.Id, response.Id);
+        Assert.Equal(slot.PlayerSaves.First().Id, response.PlayerSaveId);
+        Assert.Equal(slot.PlayerSaves.First().PlayerCharacter!.Id, response.PlayerCharacterId);
         Assert.Equal((short)1, response.SlotIndex);
         Assert.Equal("Raito", response.CharacterName);
         Assert.Equal("Warrior", response.ClassName);
@@ -60,20 +57,42 @@ public sealed class SaveSlotServiceTests
         var repository = new FakeSaveSlotRepository { PrimarySlot = null };
         var service = new SaveSlotService(repository, new FixedTimeProvider(Now));
 
-        var response = await service.GetCurrentSaveAsync(Guid.NewGuid(), CancellationToken.None);
+        SaveSlotResponse? response = await service.GetCurrentSaveAsync(
+            Guid.NewGuid(),
+            CancellationToken.None
+        );
 
         Assert.Null(response);
     }
 
     [Fact]
-    public async Task CreateOrUpdateSaveAsync_NewSlotWithoutSaveName_CreatesSlotWithCharacterBaseStats()
+    public async Task GetAllSavesAsync_MultipleSlots_ReturnsAllMappedSlots()
     {
         var userId = Guid.NewGuid();
-        var warrior = CreateWarrior();
+        SaveSlot1 slot1 = CreateSaveSlotWithCharacter(userId, CreateWarrior(), 1, "Slot 1");
+        SaveSlot1 slot2 = CreateSaveSlotWithCharacter(userId, CreateMage(), 2, "Slot 2");
+        var repository = new FakeSaveSlotRepository { AllSlots = [slot1, slot2] };
+        var service = new SaveSlotService(repository, new FixedTimeProvider(Now));
+
+        IReadOnlyList<SaveSlotResponse> responses = await service.GetAllSavesAsync(
+            userId,
+            CancellationToken.None
+        );
+
+        Assert.Equal(2, responses.Count);
+        Assert.Equal("Warrior", responses[0].ClassName);
+        Assert.Equal("Mage", responses[1].ClassName);
+    }
+
+    [Fact]
+    public async Task CreateOrUpdateSaveAsync_NewSlotWithoutSaveName_CreatesSlotWithPlayerSaveAndCharacter()
+    {
+        var userId = Guid.NewGuid();
+        Character warrior = CreateWarrior();
         var repository = new FakeSaveSlotRepository { MatchedCharacter = warrior };
         var service = new SaveSlotService(repository, new FixedTimeProvider(Now));
 
-        var response = await service.CreateOrUpdateSaveAsync(
+        SaveSlotResponse response = await service.CreateOrUpdateSaveAsync(
             userId,
             new CreateSaveSlotRequest
             {
@@ -87,26 +106,30 @@ public sealed class SaveSlotServiceTests
         Assert.Equal("warrior", repository.LastQueriedClassName);
         Assert.NotNull(repository.AddedSlot);
         Assert.Equal(userId, repository.AddedSlot.UserId);
-        Assert.Equal(warrior.Id, repository.AddedSlot.CharacterId);
         Assert.Equal("Raito", repository.AddedSlot.SaveName);
-        Assert.Equal(1, repository.AddedSlot.Level);
-        Assert.Equal(200, repository.AddedSlot.CurrentHp);
-        Assert.Equal(100, repository.AddedSlot.CurrentMana);
-        Assert.Equal(15, repository.AddedSlot.CurrentAttack);
-        Assert.Equal(150, repository.AddedSlot.CurrentDefense);
         Assert.Equal(Now.UtcDateTime, repository.AddedSlot.CreatedAt);
+        Assert.Single(repository.AddedSlot.PlayerSaves);
+
+        PlayerSafe createdSave = repository.AddedSlot.PlayerSaves.First();
+        Assert.Equal(userId, createdSave.UserId);
+        Assert.NotNull(createdSave.PlayerCharacter);
+        Assert.Equal(warrior.Id, createdSave.PlayerCharacter.CharacterId);
+        Assert.Equal(1, createdSave.PlayerCharacter.Level);
+        Assert.Equal(200, createdSave.PlayerCharacter.CurrentHp);
+        Assert.Equal(100, createdSave.PlayerCharacter.CurrentMana);
         Assert.Equal(1, repository.SaveChangesCallCount);
 
         Assert.Equal("Warrior", response.ClassName);
         Assert.Equal(200, response.BaseHp);
         Assert.Equal((short)1, response.SlotIndex);
+        Assert.Equal(createdSave.Id, response.PlayerSaveId);
     }
 
     [Fact]
     public async Task CreateOrUpdateSaveAsync_NewSlotWithCustomSaveName_TrimsSaveName()
     {
         var userId = Guid.NewGuid();
-        var mage = CreateMage();
+        Character mage = CreateMage();
         var repository = new FakeSaveSlotRepository { MatchedCharacter = mage };
         var service = new SaveSlotService(repository, new FixedTimeProvider(Now));
 
@@ -127,30 +150,25 @@ public sealed class SaveSlotServiceTests
     }
 
     [Fact]
-    public async Task CreateOrUpdateSaveAsync_ExistingSlot_OverwritesCharacterAndUpdatesTimestamp()
+    public async Task CreateOrUpdateSaveAsync_ExistingSlot_OverwritesPlayerCharacterAndUpdatesTimestamp()
     {
         var userId = Guid.NewGuid();
-        var warrior = CreateWarrior();
-        var mage = CreateMage();
-        var existingSlot = new SaveSlot
-        {
-            Id = Guid.NewGuid(),
-            UserId = userId,
-            CharacterId = warrior.Id,
-            Character = warrior,
-            SlotIndex = 1,
-            SaveName = "Old Save",
-            Level = 12,
-            CurrentHp = 400,
-            CurrentMana = 150,
-            CurrentAttack = 40,
-            CurrentDefense = 200,
-            Coins = 999,
-            PlayTimeSeconds = 1200,
-            Payload = "{}",
-            CreatedAt = Now.AddDays(-2).UtcDateTime,
-            UpdatedAt = Now.AddDays(-1).UtcDateTime,
-        };
+        Character warrior = CreateWarrior();
+        Character mage = CreateMage();
+        SaveSlot1 existingSlot = CreateSaveSlotWithCharacter(
+            userId,
+            warrior,
+            slotIndex: 1,
+            saveName: "Old Save",
+            level: 12,
+            currentHp: 400,
+            currentMana: 150,
+            gold: 999,
+            playTimeSeconds: 1200
+        );
+        existingSlot.CreatedAt = Now.AddDays(-2).UtcDateTime;
+        existingSlot.UpdatedAt = Now.AddDays(-1).UtcDateTime;
+
         var repository = new FakeSaveSlotRepository
         {
             MatchedCharacter = mage,
@@ -158,7 +176,7 @@ public sealed class SaveSlotServiceTests
         };
         var service = new SaveSlotService(repository, new FixedTimeProvider(Now));
 
-        var response = await service.CreateOrUpdateSaveAsync(
+        SaveSlotResponse response = await service.CreateOrUpdateSaveAsync(
             userId,
             new CreateSaveSlotRequest
             {
@@ -171,14 +189,15 @@ public sealed class SaveSlotServiceTests
 
         Assert.Null(repository.AddedSlot);
         Assert.Equal(1, repository.SaveChangesCallCount);
-        Assert.Equal(mage.Id, existingSlot.CharacterId);
         Assert.Equal("New Yuui Run", existingSlot.SaveName);
-        Assert.Equal(1, existingSlot.Level);
-        Assert.Equal(100, existingSlot.CurrentHp);
-        Assert.Equal(200, existingSlot.CurrentMana);
-        Assert.Equal(25, existingSlot.CurrentAttack);
-        Assert.Equal(60, existingSlot.CurrentDefense);
         Assert.Equal(Now.UtcDateTime, existingSlot.UpdatedAt);
+
+        PlayerCharacter updatedChar = existingSlot.PlayerSaves.First().PlayerCharacter!;
+        Assert.Equal(mage.Id, updatedChar.CharacterId);
+        Assert.Equal(1, updatedChar.Level);
+        Assert.Equal(100, updatedChar.CurrentHp);
+        Assert.Equal(200, updatedChar.CurrentMana);
+        Assert.Equal(0, updatedChar.Gold);
 
         Assert.Equal(existingSlot.Id, response.Id);
         Assert.Equal("Mage", response.ClassName);
@@ -191,19 +210,83 @@ public sealed class SaveSlotServiceTests
         var repository = new FakeSaveSlotRepository { MatchedCharacter = null };
         var service = new SaveSlotService(repository, new FixedTimeProvider(Now));
 
-        var exception = await Assert.ThrowsAsync<ApiException>(
-            () =>
-                service.CreateOrUpdateSaveAsync(
-                    Guid.NewGuid(),
-                    new CreateSaveSlotRequest { ClassName = "Paladin", SlotIndex = 1 },
-                    CancellationToken.None
-                )
+        ApiException exception = await Assert.ThrowsAsync<ApiException>(() =>
+            service.CreateOrUpdateSaveAsync(
+                Guid.NewGuid(),
+                new CreateSaveSlotRequest { ClassName = "Paladin", SlotIndex = 1 },
+                CancellationToken.None
+            )
         );
 
         Assert.Equal(400, exception.StatusCode);
         Assert.Equal(ErrorCodes.ValidationInvalidRequest, exception.Code);
         Assert.Null(repository.AddedSlot);
         Assert.Equal(0, repository.SaveChangesCallCount);
+    }
+
+    [Fact]
+    public async Task DeleteSaveAsync_ExistingSlot_RemovesAndReturnsTrue()
+    {
+        var userId = Guid.NewGuid();
+        SaveSlot1 slot = CreateSaveSlotWithCharacter(userId, CreateWarrior(), 1, "To Delete");
+        var repository = new FakeSaveSlotRepository { SlotById = slot };
+        var service = new SaveSlotService(repository, new FixedTimeProvider(Now));
+
+        bool deleted = await service.DeleteSaveAsync(userId, slot.Id, CancellationToken.None);
+
+        Assert.True(deleted);
+        Assert.Same(slot, repository.RemovedSlot);
+        Assert.Equal(1, repository.SaveChangesCallCount);
+    }
+
+    private static SaveSlot1 CreateSaveSlotWithCharacter(
+        Guid userId,
+        Character character,
+        short slotIndex,
+        string saveName,
+        int level = 1,
+        int? currentHp = null,
+        int? currentMana = null,
+        int gold = 0,
+        int playTimeSeconds = 0
+    )
+    {
+        var slotId = Guid.NewGuid();
+        var playerSaveId = Guid.NewGuid();
+        var playerCharacter = new PlayerCharacter
+        {
+            Id = Guid.NewGuid(),
+            PlayerSaveId = playerSaveId,
+            CharacterId = character.Id,
+            Character = character,
+            Level = level,
+            CurrentHp = currentHp ?? character.Hp,
+            CurrentMana = currentMana ?? character.Mana,
+            Gold = gold,
+            PlayTimeSeconds = playTimeSeconds,
+            LivesRemaining = 3,
+            CreatedAt = Now.UtcDateTime,
+            UpdatedAt = Now.UtcDateTime,
+        };
+        var playerSave = new PlayerSafe
+        {
+            Id = playerSaveId,
+            SaveSlotId = slotId,
+            UserId = userId,
+            PlayerCharacter = playerCharacter,
+            CreatedAt = Now.UtcDateTime,
+            UpdatedAt = Now.UtcDateTime,
+        };
+        return new SaveSlot1
+        {
+            Id = slotId,
+            UserId = userId,
+            SlotIndex = slotIndex,
+            SaveName = saveName,
+            CreatedAt = Now.UtcDateTime,
+            UpdatedAt = Now.UtcDateTime,
+            PlayerSaves = [playerSave],
+        };
     }
 
     private static Character CreateWarrior() =>
@@ -240,38 +323,48 @@ public sealed class SaveSlotServiceTests
             CreatedAt = Now.UtcDateTime,
         };
 
-    private sealed class FixedTimeProvider : TimeProvider
+    private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
     {
-        private readonly DateTimeOffset _now;
-
-        public FixedTimeProvider(DateTimeOffset now)
-        {
-            _now = now;
-        }
-
-        public override DateTimeOffset GetUtcNow() => _now;
+        public override DateTimeOffset GetUtcNow() => now;
     }
 
     private sealed class FakeSaveSlotRepository : ISaveSlotRepository
     {
-        public SaveSlot? PrimarySlot { get; init; }
+        public SaveSlot1? PrimarySlot { get; init; }
 
-        public SaveSlot? ExistingSlot { get; init; }
+        public List<SaveSlot1> AllSlots { get; init; } = [];
+
+        public SaveSlot1? SlotById { get; init; }
+
+        public SaveSlot1? ExistingSlot { get; init; }
 
         public Character? MatchedCharacter { get; init; }
 
         public string? LastQueriedClassName { get; private set; }
 
-        public SaveSlot? AddedSlot { get; private set; }
+        public SaveSlot1? AddedSlot { get; private set; }
+
+        public SaveSlot1? RemovedSlot { get; private set; }
 
         public int SaveChangesCallCount { get; private set; }
 
-        public Task<SaveSlot?> GetPrimaryByUserIdAsync(
+        public Task<SaveSlot1?> GetPrimaryByUserIdAsync(
             Guid userId,
             CancellationToken cancellationToken
         ) => Task.FromResult(PrimarySlot);
 
-        public Task<SaveSlot?> GetByUserAndSlotAsync(
+        public Task<List<SaveSlot1>> GetAllByUserIdAsync(
+            Guid userId,
+            CancellationToken cancellationToken
+        ) => Task.FromResult(AllSlots);
+
+        public Task<SaveSlot1?> GetByIdAndUserAsync(
+            Guid slotId,
+            Guid userId,
+            CancellationToken cancellationToken
+        ) => Task.FromResult(SlotById);
+
+        public Task<SaveSlot1?> GetByUserAndSlotAsync(
             Guid userId,
             short slotIndex,
             CancellationToken cancellationToken
@@ -286,9 +379,14 @@ public sealed class SaveSlotServiceTests
             return Task.FromResult(MatchedCharacter);
         }
 
-        public void Add(SaveSlot saveSlot)
+        public void Add(SaveSlot1 saveSlot)
         {
             AddedSlot = saveSlot;
+        }
+
+        public void Remove(SaveSlot1 saveSlot)
+        {
+            RemovedSlot = saveSlot;
         }
 
         public Task SaveChangesAsync(CancellationToken cancellationToken)

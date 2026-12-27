@@ -21,6 +21,10 @@ public partial class Scene
 
     public int SortOrder { get; set; }
 
+    public bool IsActive { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public virtual Map Map { get; set; } = null!;
 
     public virtual ICollection<Npc> Npcs { get; set; } = new List<Npc>();

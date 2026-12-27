@@ -33,6 +33,10 @@ public partial class Enemy
 
     public DateTime UpdatedAt { get; set; }
 
+    public bool IsActive { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public virtual EnemyDrop? EnemyDrop { get; set; }
 
     public virtual Map Map { get; set; } = null!;

@@ -4,9 +4,17 @@ namespace RecreateTheWorld.Api.Features.SaveSlots.Repositories;
 
 public interface ISaveSlotRepository
 {
-    Task<SaveSlot?> GetPrimaryByUserIdAsync(Guid userId, CancellationToken cancellationToken);
+    Task<SaveSlot1?> GetPrimaryByUserIdAsync(Guid userId, CancellationToken cancellationToken);
 
-    Task<SaveSlot?> GetByUserAndSlotAsync(
+    Task<List<SaveSlot1>> GetAllByUserIdAsync(Guid userId, CancellationToken cancellationToken);
+
+    Task<SaveSlot1?> GetByIdAndUserAsync(
+        Guid slotId,
+        Guid userId,
+        CancellationToken cancellationToken
+    );
+
+    Task<SaveSlot1?> GetByUserAndSlotAsync(
         Guid userId,
         short slotIndex,
         CancellationToken cancellationToken
@@ -17,7 +25,9 @@ public interface ISaveSlotRepository
         CancellationToken cancellationToken
     );
 
-    void Add(SaveSlot saveSlot);
+    void Add(SaveSlot1 saveSlot);
+
+    void Remove(SaveSlot1 saveSlot);
 
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

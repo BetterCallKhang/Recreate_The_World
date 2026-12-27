@@ -176,6 +176,8 @@ public sealed class SaveSlotsEndpointTests
             });
         });
 
-        return factory.CreateClient();
+        return factory.CreateClient(
+            new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") }
+        );
     }
 }

@@ -37,6 +37,10 @@ public partial class Character
 
     public int ManaGen { get; set; }
 
+    public bool IsActive { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public virtual ICollection<PlayerCharacter> PlayerCharacters { get; set; } = new List<PlayerCharacter>();
 
     public virtual ICollection<SaveSlot> SaveSlots { get; set; } = new List<SaveSlot>();

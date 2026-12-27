@@ -16,7 +16,10 @@ namespace Game.Core.Common.DTOs
     public sealed class SaveSlotResponseDto
     {
         public string id;
+        public string playerSaveId;
+        public string playerCharacterId;
         public int slotIndex;
+        public string saveName;
         public string characterId;
         public string characterName;
         public string className;

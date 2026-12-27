@@ -23,6 +23,10 @@ public partial class Quest
 
     public DateTime UpdatedAt { get; set; }
 
+    public bool IsActive { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public virtual Npc? NpcGiver { get; set; }
 
     public virtual ICollection<PlayerQuest> PlayerQuests { get; set; } = new List<PlayerQuest>();
