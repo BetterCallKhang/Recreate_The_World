@@ -19,6 +19,8 @@ public partial class News
 
     public DateTime UpdatedAt { get; set; }
 
+    public bool IsActive { get; set; }
+
     public virtual User? Author { get; set; }
 
     public virtual GameVersion? GameVersion { get; set; }

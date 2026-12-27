@@ -17,5 +17,7 @@ public partial class Guide
 
     public DateTime UpdatedAt { get; set; }
 
+    public bool IsActive { get; set; }
+
     public virtual User? Author { get; set; }
 }

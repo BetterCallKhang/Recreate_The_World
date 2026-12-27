@@ -24,7 +24,8 @@ public sealed class PostgresFixture : IAsyncLifetime
         var migrationsDirectory = Path.Combine(AppContext.BaseDirectory, "migrations");
         var migrationFiles = Directory
             .GetFiles(migrationsDirectory, "V*.sql")
-            .OrderBy(Path.GetFileName);
+            .OrderBy(ExtractMigrationVersion)
+            .ThenBy(Path.GetFileName, StringComparer.Ordinal);
 
         await using var connection = new NpgsqlConnection(ConnectionString);
         await connection.OpenAsync();
@@ -35,5 +36,22 @@ public sealed class PostgresFixture : IAsyncLifetime
             await using var command = new NpgsqlCommand(sql, connection);
             await command.ExecuteNonQueryAsync();
         }
+    }
+
+    private static int ExtractMigrationVersion(string filePath)
+    {
+        var fileName = Path.GetFileName(filePath);
+        var separatorIndex = fileName.IndexOf("__", StringComparison.Ordinal);
+        if (
+            fileName.Length > 1
+            && (fileName[0] == 'V' || fileName[0] == 'v')
+            && separatorIndex > 1
+            && int.TryParse(fileName.AsSpan(1, separatorIndex - 1), out var version)
+        )
+        {
+            return version;
+        }
+
+        return int.MaxValue;
     }
 }

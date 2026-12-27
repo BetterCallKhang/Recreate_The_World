@@ -37,11 +37,11 @@ public partial class Consumable
 
     public string? EffectDescription { get; set; }
 
-    public string? ImageUrl { get; set; }
-
     public DateTime CreatedAt { get; set; }
 
     public DateTime UpdatedAt { get; set; }
+
+    public bool IsActive { get; set; }
 
     public virtual Item Item { get; set; } = null!;
 }

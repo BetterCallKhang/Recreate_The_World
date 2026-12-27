@@ -27,13 +27,15 @@ public partial class Weapon
 
     public decimal ManaRegenBonus { get; set; }
 
-    public string? ImageUrl { get; set; }
-
     public string? PassiveEffect { get; set; }
 
     public DateTime CreatedAt { get; set; }
 
     public DateTime UpdatedAt { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public string ClassName { get; set; } = null!;
 
     public virtual Item Item { get; set; } = null!;
 }

@@ -101,7 +101,6 @@ public sealed class SaveSlotService : ISaveSlotService
                 PlayTimeSeconds = 0,
                 CreatedAt = now,
                 UpdatedAt = now,
-                Character = character,
             };
 
             var playerSave = new PlayerSafe
@@ -170,14 +169,12 @@ public sealed class SaveSlotService : ISaveSlotService
                 PlayTimeSeconds = 0,
                 CreatedAt = now,
                 UpdatedAt = now,
-                Character = character,
             };
             ownerSave.PlayerCharacter = existingCharacter;
         }
         else
         {
             existingCharacter.CharacterId = character.Id;
-            existingCharacter.Character = character;
             existingCharacter.Level = 1;
             existingCharacter.CurrentExp = 0;
             existingCharacter.CurrentHp = character.Hp;

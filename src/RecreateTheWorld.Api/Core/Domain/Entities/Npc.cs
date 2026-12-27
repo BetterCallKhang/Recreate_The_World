@@ -21,6 +21,10 @@ public partial class Npc
 
     public DateTime UpdatedAt { get; set; }
 
+    public bool IsActive { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public virtual ICollection<Item> Items { get; set; } = new List<Item>();
 
     public virtual ICollection<QuestObjective> QuestObjectives { get; set; } = new List<QuestObjective>();

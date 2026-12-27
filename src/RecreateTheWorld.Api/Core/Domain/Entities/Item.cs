@@ -29,6 +29,10 @@ public partial class Item
 
     public bool IsNpcSellable { get; set; }
 
+    public bool IsActive { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public virtual Armor? Armor { get; set; }
 
     public virtual Consumable? Consumable { get; set; }

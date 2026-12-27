@@ -138,6 +138,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Id)
                 .ValueGeneratedNever()
                 .HasColumnName("id");
+            entity.Property(e => e.ClassName)
+                .HasMaxLength(20)
+                .HasColumnName("class_name");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
@@ -153,7 +156,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.HpBonus)
                 .HasDefaultValue(0)
                 .HasColumnName("hp_bonus");
-            entity.Property(e => e.ImageUrl).HasColumnName("image_url");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.ItemId).HasColumnName("item_id");
             entity.Property(e => e.ManaBonus)
                 .HasDefaultValue(0)
@@ -179,6 +184,8 @@ public partial class AppDbContext : DbContext
 
             entity.ToTable("characters");
 
+            entity.HasIndex(e => e.Code, "uq_characters_code").IsUnique();
+
             entity.HasIndex(e => e.Name, "uq_characters_name").IsUnique();
 
             entity.Property(e => e.Id)
@@ -191,6 +198,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.ClassName)
                 .HasMaxLength(30)
                 .HasColumnName("class_name");
+            entity.Property(e => e.Code)
+                .HasMaxLength(100)
+                .HasColumnName("code");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
@@ -204,6 +214,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Description).HasColumnName("description");
             entity.Property(e => e.Hp).HasColumnName("hp");
             entity.Property(e => e.ImageUrl).HasColumnName("image_url");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.Mana).HasColumnName("mana");
             entity.Property(e => e.ManaGen)
                 .HasDefaultValue(0)
@@ -259,7 +272,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.HpRestorePercent)
                 .HasPrecision(5, 2)
                 .HasColumnName("hp_restore_percent");
-            entity.Property(e => e.ImageUrl).HasColumnName("image_url");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.ItemId).HasColumnName("item_id");
             entity.Property(e => e.ManaBuffPercent)
                 .HasPrecision(5, 2)
@@ -290,11 +305,16 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => e.ResultItemId, "idx_crafting_recipes_result_item_id");
 
+            entity.HasIndex(e => e.Code, "uq_crafting_recipes_code").IsUnique();
+
             entity.HasIndex(e => e.Name, "uq_crafting_recipes_name").IsUnique();
 
             entity.Property(e => e.Id)
                 .ValueGeneratedNever()
                 .HasColumnName("id");
+            entity.Property(e => e.Code)
+                .HasMaxLength(100)
+                .HasColumnName("code");
             entity.Property(e => e.CraftType)
                 .HasMaxLength(20)
                 .HasColumnName("craft_type");
@@ -305,6 +325,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.GoldCost)
                 .HasDefaultValue(0)
                 .HasColumnName("gold_cost");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.Name)
                 .HasMaxLength(100)
                 .HasColumnName("name");
@@ -328,6 +351,8 @@ public partial class AppDbContext : DbContext
 
             entity.ToTable("enemies");
 
+            entity.HasIndex(e => e.Code, "uq_enemies_code").IsUnique();
+
             entity.HasIndex(e => e.MapId, "uq_enemies_map_id_boss")
                 .IsUnique()
                 .HasFilter("((enemy_type)::text = 'BOSS'::text)");
@@ -343,6 +368,9 @@ public partial class AppDbContext : DbContext
                 .HasDefaultValueSql("1.00")
                 .HasColumnName("attack_speed");
             entity.Property(e => e.Behavior).HasColumnName("behavior");
+            entity.Property(e => e.Code)
+                .HasMaxLength(100)
+                .HasColumnName("code");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
@@ -359,6 +387,9 @@ public partial class AppDbContext : DbContext
                 .HasDefaultValueSql("'MOB'::character varying")
                 .HasColumnName("enemy_type");
             entity.Property(e => e.Hp).HasColumnName("hp");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.MapId).HasColumnName("map_id");
             entity.Property(e => e.MovementSpeed).HasColumnName("movement_speed");
             entity.Property(e => e.Name)
@@ -491,6 +522,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.ReleaseNotes).HasColumnName("release_notes");
             entity.Property(e => e.ReleasedAt).HasColumnName("released_at");
             entity.Property(e => e.UpdatedAt)
@@ -517,6 +551,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.Title)
                 .HasMaxLength(200)
                 .HasColumnName("title");
@@ -535,6 +572,8 @@ public partial class AppDbContext : DbContext
 
             entity.ToTable("items");
 
+            entity.HasIndex(e => e.Code, "uq_items_code").IsUnique();
+
             entity.HasIndex(e => e.Name, "uq_items_name").IsUnique();
 
             entity.Property(e => e.Id)
@@ -546,11 +585,17 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Category)
                 .HasMaxLength(20)
                 .HasColumnName("category");
+            entity.Property(e => e.Code)
+                .HasMaxLength(100)
+                .HasColumnName("code");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
             entity.Property(e => e.Description).HasColumnName("description");
             entity.Property(e => e.ImageUrl).HasColumnName("image_url");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.IsNpcSellable)
                 .HasDefaultValue(false)
                 .HasColumnName("is_npc_sellable");
@@ -579,16 +624,24 @@ public partial class AppDbContext : DbContext
 
             entity.ToTable("maps");
 
+            entity.HasIndex(e => e.Code, "uq_maps_code").IsUnique();
+
             entity.HasIndex(e => e.Name, "uq_maps_name").IsUnique();
 
             entity.Property(e => e.Id)
                 .ValueGeneratedNever()
                 .HasColumnName("id");
             entity.Property(e => e.ChapterNo).HasColumnName("chapter_no");
+            entity.Property(e => e.Code)
+                .HasMaxLength(100)
+                .HasColumnName("code");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
             entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.Name)
                 .HasMaxLength(100)
                 .HasColumnName("name");
@@ -619,6 +672,9 @@ public partial class AppDbContext : DbContext
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
             entity.Property(e => e.GameVersionId).HasColumnName("game_version_id");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.Title)
                 .HasMaxLength(200)
                 .HasColumnName("title");
@@ -641,16 +697,24 @@ public partial class AppDbContext : DbContext
 
             entity.ToTable("npcs");
 
+            entity.HasIndex(e => e.Code, "uq_npcs_code").IsUnique();
+
             entity.HasIndex(e => new { e.SceneId, e.Name }, "uq_npcs_scene_id_name").IsUnique();
 
             entity.Property(e => e.Id)
                 .ValueGeneratedNever()
                 .HasColumnName("id");
+            entity.Property(e => e.Code)
+                .HasMaxLength(100)
+                .HasColumnName("code");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
             entity.Property(e => e.DefaultDialogue).HasColumnName("default_dialogue");
             entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.Name)
                 .HasMaxLength(100)
                 .HasColumnName("name");
@@ -771,6 +835,7 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
+            entity.Property(e => e.EquippedSlot).HasColumnName("equipped_slot");
             entity.Property(e => e.PlayerItemId).HasColumnName("player_item_id");
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("now()")
@@ -1045,11 +1110,16 @@ public partial class AppDbContext : DbContext
 
             entity.ToTable("quests");
 
+            entity.HasIndex(e => e.Code, "uq_quests_code").IsUnique();
+
             entity.HasIndex(e => e.Name, "uq_quests_name").IsUnique();
 
             entity.Property(e => e.Id)
                 .ValueGeneratedNever()
                 .HasColumnName("id");
+            entity.Property(e => e.Code)
+                .HasMaxLength(100)
+                .HasColumnName("code");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
@@ -1060,6 +1130,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.GoldReward)
                 .HasDefaultValue(0)
                 .HasColumnName("gold_reward");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.Name)
                 .HasMaxLength(150)
                 .HasColumnName("name");
@@ -1280,15 +1353,23 @@ public partial class AppDbContext : DbContext
 
             entity.ToTable("scenes");
 
+            entity.HasIndex(e => e.Code, "uq_scenes_code").IsUnique();
+
             entity.HasIndex(e => new { e.MapId, e.Name }, "uq_scenes_map_id_name").IsUnique();
 
             entity.Property(e => e.Id)
                 .ValueGeneratedNever()
                 .HasColumnName("id");
+            entity.Property(e => e.Code)
+                .HasMaxLength(100)
+                .HasColumnName("code");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
             entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.MapId).HasColumnName("map_id");
             entity.Property(e => e.Name)
                 .HasMaxLength(100)
@@ -1316,10 +1397,15 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => new { e.CharacterId, e.Name }, "uq_skills_character_id_name").IsUnique();
 
+            entity.HasIndex(e => e.Code, "uq_skills_code").IsUnique();
+
             entity.Property(e => e.Id)
                 .ValueGeneratedNever()
                 .HasColumnName("id");
             entity.Property(e => e.CharacterId).HasColumnName("character_id");
+            entity.Property(e => e.Code)
+                .HasMaxLength(100)
+                .HasColumnName("code");
             entity.Property(e => e.CooldownSeconds)
                 .HasPrecision(5, 2)
                 .HasColumnName("cooldown_seconds");
@@ -1335,6 +1421,9 @@ public partial class AppDbContext : DbContext
                 .HasMaxLength(20)
                 .HasDefaultValueSql("'PHYSICAL'::character varying")
                 .HasColumnName("element");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.ManaCost)
                 .HasDefaultValue(0)
                 .HasColumnName("mana_cost");
@@ -1408,6 +1497,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.AttackSpeedBonus)
                 .HasPrecision(5, 2)
                 .HasColumnName("attack_speed_bonus");
+            entity.Property(e => e.ClassName)
+                .HasMaxLength(20)
+                .HasColumnName("class_name");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
@@ -1417,7 +1509,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.CriticalRateBonus)
                 .HasPrecision(5, 2)
                 .HasColumnName("critical_rate_bonus");
-            entity.Property(e => e.ImageUrl).HasColumnName("image_url");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
             entity.Property(e => e.ItemId).HasColumnName("item_id");
             entity.Property(e => e.ManaBonus)
                 .HasDefaultValue(0)

@@ -23,6 +23,10 @@ public partial class CraftingRecipe
 
     public string CraftType { get; set; } = null!;
 
+    public bool IsActive { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public virtual ICollection<RecipeItem> RecipeItems { get; set; } = new List<RecipeItem>();
 
     public virtual Item ResultItem { get; set; } = null!;
