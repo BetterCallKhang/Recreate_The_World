@@ -25,6 +25,20 @@ Migration hiện có:
 
 - `V1__init_schema.sql`: schema chính (toàn bộ bảng nghiệp vụ hiện tại).
 - `V2__seed_default_characters.sql`: seed 3 nhân vật mẫu (Raito/Warrior, Zakor/Archer, Yuui/Mage).
+- `V3__add_world_progress_and_refinements.sql`: bổ sung world progress và tinh chỉnh schema.
+- `V4__set_mana_gen_for_seed_characters.sql`: cập nhật `mana_gen` cho nhân vật seed.
+- `V5__seed_items_materials.sql`: seed vật phẩm/material.
+- `V6__seed_items_consumables.sql`: seed vật phẩm consumable.
+- `V7__seed_items_weapons.sql`: seed vũ khí.
+- `V8__seed_items_armors.sql`: seed giáp.
+- `V9__add_is_active_to_master_tables.sql`: thêm `is_active` cho các bảng master cấp trên.
+- `V10__add_code_to_gameplay_master_tables.sql`: thêm `code` cho các bảng master gameplay.
+- `V11__drop_image_url_from_item_child_tables.sql`: bỏ `image_url` khỏi `weapons/armors/consumables` (dùng `items.image_url`).
+- `V12__add_equipped_slot_to_player_consumables.sql`: thêm `equipped_slot` cho `player_consumables`.
+- `V13__add_class_name_to_weapons_and_armors.sql`: thêm `class_name` cho `weapons/armors`.
+- `V14__seed_maps_scenes_npcs_quests.sql`: seed maps/scenes/NPCs/quests và mở rộng `quests.quest_type` cho `HIDDEN`.
+- `V15__seed_crafting_recipes.sql`: seed công thức luyện kim và rèn vũ khí trấn phái.
+- `V16__seed_armor_crafting_recipes.sql`: seed công thức rèn giáp.
 
 Lệnh thường dùng:
 
@@ -40,7 +54,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 
 ## 3. Danh sách bảng
 
-### 3.1. `flyway_schema_history` (bảng hệ thống Flyway)
+### 3.1. `flyway_schema_history` (bảng hệ thống Flyway; V1)
 
 **Mục đích:** Flyway tự tạo và quản lý để theo dõi migration nào đã chạy.
 
@@ -61,7 +75,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Không chỉnh sửa tay bảng này.
 - Bảng này có thể xuất hiện trong entity scaffold (`FlywaySchemaHistory`) vì được scaffold từ DB, nhưng không phải bảng nghiệp vụ.
 
-### 3.2. `users`
+### 3.2. `users` (V1)
 
 **Mục đích:** lưu tài khoản người dùng cho đăng ký/đăng nhập và phân quyền portal.
 
@@ -88,13 +102,14 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique index: `idx_users_email_lower_unique` trên `LOWER(email)` để chặn trùng email không phân biệt hoa thường
 - Partial index: `idx_users_active_id` trên `id` với điều kiện `is_active = TRUE`
 
-### 3.3. `characters`
+### 3.3. `characters` (V1, V3, V9, V10)
 
 **Mục đích:** lưu danh sách nhân vật mẫu trong game (template/base stat).
 
 | Cột | Kiểu | Bắt buộc | Mặc định | Ý nghĩa |
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính của nhân vật |
+| `code` | `VARCHAR(100)` | Có | Không | Mã nghiệp vụ ổn định (dùng cho config/seed/game logic) |
 | `name` | `VARCHAR(50)` | Có | Không | Tên nhân vật |
 | `class_name` | `VARCHAR(30)` | Có | Không | Lớp/nhóm nhân vật |
 | `description` | `TEXT` | Không | `NULL` | Mô tả nhân vật |
@@ -108,15 +123,16 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `speed` | `INTEGER` | Có | Không | Tốc độ di chuyển cơ bản |
 | `critical_rate` | `NUMERIC(5,2)` | Có | Không | Tỉ lệ chí mạng (%) |
 | `critical_damage` | `NUMERIC(6,2)` | Có | Không | Sát thương chí mạng |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - Primary key: `id`
-- Unique: `uq_characters_name`
+- Unique: `code`, `name` (`uq_characters_name`)
 - Check: `name` không rỗng, `hp > 0`, `mana >= 0`, `mana_gen >= 0`, `attack > 0`, `attack_speed > 0`, `defense >= 0`, `speed > 0`, `critical_rate` 0..100, `critical_damage > 0`
 
-### 3.4. `save_slots` (legacy, API hiện tại)
+### 3.4. `save_slots` (legacy, API hiện tại; V1)
 
 **Mục đích:** bảng save cũ đang được API SaveSlots hiện tại sử dụng. Giữ lại để tương thích; schema mới dùng `save_slot` + `player_saves` + `player_characters`.
 
@@ -144,7 +160,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique: `(user_id, slot_index)`
 - Check: `slot_index` 1..5, `level >= 1`, các stat/coins/play_time >= 0
 
-### 3.5. `save_slot` (schema mới)
+### 3.5. `save_slot` (schema mới; V1)
 
 **Mục đích:** metadata slot save theo schema mới (tối đa 3 slot/user). Trạng thái chơi chi tiết nằm ở `player_saves` / `player_characters`.
 
@@ -162,7 +178,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique: `(user_id, slot_index)`
 - Check: `slot_index` 1..3, `save_name` null hoặc không rỗng
 
-### 3.6. `player_saves`
+### 3.6. `player_saves` (V1, V3)
 
 **Mục đích:** bản lưu thuộc một `save_slot`. Mỗi slot có thể có nhiều bản lưu (hỗ trợ mở rộng co-op); mỗi người chơi trong slot có một `player_save` riêng.
 
@@ -179,7 +195,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique: `(save_slot_id, user_id)` (mỗi user chỉ có 1 player_save trong 1 slot)
 - Index: `idx_player_saves_save_slot_id`, `idx_player_saves_user_id`
 
-### 3.7. `player_characters`
+### 3.7. `player_characters` (V1)
 
 **Mục đích:** trạng thái nhân vật đang chơi cho một `player_save` (quan hệ 1-1).
 
@@ -210,7 +226,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Index: `character_id`
 - Check: level 1..60, exp/hp/mana/gold/play_time >= 0, lives/ng_plus trong khoảng cho phép
 
-### 3.8. `skills`
+### 3.8. `skills` (V1, V9, V10)
 
 **Mục đích:** danh sách kỹ năng của nhân vật/class.
 
@@ -218,21 +234,23 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `character_id` | `UUID` | Có | Không | Nhân vật sở hữu skill |
+| `code` | `VARCHAR(100)` | Có | Không | Mã nghiệp vụ ổn định |
 | `name` | `VARCHAR(100)` | Có | Không | Tên skill |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
 | `element` | `VARCHAR(20)` | Có | `'PHYSICAL'` | Nguyên tố (`PHYSICAL/FIRE/WATER/ICE`) |
 | `mana_cost` | `INTEGER` | Có | `0` | Mana tiêu hao |
 | `cooldown_seconds` | `NUMERIC(5,2)` | Có | `0` | Thời gian hồi |
 | `damage_multiplier` | `NUMERIC(5,2)` | Có | `1.00` | Hệ số sát thương |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - FK: `character_id -> characters(id) ON DELETE CASCADE`
-- Unique: `(character_id, name)`
+- Unique: `code`, `(character_id, name)`
 - Check: name không rỗng, element hợp lệ, mana_cost/cooldown/damage_multiplier >= 0
 
-### 3.9. `player_skills`
+### 3.9. `player_skills` (V1)
 
 **Mục đích:** kỹ năng đã mở khóa của `player_characters`; `equipped_slot` NULL nghĩa là chưa gắn slot.
 
@@ -252,26 +270,28 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Partial unique index: `(player_character_id, equipped_slot)` khi `equipped_slot IS NOT NULL`
 - Index: `skill_id`
 
-### 3.10. `maps`
+### 3.10. `maps` (V1, V3, V9, V10)
 
 **Mục đích:** lưu các khu vực lớn (map/chapter).
 
 | Cột | Kiểu | Bắt buộc | Mặc định | Ý nghĩa |
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
+| `code` | `VARCHAR(100)` | Có | Không | Mã nghiệp vụ ổn định |
 | `name` | `VARCHAR(100)` | Có | Không | Tên map |
 | `chapter_no` | `SMALLINT` | Không | `NULL` | Số chapter (null nếu không thuộc chapter) |
 | `sort_order` | `INTEGER` | Có | `0` | Thứ tự hiển thị |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - Primary key: `id`
-- Unique: `name`
+- Unique: `code`, `name`
 - Check: `name` không rỗng, `chapter_no IS NULL OR chapter_no >= 0`, `sort_order >= 0`
 
-### 3.11. `scenes`
+### 3.11. `scenes` (V1, V3, V9, V10)
 
 **Mục đích:** lưu các scene/màn thuộc một map.
 
@@ -279,19 +299,21 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `map_id` | `UUID` | Có | Không | Map chứa scene |
+| `code` | `VARCHAR(100)` | Có | Không | Mã nghiệp vụ ổn định |
 | `name` | `VARCHAR(100)` | Có | Không | Tên scene |
 | `scene_type` | `VARCHAR(30)` | Không | `NULL` | Loại scene (town/field/dungeon/boss/...) |
 | `sort_order` | `INTEGER` | Có | `0` | Thứ tự hiển thị trong map |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - FK: `map_id -> maps(id) ON DELETE CASCADE`
-- Unique: `(map_id, name)`
+- Unique: `code`, `(map_id, name)`
 - Check: `name` không rỗng, `sort_order >= 0`
 
-### 3.12. `npcs`
+### 3.12. `npcs` (V1, V9, V10)
 
 **Mục đích:** lưu NPC thuộc scene.
 
@@ -299,19 +321,21 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `scene_id` | `UUID` | Có | Không | Scene chứa NPC |
+| `code` | `VARCHAR(100)` | Có | Không | Mã nghiệp vụ ổn định |
 | `name` | `VARCHAR(100)` | Có | Không | Tên NPC |
 | `role` | `VARCHAR(100)` | Có | Không | Vai trò/chức năng NPC |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
 | `default_dialogue` | `TEXT` | Không | `NULL` | Hội thoại mặc định |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - FK: `scene_id -> scenes(id) ON DELETE CASCADE`
-- Unique: `(scene_id, name)`
+- Unique: `code`, `(scene_id, name)`
 - Check: `name` và `role` không rỗng
 
-### 3.13. `enemies`
+### 3.13. `enemies` (V1, V9, V10)
 
 **Mục đích:** lưu quái thường/tinh anh/boss dùng chung một bảng, phân loại bằng `enemy_type`.
 
@@ -319,6 +343,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `map_id` | `UUID` | Có | Không | Map chứa enemy |
+| `code` | `VARCHAR(100)` | Có | Không | Mã nghiệp vụ ổn định |
 | `name` | `VARCHAR(100)` | Có | Không | Tên enemy |
 | `enemy_type` | `VARCHAR(20)` | Có | `'MOB'` | Loại (`MOB`, `ELITE`, `BOSS`) |
 | `hp` | `INTEGER` | Có | Không | HP |
@@ -329,22 +354,24 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `element` | `VARCHAR(20)` | Có | `'PHYSICAL'` | Nguyên tố (`PHYSICAL/FIRE/WATER/ICE`) |
 | `element_resistance` | `SMALLINT` | Có | `0` | Kháng nguyên tố (%) |
 | `behavior` | `TEXT` | Không | `NULL` | Mô tả hành vi |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - FK: `map_id -> maps(id) ON DELETE CASCADE`
-- Unique: `(map_id, name)`
+- Unique: `code`, `(map_id, name)`
 - Partial unique index: `uq_enemies_map_id_boss` trên `(map_id)` khi `enemy_type = 'BOSS'` (mỗi map tối đa 1 boss)
 - Check: `enemy_type` hợp lệ, stat >= 0, `element_resistance` 0..100, `element` hợp lệ
 
-### 3.14. `items`
+### 3.14. `items` (V1, V3, V9, V10)
 
 **Mục đích:** catalog vật phẩm gốc; phân loại bằng `category`. `WEAPON/ARMOR/CONSUMABLE` có bảng con 1-1; `MATERIAL/QUEST_ITEM` lưu trực tiếp ở bảng này.
 
 | Cột | Kiểu | Bắt buộc | Mặc định | Ý nghĩa |
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
+| `code` | `VARCHAR(100)` | Có | Không | Mã nghiệp vụ ổn định |
 | `name` | `VARCHAR(100)` | Có | Không | Tên item |
 | `category` | `VARCHAR(20)` | Có | Không | Loại (`WEAPON/ARMOR/CONSUMABLE/MATERIAL/QUEST_ITEM`) |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
@@ -354,15 +381,16 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `is_sellable` | `BOOLEAN` | Có | `TRUE` | Có thể bán hay không |
 | `sold_by_npc_id` | `UUID` | Không | `NULL` | NPC bán item (nếu có) |
 | `is_npc_sellable` | `BOOLEAN` | Có | `FALSE` | Có được NPC bán hay không |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
-- Unique: `name`
+- Unique: `code`, `name`
 - FK: `sold_by_npc_id -> npcs(id)`
 - Check: `name` không rỗng, `category` hợp lệ, `buy_price >= 0`, `sell_price >= 0`
 
-### 3.15. `weapons`
+### 3.15. `weapons` (V1, V9, V11, V13)
 
 **Mục đích:** thuộc tính riêng của item loại `WEAPON` (quan hệ 1-1 với `items`).
 
@@ -370,6 +398,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `item_id` | `UUID` | Có | Không | Item gốc |
+| `class_name` | `VARCHAR(20)` | Có | Không | Class được phép dùng (`Warrior/Archer/Mage`) |
 | `rarity` | `VARCHAR(20)` | Có | Không | Độ hiếm (`COMMON/UNCOMMON/RARE/EPIC/LEGENDARY/MYTHIC`) |
 | `required_level` | `SMALLINT` | Có | `1` | Cấp yêu cầu (1-60) |
 | `attack_bonus` | `INTEGER` | Có | `0` | Cộng attack cơ bản |
@@ -379,17 +408,19 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `critical_damage_bonus` | `NUMERIC(6,2)` | Có | `0` | Cộng sát thương chí mạng |
 | `mana_bonus` | `INTEGER` | Có | `0` | Cộng mana |
 | `mana_regen_bonus` | `NUMERIC(5,2)` | Có | `0` | Cộng hồi mana |
-| `image_url` | `TEXT` | Không | `NULL` | Ảnh vũ khí |
 | `passive_effect` | `TEXT` | Không | `NULL` | Mô tả nội tại/hiệu ứng |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - FK: `item_id -> items(id) ON DELETE CASCADE`
 - Unique: `item_id`
-- Check: rarity hợp lệ, required_level 1..60, các chỉ số bonus >= 0
+- Check: `class_name` hợp lệ, rarity hợp lệ, required_level 1..60, các chỉ số bonus >= 0
 
-### 3.16. `armors`
+**Ghi chú:** ảnh dùng chung `items.image_url` (đã bỏ `weapons.image_url` ở V11).
+
+### 3.16. `armors` (V1, V9, V11, V13)
 
 **Mục đích:** thuộc tính riêng của item loại `ARMOR` (quan hệ 1-1 với `items`).
 
@@ -397,6 +428,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `item_id` | `UUID` | Có | Không | Item gốc |
+| `class_name` | `VARCHAR(20)` | Có | Không | Class được phép dùng (`Warrior/Archer/Mage`) |
 | `rarity` | `VARCHAR(20)` | Có | Không | Độ hiếm |
 | `required_level` | `SMALLINT` | Có | `1` | Cấp yêu cầu (1-60) |
 | `hp_bonus` | `INTEGER` | Có | `0` | Cộng HP |
@@ -404,16 +436,18 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `defense_bonus` | `INTEGER` | Có | `0` | Cộng phòng thủ |
 | `critical_rate_bonus` | `NUMERIC(5,2)` | Có | `0` | Cộng tỉ lệ chí mạng |
 | `critical_damage_bonus` | `NUMERIC(6,2)` | Có | `0` | Cộng sát thương chí mạng |
-| `image_url` | `TEXT` | Không | `NULL` | Ảnh giáp |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - FK: `item_id -> items(id) ON DELETE CASCADE`
 - Unique: `item_id`
-- Check: rarity hợp lệ, required_level 1..60, các chỉ số bonus >= 0
+- Check: `class_name` hợp lệ, rarity hợp lệ, required_level 1..60, các chỉ số bonus >= 0
 
-### 3.17. `consumables`
+**Ghi chú:** ảnh dùng chung `items.image_url` (đã bỏ `armors.image_url` ở V11).
+
+### 3.17. `consumables` (V1, V9, V11)
 
 **Mục đích:** thuộc tính riêng của item loại `CONSUMABLE` (quan hệ 1-1 với `items`).
 
@@ -435,7 +469,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `critical_damage_buff_percent` | `NUMERIC(5,2)` | Có | `0` | Buff sát thương chí mạng % |
 | `duration_seconds` | `INTEGER` | Có | `0` | Thời gian hiệu lực (giây) |
 | `effect_description` | `TEXT` | Không | `NULL` | Mô tả hiệu ứng đặc biệt |
-| `image_url` | `TEXT` | Không | `NULL` | Ảnh |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
@@ -444,7 +478,9 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique: `item_id`
 - Check: các giá trị hồi/buff >= 0, `% restore` 0..100, `duration_seconds >= 0`
 
-### 3.18. `player_items`
+**Ghi chú:** ảnh dùng chung `items.image_url` (đã bỏ `consumables.image_url` ở V11).
+
+### 3.18. `player_items` (V1)
 
 **Mục đích:** vật phẩm trong túi của nhân vật đang chơi.
 
@@ -463,7 +499,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `quantity > 0`
 - Index: `item_id`
 
-### 3.19. `player_weapons`
+### 3.19. `player_weapons` (V1)
 
 **Mục đích:** phân nhánh 1-1 của `player_items` cho vũ khí trong túi.
 
@@ -481,7 +517,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 
 **Ghi chú:** "mỗi nhân vật chỉ mặc tối đa 1 vũ khí" hiện do tầng app kiểm soát.
 
-### 3.20. `player_armors`
+### 3.20. `player_armors` (V1)
 
 **Mục đích:** phân nhánh 1-1 của `player_items` cho giáp trong túi.
 
@@ -497,7 +533,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - FK: `player_item_id -> player_items(id) ON DELETE CASCADE`
 - Unique: `player_item_id`
 
-### 3.21. `player_consumables`
+### 3.21. `player_consumables` (V1, V12)
 
 **Mục đích:** phân nhánh 1-1 của `player_items` cho consumable trong túi.
 
@@ -505,38 +541,42 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
 | `player_item_id` | `UUID` | Có | Không | Dòng player item gốc |
+| `equipped_slot` | `SMALLINT` | Không | `NULL` | Slot tiêu thụ đã trang bị (`1`/`2`), `NULL` nếu chưa trang bị |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - FK: `player_item_id -> player_items(id) ON DELETE CASCADE`
 - Unique: `player_item_id`
+- Check: `equipped_slot IS NULL OR equipped_slot IN (1, 2)`
 
-**Ghi chú:** số lượng dùng chung từ `player_items.quantity`.
+**Ghi chú:** số lượng dùng chung từ `player_items.quantity`. "Mỗi nhân vật chỉ có 1 item cho mỗi slot" cần validate ở tầng app/transaction.
 
-### 3.22. `crafting_recipes`
+### 3.22. `crafting_recipes` (V1, V3, V9, V10)
 
 **Mục đích:** công thức chế tạo.
 
 | Cột | Kiểu | Bắt buộc | Mặc định | Ý nghĩa |
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
+| `code` | `VARCHAR(100)` | Có | Không | Mã nghiệp vụ ổn định |
 | `name` | `VARCHAR(100)` | Có | Không | Tên công thức |
 | `craft_type` | `VARCHAR(20)` | Có | Không | Loại chế tạo (`FORGE`, `ALCHEMY`) |
 | `result_item_id` | `UUID` | Có | Không | Item kết quả |
 | `result_quantity` | `INTEGER` | Có | `1` | Số lượng kết quả |
 | `gold_cost` | `INTEGER` | Có | `0` | Phí vàng |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - FK: `result_item_id -> items(id)`
-- Unique: `name`
+- Unique: `code`, `name`
 - Check: `name` không rỗng, `craft_type` hợp lệ (`FORGE`,`ALCHEMY`), `result_quantity > 0`, `gold_cost >= 0`
 - Index: `result_item_id`
 
-### 3.23. `recipe_items`
+### 3.23. `recipe_items` (V1)
 
 **Mục đích:** nguyên liệu của công thức chế tạo.
 
@@ -555,7 +595,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `quantity > 0`
 - Index: `item_id`
 
-### 3.24. `enemy_drops`
+### 3.24. `enemy_drops` (V1)
 
 **Mục đích:** cấu hình thưởng cố định khi giết enemy (vàng và EXP). Mỗi enemy có tối đa 1 dòng.
 
@@ -573,7 +613,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique: `enemy_id`
 - Check: `gold_amount >= 0`, `exp_amount >= 0`
 
-### 3.25. `enemy_drop_items`
+### 3.25. `enemy_drop_items` (V1)
 
 **Mục đích:** danh sách item có thể rơi của một `enemy_drops` (drop xác suất).
 
@@ -595,28 +635,30 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 
 **Ghi chú:** một item có thể rơi từ nhiều enemy khác nhau (mỗi enemy là một `enemy_drops` riêng).
 
-### 3.26. `quests`
+### 3.26. `quests` (V1, V3, V9, V10, V14)
 
 **Mục đích:** catalog nhiệm vụ.
 
 | Cột | Kiểu | Bắt buộc | Mặc định | Ý nghĩa |
 |---|---|---|---|---|
 | `id` | `UUID` | Có | Không | Khóa chính |
+| `code` | `VARCHAR(100)` | Có | Không | Mã nghiệp vụ ổn định |
 | `name` | `VARCHAR(150)` | Có | Không | Tên quest |
 | `description` | `TEXT` | Không | `NULL` | Mô tả |
 | `quest_type` | `VARCHAR(20)` | Có | Không | Loại (`MAIN`, `SIDE`, `HIDDEN`, `COOP`) |
 | `npc_giver_id` | `UUID` | Không | `NULL` | NPC giao quest |
 | `exp_reward` | `INTEGER` | Có | `0` | Thưởng EXP |
 | `gold_reward` | `INTEGER` | Có | `0` | Thưởng vàng |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
 **Ràng buộc / index:**
 - FK: `npc_giver_id -> npcs(id)`
-- Unique: `name`
+- Unique: `code`, `name`
 - Check: `name` không rỗng, `quest_type` hợp lệ, `exp_reward/gold_reward >= 0`
 
-### 3.27. `quest_objectives`
+### 3.27. `quest_objectives` (V1)
 
 **Mục đích:** mục tiêu của quest. Một quest có thể có nhiều mục tiêu.
 
@@ -641,7 +683,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 
 **Ghi chú:** nếu quest yêu cầu nhiều loại quái/item khác nhau thì tạo nhiều dòng objective.
 
-### 3.28. `quest_rewards`
+### 3.28. `quest_rewards` (V1)
 
 **Mục đích:** phần thưởng item của quest (EXP/Vàng lưu ở `quests`).
 
@@ -660,7 +702,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `quantity > 0`
 - Index: `item_id`
 
-### 3.29. `player_quests`
+### 3.29. `player_quests` (V1)
 
 **Mục đích:** quest đã nhận của người chơi theo `save_slot` (schema mới).
 
@@ -681,7 +723,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `status` hợp lệ
 - Index: `quest_id`
 
-### 3.30. `player_quest_objectives`
+### 3.30. `player_quest_objectives` (V1)
 
 **Mục đích:** tiến trình từng mục tiêu của một `player_quest`.
 
@@ -702,7 +744,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `current_quantity >= 0`
 - Index: `quest_objective_id`
 
-### 3.31. `portal`
+### 3.31. `portal` (V3)
 
 **Mục đích:** bảng master cấu hình portal (admin config), dùng để game/backend biết portal nối scene nào.
 
@@ -727,7 +769,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `code` không rỗng, `name` không rỗng, `sort_order >= 0`
 - Index: `from_scene_id`, `to_scene_id`
 
-### 3.32. `world_chapter_progress`
+### 3.32. `world_chapter_progress` (V3)
 
 **Mục đích:** lưu tiến trình chapter/map theo `save_slot` (boss đã đánh bại, rune đã thu thập).
 
@@ -748,7 +790,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique: `(save_slot_id, map_id)`
 - Index: `map_id`, `boss_enemy_id`, `rune_item_id`
 
-### 3.33. `world_portal_unlock`
+### 3.33. `world_portal_unlock` (V3)
 
 **Mục đích:** lưu portal đã mở trong world của `save_slot`.
 
@@ -766,7 +808,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique: `(save_slot_id, portal_id)`
 - Index: `portal_id`
 
-### 3.34. `game_versions`
+### 3.34. `game_versions` (V1, V9)
 
 **Mục đích:** phiên bản game phát hành cho web portal/download.
 
@@ -778,6 +820,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `download_url` | `TEXT` | Không | `NULL` | Link tải |
 | `is_latest` | `BOOLEAN` | Có | `FALSE` | Có phải bản mới nhất |
 | `released_at` | `TIMESTAMPTZ` | Không | `NULL` | Thời điểm phát hành |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
@@ -785,7 +828,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Unique: `version`
 - Check: `version` không rỗng
 
-### 3.35. `news`
+### 3.35. `news` (V1, V9)
 
 **Mục đích:** bài viết/thông báo trên web portal.
 
@@ -798,6 +841,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `content` | `TEXT` | Có | Không | Nội dung |
 | `is_published` | `BOOLEAN` | Có | `FALSE` | Đã xuất bản |
 | `published_at` | `TIMESTAMPTZ` | Không | `NULL` | Thời điểm xuất bản |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
@@ -806,7 +850,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `title` không rỗng
 - Index: `game_version_id`, `author_id`
 
-### 3.36. `guides`
+### 3.36. `guides` (V1, V9)
 
 **Mục đích:** bài hướng dẫn trên web portal.
 
@@ -816,6 +860,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 | `author_id` | `UUID` | Không | `NULL` | Tác giả/admin |
 | `title` | `VARCHAR(200)` | Có | Không | Tiêu đề |
 | `content` | `TEXT` | Có | Không | Nội dung |
+| `is_active` | `BOOLEAN` | Có | `TRUE` | Trạng thái hoạt động (soft delete) |
 | `created_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm tạo |
 | `updated_at` | `TIMESTAMPTZ` | Có | `NOW()` | Thời điểm cập nhật |
 
@@ -824,7 +869,7 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - Check: `title` không rỗng
 - Index: `author_id`
 
-### 3.37. `activity_logs`
+### 3.37. `activity_logs` (V1)
 
 **Mục đích:** nhật ký hành động admin/portal để audit/tra soát.
 
@@ -859,3 +904,4 @@ Lưu ý: nếu DB dev đã chạy các Version cũ và file migration local đã
 - `enemy_drops` lưu vàng/EXP cố định; `enemy_drop_items` lưu item rơi xác suất.
 - Không lưu dữ liệu trùng lặp giữa cột và JSON; chỉ dùng JSONB khi cần linh hoạt (`save_slots.payload`, `activity_logs.metadata`).
 - Cột ảnh dùng `TEXT` (`image_url`) để linh hoạt URL/path.
+- `code` là khóa nghiệp vụ ổn định cho bảng master gameplay (dùng cho game logic/client/seed/config, không phụ thuộc UUID hay tên hiển thị). Chuẩn chung: `UPPER_SNAKE_CASE` ASCII (`A-Z`, `0-9`, `_`), không dấu/khoảng trắng/ký tự đặc biệt, giá trị ngắn và có nghĩa nghiệp vụ; nên có prefix theo domain/category (vd `CHAR_*`, `MAP_*`, `SCENE_*`, `NPC_*`, `ENEMY_*`, `SKILL_*`, `QUEST_*`, `RECIPE_*`, `MAT_*`, `CONS_*`, `WPN_*`, `ARM_*`, `QI_*`). `code` phải `NOT NULL` + unique trong bảng (trừ khi có rule scope riêng được chốt rõ). `portal` đã dùng `code`; các bảng gameplay master chính (`characters`, `maps`, `scenes`, `npcs`, `enemies`, `items`, `skills`, `crafting_recipes`, `quests`) cũng đã có `code` (V10).
