@@ -28,3 +28,6 @@ MonoBehaviour:
   _attackSpeed: 1.65
   _criticalRate: 0.1
   _criticalDamage: 1.5
+  _skillIcons:
+  - {fileID: 21300000, guid: 9b6a05d47ce28284ab07f18ab20ce059, type: 3}
+  - {fileID: 21300000, guid: 3122e8efd981cb5479a12e1bf6318bb6, type: 3}
