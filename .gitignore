@@ -114,3 +114,6 @@ project.fragment.lock.json
 # File cấu hình local chứa secret, chỉ dùng .env hoặc user-secrets.
 src/RecreateTheWorld.Api/appsettings.Local.json
 src/RecreateTheWorld.Api/appsettings.*.Local.json
+
+# Thông tin riêng thuộc về cá nhân
+/me
