@@ -1,0 +1,1379 @@
+fileFormatVersion: 2
+guid: 0d7c83c3ded38c74883fd2adf2bb28d6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8924326689874720791
+    second: ENV_AutoTile_WarmBrick_0
+  - first:
+      213: 559563621038710916
+    second: ENV_AutoTile_WarmBrick_1
+  - first:
+      213: 18610430865542873
+    second: ENV_AutoTile_WarmBrick_2
+  - first:
+      213: -6336115022387952525
+    second: ENV_AutoTile_WarmBrick_3
+  - first:
+      213: 5132426285267355201
+    second: ENV_AutoTile_WarmBrick_4
+  - first:
+      213: 7574608348377128867
+    second: ENV_AutoTile_WarmBrick_5
+  - first:
+      213: -1261001589449280220
+    second: ENV_AutoTile_WarmBrick_6
+  - first:
+      213: 7092057739040582072
+    second: ENV_AutoTile_WarmBrick_7
+  - first:
+      213: -1946792270849941234
+    second: ENV_AutoTile_WarmBrick_8
+  - first:
+      213: -7859973578054253911
+    second: ENV_AutoTile_WarmBrick_9
+  - first:
+      213: -1488553007629439660
+    second: ENV_AutoTile_WarmBrick_m0
+  - first:
+      213: 5896160938464635558
+    second: ENV_AutoTile_WarmBrick_m1
+  - first:
+      213: -8347032796593051340
+    second: ENV_AutoTile_WarmBrick_m4
+  - first:
+      213: 3553687036888542510
+    second: ENV_AutoTile_WarmBrick_m5
+  - first:
+      213: 3360979911988625976
+    second: ENV_AutoTile_WarmBrick_m7
+  - first:
+      213: -4766432192061424054
+    second: ENV_AutoTile_WarmBrick_m16
+  - first:
+      213: 6945414377433609591
+    second: ENV_AutoTile_WarmBrick_m17
+  - first:
+      213: 7628513341226935370
+    second: ENV_AutoTile_WarmBrick_m20
+  - first:
+      213: -6042294225016035016
+    second: ENV_AutoTile_WarmBrick_m28
+  - first:
+      213: 1306183535164370192
+    second: ENV_AutoTile_WarmBrick_m21
+  - first:
+      213: 6885416590718116810
+    second: ENV_AutoTile_WarmBrick_m23
+  - first:
+      213: -5701266521814597342
+    second: ENV_AutoTile_WarmBrick_m29
+  - first:
+      213: -3588956859866155709
+    second: ENV_AutoTile_WarmBrick_m31
+  - first:
+      213: 3909726743629715776
+    second: ENV_AutoTile_WarmBrick_m64
+  - first:
+      213: -3980417957677135539
+    second: ENV_AutoTile_WarmBrick_m65
+  - first:
+      213: -2815951226198575796
+    second: ENV_AutoTile_WarmBrick_m193
+  - first:
+      213: 295865954756890051
+    second: ENV_AutoTile_WarmBrick_m68
+  - first:
+      213: -4368805703064734030
+    second: ENV_AutoTile_WarmBrick_m69
+  - first:
+      213: 6541770201419048657
+    second: ENV_AutoTile_WarmBrick_m71
+  - first:
+      213: -1398690596476311064
+    second: ENV_AutoTile_WarmBrick_m197
+  - first:
+      213: 6967539485123473470
+    second: ENV_AutoTile_WarmBrick_m199
+  - first:
+      213: -4518142761299687059
+    second: ENV_AutoTile_WarmBrick_m80
+  - first:
+      213: -1300055392247324898
+    second: ENV_AutoTile_WarmBrick_m112
+  - first:
+      213: 7570565001267168226
+    second: ENV_AutoTile_WarmBrick_m81
+  - first:
+      213: -6874279720396334153
+    second: ENV_AutoTile_WarmBrick_m113
+  - first:
+      213: -8534436490470515526
+    second: ENV_AutoTile_WarmBrick_m209
+  - first:
+      213: 7495367953113910064
+    second: ENV_AutoTile_WarmBrick_m241
+  - first:
+      213: -432826224128690769
+    second: ENV_AutoTile_WarmBrick_m84
+  - first:
+      213: -6981694904035416008
+    second: ENV_AutoTile_WarmBrick_m92
+  - first:
+      213: -9097533490548785788
+    second: ENV_AutoTile_WarmBrick_m116
+  - first:
+      213: -2318238656552419618
+    second: ENV_AutoTile_WarmBrick_m124
+  - first:
+      213: -2586998870991633566
+    second: ENV_AutoTile_WarmBrick_m85
+  - first:
+      213: 7030058761083956813
+    second: ENV_AutoTile_WarmBrick_m87
+  - first:
+      213: -8215662080044551298
+    second: ENV_AutoTile_WarmBrick_m93
+  - first:
+      213: 8501729553361047070
+    second: ENV_AutoTile_WarmBrick_m95
+  - first:
+      213: -6630335430037303708
+    second: ENV_AutoTile_WarmBrick_m117
+  - first:
+      213: -4795777509820029578
+    second: ENV_AutoTile_WarmBrick_m119
+  - first:
+      213: -2078404760933850978
+    second: ENV_AutoTile_WarmBrick_m125
+  - first:
+      213: 7504991181565803081
+    second: ENV_AutoTile_WarmBrick_m127
+  - first:
+      213: -7171770138251673858
+    second: ENV_AutoTile_WarmBrick_m213
+  - first:
+      213: -6855879820968502583
+    second: ENV_AutoTile_WarmBrick_m215
+  - first:
+      213: 6579927785669571381
+    second: ENV_AutoTile_WarmBrick_m221
+  - first:
+      213: -8155365934577310476
+    second: ENV_AutoTile_WarmBrick_m223
+  - first:
+      213: -9121934739122701262
+    second: ENV_AutoTile_WarmBrick_m245
+  - first:
+      213: -4413360667814960329
+    second: ENV_AutoTile_WarmBrick_m247
+  - first:
+      213: 8632960447492908174
+    second: ENV_AutoTile_WarmBrick_m253
+  - first:
+      213: 6625142179230703906
+    second: ENV_AutoTile_WarmBrick_m255
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d68ee1de8975be0800000000000000
+      internalID: -1488553007629439660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aae7b3622f53d150800000000000000
+      internalID: 5896160938464635558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439298e55e1692c80800000000000000
+      internalID: -8347032796593051340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m5
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2de6a4288b315130800000000000000
+      internalID: 3553687036888542510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8324e473c6994ae20800000000000000
+      internalID: 3360979911988625976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m16
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e313acc2b3addb0800000000000000
+      internalID: -4766432192061424054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77532d0f391136060800000000000000
+      internalID: 6945414377433609591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m20
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44e82c577cedd960800000000000000
+      internalID: 7628513341226935370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83966817a65752ca0800000000000000
+      internalID: -6042294225016035016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01dafe8310f702210800000000000000
+      internalID: 1306183535164370192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac3a554a8e9ed8f50800000000000000
+      internalID: 6885416590718116810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m29
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2210a651e4801e0b0800000000000000
+      internalID: -5701266521814597342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m31
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345f97540c6713ec0800000000000000
+      internalID: -3588956859866155709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m64
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 049d4ea32c3224630800000000000000
+      internalID: 3909726743629715776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m65
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d498117e4f6b2c8c0800000000000000
+      internalID: -3980417957677135539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m193
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45bb91874bbbe8d0800000000000000
+      internalID: -2815951226198575796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m68
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd8a6ea4802b1400800000000000000
+      internalID: 295865954756890051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m69
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b630282c52ee53c0800000000000000
+      internalID: -4368805703064734030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m71
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d661d1a65909ca50800000000000000
+      internalID: 6541770201419048657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m197
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e9a956205ad69ce0800000000000000
+      internalID: -1398690596476311064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m199
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30fa410f3ca1b060800000000000000
+      internalID: 6967539485123473470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m80
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69ca34c8155c41c0800000000000000
+      internalID: -4518142761299687059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m112
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f54cc328645fde0800000000000000
+      internalID: -1300055392247324898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m81
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3c88112cc001960800000000000000
+      internalID: 7570565001267168226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m113
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bbda1b0407a990a0800000000000000
+      internalID: -6874279720396334153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m209
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc9f53ba379f8980800000000000000
+      internalID: -8534436490470515526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m241
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b8332f075e40860800000000000000
+      internalID: 7495367953113910064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m84
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5f555a7da4ef9f0800000000000000
+      internalID: -432826224128690769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m92
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83860d2b9790c1f90800000000000000
+      internalID: -6981694904035416008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m116
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48dbe9bbd711fb180800000000000000
+      internalID: -9097533490548785788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m124
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ede3d937936f3dfd0800000000000000
+      internalID: -2318238656552419618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m85
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263053cbb32291cd0800000000000000
+      internalID: -2586998870991633566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m87
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e28844239cf8160800000000000000
+      internalID: 7030058761083956813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m93
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e733c4cddda1cfd80800000000000000
+      internalID: -8215662080044551298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m95
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1e86841cf53cf570800000000000000
+      internalID: 8501729553361047070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m117
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46e80fe2e015cf3a0800000000000000
+      internalID: -6630335430037303708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m119
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 675ae5193c9f17db0800000000000000
+      internalID: -4795777509820029578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m125
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90ae0db1e50823e0800000000000000
+      internalID: -2078404760933850978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m127
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a3bab67b5172860800000000000000
+      internalID: 7504991181565803081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m213
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe31c29e01c87c90800000000000000
+      internalID: -7171770138251673858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m215
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca576870a50bd0a0800000000000000
+      internalID: -6855879820968502583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m221
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 533be888579905b50800000000000000
+      internalID: 6579927785669571381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m223
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4a23834e152de80800000000000000
+      internalID: -8155365934577310476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m245
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23cbb425fa0686180800000000000000
+      internalID: -9121934739122701262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m247
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73365390bd790c2c0800000000000000
+      internalID: -4413360667814960329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m253
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84efc0a9cf6ec770800000000000000
+      internalID: 8632960447492908174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_WarmBrick_m255
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 221e083e5bb31fb50800000000000000
+      internalID: 6625142179230703906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENV_AutoTile_WarmBrick_0: 8924326689874720791
+      ENV_AutoTile_WarmBrick_1: 559563621038710916
+      ENV_AutoTile_WarmBrick_2: 18610430865542873
+      ENV_AutoTile_WarmBrick_3: -6336115022387952525
+      ENV_AutoTile_WarmBrick_4: 5132426285267355201
+      ENV_AutoTile_WarmBrick_5: 7574608348377128867
+      ENV_AutoTile_WarmBrick_6: -1261001589449280220
+      ENV_AutoTile_WarmBrick_7: 7092057739040582072
+      ENV_AutoTile_WarmBrick_8: -1946792270849941234
+      ENV_AutoTile_WarmBrick_9: -7859973578054253911
+      ENV_AutoTile_WarmBrick_m0: -1488553007629439660
+      ENV_AutoTile_WarmBrick_m1: 5896160938464635558
+      ENV_AutoTile_WarmBrick_m112: -1300055392247324898
+      ENV_AutoTile_WarmBrick_m113: -6874279720396334153
+      ENV_AutoTile_WarmBrick_m116: -9097533490548785788
+      ENV_AutoTile_WarmBrick_m117: -6630335430037303708
+      ENV_AutoTile_WarmBrick_m119: -4795777509820029578
+      ENV_AutoTile_WarmBrick_m124: -2318238656552419618
+      ENV_AutoTile_WarmBrick_m125: -2078404760933850978
+      ENV_AutoTile_WarmBrick_m127: 7504991181565803081
+      ENV_AutoTile_WarmBrick_m16: -4766432192061424054
+      ENV_AutoTile_WarmBrick_m17: 6945414377433609591
+      ENV_AutoTile_WarmBrick_m193: -2815951226198575796
+      ENV_AutoTile_WarmBrick_m197: -1398690596476311064
+      ENV_AutoTile_WarmBrick_m199: 6967539485123473470
+      ENV_AutoTile_WarmBrick_m20: 7628513341226935370
+      ENV_AutoTile_WarmBrick_m209: -8534436490470515526
+      ENV_AutoTile_WarmBrick_m21: 1306183535164370192
+      ENV_AutoTile_WarmBrick_m213: -7171770138251673858
+      ENV_AutoTile_WarmBrick_m215: -6855879820968502583
+      ENV_AutoTile_WarmBrick_m221: 6579927785669571381
+      ENV_AutoTile_WarmBrick_m223: -8155365934577310476
+      ENV_AutoTile_WarmBrick_m23: 6885416590718116810
+      ENV_AutoTile_WarmBrick_m241: 7495367953113910064
+      ENV_AutoTile_WarmBrick_m245: -9121934739122701262
+      ENV_AutoTile_WarmBrick_m247: -4413360667814960329
+      ENV_AutoTile_WarmBrick_m253: 8632960447492908174
+      ENV_AutoTile_WarmBrick_m255: 6625142179230703906
+      ENV_AutoTile_WarmBrick_m28: -6042294225016035016
+      ENV_AutoTile_WarmBrick_m29: -5701266521814597342
+      ENV_AutoTile_WarmBrick_m31: -3588956859866155709
+      ENV_AutoTile_WarmBrick_m4: -8347032796593051340
+      ENV_AutoTile_WarmBrick_m5: 3553687036888542510
+      ENV_AutoTile_WarmBrick_m64: 3909726743629715776
+      ENV_AutoTile_WarmBrick_m65: -3980417957677135539
+      ENV_AutoTile_WarmBrick_m68: 295865954756890051
+      ENV_AutoTile_WarmBrick_m69: -4368805703064734030
+      ENV_AutoTile_WarmBrick_m7: 3360979911988625976
+      ENV_AutoTile_WarmBrick_m71: 6541770201419048657
+      ENV_AutoTile_WarmBrick_m80: -4518142761299687059
+      ENV_AutoTile_WarmBrick_m81: 7570565001267168226
+      ENV_AutoTile_WarmBrick_m84: -432826224128690769
+      ENV_AutoTile_WarmBrick_m85: -2586998870991633566
+      ENV_AutoTile_WarmBrick_m87: 7030058761083956813
+      ENV_AutoTile_WarmBrick_m92: -6981694904035416008
+      ENV_AutoTile_WarmBrick_m93: -8215662080044551298
+      ENV_AutoTile_WarmBrick_m95: 8501729553361047070
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
