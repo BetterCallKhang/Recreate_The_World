@@ -6,6 +6,7 @@ using Game.Core.Common.Responses;
 using Game.Core.Interfaces;
 using Game.Core.Managers;
 using Game.Core.Services;
+using Game.UI.Common;
 using Game.UI.Network;
 using TMPro;
 using UnityEngine;
@@ -57,6 +58,9 @@ namespace Game.UI.MainMenu
 
         [SerializeField]
         private TMP_Text _errorText;
+
+        [SerializeField]
+        private ErrorPopupView _errorPopup;
 
         private IAuthApiClient _authApiClient;
         private ISaveSlotApiClient _saveSlotApiClient;
@@ -151,7 +155,7 @@ namespace Game.UI.MainMenu
             }
             else
             {
-                SetError("Chưa gán Register Canvas để mở màn hình Đăng ký.");
+                SetError("Register screen is not configured.");
             }
         }
 
@@ -178,7 +182,7 @@ namespace Game.UI.MainMenu
             }
             else
             {
-                SetError("Chưa gán Forgot Password Canvas.");
+                SetError("Forgot Password screen is not configured.");
             }
         }
 
@@ -231,13 +235,13 @@ namespace Game.UI.MainMenu
                 string errorMessage =
                     result != null && !string.IsNullOrWhiteSpace(result.ErrorMessage)
                         ? result.ErrorMessage
-                        : "Đăng nhập thất bại. Vui lòng kiểm tra email và mật khẩu.";
+                        : "Login failed. Please check your email and password.";
                 SetError(errorMessage);
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[LoginController] Login error: {ex.Message}");
-                SetError("Không thể kết nối tới server.");
+                SetError("Unable to connect to the server.");
             }
             finally
             {
@@ -308,6 +312,18 @@ namespace Game.UI.MainMenu
             if (_errorText != null)
             {
                 _errorText.text = message;
+            }
+
+            if (_errorPopup != null)
+            {
+                if (string.IsNullOrWhiteSpace(message))
+                {
+                    _errorPopup.Hide();
+                }
+                else
+                {
+                    _errorPopup.Show(message, "Login Failed");
+                }
             }
         }
     }

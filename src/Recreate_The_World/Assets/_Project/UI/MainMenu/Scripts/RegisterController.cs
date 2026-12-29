@@ -5,6 +5,7 @@ using Game.Core.Common.Responses;
 using Game.Core.Interfaces;
 using Game.Core.Managers;
 using Game.Core.Services;
+using Game.UI.Common;
 using Game.UI.Network;
 using TMPro;
 using UnityEngine;
@@ -18,6 +19,12 @@ namespace Game.UI.MainMenu
         [Header("Navigation")]
         [SerializeField]
         private string _characterSceneName = "CharacterSelectionScene";
+
+        [SerializeField]
+        private GameObject _loginCanvas;
+
+        [SerializeField]
+        private GameObject _registerCanvas;
 
         [Header("API")]
         [SerializeField]
@@ -40,7 +47,13 @@ namespace Game.UI.MainMenu
         private Button _registerButton;
 
         [SerializeField]
+        private Button _backToLoginButton;
+
+        [SerializeField]
         private TMP_Text _errorText;
+
+        [SerializeField]
+        private ErrorPopupView _errorPopup;
 
         private IAuthApiClient _authApiClient;
         private bool _isSubmitting;
@@ -61,6 +74,11 @@ namespace Game.UI.MainMenu
             {
                 _registerButton.onClick.AddListener(OnRegisterClicked);
             }
+
+            if (_backToLoginButton != null)
+            {
+                _backToLoginButton.onClick.AddListener(OnBackToLoginClicked);
+            }
         }
 
         private void OnDisable()
@@ -68,6 +86,11 @@ namespace Game.UI.MainMenu
             if (_registerButton != null)
             {
                 _registerButton.onClick.RemoveListener(OnRegisterClicked);
+            }
+
+            if (_backToLoginButton != null)
+            {
+                _backToLoginButton.onClick.RemoveListener(OnBackToLoginClicked);
             }
         }
 
@@ -86,6 +109,27 @@ namespace Game.UI.MainMenu
             _ = HandleRegisterAsync();
         }
 
+        public void OnBackToLoginClicked()
+        {
+            if (_isSubmitting)
+            {
+                return;
+            }
+
+            SetError(string.Empty);
+
+            if (_loginCanvas != null)
+            {
+                GameObject currentRegister = _registerCanvas != null ? _registerCanvas : gameObject;
+                currentRegister.SetActive(false);
+                _loginCanvas.SetActive(true);
+            }
+            else
+            {
+                SetError("Login screen is not configured.");
+            }
+        }
+
         private async Task HandleRegisterAsync()
         {
             string username = _usernameInput != null ? _usernameInput.text.Trim() : string.Empty;
@@ -101,13 +145,13 @@ namespace Game.UI.MainMenu
                 || string.IsNullOrWhiteSpace(confirmPassword)
             )
             {
-                SetError("Vui lòng nhập đầy đủ thông tin đăng ký.");
+                SetError("Please fill in all required fields.");
                 return;
             }
 
             if (!string.Equals(password, confirmPassword, StringComparison.Ordinal))
             {
-                SetError("Mật khẩu xác nhận không khớp.");
+                SetError("Passwords do not match.");
                 return;
             }
 
@@ -138,11 +182,16 @@ namespace Game.UI.MainMenu
                     return;
                 }
 
-                SetError(result.ErrorMessage);
+                string errorMessage =
+                    result != null && !string.IsNullOrWhiteSpace(result.ErrorMessage)
+                        ? result.ErrorMessage
+                        : "Registration failed. Please check your details and try again.";
+                SetError(errorMessage);
             }
             catch (Exception ex)
             {
-                SetError("Không thể kết nối máy chủ: " + ex.Message);
+                Debug.LogError($"[RegisterController] Register error: {ex.Message}");
+                SetError("Unable to connect to the server.");
             }
             finally
             {
@@ -169,6 +218,11 @@ namespace Game.UI.MainMenu
             {
                 _registerButton.interactable = !isSubmitting;
             }
+
+            if (_backToLoginButton != null)
+            {
+                _backToLoginButton.interactable = !isSubmitting;
+            }
         }
 
         private void SetError(string message)
@@ -176,6 +230,18 @@ namespace Game.UI.MainMenu
             if (_errorText != null)
             {
                 _errorText.text = message;
+            }
+
+            if (_errorPopup != null)
+            {
+                if (string.IsNullOrWhiteSpace(message))
+                {
+                    _errorPopup.Hide();
+                }
+                else
+                {
+                    _errorPopup.Show(message, "Registration Failed");
+                }
             }
         }
     }
