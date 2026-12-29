@@ -79727,7 +79727,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 3f286382852ea60449533676dbda351d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -79746,9 +79746,9 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1209923913
-  m_SortingLayer: 9
-  m_SortingOrder: 0
+  m_SortingLayerID: 1834535011
+  m_SortingLayer: 15
+  m_SortingOrder: 20
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -112495,7 +112495,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 3f286382852ea60449533676dbda351d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -112514,9 +112514,9 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 930334551
-  m_SortingLayer: 14
-  m_SortingOrder: 0
+  m_SortingLayerID: 1834535011
+  m_SortingLayer: 15
+  m_SortingOrder: 20
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -112535,6 +112535,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1324476390104256728}
   - component: {fileID: 283964612925735738}
+  - component: {fileID: 2113790811423814268}
   m_Layer: 0
   m_Name: Village
   m_TagString: Untagged
@@ -112580,6 +112581,20 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
+--- !u!114 &2113790811423814268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2871512840991396433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d2cb3295bb0bb34fa24c1aeed61dcda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.World::Game.World.Environment.OverheadOcclusionTracker
+  _target: {fileID: 0}
+  _centerOffset: {x: 0, y: 0.4}
 --- !u!1 &4099403891413238079
 GameObject:
   m_ObjectHideFlags: 0
