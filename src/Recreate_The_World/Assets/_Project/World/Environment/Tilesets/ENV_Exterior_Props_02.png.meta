@@ -1,0 +1,6747 @@
+fileFormatVersion: 2
+guid: db72deeb1ac852744b1ab1a4d1087769
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7577647671416567329
+    second: ENV_Exterior_Props_02_0
+  - first:
+      213: 2107868744070557900
+    second: ENV_Exterior_Props_02_1
+  - first:
+      213: -8601417034265529543
+    second: ENV_Exterior_Props_02_2
+  - first:
+      213: -5581868814640499180
+    second: ENV_Exterior_Props_02_3
+  - first:
+      213: 5095987603383376701
+    second: ENV_Exterior_Props_02_4
+  - first:
+      213: -6728772772331372689
+    second: ENV_Exterior_Props_02_5
+  - first:
+      213: -5045652658774972135
+    second: ENV_Exterior_Props_02_6
+  - first:
+      213: 7808853966464440627
+    second: ENV_Exterior_Props_02_7
+  - first:
+      213: 3769356950632621702
+    second: ENV_Exterior_Props_02_8
+  - first:
+      213: 6842768153152533469
+    second: ENV_Exterior_Props_02_9
+  - first:
+      213: 119918480026636183
+    second: ENV_Exterior_Props_02_10
+  - first:
+      213: -5813086789579215658
+    second: ENV_Exterior_Props_02_11
+  - first:
+      213: -8076447295158621060
+    second: ENV_Exterior_Props_02_12
+  - first:
+      213: -6961291297293333728
+    second: ENV_Exterior_Props_02_13
+  - first:
+      213: 9070724494022152292
+    second: ENV_Exterior_Props_02_14
+  - first:
+      213: 971267602556372725
+    second: ENV_Exterior_Props_02_15
+  - first:
+      213: 5921332893587707629
+    second: ENV_Exterior_Props_02_16
+  - first:
+      213: -3845120930764883479
+    second: ENV_Exterior_Props_02_17
+  - first:
+      213: 8921732234497890280
+    second: ENV_Exterior_Props_02_18
+  - first:
+      213: 4712468364538261675
+    second: ENV_Exterior_Props_02_19
+  - first:
+      213: -1770079411566844119
+    second: ENV_Exterior_Props_02_20
+  - first:
+      213: -509161816159994728
+    second: ENV_Exterior_Props_02_21
+  - first:
+      213: -1317171482786955629
+    second: ENV_Exterior_Props_02_22
+  - first:
+      213: -8861800305378525604
+    second: ENV_Exterior_Props_02_23
+  - first:
+      213: 8811488890279001526
+    second: ENV_Exterior_Props_02_24
+  - first:
+      213: -6295997496061688021
+    second: ENV_Exterior_Props_02_25
+  - first:
+      213: 7586197634086547714
+    second: ENV_Exterior_Props_02_26
+  - first:
+      213: 8937930353917125117
+    second: ENV_Exterior_Props_02_27
+  - first:
+      213: 5131733903788701949
+    second: ENV_Exterior_Props_02_28
+  - first:
+      213: 5934651603097255058
+    second: ENV_Exterior_Props_02_29
+  - first:
+      213: -8957867203147693869
+    second: ENV_Exterior_Props_02_30
+  - first:
+      213: -8334782791854542974
+    second: ENV_Exterior_Props_02_31
+  - first:
+      213: 1806849160660633476
+    second: ENV_Exterior_Props_02_32
+  - first:
+      213: -351008201502431423
+    second: ENV_Exterior_Props_02_33
+  - first:
+      213: -380068111977037458
+    second: ENV_Exterior_Props_02_34
+  - first:
+      213: -8255710518788581316
+    second: ENV_Exterior_Props_02_35
+  - first:
+      213: 5731579845139839260
+    second: ENV_Exterior_Props_02_36
+  - first:
+      213: -8473390787260597496
+    second: ENV_Exterior_Props_02_37
+  - first:
+      213: -3433867136259776568
+    second: ENV_Exterior_Props_02_38
+  - first:
+      213: -7906491997647365029
+    second: ENV_Exterior_Props_02_39
+  - first:
+      213: -7423499891594721710
+    second: ENV_Exterior_Props_02_40
+  - first:
+      213: -6407997884665275858
+    second: ENV_Exterior_Props_02_41
+  - first:
+      213: -5018885080226522219
+    second: ENV_Exterior_Props_02_42
+  - first:
+      213: 6009845045895539703
+    second: ENV_Exterior_Props_02_43
+  - first:
+      213: -8855071377799821035
+    second: ENV_Exterior_Props_02_44
+  - first:
+      213: -5755223809777154568
+    second: ENV_Exterior_Props_02_45
+  - first:
+      213: -8211062080464780596
+    second: ENV_Exterior_Props_02_46
+  - first:
+      213: -3633377802931005956
+    second: ENV_Exterior_Props_02_47
+  - first:
+      213: -7086356786648100092
+    second: ENV_Exterior_Props_02_48
+  - first:
+      213: 94053652022830735
+    second: ENV_Exterior_Props_02_49
+  - first:
+      213: -8145634988680084430
+    second: ENV_Exterior_Props_02_50
+  - first:
+      213: -1619088055524383649
+    second: ENV_Exterior_Props_02_51
+  - first:
+      213: 3554863883137816664
+    second: ENV_Exterior_Props_02_52
+  - first:
+      213: -9083217822648394019
+    second: ENV_Exterior_Props_02_53
+  - first:
+      213: -7471918105578212545
+    second: ENV_Exterior_Props_02_54
+  - first:
+      213: 4617543407184866289
+    second: ENV_Exterior_Props_02_55
+  - first:
+      213: -7129952800875752525
+    second: ENV_Exterior_Props_02_56
+  - first:
+      213: 12127139328047838
+    second: ENV_Exterior_Props_02_57
+  - first:
+      213: 1954123981194981387
+    second: ENV_Exterior_Props_02_58
+  - first:
+      213: 7206214132163128931
+    second: ENV_Exterior_Props_02_59
+  - first:
+      213: -8201993302593059254
+    second: ENV_Exterior_Props_02_60
+  - first:
+      213: 2495692844095522753
+    second: ENV_Exterior_Props_02_61
+  - first:
+      213: 5185169600199093645
+    second: ENV_Exterior_Props_02_62
+  - first:
+      213: -7137998105052882391
+    second: ENV_Exterior_Props_02_63
+  - first:
+      213: -1956093349490387164
+    second: ENV_Exterior_Props_02_64
+  - first:
+      213: -1441547467241163312
+    second: ENV_Exterior_Props_02_65
+  - first:
+      213: 7014026520184624440
+    second: ENV_Exterior_Props_02_66
+  - first:
+      213: -4338444108341778399
+    second: ENV_Exterior_Props_02_67
+  - first:
+      213: -450086971711832881
+    second: ENV_Exterior_Props_02_68
+  - first:
+      213: -7873519406121288643
+    second: ENV_Exterior_Props_02_69
+  - first:
+      213: 3584432285254720565
+    second: ENV_Exterior_Props_02_70
+  - first:
+      213: -5992791800951161797
+    second: ENV_Exterior_Props_02_71
+  - first:
+      213: -1930330177144012815
+    second: ENV_Exterior_Props_02_72
+  - first:
+      213: 7984693660988096496
+    second: ENV_Exterior_Props_02_73
+  - first:
+      213: -4038556461492112317
+    second: ENV_Exterior_Props_02_74
+  - first:
+      213: -5319477149402450809
+    second: ENV_Exterior_Props_02_75
+  - first:
+      213: -7555950576281827453
+    second: ENV_Exterior_Props_02_76
+  - first:
+      213: -6403319213588879412
+    second: ENV_Exterior_Props_02_77
+  - first:
+      213: -4202509668369659404
+    second: ENV_Exterior_Props_02_78
+  - first:
+      213: 129538340492336691
+    second: ENV_Exterior_Props_02_79
+  - first:
+      213: 4406537753836048744
+    second: ENV_Exterior_Props_02_80
+  - first:
+      213: 4912855463771960488
+    second: ENV_Exterior_Props_02_81
+  - first:
+      213: 4567683964290841220
+    second: ENV_Exterior_Props_02_82
+  - first:
+      213: 6432066433186586736
+    second: ENV_Exterior_Props_02_83
+  - first:
+      213: 7546757988785007789
+    second: ENV_Exterior_Props_02_84
+  - first:
+      213: 6749562993781990102
+    second: ENV_Exterior_Props_02_85
+  - first:
+      213: 6600033652705998841
+    second: ENV_Exterior_Props_02_86
+  - first:
+      213: 6285155885078341175
+    second: ENV_Exterior_Props_02_87
+  - first:
+      213: 8605701328030103950
+    second: ENV_Exterior_Props_02_88
+  - first:
+      213: 8834348684787576736
+    second: ENV_Exterior_Props_02_89
+  - first:
+      213: -2555838314328569688
+    second: ENV_Exterior_Props_02_90
+  - first:
+      213: 6453342114555528826
+    second: ENV_Exterior_Props_02_91
+  - first:
+      213: -826382840491300536
+    second: ENV_Exterior_Props_02_92
+  - first:
+      213: -1974006261580647504
+    second: ENV_Exterior_Props_02_93
+  - first:
+      213: 5383556478501745185
+    second: ENV_Exterior_Props_02_94
+  - first:
+      213: 9125209200329990408
+    second: ENV_Exterior_Props_02_95
+  - first:
+      213: 7853798139939375404
+    second: ENV_Exterior_Props_02_96
+  - first:
+      213: 3091849789198335933
+    second: ENV_Exterior_Props_02_97
+  - first:
+      213: 3270387029470456608
+    second: ENV_Exterior_Props_02_98
+  - first:
+      213: 4643892988782694495
+    second: ENV_Exterior_Props_02_99
+  - first:
+      213: 8138202292029897859
+    second: ENV_Exterior_Props_02_100
+  - first:
+      213: -8429721258750547543
+    second: ENV_Exterior_Props_02_101
+  - first:
+      213: -2247709611572755662
+    second: ENV_Exterior_Props_02_102
+  - first:
+      213: 1091924819192676129
+    second: ENV_Exterior_Props_02_103
+  - first:
+      213: -2024709209674671545
+    second: ENV_Exterior_Props_02_104
+  - first:
+      213: 5666221047243073078
+    second: ENV_Exterior_Props_02_105
+  - first:
+      213: -3634605939615180561
+    second: ENV_Exterior_Props_02_106
+  - first:
+      213: -2011131734495908705
+    second: ENV_Exterior_Props_02_107
+  - first:
+      213: -2803575049218809023
+    second: ENV_Exterior_Props_02_108
+  - first:
+      213: 5901848863845921275
+    second: ENV_Exterior_Props_02_109
+  - first:
+      213: -2229495718744537186
+    second: ENV_Exterior_Props_02_110
+  - first:
+      213: 3706315255787289119
+    second: ENV_Exterior_Props_02_111
+  - first:
+      213: -6451897315776237693
+    second: ENV_Exterior_Props_02_112
+  - first:
+      213: -6310727067301862207
+    second: ENV_Exterior_Props_02_113
+  - first:
+      213: 1255484014524718140
+    second: ENV_Exterior_Props_02_114
+  - first:
+      213: -5258328754371079929
+    second: ENV_Exterior_Props_02_115
+  - first:
+      213: 1564322710587732874
+    second: ENV_Exterior_Props_02_116
+  - first:
+      213: 1071092855355754230
+    second: ENV_Exterior_Props_02_117
+  - first:
+      213: -2110997209384923377
+    second: ENV_Exterior_Props_02_118
+  - first:
+      213: 4856846012148789680
+    second: ENV_Exterior_Props_02_119
+  - first:
+      213: 3143381715586363037
+    second: ENV_Exterior_Props_02_120
+  - first:
+      213: 3624863213145120757
+    second: ENV_Exterior_Props_02_121
+  - first:
+      213: 1155187782122611748
+    second: ENV_Exterior_Props_02_122
+  - first:
+      213: -4256109747738574747
+    second: ENV_Exterior_Props_02_123
+  - first:
+      213: 6232469265528628520
+    second: ENV_Exterior_Props_02_124
+  - first:
+      213: -7914865742796355732
+    second: ENV_Exterior_Props_02_125
+  - first:
+      213: 8066623247857276298
+    second: ENV_Exterior_Props_02_126
+  - first:
+      213: -2271169903096609359
+    second: ENV_Exterior_Props_02_127
+  - first:
+      213: -6481102691896920350
+    second: ENV_Exterior_Props_02_128
+  - first:
+      213: -5064659582710656832
+    second: ENV_Exterior_Props_02_129
+  - first:
+      213: -3571547406647645707
+    second: ENV_Exterior_Props_02_130
+  - first:
+      213: 3479058943930316600
+    second: ENV_Exterior_Props_02_131
+  - first:
+      213: 6911541112441436658
+    second: ENV_Exterior_Props_02_132
+  - first:
+      213: -6961863521839368082
+    second: ENV_Exterior_Props_02_133
+  - first:
+      213: -7449970168833850994
+    second: ENV_Exterior_Props_02_134
+  - first:
+      213: 6321645565898705530
+    second: ENV_Exterior_Props_02_135
+  - first:
+      213: -1999662932865018818
+    second: ENV_Exterior_Props_02_136
+  - first:
+      213: -4783605505645888252
+    second: ENV_Exterior_Props_02_137
+  - first:
+      213: -6354634933368093556
+    second: ENV_Exterior_Props_02_138
+  - first:
+      213: -5642513508058181388
+    second: ENV_Exterior_Props_02_139
+  - first:
+      213: -6853955018261514854
+    second: ENV_Exterior_Props_02_140
+  - first:
+      213: -1920409061966606114
+    second: ENV_Exterior_Props_02_141
+  - first:
+      213: 5935002695648342774
+    second: ENV_Exterior_Props_02_142
+  - first:
+      213: -4997668765280718595
+    second: ENV_Exterior_Props_02_143
+  - first:
+      213: -1997680677859117862
+    second: ENV_Exterior_Props_02_144
+  - first:
+      213: 5273736377284040966
+    second: ENV_Exterior_Props_02_145
+  - first:
+      213: 1478169332288009894
+    second: ENV_Exterior_Props_02_146
+  - first:
+      213: 69709261013858106
+    second: ENV_Exterior_Props_02_147
+  - first:
+      213: -5371727809461995343
+    second: ENV_Exterior_Props_02_148
+  - first:
+      213: 9187773522550057745
+    second: ENV_Exterior_Props_02_149
+  - first:
+      213: 6787012001388141768
+    second: ENV_Exterior_Props_02_150
+  - first:
+      213: -3540737230317857860
+    second: ENV_Exterior_Props_02_151
+  - first:
+      213: 2650597977706610487
+    second: ENV_Exterior_Props_02_152
+  - first:
+      213: -1891085426950647288
+    second: ENV_Exterior_Props_02_153
+  - first:
+      213: 8399277667266930445
+    second: ENV_Exterior_Props_02_154
+  - first:
+      213: -1423252023963874810
+    second: ENV_Exterior_Props_02_155
+  - first:
+      213: -326446160926374556
+    second: ENV_Exterior_Props_02_156
+  - first:
+      213: 6382264734634819646
+    second: ENV_Exterior_Props_02_157
+  - first:
+      213: -2634084014501397548
+    second: ENV_Exterior_Props_02_158
+  - first:
+      213: 7839157563522873653
+    second: ENV_Exterior_Props_02_159
+  - first:
+      213: -2251634528170324740
+    second: ENV_Exterior_Props_02_160
+  - first:
+      213: -1290294001025394286
+    second: ENV_Exterior_Props_02_161
+  - first:
+      213: -4680021985851496897
+    second: ENV_Exterior_Props_02_162
+  - first:
+      213: 5398328161888599716
+    second: ENV_Exterior_Props_02_163
+  - first:
+      213: -9174445273825628360
+    second: ENV_Exterior_Props_02_164
+  - first:
+      213: -1085188461793070680
+    second: ENV_Exterior_Props_02_165
+  - first:
+      213: 8978896730806638817
+    second: ENV_Exterior_Props_02_166
+  - first:
+      213: 2826108308863841690
+    second: ENV_Exterior_Props_02_167
+  - first:
+      213: 2502369358898509540
+    second: ENV_Exterior_Props_02_168
+  - first:
+      213: 1407436841450561030
+    second: ENV_Exterior_Props_02_169
+  - first:
+      213: -3806234038749236027
+    second: ENV_Exterior_Props_02_170
+  - first:
+      213: -2516563240746093213
+    second: ENV_Exterior_Props_02_171
+  - first:
+      213: -4580654588583084083
+    second: ENV_Exterior_Props_02_172
+  - first:
+      213: -3537596730755818029
+    second: ENV_Exterior_Props_02_173
+  - first:
+      213: 199737167981148053
+    second: ENV_Exterior_Props_02_174
+  - first:
+      213: 4391907369451656395
+    second: ENV_Exterior_Props_02_175
+  - first:
+      213: -5301316730569225122
+    second: ENV_Exterior_Props_02_176
+  - first:
+      213: 8139982783468513527
+    second: ENV_Exterior_Props_02_177
+  - first:
+      213: -8976086750563812469
+    second: ENV_Exterior_Props_02_178
+  - first:
+      213: -4690569354080824997
+    second: ENV_Exterior_Props_02_179
+  - first:
+      213: -1722923087201031403
+    second: ENV_Exterior_Props_02_180
+  - first:
+      213: 1105247563062137134
+    second: ENV_Exterior_Props_02_181
+  - first:
+      213: 4005990606101873139
+    second: ENV_Exterior_Props_02_182
+  - first:
+      213: -1636477147185980237
+    second: ENV_Exterior_Props_02_183
+  - first:
+      213: 2317191605067090264
+    second: ENV_Exterior_Props_02_184
+  - first:
+      213: -7141183509930102639
+    second: ENV_Exterior_Props_02_185
+  - first:
+      213: -404024203883973277
+    second: ENV_Exterior_Props_02_186
+  - first:
+      213: 7597501699283823721
+    second: ENV_Exterior_Props_02_187
+  - first:
+      213: -3209079404394729222
+    second: ENV_Exterior_Props_02_188
+  - first:
+      213: 3713548376000374017
+    second: ENV_Exterior_Props_02_189
+  - first:
+      213: -1707324695689800304
+    second: ENV_Exterior_Props_02_190
+  - first:
+      213: -2386977627979876099
+    second: ENV_Exterior_Props_02_191
+  - first:
+      213: 3636711512963283605
+    second: ENV_Exterior_Props_02_192
+  - first:
+      213: -7389615147749322874
+    second: ENV_Exterior_Props_02_193
+  - first:
+      213: -646780920299042855
+    second: ENV_Exterior_Props_02_194
+  - first:
+      213: 9183341396942806056
+    second: ENV_Exterior_Props_02_195
+  - first:
+      213: 6883830415572004162
+    second: ENV_Exterior_Props_02_196
+  - first:
+      213: 2837639018553087353
+    second: ENV_Exterior_Props_02_197
+  - first:
+      213: 2023986597632098497
+    second: ENV_Exterior_Props_02_198
+  - first:
+      213: -5675486688001065623
+    second: ENV_Exterior_Props_02_199
+  - first:
+      213: -6281593030895414882
+    second: ENV_Exterior_Props_02_200
+  - first:
+      213: 3064055612166556708
+    second: ENV_Exterior_Props_02_201
+  - first:
+      213: -3025559668438226390
+    second: ENV_Exterior_Props_02_202
+  - first:
+      213: 2313931176976990689
+    second: ENV_Exterior_Props_02_203
+  - first:
+      213: 1877056328371009733
+    second: ENV_Exterior_Props_02_204
+  - first:
+      213: -2288823540442773478
+    second: ENV_Exterior_Props_02_205
+  - first:
+      213: -815714417404163323
+    second: ENV_Exterior_Props_02_206
+  - first:
+      213: 7850514467162403797
+    second: ENV_Exterior_Props_02_207
+  - first:
+      213: 3293853069109422740
+    second: ENV_Exterior_Props_02_208
+  - first:
+      213: 7191161312853692417
+    second: ENV_Exterior_Props_02_209
+  - first:
+      213: -4887421953614528504
+    second: ENV_Exterior_Props_02_210
+  - first:
+      213: -148808014423670879
+    second: ENV_Exterior_Props_02_211
+  - first:
+      213: 1956977455652941862
+    second: ENV_Exterior_Props_02_212
+  - first:
+      213: -668864829172304936
+    second: ENV_Exterior_Props_02_213
+  - first:
+      213: 802639016976588676
+    second: ENV_Exterior_Props_02_214
+  - first:
+      213: -4306712412428321479
+    second: ENV_Exterior_Props_02_215
+  - first:
+      213: 4708518405748685854
+    second: ENV_Exterior_Props_02_216
+  - first:
+      213: -6058444738355035688
+    second: ENV_Exterior_Props_02_217
+  - first:
+      213: 3385430431938931064
+    second: ENV_Exterior_Props_02_218
+  - first:
+      213: -469647835646384691
+    second: ENV_Exterior_Props_02_219
+  - first:
+      213: 3185470223520815950
+    second: ENV_Exterior_Props_02_220
+  - first:
+      213: -236762262176637612
+    second: ENV_Exterior_Props_02_221
+  - first:
+      213: -8345788438416030462
+    second: ENV_Exterior_Props_02_222
+  - first:
+      213: -6534338870497559686
+    second: ENV_Exterior_Props_02_223
+  - first:
+      213: 1036477217512577042
+    second: ENV_Exterior_Props_02_224
+  - first:
+      213: 497393311646947481
+    second: ENV_Exterior_Props_02_225
+  - first:
+      213: 7319346059316853171
+    second: ENV_Exterior_Props_02_226
+  - first:
+      213: -8919392571821698181
+    second: ENV_Exterior_Props_02_227
+  - first:
+      213: 8413071147232532849
+    second: ENV_Exterior_Props_02_228
+  - first:
+      213: -7937947357103770130
+    second: ENV_Exterior_Props_02_229
+  - first:
+      213: 1824074495503697064
+    second: ENV_Exterior_Props_02_230
+  - first:
+      213: 7529245305435183505
+    second: ENV_Exterior_Props_02_231
+  - first:
+      213: -1503886088725108208
+    second: ENV_Exterior_Props_02_232
+  - first:
+      213: 5014632571998962798
+    second: ENV_Exterior_Props_02_233
+  - first:
+      213: -5260624044325063500
+    second: ENV_Exterior_Props_02_234
+  - first:
+      213: -906637545194022375
+    second: ENV_Exterior_Props_02_235
+  - first:
+      213: 4776756924338858055
+    second: ENV_Exterior_Props_02_236
+  - first:
+      213: -3929574470032883682
+    second: ENV_Exterior_Props_02_237
+  - first:
+      213: 7510128040218282117
+    second: ENV_Exterior_Props_02_238
+  - first:
+      213: 663277042763223481
+    second: ENV_Exterior_Props_02_239
+  - first:
+      213: -3146397028484917692
+    second: ENV_Exterior_Props_02_240
+  - first:
+      213: -3599528267204109640
+    second: ENV_Exterior_Props_02_241
+  - first:
+      213: -730424174439638171
+    second: ENV_Exterior_Props_02_242
+  - first:
+      213: 8888827677272279718
+    second: ENV_Exterior_Props_02_243
+  - first:
+      213: -2488252281443433747
+    second: ENV_Exterior_Props_02_244
+  - first:
+      213: -5047675293655565725
+    second: ENV_Exterior_Props_02_245
+  - first:
+      213: 223926382086345660
+    second: ENV_Exterior_Props_02_246
+  - first:
+      213: 6044328221134333718
+    second: ENV_Exterior_Props_02_247
+  - first:
+      213: -6685511341686696544
+    second: ENV_Exterior_Props_02_248
+  - first:
+      213: 2058802204639218208
+    second: ENV_Exterior_Props_02_249
+  - first:
+      213: -1749175007192115753
+    second: ENV_Exterior_Props_02_250
+  - first:
+      213: 3122434790300295506
+    second: ENV_Exterior_Props_02_251
+  - first:
+      213: 1214576972433198219
+    second: ENV_Exterior_Props_02_252
+  - first:
+      213: 1611933530119026138
+    second: ENV_Exterior_Props_02_253
+  - first:
+      213: 6467199657486290692
+    second: ENV_Exterior_Props_02_254
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 126b9d7b866392960800000000000000
+      internalID: 7577647671416567329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0797b6477a04d10800000000000000
+      internalID: 2107868744070557900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 933fb9397c0a1a880800000000000000
+      internalID: -8601417034265529543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 416b58813e73982b0800000000000000
+      internalID: -5581868814640499180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3bd57fb9b598b640800000000000000
+      internalID: 5095987603383376701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f3eda60d89e92a0800000000000000
+      internalID: -6728772772331372689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91966bdc3ad3af9b0800000000000000
+      internalID: -5045652658774972135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33953063f4f9e5c60800000000000000
+      internalID: 7808853966464440627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6866b1afc227f4430800000000000000
+      internalID: 3769356950632621702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd33309716566fe50800000000000000
+      internalID: 6842768153152533469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f0ef3e8390aa100800000000000000
+      internalID: 119918480026636183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_11
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dc6d9a2d54c35fa0800000000000000
+      internalID: -5813086789579215658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ce7e4d9f1baef80800000000000000
+      internalID: -8076447295158621060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_13
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b00d69276846f90800000000000000
+      internalID: -6961291297293333728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_14
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46010a95edfa1ed70800000000000000
+      internalID: 9070724494022152292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_15
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6c7301db2aa7d00800000000000000
+      internalID: 971267602556372725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de69127e4eccc2250800000000000000
+      internalID: 5921332893587707629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_17
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9f653c2e263aac0800000000000000
+      internalID: -3845120930764883479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_18
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7166aa23c50db70800000000000000
+      internalID: 8921732234497890280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_19
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0b193820d066140800000000000000
+      internalID: 4712468364538261675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9276359472a6f67e0800000000000000
+      internalID: -1770079411566844119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_21
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c379e96081fe8f0800000000000000
+      internalID: -509161816159994728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_22
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e753cd38778bde0800000000000000
+      internalID: -1317171482786955629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_23
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ef677f29f840580800000000000000
+      internalID: -8861800305378525604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_24
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd716fd572b84a70800000000000000
+      internalID: 8811488890279001526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_25
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b278e7c82af10a8a0800000000000000
+      internalID: -6295997496061688021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_26
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20133a70e86974960800000000000000
+      internalID: 7586197634086547714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_27
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1696c3d48e90c70800000000000000
+      internalID: 8937930353917125117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_28
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df87721ebc4973740800000000000000
+      internalID: 5131733903788701949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_29
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c705c903e1c5250800000000000000
+      internalID: 5934651603097255058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_30
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d082435d334fa380800000000000000
+      internalID: -8957867203147693869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_31
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28fa87bd537e45c80800000000000000
+      internalID: -8334782791854542974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487c3ef0db7331910800000000000000
+      internalID: 1806849160660633476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_33
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147e23486e7f02bf0800000000000000
+      internalID: -351008201502431423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_34
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61c72bd01ab9baf0800000000000000
+      internalID: -380068111977037458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_35
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3896271603dd6d80800000000000000
+      internalID: -8255710518788581316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_36
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19395f7089aa8f40800000000000000
+      internalID: 5731579845139839260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_37
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80bb34219f7786a80800000000000000
+      internalID: -8473390787260597496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_38
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf195178047850d0800000000000000
+      internalID: -3433867136259776568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_39
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c92c42b6f764290800000000000000
+      internalID: -7906491997647365029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_40
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25688531e2e6af890800000000000000
+      internalID: -7423499891594721710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_41
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a521bffd73217a0800000000000000
+      internalID: -6407997884665275858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_42
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b17985c96595ab0800000000000000
+      internalID: -5018885080226522219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_43
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fbaebb4a32476350800000000000000
+      internalID: 6009845045895539703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_44
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51943818f777c1580800000000000000
+      internalID: -8855071377799821035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_45
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5cc5fff665120b0800000000000000
+      internalID: -5755223809777154568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_46
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc28739ba827c0e80800000000000000
+      internalID: -8211062080464780596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_47
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf512818326a39dc0800000000000000
+      internalID: -3633377802931005956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40359243c0438ad90800000000000000
+      internalID: -7086356786648100092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_49
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8626a65c452e4100800000000000000
+      internalID: 94053652022830735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_50
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2340bbd9224e4fe80800000000000000
+      internalID: -8145634988680084430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_51
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f542466edf7d789e0800000000000000
+      internalID: -1619088055524383649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_52
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8589b430ed9655130800000000000000
+      internalID: 3554863883137816664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_53
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde9b87e38de1f180800000000000000
+      internalID: -9083217822648394019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_54
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f337336221a6e4890800000000000000
+      internalID: -7471918105578212545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_55
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb6338934fc41040800000000000000
+      internalID: 4617543407184866289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_56
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3df7624b15d0d90800000000000000
+      internalID: -7129952800875752525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_57
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eda3ac7a1951b2000800000000000000
+      internalID: 12127139328047838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_58
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00f23258617e1b10800000000000000
+      internalID: 1954123981194981387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_59
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36eabf2b29d910460800000000000000
+      internalID: 7206214132163128931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_60
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a46cecc1c8aac2e80800000000000000
+      internalID: -8201993302593059254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_61
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c74cc04b6b72a220800000000000000
+      internalID: 2495692844095522753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_62
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d6508774c65f740800000000000000
+      internalID: 5185169600199093645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a59ecca8cb0fc90800000000000000
+      internalID: -7137998105052882391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_64
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4271f14667f8ad4e0800000000000000
+      internalID: -1956093349490387164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_65
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d5f93857389efbe0800000000000000
+      internalID: -1441547467241163312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_66
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83516cc45f3d65160800000000000000
+      internalID: 7014026520184624440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_67
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128e66cc110cac3c0800000000000000
+      internalID: -4338444108341778399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_68
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fccb51da848f0c9f0800000000000000
+      internalID: -450086971711832881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_69
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3cfef9d0d3abb290800000000000000
+      internalID: -7873519406121288643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_70
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c9c0c1c267eb130800000000000000
+      internalID: 3584432285254720565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_71
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3cbe63bb9355dca0800000000000000
+      internalID: -5992791800951161797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_72
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff3d146ee61635e0800000000000000
+      internalID: -1930330177144012815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_73
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff328774945fce60800000000000000
+      internalID: 7984693660988096496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_74
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3447763ab4a24f7c0800000000000000
+      internalID: -4038556461492112317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_75
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7843f0767bb6d26b0800000000000000
+      internalID: -5319477149402450809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_76
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3874058ebfed32790800000000000000
+      internalID: -7555950576281827453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_77
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7e99af917d227a0800000000000000
+      internalID: -6403319213588879412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_78
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f98ea3f8bfada5c0800000000000000
+      internalID: -4202509668369659404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_79
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ed6d13f663cc100800000000000000
+      internalID: 129538340492336691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_80
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861deb28dba272d30800000000000000
+      internalID: 4406537753836048744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_81
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4f6fec308fd2440800000000000000
+      internalID: 4912855463771960488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_82
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48abdc96d5ca36f30800000000000000
+      internalID: 4567683964290841220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_83
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 070ecc9a75a434950800000000000000
+      internalID: 6432066433186586736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_84
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dac2f5708687bb860800000000000000
+      internalID: 7546757988785007789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_85
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d26f7938c34bad50800000000000000
+      internalID: 6749562993781990102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_86
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f73a2f73a7089b50800000000000000
+      internalID: 6600033652705998841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_87
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 736ec003afb593750800000000000000
+      internalID: 6285155885078341175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_88
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e89775c43c79d6770800000000000000
+      internalID: 8605701328030103950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_89
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0afe3ba8259e99a70800000000000000
+      internalID: 8834348684787576736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_90
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8cc133896d78cd0800000000000000
+      internalID: -2555838314328569688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_91
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7686204670ee8950800000000000000
+      internalID: 6453342114555528826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_92
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849a9085f291884f0800000000000000
+      internalID: -826382840491300536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_93
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3b61a83cbea94e0800000000000000
+      internalID: -1974006261580647504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_94
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1227959081c36ba40800000000000000
+      internalID: 5383556478501745185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_95
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801abc69b6143ae70800000000000000
+      internalID: 9125209200329990408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_96
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c29c5bc0ccb4efc60800000000000000
+      internalID: 7853798139939375404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_97
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf7800800578ea20800000000000000
+      internalID: 3091849789198335933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_98
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ba1a11dafb26d20800000000000000
+      internalID: 3270387029470456608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_99
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50d153a11c627040800000000000000
+      internalID: 4643892988782694495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_100
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38c36b6ddd3b0f070800000000000000
+      internalID: 8138202292029897859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_101
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a96d908d2d930b80800000000000000
+      internalID: -8429721258750547543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_102
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23389f364088ec0e0800000000000000
+      internalID: -2247709611572755662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_103
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12f796976db472f00800000000000000
+      internalID: 1091924819192676129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_104
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a11ef73b9c6e3e0800000000000000
+      internalID: -2024709209674671545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_105
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636e3c3850672ae40800000000000000
+      internalID: 5666221047243073078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_106
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe856b6a7294f8dc0800000000000000
+      internalID: -3634605939615180561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_107
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c2bd8c7560714e0800000000000000
+      internalID: -2011131734495908705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_108
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1432a22c853b719d0800000000000000
+      internalID: -2803575049218809023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_109
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf13497b54497e150800000000000000
+      internalID: 5901848863845921275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_110
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e974af7c47d3f01e0800000000000000
+      internalID: -2229495718744537186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_111
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1affc6961a7f6330800000000000000
+      internalID: 3706315255787289119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_112
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f6cdd23914676a0800000000000000
+      internalID: -6451897315776237693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_113
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c4a70ffa2bcb68a0800000000000000
+      internalID: -6310727067301862207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_114
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c5de23f006c6110800000000000000
+      internalID: 1255484014524718140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_115
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7015d739bd9a607b0800000000000000
+      internalID: -5258328754371079929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_116
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8378a6973795b510800000000000000
+      internalID: 1564322710587732874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_117
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f640fce6494dde00800000000000000
+      internalID: 1071092855355754230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_118
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0f45ccf83b34b2e0800000000000000
+      internalID: -2110997209384923377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_119
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1b6e227bbf66340800000000000000
+      internalID: 4856846012148789680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_120
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9eabf614098f9b20800000000000000
+      internalID: 3143381715586363037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_121
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff55e213e91e4230800000000000000
+      internalID: 3624863213145120757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_122
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4242a4ada2d080010800000000000000
+      internalID: 1155187782122611748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_123
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56007f8fbb24fe4c0800000000000000
+      internalID: -4256109747738574747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_124
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 825af55a6cd2e7650800000000000000
+      internalID: 6232469265528628520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_125
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6707bbaa8fb82290800000000000000
+      internalID: -7914865742796355732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_126
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85d079ea1762ff60800000000000000
+      internalID: 8066623247857276298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_127
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b54e5d910f2b70e0800000000000000
+      internalID: -2271169903096609359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_128
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6f7a8a07f7e06a0800000000000000
+      internalID: -6481102691896920350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_129
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c0d04871f6b6b9b0800000000000000
+      internalID: -5064659582710656832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_130
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9ac487e805f6ec0800000000000000
+      internalID: -3571547406647645707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_131
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 837bc993da9184030800000000000000
+      internalID: 3479058943930316600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_132
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f97499d50abaef50800000000000000
+      internalID: 6911541112441436658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_133
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e68b30e230e726f90800000000000000
+      internalID: -6961863521839368082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_134
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81c6636a936c9890800000000000000
+      internalID: -7449970168833850994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_135
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ac05f062ffab750800000000000000
+      internalID: 6321645565898705530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_136
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3490104825cf34e0800000000000000
+      internalID: -1999662932865018818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_137
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40dbf5223283d9db0800000000000000
+      internalID: -4783605505645888252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_138
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c848e47423dcfc7a0800000000000000
+      internalID: -6354634933368093556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_139
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f059d71cd3c1b1b0800000000000000
+      internalID: -5642513508058181388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_140
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a953406893cd1e0a0800000000000000
+      internalID: -6853955018261514854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_141
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed01a0602265955e0800000000000000
+      internalID: -1920409061966606114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_142
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2fa17b18d5d5250800000000000000
+      internalID: 5935002695648342774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_143
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0b06c9cb6b4aab0800000000000000
+      internalID: -4997668765280718595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_144
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad4bb85f100d644e0800000000000000
+      internalID: -1997680677859117862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_145
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 609121f2b43103940800000000000000
+      internalID: 5273736377284040966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_146
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a637e01d23838410800000000000000
+      internalID: 1478169332288009894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_147
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37394c1438a7f000800000000000000
+      internalID: 69709261013858106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_148
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b83ee6940ac375b0800000000000000
+      internalID: -5371727809461995343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_149
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11be5500757818f70800000000000000
+      internalID: 9187773522550057745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_150
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc9d05c47f403e50800000000000000
+      internalID: 6787012001388141768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_151
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb357e7af36ccdec0800000000000000
+      internalID: -3540737230317857860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_152
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f329731d0d8c420800000000000000
+      internalID: 2650597977706610487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_153
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80250b6d2d381c5e0800000000000000
+      internalID: -1891085426950647288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_154
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d07215f798a309470800000000000000
+      internalID: 8399277667266930445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_155
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a07cd23d79f3ce0800000000000000
+      internalID: -1423252023963874810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_156
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46581bb32fa387bf0800000000000000
+      internalID: -326446160926374556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_157
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30496226fb529850800000000000000
+      internalID: 6382264734634819646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_158
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dbfb177b8ad17bd0800000000000000
+      internalID: -2634084014501397548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_159
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539f81835484acc60800000000000000
+      internalID: 7839157563522873653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_160
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc4768835690c0e0800000000000000
+      internalID: -2251634528170324740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_161
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299501d3174f71ee0800000000000000
+      internalID: -1290294001025394286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_162
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f36ad48bcc83d0fb0800000000000000
+      internalID: -4680021985851496897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_163
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ae7b569cd6baea40800000000000000
+      internalID: 5398328161888599716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_164
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83fac5ab1a2dda080800000000000000
+      internalID: -9174445273825628360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_165
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1b874f7d2a0f0f0800000000000000
+      internalID: -1085188461793070680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_166
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e855a221037b9c70800000000000000
+      internalID: 8978896730806638817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_167
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a95fb96988a583720800000000000000
+      internalID: 2826108308863841690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_168
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6b7fd7ca33ab220800000000000000
+      internalID: 2502369358898509540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_169
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e5572b958388310800000000000000
+      internalID: 1407436841450561030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_170
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4f95cde4a8d2bc0800000000000000
+      internalID: -3806234038749236027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_171
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365f58cd01f531dd0800000000000000
+      internalID: -2516563240746093213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_172
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcffdb8cbee3e60c0800000000000000
+      internalID: -4580654588583084083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_173
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd57b0348ee7eec0800000000000000
+      internalID: -3537596730755818029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_174
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59775f165eb95c200800000000000000
+      internalID: 199737167981148053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_175
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc41692bb7033fc30800000000000000
+      internalID: 4391907369451656395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_176
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c06986580fd66b0800000000000000
+      internalID: -5301316730569225122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_177
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f8af6ec63707f070800000000000000
+      internalID: 8139982783468513527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_178
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8bbd8f58a88e6380800000000000000
+      internalID: -8976086750563812469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_179
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b51ddaf2600c7eeb0800000000000000
+      internalID: -4690569354080824997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_180
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51b2014a492f618e0800000000000000
+      internalID: -1722923087201031403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_181
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e215f218dc0a65f00800000000000000
+      internalID: 1105247563062137134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_182
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f1014a4b33289730800000000000000
+      internalID: 4005990606101873139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_183
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bc5fee74b01a49e0800000000000000
+      internalID: -1636477147185980237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_184
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8598a80ec71582020800000000000000
+      internalID: 2317191605067090264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_185
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1903dbeee6b65ec90800000000000000
+      internalID: -7141183509930102639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_186
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365f5de802e946af0800000000000000
+      internalID: -404024203883973277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_187
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c2d3eca8fbf6960800000000000000
+      internalID: 7597501699283823721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_188
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0b70db84f0773d0800000000000000
+      internalID: -3209079404394729222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_189
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1052bbf929c298330800000000000000
+      internalID: 3713548376000374017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_190
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095582d2c3d5e48e0800000000000000
+      internalID: -1707324695689800304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_191
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8747d7e70cfded0800000000000000
+      internalID: -2386977627979876099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_192
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59affb85ad1387230800000000000000
+      internalID: 3636711512963283605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_193
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f4e8bcc20d27990800000000000000
+      internalID: -7389615147749322874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_194
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d743160e2c2607f0800000000000000
+      internalID: -646780920299042855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_195
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c5ae75858c17f70800000000000000
+      internalID: 9183341396942806056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_196
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24de2367a47488f50800000000000000
+      internalID: 6883830415572004162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_197
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97515a527a1516720800000000000000
+      internalID: 2837639018553087353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_198
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c043064615a61c10800000000000000
+      internalID: 2023986597632098497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_199
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96dfc326dee9c31b0800000000000000
+      internalID: -5675486688001065623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_200
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91d8e17b6c43d8a0800000000000000
+      internalID: -6281593030895414882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_201
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42cca3f5856b58a20800000000000000
+      internalID: 3064055612166556708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_202
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2aadfbf28d0306d0800000000000000
+      internalID: -3025559668438226390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_203
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e14a6e452cbc1020800000000000000
+      internalID: 2313931176976990689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_204
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8f3fb19c4ac0a10800000000000000
+      internalID: 1877056328371009733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_205
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a184b5edd177c30e0800000000000000
+      internalID: -2288823540442773478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_206
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50bc5782f000ea4f0800000000000000
+      internalID: -815714417404163323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_207
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3b7476051a2fc60800000000000000
+      internalID: 7850514467162403797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_208
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ae89e2aed16bd20800000000000000
+      internalID: 3293853069109422740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_209
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1001d271d132cc360800000000000000
+      internalID: 7191161312853692417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_210
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8004c5bb0a36c2cb0800000000000000
+      internalID: -4887421953614528504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_211
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1afbb8836e35fedf0800000000000000
+      internalID: -148808014423670879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_212
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62034ad90a4982b10800000000000000
+      internalID: 1956977455652941862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_213
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3be6e4bf6b7b6f0800000000000000
+      internalID: -668864829172304936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_214
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48f12c1feeb832b00800000000000000
+      internalID: 802639016976588676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_215
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93db17bf0eb7b34c0800000000000000
+      internalID: -4306712412428321479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_216
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1cf9011b84085140800000000000000
+      internalID: 4708518405748685854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_217
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d183070c941ceba0800000000000000
+      internalID: -6058444738355035688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_218
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87964838a077bfe20800000000000000
+      internalID: 3385430431938931064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_219
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc524c228c97b79f0800000000000000
+      internalID: -469647835646384691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_220
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4bda8b7a40153c20800000000000000
+      internalID: 3185470223520815950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_221
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d5eba1af9d6bcf0800000000000000
+      internalID: -236762262176637612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_222
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20586a512adcd2c80800000000000000
+      internalID: -8345788438416030462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_223
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7b37fdea6d5155a0800000000000000
+      internalID: -6534338870497559686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_224
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2185f9fa98e426e00800000000000000
+      internalID: 1036477217512577042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_225
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9981f56e49817e600800000000000000
+      internalID: 497393311646947481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_226
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b97cbd167a839560800000000000000
+      internalID: 7319346059316853171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_227
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b735f4086b3f73480800000000000000
+      internalID: -8919392571821698181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_228
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17912e052ab31c470800000000000000
+      internalID: 8413071147232532849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_229
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee5341e8feeb6d190800000000000000
+      internalID: -7937947357103770130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_230
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4095cd61a605910800000000000000
+      internalID: 1824074495503697064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_231
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199dd31b6b04d7860800000000000000
+      internalID: 7529245305435183505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_232
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a63eaf19f112be0800000000000000
+      internalID: -1503886088725108208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_233
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e640a1d61cd879540800000000000000
+      internalID: 5014632571998962798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_234
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b4302dbd428ef6b0800000000000000
+      internalID: -5260624044325063500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_235
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a9daac4f9fa63f0800000000000000
+      internalID: -906637545194022375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_236
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 748ea954d137a4240800000000000000
+      internalID: 4776756924338858055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_237
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e100f3bd6d85779c0800000000000000
+      internalID: -3929574470032883682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_238
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58849e689a5593860800000000000000
+      internalID: 7510128040218282117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_239
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1d299c4fe643900800000000000000
+      internalID: 663277042763223481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_240
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446dfcaa290c554d0800000000000000
+      internalID: -3146397028484917692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_241
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba5252bc18eb0ec0800000000000000
+      internalID: -3599528267204109640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_242
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56bda2355130dd5f0800000000000000
+      internalID: -730424174439638171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_243
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa897d6da57b5b70800000000000000
+      internalID: 8888827677272279718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_244
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2420dbbb3f77dd0800000000000000
+      internalID: -2488252281443433747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_245
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36af42c601e03f9b0800000000000000
+      internalID: -5047675293655565725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_246
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3581cabdb8b1300800000000000000
+      internalID: 223926382086345660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_247
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617a49e2e74c1e350800000000000000
+      internalID: 6044328221134333718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_248
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a55be82bda4833a0800000000000000
+      internalID: -6685511341686696544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_249
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02acf4672b5529c10800000000000000
+      internalID: 2058802204639218208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_250
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d59256399ea9b7e0800000000000000
+      internalID: -1749175007192115753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_251
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 251ab2ef5ed155b20800000000000000
+      internalID: 3122434790300295506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_252
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c0042425b0bd010800000000000000
+      internalID: 1214576972433198219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_253
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad53948510dbe5610800000000000000
+      internalID: 1611933530119026138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Exterior_Props_02_254
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40f8ff3e2db10c950800000000000000
+      internalID: 6467199657486290692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENV_Exterior_Props_02_0: 7577647671416567329
+      ENV_Exterior_Props_02_1: 2107868744070557900
+      ENV_Exterior_Props_02_10: 119918480026636183
+      ENV_Exterior_Props_02_100: 8138202292029897859
+      ENV_Exterior_Props_02_101: -8429721258750547543
+      ENV_Exterior_Props_02_102: -2247709611572755662
+      ENV_Exterior_Props_02_103: 1091924819192676129
+      ENV_Exterior_Props_02_104: -2024709209674671545
+      ENV_Exterior_Props_02_105: 5666221047243073078
+      ENV_Exterior_Props_02_106: -3634605939615180561
+      ENV_Exterior_Props_02_107: -2011131734495908705
+      ENV_Exterior_Props_02_108: -2803575049218809023
+      ENV_Exterior_Props_02_109: 5901848863845921275
+      ENV_Exterior_Props_02_11: -5813086789579215658
+      ENV_Exterior_Props_02_110: -2229495718744537186
+      ENV_Exterior_Props_02_111: 3706315255787289119
+      ENV_Exterior_Props_02_112: -6451897315776237693
+      ENV_Exterior_Props_02_113: -6310727067301862207
+      ENV_Exterior_Props_02_114: 1255484014524718140
+      ENV_Exterior_Props_02_115: -5258328754371079929
+      ENV_Exterior_Props_02_116: 1564322710587732874
+      ENV_Exterior_Props_02_117: 1071092855355754230
+      ENV_Exterior_Props_02_118: -2110997209384923377
+      ENV_Exterior_Props_02_119: 4856846012148789680
+      ENV_Exterior_Props_02_12: -8076447295158621060
+      ENV_Exterior_Props_02_120: 3143381715586363037
+      ENV_Exterior_Props_02_121: 3624863213145120757
+      ENV_Exterior_Props_02_122: 1155187782122611748
+      ENV_Exterior_Props_02_123: -4256109747738574747
+      ENV_Exterior_Props_02_124: 6232469265528628520
+      ENV_Exterior_Props_02_125: -7914865742796355732
+      ENV_Exterior_Props_02_126: 8066623247857276298
+      ENV_Exterior_Props_02_127: -2271169903096609359
+      ENV_Exterior_Props_02_128: -6481102691896920350
+      ENV_Exterior_Props_02_129: -5064659582710656832
+      ENV_Exterior_Props_02_13: -6961291297293333728
+      ENV_Exterior_Props_02_130: -3571547406647645707
+      ENV_Exterior_Props_02_131: 3479058943930316600
+      ENV_Exterior_Props_02_132: 6911541112441436658
+      ENV_Exterior_Props_02_133: -6961863521839368082
+      ENV_Exterior_Props_02_134: -7449970168833850994
+      ENV_Exterior_Props_02_135: 6321645565898705530
+      ENV_Exterior_Props_02_136: -1999662932865018818
+      ENV_Exterior_Props_02_137: -4783605505645888252
+      ENV_Exterior_Props_02_138: -6354634933368093556
+      ENV_Exterior_Props_02_139: -5642513508058181388
+      ENV_Exterior_Props_02_14: 9070724494022152292
+      ENV_Exterior_Props_02_140: -6853955018261514854
+      ENV_Exterior_Props_02_141: -1920409061966606114
+      ENV_Exterior_Props_02_142: 5935002695648342774
+      ENV_Exterior_Props_02_143: -4997668765280718595
+      ENV_Exterior_Props_02_144: -1997680677859117862
+      ENV_Exterior_Props_02_145: 5273736377284040966
+      ENV_Exterior_Props_02_146: 1478169332288009894
+      ENV_Exterior_Props_02_147: 69709261013858106
+      ENV_Exterior_Props_02_148: -5371727809461995343
+      ENV_Exterior_Props_02_149: 9187773522550057745
+      ENV_Exterior_Props_02_15: 971267602556372725
+      ENV_Exterior_Props_02_150: 6787012001388141768
+      ENV_Exterior_Props_02_151: -3540737230317857860
+      ENV_Exterior_Props_02_152: 2650597977706610487
+      ENV_Exterior_Props_02_153: -1891085426950647288
+      ENV_Exterior_Props_02_154: 8399277667266930445
+      ENV_Exterior_Props_02_155: -1423252023963874810
+      ENV_Exterior_Props_02_156: -326446160926374556
+      ENV_Exterior_Props_02_157: 6382264734634819646
+      ENV_Exterior_Props_02_158: -2634084014501397548
+      ENV_Exterior_Props_02_159: 7839157563522873653
+      ENV_Exterior_Props_02_16: 5921332893587707629
+      ENV_Exterior_Props_02_160: -2251634528170324740
+      ENV_Exterior_Props_02_161: -1290294001025394286
+      ENV_Exterior_Props_02_162: -4680021985851496897
+      ENV_Exterior_Props_02_163: 5398328161888599716
+      ENV_Exterior_Props_02_164: -9174445273825628360
+      ENV_Exterior_Props_02_165: -1085188461793070680
+      ENV_Exterior_Props_02_166: 8978896730806638817
+      ENV_Exterior_Props_02_167: 2826108308863841690
+      ENV_Exterior_Props_02_168: 2502369358898509540
+      ENV_Exterior_Props_02_169: 1407436841450561030
+      ENV_Exterior_Props_02_17: -3845120930764883479
+      ENV_Exterior_Props_02_170: -3806234038749236027
+      ENV_Exterior_Props_02_171: -2516563240746093213
+      ENV_Exterior_Props_02_172: -4580654588583084083
+      ENV_Exterior_Props_02_173: -3537596730755818029
+      ENV_Exterior_Props_02_174: 199737167981148053
+      ENV_Exterior_Props_02_175: 4391907369451656395
+      ENV_Exterior_Props_02_176: -5301316730569225122
+      ENV_Exterior_Props_02_177: 8139982783468513527
+      ENV_Exterior_Props_02_178: -8976086750563812469
+      ENV_Exterior_Props_02_179: -4690569354080824997
+      ENV_Exterior_Props_02_18: 8921732234497890280
+      ENV_Exterior_Props_02_180: -1722923087201031403
+      ENV_Exterior_Props_02_181: 1105247563062137134
+      ENV_Exterior_Props_02_182: 4005990606101873139
+      ENV_Exterior_Props_02_183: -1636477147185980237
+      ENV_Exterior_Props_02_184: 2317191605067090264
+      ENV_Exterior_Props_02_185: -7141183509930102639
+      ENV_Exterior_Props_02_186: -404024203883973277
+      ENV_Exterior_Props_02_187: 7597501699283823721
+      ENV_Exterior_Props_02_188: -3209079404394729222
+      ENV_Exterior_Props_02_189: 3713548376000374017
+      ENV_Exterior_Props_02_19: 4712468364538261675
+      ENV_Exterior_Props_02_190: -1707324695689800304
+      ENV_Exterior_Props_02_191: -2386977627979876099
+      ENV_Exterior_Props_02_192: 3636711512963283605
+      ENV_Exterior_Props_02_193: -7389615147749322874
+      ENV_Exterior_Props_02_194: -646780920299042855
+      ENV_Exterior_Props_02_195: 9183341396942806056
+      ENV_Exterior_Props_02_196: 6883830415572004162
+      ENV_Exterior_Props_02_197: 2837639018553087353
+      ENV_Exterior_Props_02_198: 2023986597632098497
+      ENV_Exterior_Props_02_199: -5675486688001065623
+      ENV_Exterior_Props_02_2: -8601417034265529543
+      ENV_Exterior_Props_02_20: -1770079411566844119
+      ENV_Exterior_Props_02_200: -6281593030895414882
+      ENV_Exterior_Props_02_201: 3064055612166556708
+      ENV_Exterior_Props_02_202: -3025559668438226390
+      ENV_Exterior_Props_02_203: 2313931176976990689
+      ENV_Exterior_Props_02_204: 1877056328371009733
+      ENV_Exterior_Props_02_205: -2288823540442773478
+      ENV_Exterior_Props_02_206: -815714417404163323
+      ENV_Exterior_Props_02_207: 7850514467162403797
+      ENV_Exterior_Props_02_208: 3293853069109422740
+      ENV_Exterior_Props_02_209: 7191161312853692417
+      ENV_Exterior_Props_02_21: -509161816159994728
+      ENV_Exterior_Props_02_210: -4887421953614528504
+      ENV_Exterior_Props_02_211: -148808014423670879
+      ENV_Exterior_Props_02_212: 1956977455652941862
+      ENV_Exterior_Props_02_213: -668864829172304936
+      ENV_Exterior_Props_02_214: 802639016976588676
+      ENV_Exterior_Props_02_215: -4306712412428321479
+      ENV_Exterior_Props_02_216: 4708518405748685854
+      ENV_Exterior_Props_02_217: -6058444738355035688
+      ENV_Exterior_Props_02_218: 3385430431938931064
+      ENV_Exterior_Props_02_219: -469647835646384691
+      ENV_Exterior_Props_02_22: -1317171482786955629
+      ENV_Exterior_Props_02_220: 3185470223520815950
+      ENV_Exterior_Props_02_221: -236762262176637612
+      ENV_Exterior_Props_02_222: -8345788438416030462
+      ENV_Exterior_Props_02_223: -6534338870497559686
+      ENV_Exterior_Props_02_224: 1036477217512577042
+      ENV_Exterior_Props_02_225: 497393311646947481
+      ENV_Exterior_Props_02_226: 7319346059316853171
+      ENV_Exterior_Props_02_227: -8919392571821698181
+      ENV_Exterior_Props_02_228: 8413071147232532849
+      ENV_Exterior_Props_02_229: -7937947357103770130
+      ENV_Exterior_Props_02_23: -8861800305378525604
+      ENV_Exterior_Props_02_230: 1824074495503697064
+      ENV_Exterior_Props_02_231: 7529245305435183505
+      ENV_Exterior_Props_02_232: -1503886088725108208
+      ENV_Exterior_Props_02_233: 5014632571998962798
+      ENV_Exterior_Props_02_234: -5260624044325063500
+      ENV_Exterior_Props_02_235: -906637545194022375
+      ENV_Exterior_Props_02_236: 4776756924338858055
+      ENV_Exterior_Props_02_237: -3929574470032883682
+      ENV_Exterior_Props_02_238: 7510128040218282117
+      ENV_Exterior_Props_02_239: 663277042763223481
+      ENV_Exterior_Props_02_24: 8811488890279001526
+      ENV_Exterior_Props_02_240: -3146397028484917692
+      ENV_Exterior_Props_02_241: -3599528267204109640
+      ENV_Exterior_Props_02_242: -730424174439638171
+      ENV_Exterior_Props_02_243: 8888827677272279718
+      ENV_Exterior_Props_02_244: -2488252281443433747
+      ENV_Exterior_Props_02_245: -5047675293655565725
+      ENV_Exterior_Props_02_246: 223926382086345660
+      ENV_Exterior_Props_02_247: 6044328221134333718
+      ENV_Exterior_Props_02_248: -6685511341686696544
+      ENV_Exterior_Props_02_249: 2058802204639218208
+      ENV_Exterior_Props_02_25: -6295997496061688021
+      ENV_Exterior_Props_02_250: -1749175007192115753
+      ENV_Exterior_Props_02_251: 3122434790300295506
+      ENV_Exterior_Props_02_252: 1214576972433198219
+      ENV_Exterior_Props_02_253: 1611933530119026138
+      ENV_Exterior_Props_02_254: 6467199657486290692
+      ENV_Exterior_Props_02_26: 7586197634086547714
+      ENV_Exterior_Props_02_27: 8937930353917125117
+      ENV_Exterior_Props_02_28: 5131733903788701949
+      ENV_Exterior_Props_02_29: 5934651603097255058
+      ENV_Exterior_Props_02_3: -5581868814640499180
+      ENV_Exterior_Props_02_30: -8957867203147693869
+      ENV_Exterior_Props_02_31: -8334782791854542974
+      ENV_Exterior_Props_02_32: 1806849160660633476
+      ENV_Exterior_Props_02_33: -351008201502431423
+      ENV_Exterior_Props_02_34: -380068111977037458
+      ENV_Exterior_Props_02_35: -8255710518788581316
+      ENV_Exterior_Props_02_36: 5731579845139839260
+      ENV_Exterior_Props_02_37: -8473390787260597496
+      ENV_Exterior_Props_02_38: -3433867136259776568
+      ENV_Exterior_Props_02_39: -7906491997647365029
+      ENV_Exterior_Props_02_4: 5095987603383376701
+      ENV_Exterior_Props_02_40: -7423499891594721710
+      ENV_Exterior_Props_02_41: -6407997884665275858
+      ENV_Exterior_Props_02_42: -5018885080226522219
+      ENV_Exterior_Props_02_43: 6009845045895539703
+      ENV_Exterior_Props_02_44: -8855071377799821035
+      ENV_Exterior_Props_02_45: -5755223809777154568
+      ENV_Exterior_Props_02_46: -8211062080464780596
+      ENV_Exterior_Props_02_47: -3633377802931005956
+      ENV_Exterior_Props_02_48: -7086356786648100092
+      ENV_Exterior_Props_02_49: 94053652022830735
+      ENV_Exterior_Props_02_5: -6728772772331372689
+      ENV_Exterior_Props_02_50: -8145634988680084430
+      ENV_Exterior_Props_02_51: -1619088055524383649
+      ENV_Exterior_Props_02_52: 3554863883137816664
+      ENV_Exterior_Props_02_53: -9083217822648394019
+      ENV_Exterior_Props_02_54: -7471918105578212545
+      ENV_Exterior_Props_02_55: 4617543407184866289
+      ENV_Exterior_Props_02_56: -7129952800875752525
+      ENV_Exterior_Props_02_57: 12127139328047838
+      ENV_Exterior_Props_02_58: 1954123981194981387
+      ENV_Exterior_Props_02_59: 7206214132163128931
+      ENV_Exterior_Props_02_6: -5045652658774972135
+      ENV_Exterior_Props_02_60: -8201993302593059254
+      ENV_Exterior_Props_02_61: 2495692844095522753
+      ENV_Exterior_Props_02_62: 5185169600199093645
+      ENV_Exterior_Props_02_63: -7137998105052882391
+      ENV_Exterior_Props_02_64: -1956093349490387164
+      ENV_Exterior_Props_02_65: -1441547467241163312
+      ENV_Exterior_Props_02_66: 7014026520184624440
+      ENV_Exterior_Props_02_67: -4338444108341778399
+      ENV_Exterior_Props_02_68: -450086971711832881
+      ENV_Exterior_Props_02_69: -7873519406121288643
+      ENV_Exterior_Props_02_7: 7808853966464440627
+      ENV_Exterior_Props_02_70: 3584432285254720565
+      ENV_Exterior_Props_02_71: -5992791800951161797
+      ENV_Exterior_Props_02_72: -1930330177144012815
+      ENV_Exterior_Props_02_73: 7984693660988096496
+      ENV_Exterior_Props_02_74: -4038556461492112317
+      ENV_Exterior_Props_02_75: -5319477149402450809
+      ENV_Exterior_Props_02_76: -7555950576281827453
+      ENV_Exterior_Props_02_77: -6403319213588879412
+      ENV_Exterior_Props_02_78: -4202509668369659404
+      ENV_Exterior_Props_02_79: 129538340492336691
+      ENV_Exterior_Props_02_8: 3769356950632621702
+      ENV_Exterior_Props_02_80: 4406537753836048744
+      ENV_Exterior_Props_02_81: 4912855463771960488
+      ENV_Exterior_Props_02_82: 4567683964290841220
+      ENV_Exterior_Props_02_83: 6432066433186586736
+      ENV_Exterior_Props_02_84: 7546757988785007789
+      ENV_Exterior_Props_02_85: 6749562993781990102
+      ENV_Exterior_Props_02_86: 6600033652705998841
+      ENV_Exterior_Props_02_87: 6285155885078341175
+      ENV_Exterior_Props_02_88: 8605701328030103950
+      ENV_Exterior_Props_02_89: 8834348684787576736
+      ENV_Exterior_Props_02_9: 6842768153152533469
+      ENV_Exterior_Props_02_90: -2555838314328569688
+      ENV_Exterior_Props_02_91: 6453342114555528826
+      ENV_Exterior_Props_02_92: -826382840491300536
+      ENV_Exterior_Props_02_93: -1974006261580647504
+      ENV_Exterior_Props_02_94: 5383556478501745185
+      ENV_Exterior_Props_02_95: 9125209200329990408
+      ENV_Exterior_Props_02_96: 7853798139939375404
+      ENV_Exterior_Props_02_97: 3091849789198335933
+      ENV_Exterior_Props_02_98: 3270387029470456608
+      ENV_Exterior_Props_02_99: 4643892988782694495
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

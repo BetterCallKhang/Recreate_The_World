@@ -1,0 +1,5109 @@
+fileFormatVersion: 2
+guid: acd01ce2a5528c14d936a6c929a43e05
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2082800322701195211
+    second: ENV_Wafu_Water_01_0
+  - first:
+      213: -2135297327707423644
+    second: ENV_Wafu_Water_01_1
+  - first:
+      213: 1460163318329227558
+    second: ENV_Wafu_Water_01_2
+  - first:
+      213: 2924977769764579875
+    second: ENV_Wafu_Water_01_3
+  - first:
+      213: 8186362354281813966
+    second: ENV_Wafu_Water_01_4
+  - first:
+      213: 5750841913097810084
+    second: ENV_Wafu_Water_01_5
+  - first:
+      213: -18494693875540057
+    second: ENV_Wafu_Water_01_6
+  - first:
+      213: 7800167524616465619
+    second: ENV_Wafu_Water_01_7
+  - first:
+      213: 9076716047939487063
+    second: ENV_Wafu_Water_01_8
+  - first:
+      213: 2345311123236692922
+    second: ENV_Wafu_Water_01_9
+  - first:
+      213: 1055053348825518600
+    second: ENV_Wafu_Water_01_10
+  - first:
+      213: 2057106964793501134
+    second: ENV_Wafu_Water_01_11
+  - first:
+      213: -873618807386793013
+    second: ENV_Wafu_Water_01_12
+  - first:
+      213: 4059094384586707313
+    second: ENV_Wafu_Water_01_13
+  - first:
+      213: 7024430259909394218
+    second: ENV_Wafu_Water_01_14
+  - first:
+      213: -349996229587724442
+    second: ENV_Wafu_Water_01_15
+  - first:
+      213: -1641738230064970586
+    second: ENV_Wafu_Water_01_16
+  - first:
+      213: -6363773062704311234
+    second: ENV_Wafu_Water_01_17
+  - first:
+      213: 9197183144310403607
+    second: ENV_Wafu_Water_01_18
+  - first:
+      213: 4520646519976747284
+    second: ENV_Wafu_Water_01_19
+  - first:
+      213: -7475225482791461887
+    second: ENV_Wafu_Water_01_20
+  - first:
+      213: -2384445699043533300
+    second: ENV_Wafu_Water_01_21
+  - first:
+      213: -3178444911355593664
+    second: ENV_Wafu_Water_01_22
+  - first:
+      213: -8821396788626950568
+    second: ENV_Wafu_Water_01_23
+  - first:
+      213: -887264327731401773
+    second: ENV_Wafu_Water_01_24
+  - first:
+      213: -4046079432094231718
+    second: ENV_Wafu_Water_01_25
+  - first:
+      213: 8697135134988732783
+    second: ENV_Wafu_Water_01_26
+  - first:
+      213: -6898971603452506083
+    second: ENV_Wafu_Water_01_27
+  - first:
+      213: 3399282503698593635
+    second: ENV_Wafu_Water_01_28
+  - first:
+      213: 8727479584320849305
+    second: ENV_Wafu_Water_01_29
+  - first:
+      213: 7547024798641649454
+    second: ENV_Wafu_Water_01_30
+  - first:
+      213: 4136987818436502138
+    second: ENV_Wafu_Water_01_31
+  - first:
+      213: 5105047621793323409
+    second: ENV_Wafu_Water_01_32
+  - first:
+      213: 693766086934700091
+    second: ENV_Wafu_Water_01_33
+  - first:
+      213: 261326042913719769
+    second: ENV_Wafu_Water_01_34
+  - first:
+      213: 3920218223114797585
+    second: ENV_Wafu_Water_01_35
+  - first:
+      213: 4760104277151727890
+    second: ENV_Wafu_Water_01_36
+  - first:
+      213: -1506908386701163024
+    second: ENV_Wafu_Water_01_37
+  - first:
+      213: 1775199184168450614
+    second: ENV_Wafu_Water_01_38
+  - first:
+      213: 626534375783924089
+    second: ENV_Wafu_Water_01_39
+  - first:
+      213: -839729651482894844
+    second: ENV_Wafu_Water_01_40
+  - first:
+      213: 6666159624962759151
+    second: ENV_Wafu_Water_01_41
+  - first:
+      213: -3826997417744868450
+    second: ENV_Wafu_Water_01_42
+  - first:
+      213: 1715470714965302704
+    second: ENV_Wafu_Water_01_43
+  - first:
+      213: -7728274857425133538
+    second: ENV_Wafu_Water_01_44
+  - first:
+      213: 2443868089851025951
+    second: ENV_Wafu_Water_01_45
+  - first:
+      213: -9081471901175917409
+    second: ENV_Wafu_Water_01_46
+  - first:
+      213: 1442760245301824790
+    second: ENV_Wafu_Water_01_47
+  - first:
+      213: -5610255603611646405
+    second: ENV_Wafu_Water_01_48
+  - first:
+      213: -8106040562657806998
+    second: ENV_Wafu_Water_01_49
+  - first:
+      213: -9099151313026368354
+    second: ENV_Wafu_Water_01_50
+  - first:
+      213: -7722680925784215813
+    second: ENV_Wafu_Water_01_51
+  - first:
+      213: 1184174220517334743
+    second: ENV_Wafu_Water_01_52
+  - first:
+      213: -4506031536195623723
+    second: ENV_Wafu_Water_01_53
+  - first:
+      213: -1318636105345952716
+    second: ENV_Wafu_Water_01_54
+  - first:
+      213: 8963707712034029596
+    second: ENV_Wafu_Water_01_55
+  - first:
+      213: 6826818211455192716
+    second: ENV_Wafu_Water_01_56
+  - first:
+      213: 13227454792167598
+    second: ENV_Wafu_Water_01_57
+  - first:
+      213: 101259028724759838
+    second: ENV_Wafu_Water_01_58
+  - first:
+      213: 2683104532848846921
+    second: ENV_Wafu_Water_01_59
+  - first:
+      213: -2605402497821365985
+    second: ENV_Wafu_Water_01_60
+  - first:
+      213: -6760437976949682022
+    second: ENV_Wafu_Water_01_61
+  - first:
+      213: -327459749246162857
+    second: ENV_Wafu_Water_01_62
+  - first:
+      213: -3045860323831173441
+    second: ENV_Wafu_Water_01_63
+  - first:
+      213: 5570997957466380005
+    second: ENV_Wafu_Water_01_64
+  - first:
+      213: -4648648785969857216
+    second: ENV_Wafu_Water_01_65
+  - first:
+      213: -6952149844439105179
+    second: ENV_Wafu_Water_01_66
+  - first:
+      213: 5676065419490182887
+    second: ENV_Wafu_Water_01_67
+  - first:
+      213: -3335742804670217191
+    second: ENV_Wafu_Water_01_68
+  - first:
+      213: -5454957387923289423
+    second: ENV_Wafu_Water_01_69
+  - first:
+      213: 5941942338737994494
+    second: ENV_Wafu_Water_01_70
+  - first:
+      213: -3848296942951615560
+    second: ENV_Wafu_Water_01_71
+  - first:
+      213: 3484432041675618175
+    second: ENV_Wafu_Water_01_72
+  - first:
+      213: 2125429122684222599
+    second: ENV_Wafu_Water_01_73
+  - first:
+      213: -1198665509066614697
+    second: ENV_Wafu_Water_01_74
+  - first:
+      213: -8686619963158451483
+    second: ENV_Wafu_Water_01_75
+  - first:
+      213: -1421767192055258607
+    second: ENV_Wafu_Water_01_76
+  - first:
+      213: 6249338769621693897
+    second: ENV_Wafu_Water_01_77
+  - first:
+      213: -717876787763342242
+    second: ENV_Wafu_Water_01_78
+  - first:
+      213: -5231534865516236869
+    second: ENV_Wafu_Water_01_79
+  - first:
+      213: -3617953111718239236
+    second: ENV_Wafu_Water_01_80
+  - first:
+      213: 6619760979714006415
+    second: ENV_Wafu_Water_01_81
+  - first:
+      213: 9201479620359334866
+    second: ENV_Wafu_Water_01_82
+  - first:
+      213: -4394112203531848893
+    second: ENV_Wafu_Water_01_83
+  - first:
+      213: -8164421172828872837
+    second: ENV_Wafu_Water_01_84
+  - first:
+      213: -6586521095380483991
+    second: ENV_Wafu_Water_01_85
+  - first:
+      213: 87532977173312430
+    second: ENV_Wafu_Water_01_86
+  - first:
+      213: 4747304173458390044
+    second: ENV_Wafu_Water_01_87
+  - first:
+      213: 191049341295740347
+    second: ENV_Wafu_Water_01_88
+  - first:
+      213: 4623902650810118895
+    second: ENV_Wafu_Water_01_89
+  - first:
+      213: 2339758249187987351
+    second: ENV_Wafu_Water_01_90
+  - first:
+      213: -7437121939893597812
+    second: ENV_Wafu_Water_01_91
+  - first:
+      213: 3067952690139055398
+    second: ENV_Wafu_Water_01_92
+  - first:
+      213: 6802991814289306552
+    second: ENV_Wafu_Water_01_93
+  - first:
+      213: -2412027347413846513
+    second: ENV_Wafu_Water_01_94
+  - first:
+      213: 2927303755400698519
+    second: ENV_Wafu_Water_01_95
+  - first:
+      213: 4746629480161011979
+    second: ENV_Wafu_Water_01_96
+  - first:
+      213: 1007019993739574295
+    second: ENV_Wafu_Water_01_97
+  - first:
+      213: -7967434885721284861
+    second: ENV_Wafu_Water_01_98
+  - first:
+      213: 2397679445390153128
+    second: ENV_Wafu_Water_01_99
+  - first:
+      213: 1637659134791850707
+    second: ENV_Wafu_Water_01_100
+  - first:
+      213: 8363109907106760431
+    second: ENV_Wafu_Water_01_101
+  - first:
+      213: -6116856433528841074
+    second: ENV_Wafu_Water_01_102
+  - first:
+      213: -8742830357380508098
+    second: ENV_Wafu_Water_01_103
+  - first:
+      213: 6610355758178156838
+    second: ENV_Wafu_Water_01_104
+  - first:
+      213: 5098711704232968441
+    second: ENV_Wafu_Water_01_105
+  - first:
+      213: 7180868189484425924
+    second: ENV_Wafu_Water_01_106
+  - first:
+      213: -4900218416335093875
+    second: ENV_Wafu_Water_01_107
+  - first:
+      213: 7691454660533746884
+    second: ENV_Wafu_Water_01_108
+  - first:
+      213: 2968903830283810581
+    second: ENV_Wafu_Water_01_109
+  - first:
+      213: -903618159870365385
+    second: ENV_Wafu_Water_01_110
+  - first:
+      213: 1995907002705052531
+    second: ENV_Wafu_Water_01_111
+  - first:
+      213: 2220452135052534994
+    second: ENV_Wafu_Water_01_112
+  - first:
+      213: -2354331814816127737
+    second: ENV_Wafu_Water_01_113
+  - first:
+      213: 9054875442571314622
+    second: ENV_Wafu_Water_01_114
+  - first:
+      213: -6863642643376821693
+    second: ENV_Wafu_Water_01_115
+  - first:
+      213: -1772921495120862194
+    second: ENV_Wafu_Water_01_116
+  - first:
+      213: 1747875064736937339
+    second: ENV_Wafu_Water_01_117
+  - first:
+      213: -1915910709416941136
+    second: ENV_Wafu_Water_01_118
+  - first:
+      213: 3234210727150253650
+    second: ENV_Wafu_Water_01_119
+  - first:
+      213: -1810894736991725640
+    second: ENV_Wafu_Water_01_120
+  - first:
+      213: 5401286679741533068
+    second: ENV_Wafu_Water_01_121
+  - first:
+      213: 4807569925719687051
+    second: ENV_Wafu_Water_01_122
+  - first:
+      213: -7137960027609834849
+    second: ENV_Wafu_Water_01_123
+  - first:
+      213: 9176354675932269824
+    second: ENV_Wafu_Water_01_124
+  - first:
+      213: 7996871982362502197
+    second: ENV_Wafu_Water_01_125
+  - first:
+      213: -7753230684332453583
+    second: ENV_Wafu_Water_01_126
+  - first:
+      213: -6173587544175581622
+    second: ENV_Wafu_Water_01_127
+  - first:
+      213: 7007660650637816240
+    second: ENV_Wafu_Water_01_128
+  - first:
+      213: -6227279483945294707
+    second: ENV_Wafu_Water_01_129
+  - first:
+      213: -4159976088624005490
+    second: ENV_Wafu_Water_01_130
+  - first:
+      213: -6380285012010855211
+    second: ENV_Wafu_Water_01_131
+  - first:
+      213: -4298645916946926980
+    second: ENV_Wafu_Water_01_132
+  - first:
+      213: 1114277454419515085
+    second: ENV_Wafu_Water_01_133
+  - first:
+      213: 8913185430923212834
+    second: ENV_Wafu_Water_01_134
+  - first:
+      213: 6044363489771322680
+    second: ENV_Wafu_Water_01_135
+  - first:
+      213: -1217529753914577830
+    second: ENV_Wafu_Water_01_136
+  - first:
+      213: 6523384240932742832
+    second: ENV_Wafu_Water_01_137
+  - first:
+      213: 2223602773516276627
+    second: ENV_Wafu_Water_01_138
+  - first:
+      213: -5930864259158918879
+    second: ENV_Wafu_Water_01_139
+  - first:
+      213: 2513297407324511544
+    second: ENV_Wafu_Water_01_140
+  - first:
+      213: 6651979921746394073
+    second: ENV_Wafu_Water_01_141
+  - first:
+      213: 7412154996588174069
+    second: ENV_Wafu_Water_01_142
+  - first:
+      213: 7043265722902172740
+    second: ENV_Wafu_Water_01_143
+  - first:
+      213: -6028638320501492691
+    second: ENV_Wafu_Water_01_144
+  - first:
+      213: -6042984401377310141
+    second: ENV_Wafu_Water_01_145
+  - first:
+      213: 3320527533756310301
+    second: ENV_Wafu_Water_01_146
+  - first:
+      213: -2699348729760591831
+    second: ENV_Wafu_Water_01_147
+  - first:
+      213: -4821596605127147801
+    second: ENV_Wafu_Water_01_148
+  - first:
+      213: 1264055054383725071
+    second: ENV_Wafu_Water_01_149
+  - first:
+      213: 2670372626114778549
+    second: ENV_Wafu_Water_01_150
+  - first:
+      213: 4326652123934466096
+    second: ENV_Wafu_Water_01_151
+  - first:
+      213: -141435919918549076
+    second: ENV_Wafu_Water_01_152
+  - first:
+      213: -7831064373445795214
+    second: ENV_Wafu_Water_01_153
+  - first:
+      213: -167422096758589595
+    second: ENV_Wafu_Water_01_154
+  - first:
+      213: 4685393018726126019
+    second: ENV_Wafu_Water_01_155
+  - first:
+      213: -1338480167964469174
+    second: ENV_Wafu_Water_01_156
+  - first:
+      213: -2730798968674205881
+    second: ENV_Wafu_Water_01_157
+  - first:
+      213: 7735918229294274029
+    second: ENV_Wafu_Water_01_158
+  - first:
+      213: 8950079949453203105
+    second: ENV_Wafu_Water_01_159
+  - first:
+      213: -2667461282385573348
+    second: ENV_Wafu_Water_01_160
+  - first:
+      213: 8526859371439513838
+    second: ENV_Wafu_Water_01_161
+  - first:
+      213: -9184363312573152609
+    second: ENV_Wafu_Water_01_162
+  - first:
+      213: -8882358527923854220
+    second: ENV_Wafu_Water_01_163
+  - first:
+      213: 2616185531400559432
+    second: ENV_Wafu_Water_01_164
+  - first:
+      213: -1207097972005058064
+    second: ENV_Wafu_Water_01_165
+  - first:
+      213: 2056943599542912117
+    second: ENV_Wafu_Water_01_166
+  - first:
+      213: 5082947251999977212
+    second: ENV_Wafu_Water_01_167
+  - first:
+      213: 7766948070007243407
+    second: ENV_Wafu_Water_01_168
+  - first:
+      213: -3527839069675824749
+    second: ENV_Wafu_Water_01_169
+  - first:
+      213: 5692328842868185199
+    second: ENV_Wafu_Water_01_170
+  - first:
+      213: -3148444924342925981
+    second: ENV_Wafu_Water_01_171
+  - first:
+      213: 1274894374355345057
+    second: ENV_Wafu_Water_01_172
+  - first:
+      213: -1093032526379939416
+    second: ENV_Wafu_Water_01_173
+  - first:
+      213: -1002019797726522869
+    second: ENV_Wafu_Water_01_174
+  - first:
+      213: 5666545535603328994
+    second: ENV_Wafu_Water_01_175
+  - first:
+      213: -5562922180739933623
+    second: ENV_Wafu_Water_01_176
+  - first:
+      213: -718968953532911911
+    second: ENV_Wafu_Water_01_177
+  - first:
+      213: -2242882612185202415
+    second: ENV_Wafu_Water_01_178
+  - first:
+      213: -5949967380372972969
+    second: ENV_Wafu_Water_01_179
+  - first:
+      213: 2809228060346189470
+    second: ENV_Wafu_Water_01_180
+  - first:
+      213: -5840425607592545548
+    second: ENV_Wafu_Water_01_181
+  - first:
+      213: 6667385703670061740
+    second: ENV_Wafu_Water_01_182
+  - first:
+      213: 618239257696964982
+    second: ENV_Wafu_Water_01_183
+  - first:
+      213: 4040941799257762949
+    second: ENV_Wafu_Water_01_184
+  - first:
+      213: 5709617933225751063
+    second: ENV_Wafu_Water_01_185
+  - first:
+      213: 5358402542479834986
+    second: ENV_Wafu_Water_01_186
+  - first:
+      213: -883987426514734477
+    second: ENV_Wafu_Water_01_187
+  - first:
+      213: 3064445713062681407
+    second: ENV_Wafu_Water_01_188
+  - first:
+      213: -229762433217286840
+    second: ENV_Wafu_Water_01_189
+  - first:
+      213: 8279312723866790492
+    second: ENV_Wafu_Water_01_190
+  - first:
+      213: -6366847715568596683
+    second: ENV_Wafu_Water_01_191
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538835344286813e0800000000000000
+      internalID: -2082800322701195211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c782cc466ed52e0800000000000000
+      internalID: -2135297327707423644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 629b11f3dca834410800000000000000
+      internalID: 1460163318329227558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32a6bbec8cb979820800000000000000
+      internalID: 2924977769764579875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec71991203dcb9170800000000000000
+      internalID: 8186362354281813966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a07f9d20481fcf40800000000000000
+      internalID: 5750841913097810084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7af91558c2b4ebff0800000000000000
+      internalID: -18494693875540057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc6d4d5903cf3c60800000000000000
+      internalID: 7800167524616465619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7554584b729f6fd70800000000000000
+      internalID: 9076716047939487063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3ab446a083c8020800000000000000
+      internalID: 2345311123236692922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 802d4db4e6d44ae00800000000000000
+      internalID: 1055053348825518600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_11
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5af7da2ef4c8c10800000000000000
+      internalID: 2057106964793501134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb1c94c25840e3f0800000000000000
+      internalID: -873618807386793013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_13
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 171d21736dcc45830800000000000000
+      internalID: 4059094384586707313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_14
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2f7767ba1acb7160800000000000000
+      internalID: 7024430259909394218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_15
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66792b69840942bf0800000000000000
+      internalID: -349996229587724442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a48cce27cf5739e0800000000000000
+      internalID: -1641738230064970586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_17
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e345f4ebd165fa7a0800000000000000
+      internalID: -6363773062704311234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_18
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712f4da4755f2af70800000000000000
+      internalID: 9197183144310403607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_19
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411e15afe009cbe30800000000000000
+      internalID: 4520646519976747284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c5442670aa24890800000000000000
+      internalID: -7475225482791461887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_21
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e5d42254fb8eed0800000000000000
+      internalID: -2384445699043533300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_22
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04c70887135e3e3d0800000000000000
+      internalID: -3178444911355593664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_23
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8567e17cb5a149580800000000000000
+      internalID: -8821396788626950568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_24
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dba1bb7bcdcfa3f0800000000000000
+      internalID: -887264327731401773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_25
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a53520d813079d7c0800000000000000
+      internalID: -4046079432094231718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_26
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f69829c635e62b870800000000000000
+      internalID: 8697135134988732783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_27
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10d4b401ede140a0800000000000000
+      internalID: -6898971603452506083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_28
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367b72c4d6dac2f20800000000000000
+      internalID: 3399282503698593635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_29
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9950be7117c3e1970800000000000000
+      internalID: 8727479584320849305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_30
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e27791a811b6cb860800000000000000
+      internalID: 7547024798641649454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_31
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72a60e8088896930800000000000000
+      internalID: 4136987818436502138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199917aa3c5c8d640800000000000000
+      internalID: 5105047621793323409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_33
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30a4f09490c0a900800000000000000
+      internalID: 693766086934700091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_34
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d54e66c6aa60a300800000000000000
+      internalID: 261326042913719769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_35
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11245c624b9676630800000000000000
+      internalID: 3920218223114797585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_36
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2114275be994f0240800000000000000
+      internalID: 4760104277151727890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_37
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f5ce956ec2661be0800000000000000
+      internalID: -1506908386701163024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_38
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a7ce9a046c2a810800000000000000
+      internalID: 1775199184168450614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_39
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9710c2cf1b5e1b800800000000000000
+      internalID: 626534375783924089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_40
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40edfffb45ea854f0800000000000000
+      internalID: -839729651482894844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_41
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9d4fd2cd4f28c50800000000000000
+      internalID: 6666159624962759151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_42
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9bdaf6ff16c3eac0800000000000000
+      internalID: -3826997417744868450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_43
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bd971cb6839ec710800000000000000
+      internalID: 1715470714965302704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_44
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10a79c96f6afb490800000000000000
+      internalID: -7728274857425133538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_45
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a9b7d541d5ae120800000000000000
+      internalID: 2443868089851025951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_46
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94d7bceb6128f180800000000000000
+      internalID: -9081471901175917409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_47
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d454d8cc6b50410800000000000000
+      internalID: 1442760245301824790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36459fb04e5422b0800000000000000
+      internalID: -5610255603611646405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_49
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65bfdf4e0f818f80800000000000000
+      internalID: -8106040562657806998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_50
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9cb885171259b180800000000000000
+      internalID: -9099151313026368354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_51
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfe62f05d9683d490800000000000000
+      internalID: -7722680925784215813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_52
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de5c16fd280f6010800000000000000
+      internalID: 1184174220517334743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_53
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d42a5a113c5771c0800000000000000
+      internalID: -4506031536195623723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_54
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43499d8d27343bde0800000000000000
+      internalID: -1318636105345952716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_55
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10c73e1cac756c70800000000000000
+      internalID: 8963707712034029596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_56
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e44f74efabdbe50800000000000000
+      internalID: 6826818211455192716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_57
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea07b20dc4efe2000800000000000000
+      internalID: 13227454792167598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_58
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1db075dc8eb76100800000000000000
+      internalID: 101259028724759838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_59
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94822bf5b5d4c3520800000000000000
+      internalID: 2683104532848846921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_60
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1921747b30c7dbd0800000000000000
+      internalID: -2605402497821365985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_61
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a909ad17a791e22a0800000000000000
+      internalID: -6760437976949682022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_62
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 758a1ffc711a47bf0800000000000000
+      internalID: -327459749246162857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_63
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe26925c2eeab5d0800000000000000
+      internalID: -3045860323831173441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e6d53b3029205d40800000000000000
+      internalID: 5570997957466380005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_65
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04d37ba0f8eac7fb0800000000000000
+      internalID: -4648648785969857216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_66
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5618be0fc80058f90800000000000000
+      internalID: -6952149844439105179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_67
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6479a0d6f65ce40800000000000000
+      internalID: 5676065419490182887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_68
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9140199b79f05b1d0800000000000000
+      internalID: -3335742804670217191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_69
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba80f348291c44b0800000000000000
+      internalID: -5454957387923289423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_70
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efaf4584315067250800000000000000
+      internalID: 5941942338737994494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_71
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3b52dc15a189ac0800000000000000
+      internalID: -3848296942951615560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_72
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7770180b703b5030800000000000000
+      internalID: 3484432041675618175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_73
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78cfcdca68a0f7d10800000000000000
+      internalID: 2125429122684222599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_74
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 758529ff11c7d5fe0800000000000000
+      internalID: -1198665509066614697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_75
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eaaf1dca2de27780800000000000000
+      internalID: -8686619963158451483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_76
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 112ed3c854ed44ce0800000000000000
+      internalID: -1421767192055258607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_77
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5b064208c1ab650800000000000000
+      internalID: 6249338769621693897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_78
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e541ed07dd69906f0800000000000000
+      internalID: -717876787763342242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_79
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf65d6f1cad567b0800000000000000
+      internalID: -5231534865516236869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3e30a40d27acdc0800000000000000
+      internalID: -3617953111718239236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_81
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d58ddb98d1edb50800000000000000
+      internalID: 6619760979714006415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_82
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dba38396f832bf70800000000000000
+      internalID: 9201479620359334866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_83
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 343764d5b3af403c0800000000000000
+      internalID: -4394112203531848893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_84
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f5bd4433622be80800000000000000
+      internalID: -8164421172828872837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_85
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960ca3ce5f9f794a0800000000000000
+      internalID: -6586521095380483991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_86
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea33c8a67caf63100800000000000000
+      internalID: 87532977173312430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_87
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c77b35effc1e140800000000000000
+      internalID: 4747304173458390044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_88
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5418a1d5eb6a200800000000000000
+      internalID: 191049341295740347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_89
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2368166f66b2040800000000000000
+      internalID: 4623902650810118895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_90
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fc3272bbd787020800000000000000
+      internalID: 2339758249187987351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_91
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89c06dcff80ac890800000000000000
+      internalID: -7437121939893597812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_92
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 625417b87be839a20800000000000000
+      internalID: 3067952690139055398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_93
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3ba94e205196e50800000000000000
+      internalID: 6802991814289306552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_94
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f06bed038e1c68ed0800000000000000
+      internalID: -2412027347413846513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_95
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a535a814fdf9820800000000000000
+      internalID: 2927303755400698519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09e46d0d5a6fd140800000000000000
+      internalID: 4746629480161011979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_97
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c30905957a9fd00800000000000000
+      internalID: 1007019993739574295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_98
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f17894f2cfd6190800000000000000
+      internalID: -7967434885721284861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_99
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a55cbb80c4464120800000000000000
+      internalID: 2397679445390153128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_100
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da11707e422ab610800000000000000
+      internalID: 1637659134791850707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_101
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe606ae962cbf0470800000000000000
+      internalID: 8363109907106760431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_102
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c53717b7f8c1ba0800000000000000
+      internalID: -6116856433528841074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_103
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3655d88c1a3ba680800000000000000
+      internalID: -8742830357380508098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_104
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 621ca25f983bcbb50800000000000000
+      internalID: 6610355758178156838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_105
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0cee6e74342c640800000000000000
+      internalID: 5098711704232968441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_106
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c22f1d829197a360800000000000000
+      internalID: 7180868189484425924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_107
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ff484105deefbb0800000000000000
+      internalID: -4900218416335093875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_108
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ccf22f33498dba60800000000000000
+      internalID: 7691454660533746884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_109
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517fc50cd4aa33920800000000000000
+      internalID: 2968903830283810581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_110
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731b5583214b573f0800000000000000
+      internalID: -903618159870365385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_111
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37303fc18d2e2bb10800000000000000
+      internalID: 1995907002705052531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4609ec371a0de10800000000000000
+      internalID: 2220452135052534994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_113
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705eb7e20bbb35fd0800000000000000
+      internalID: -2354331814816127737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_114
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb50fdf7d3169ad70800000000000000
+      internalID: 9054875442571314622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_115
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a2d4881617fb0a0800000000000000
+      internalID: -6863642643376821693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_116
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04aaa42b415567e0800000000000000
+      internalID: -1772921495120862194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_117
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7578695c13b14810800000000000000
+      internalID: 1747875064736937339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_118
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b926d75c515965e0800000000000000
+      internalID: -1915910709416941136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_119
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2567c80558932ec20800000000000000
+      internalID: 3234210727150253650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_120
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7dbfbc4d86ed6e0800000000000000
+      internalID: -1810894736991725640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_121
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b0b043e9935fa40800000000000000
+      internalID: 5401286679741533068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_122
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f7f57306be7b240800000000000000
+      internalID: 4807569925719687051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_123
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ad0656c2fd0fc90800000000000000
+      internalID: -7137960027609834849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_124
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d00f795f5f85f70800000000000000
+      internalID: 9176354675932269824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_125
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 534adfed2b89afe60800000000000000
+      internalID: 7996871982362502197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_126
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13194be55cdf66490800000000000000
+      internalID: -7753230684332453583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_127
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4663af66d2035aa0800000000000000
+      internalID: -6173587544175581622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1ffbbcb36304160800000000000000
+      internalID: 7007660650637816240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_129
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84ec5a8d424499a0800000000000000
+      internalID: -6227279483945294707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_130
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e7273b9cbc446c0800000000000000
+      internalID: -4159976088624005490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_131
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d41855f59ca477a0800000000000000
+      internalID: -6380285012010855211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_132
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72f13150542854c0800000000000000
+      internalID: -4298645916946926980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_133
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6d6ebe075b67f00800000000000000
+      internalID: 1114277454419515085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_134
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2287d53eceef1bb70800000000000000
+      internalID: 8913185430923212834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_135
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83df82dc194e1e350800000000000000
+      internalID: 6044363489771322680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_136
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ce37ab3277a1fe0800000000000000
+      internalID: -1217529753914577830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_137
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b66d2e9767b78a50800000000000000
+      internalID: 6523384240932742832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_138
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393d20df0f2dbde10800000000000000
+      internalID: 2223602773516276627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_139
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 129b5cd116651bda0800000000000000
+      internalID: -5930864259158918879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_140
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ddc7a0da601e220800000000000000
+      internalID: 2513297407324511544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_141
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9db79b0ce74905c50800000000000000
+      internalID: 6651979921746394073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_142
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa56c7b2b34dd660800000000000000
+      internalID: 7412154996588174069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_143
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 444d440bbd4beb160800000000000000
+      internalID: 7043265722902172740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_144
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24733b7369f55ca0800000000000000
+      internalID: -6028638320501492691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_145
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34acdac34b1032ca0800000000000000
+      internalID: -6042984401377310141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_146
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13e274f232e41e20800000000000000
+      internalID: 3320527533756310301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_147
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920d7bdc1acf98ad0800000000000000
+      internalID: -2699348729760591831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_148
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eeba2dfe6f361db0800000000000000
+      internalID: -4821596605127147801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_149
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a341def53da8110800000000000000
+      internalID: 1264055054383725071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_150
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b59f7551c11f0520800000000000000
+      internalID: 2670372626114778549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_151
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030adc1ee2b5b0c30800000000000000
+      internalID: 4326652123934466096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_152
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca736cab7c4890ef0800000000000000
+      internalID: -141435919918549076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_153
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272eb8f6178725390800000000000000
+      internalID: -7831064373445795214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_154
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56737237d723dadf0800000000000000
+      internalID: -167422096758589595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_155
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c11442502cd50140800000000000000
+      internalID: 4685393018726126019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_156
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a489299f063cc6de0800000000000000
+      internalID: -1338480167964469174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_157
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fbb2f6ec04a1ad0800000000000000
+      internalID: -2730798968674205881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_158
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5dd8494a08b5b60800000000000000
+      internalID: 7735918229294274029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_159
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a611826b42153c70800000000000000
+      internalID: 8950079949453203105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_160
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1acc43b8164bfad0800000000000000
+      internalID: -2667461282385573348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_161
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0ec5ccb6d755670800000000000000
+      internalID: 8526859371439513838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_162
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9282f16a369a8080800000000000000
+      internalID: -9184363312573152609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_163
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474ef67caf58bb480800000000000000
+      internalID: -8882358527923854220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_164
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b95a131ee8e4420800000000000000
+      internalID: 2616185531400559432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_165
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f94b893ac68f3fe0800000000000000
+      internalID: -1207097972005058064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_166
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 574c4cd3e4bbb8c10800000000000000
+      internalID: 2056943599542912117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_167
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfea18758914a8640800000000000000
+      internalID: 5082947251999977212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_168
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8200bd5e1eb9cb60800000000000000
+      internalID: 7766948070007243407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_169
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3995a33be099a0fc0800000000000000
+      internalID: -3527839069675824749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_170
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f685edf5ce63ffe40800000000000000
+      internalID: 5692328842868185199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_171
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36588a1c50a7e44d0800000000000000
+      internalID: -3148444924342925981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_172
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae1895cda551b110800000000000000
+      internalID: 1274894374355345057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_173
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a90d2955b4c4d0f0800000000000000
+      internalID: -1093032526379939416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_174
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b021a9a8d4c1812f0800000000000000
+      internalID: -1002019797726522869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_175
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e74639542d93ae40800000000000000
+      internalID: 5666545535603328994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_176
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94adadf00c78cc2b0800000000000000
+      internalID: -5562922180739933623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_177
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dee228cb85b506f0800000000000000
+      internalID: -718968953532911911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_178
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1110dc3c52eafd0e0800000000000000
+      internalID: -2242882612185202415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_179
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75a15bb11387d6da0800000000000000
+      internalID: -5949967380372972969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_180
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e968ef579026cf620800000000000000
+      internalID: 2809228060346189470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_181
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f2f9529ad3a2fea0800000000000000
+      internalID: -5840425607592545548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_182
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa95cfd8ff478c50800000000000000
+      internalID: 6667385703670061740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_183
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6719a3d445d649800800000000000000
+      internalID: 618239257696964982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_184
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c69c6182f441830800000000000000
+      internalID: 4040941799257762949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_185
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712fe196243ac3f40800000000000000
+      internalID: 5709617933225751063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_186
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f7f0ce8bedc5a40800000000000000
+      internalID: 5358402542479834986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_187
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3727da08e127bb3f0800000000000000
+      internalID: -883987426514734477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_188
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3bd190d329178a20800000000000000
+      internalID: 3064445713062681407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_189
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84daa59c848bfccf0800000000000000
+      internalID: -229762433217286840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_190
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5aa3728e0706e270800000000000000
+      internalID: 8279312723866790492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Water_01_191
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539c6865cb964a7a0800000000000000
+      internalID: -6366847715568596683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENV_Wafu_Water_01_0: -2082800322701195211
+      ENV_Wafu_Water_01_1: -2135297327707423644
+      ENV_Wafu_Water_01_10: 1055053348825518600
+      ENV_Wafu_Water_01_100: 1637659134791850707
+      ENV_Wafu_Water_01_101: 8363109907106760431
+      ENV_Wafu_Water_01_102: -6116856433528841074
+      ENV_Wafu_Water_01_103: -8742830357380508098
+      ENV_Wafu_Water_01_104: 6610355758178156838
+      ENV_Wafu_Water_01_105: 5098711704232968441
+      ENV_Wafu_Water_01_106: 7180868189484425924
+      ENV_Wafu_Water_01_107: -4900218416335093875
+      ENV_Wafu_Water_01_108: 7691454660533746884
+      ENV_Wafu_Water_01_109: 2968903830283810581
+      ENV_Wafu_Water_01_11: 2057106964793501134
+      ENV_Wafu_Water_01_110: -903618159870365385
+      ENV_Wafu_Water_01_111: 1995907002705052531
+      ENV_Wafu_Water_01_112: 2220452135052534994
+      ENV_Wafu_Water_01_113: -2354331814816127737
+      ENV_Wafu_Water_01_114: 9054875442571314622
+      ENV_Wafu_Water_01_115: -6863642643376821693
+      ENV_Wafu_Water_01_116: -1772921495120862194
+      ENV_Wafu_Water_01_117: 1747875064736937339
+      ENV_Wafu_Water_01_118: -1915910709416941136
+      ENV_Wafu_Water_01_119: 3234210727150253650
+      ENV_Wafu_Water_01_12: -873618807386793013
+      ENV_Wafu_Water_01_120: -1810894736991725640
+      ENV_Wafu_Water_01_121: 5401286679741533068
+      ENV_Wafu_Water_01_122: 4807569925719687051
+      ENV_Wafu_Water_01_123: -7137960027609834849
+      ENV_Wafu_Water_01_124: 9176354675932269824
+      ENV_Wafu_Water_01_125: 7996871982362502197
+      ENV_Wafu_Water_01_126: -7753230684332453583
+      ENV_Wafu_Water_01_127: -6173587544175581622
+      ENV_Wafu_Water_01_128: 7007660650637816240
+      ENV_Wafu_Water_01_129: -6227279483945294707
+      ENV_Wafu_Water_01_13: 4059094384586707313
+      ENV_Wafu_Water_01_130: -4159976088624005490
+      ENV_Wafu_Water_01_131: -6380285012010855211
+      ENV_Wafu_Water_01_132: -4298645916946926980
+      ENV_Wafu_Water_01_133: 1114277454419515085
+      ENV_Wafu_Water_01_134: 8913185430923212834
+      ENV_Wafu_Water_01_135: 6044363489771322680
+      ENV_Wafu_Water_01_136: -1217529753914577830
+      ENV_Wafu_Water_01_137: 6523384240932742832
+      ENV_Wafu_Water_01_138: 2223602773516276627
+      ENV_Wafu_Water_01_139: -5930864259158918879
+      ENV_Wafu_Water_01_14: 7024430259909394218
+      ENV_Wafu_Water_01_140: 2513297407324511544
+      ENV_Wafu_Water_01_141: 6651979921746394073
+      ENV_Wafu_Water_01_142: 7412154996588174069
+      ENV_Wafu_Water_01_143: 7043265722902172740
+      ENV_Wafu_Water_01_144: -6028638320501492691
+      ENV_Wafu_Water_01_145: -6042984401377310141
+      ENV_Wafu_Water_01_146: 3320527533756310301
+      ENV_Wafu_Water_01_147: -2699348729760591831
+      ENV_Wafu_Water_01_148: -4821596605127147801
+      ENV_Wafu_Water_01_149: 1264055054383725071
+      ENV_Wafu_Water_01_15: -349996229587724442
+      ENV_Wafu_Water_01_150: 2670372626114778549
+      ENV_Wafu_Water_01_151: 4326652123934466096
+      ENV_Wafu_Water_01_152: -141435919918549076
+      ENV_Wafu_Water_01_153: -7831064373445795214
+      ENV_Wafu_Water_01_154: -167422096758589595
+      ENV_Wafu_Water_01_155: 4685393018726126019
+      ENV_Wafu_Water_01_156: -1338480167964469174
+      ENV_Wafu_Water_01_157: -2730798968674205881
+      ENV_Wafu_Water_01_158: 7735918229294274029
+      ENV_Wafu_Water_01_159: 8950079949453203105
+      ENV_Wafu_Water_01_16: -1641738230064970586
+      ENV_Wafu_Water_01_160: -2667461282385573348
+      ENV_Wafu_Water_01_161: 8526859371439513838
+      ENV_Wafu_Water_01_162: -9184363312573152609
+      ENV_Wafu_Water_01_163: -8882358527923854220
+      ENV_Wafu_Water_01_164: 2616185531400559432
+      ENV_Wafu_Water_01_165: -1207097972005058064
+      ENV_Wafu_Water_01_166: 2056943599542912117
+      ENV_Wafu_Water_01_167: 5082947251999977212
+      ENV_Wafu_Water_01_168: 7766948070007243407
+      ENV_Wafu_Water_01_169: -3527839069675824749
+      ENV_Wafu_Water_01_17: -6363773062704311234
+      ENV_Wafu_Water_01_170: 5692328842868185199
+      ENV_Wafu_Water_01_171: -3148444924342925981
+      ENV_Wafu_Water_01_172: 1274894374355345057
+      ENV_Wafu_Water_01_173: -1093032526379939416
+      ENV_Wafu_Water_01_174: -1002019797726522869
+      ENV_Wafu_Water_01_175: 5666545535603328994
+      ENV_Wafu_Water_01_176: -5562922180739933623
+      ENV_Wafu_Water_01_177: -718968953532911911
+      ENV_Wafu_Water_01_178: -2242882612185202415
+      ENV_Wafu_Water_01_179: -5949967380372972969
+      ENV_Wafu_Water_01_18: 9197183144310403607
+      ENV_Wafu_Water_01_180: 2809228060346189470
+      ENV_Wafu_Water_01_181: -5840425607592545548
+      ENV_Wafu_Water_01_182: 6667385703670061740
+      ENV_Wafu_Water_01_183: 618239257696964982
+      ENV_Wafu_Water_01_184: 4040941799257762949
+      ENV_Wafu_Water_01_185: 5709617933225751063
+      ENV_Wafu_Water_01_186: 5358402542479834986
+      ENV_Wafu_Water_01_187: -883987426514734477
+      ENV_Wafu_Water_01_188: 3064445713062681407
+      ENV_Wafu_Water_01_189: -229762433217286840
+      ENV_Wafu_Water_01_19: 4520646519976747284
+      ENV_Wafu_Water_01_190: 8279312723866790492
+      ENV_Wafu_Water_01_191: -6366847715568596683
+      ENV_Wafu_Water_01_2: 1460163318329227558
+      ENV_Wafu_Water_01_20: -7475225482791461887
+      ENV_Wafu_Water_01_21: -2384445699043533300
+      ENV_Wafu_Water_01_22: -3178444911355593664
+      ENV_Wafu_Water_01_23: -8821396788626950568
+      ENV_Wafu_Water_01_24: -887264327731401773
+      ENV_Wafu_Water_01_25: -4046079432094231718
+      ENV_Wafu_Water_01_26: 8697135134988732783
+      ENV_Wafu_Water_01_27: -6898971603452506083
+      ENV_Wafu_Water_01_28: 3399282503698593635
+      ENV_Wafu_Water_01_29: 8727479584320849305
+      ENV_Wafu_Water_01_3: 2924977769764579875
+      ENV_Wafu_Water_01_30: 7547024798641649454
+      ENV_Wafu_Water_01_31: 4136987818436502138
+      ENV_Wafu_Water_01_32: 5105047621793323409
+      ENV_Wafu_Water_01_33: 693766086934700091
+      ENV_Wafu_Water_01_34: 261326042913719769
+      ENV_Wafu_Water_01_35: 3920218223114797585
+      ENV_Wafu_Water_01_36: 4760104277151727890
+      ENV_Wafu_Water_01_37: -1506908386701163024
+      ENV_Wafu_Water_01_38: 1775199184168450614
+      ENV_Wafu_Water_01_39: 626534375783924089
+      ENV_Wafu_Water_01_4: 8186362354281813966
+      ENV_Wafu_Water_01_40: -839729651482894844
+      ENV_Wafu_Water_01_41: 6666159624962759151
+      ENV_Wafu_Water_01_42: -3826997417744868450
+      ENV_Wafu_Water_01_43: 1715470714965302704
+      ENV_Wafu_Water_01_44: -7728274857425133538
+      ENV_Wafu_Water_01_45: 2443868089851025951
+      ENV_Wafu_Water_01_46: -9081471901175917409
+      ENV_Wafu_Water_01_47: 1442760245301824790
+      ENV_Wafu_Water_01_48: -5610255603611646405
+      ENV_Wafu_Water_01_49: -8106040562657806998
+      ENV_Wafu_Water_01_5: 5750841913097810084
+      ENV_Wafu_Water_01_50: -9099151313026368354
+      ENV_Wafu_Water_01_51: -7722680925784215813
+      ENV_Wafu_Water_01_52: 1184174220517334743
+      ENV_Wafu_Water_01_53: -4506031536195623723
+      ENV_Wafu_Water_01_54: -1318636105345952716
+      ENV_Wafu_Water_01_55: 8963707712034029596
+      ENV_Wafu_Water_01_56: 6826818211455192716
+      ENV_Wafu_Water_01_57: 13227454792167598
+      ENV_Wafu_Water_01_58: 101259028724759838
+      ENV_Wafu_Water_01_59: 2683104532848846921
+      ENV_Wafu_Water_01_6: -18494693875540057
+      ENV_Wafu_Water_01_60: -2605402497821365985
+      ENV_Wafu_Water_01_61: -6760437976949682022
+      ENV_Wafu_Water_01_62: -327459749246162857
+      ENV_Wafu_Water_01_63: -3045860323831173441
+      ENV_Wafu_Water_01_64: 5570997957466380005
+      ENV_Wafu_Water_01_65: -4648648785969857216
+      ENV_Wafu_Water_01_66: -6952149844439105179
+      ENV_Wafu_Water_01_67: 5676065419490182887
+      ENV_Wafu_Water_01_68: -3335742804670217191
+      ENV_Wafu_Water_01_69: -5454957387923289423
+      ENV_Wafu_Water_01_7: 7800167524616465619
+      ENV_Wafu_Water_01_70: 5941942338737994494
+      ENV_Wafu_Water_01_71: -3848296942951615560
+      ENV_Wafu_Water_01_72: 3484432041675618175
+      ENV_Wafu_Water_01_73: 2125429122684222599
+      ENV_Wafu_Water_01_74: -1198665509066614697
+      ENV_Wafu_Water_01_75: -8686619963158451483
+      ENV_Wafu_Water_01_76: -1421767192055258607
+      ENV_Wafu_Water_01_77: 6249338769621693897
+      ENV_Wafu_Water_01_78: -717876787763342242
+      ENV_Wafu_Water_01_79: -5231534865516236869
+      ENV_Wafu_Water_01_8: 9076716047939487063
+      ENV_Wafu_Water_01_80: -3617953111718239236
+      ENV_Wafu_Water_01_81: 6619760979714006415
+      ENV_Wafu_Water_01_82: 9201479620359334866
+      ENV_Wafu_Water_01_83: -4394112203531848893
+      ENV_Wafu_Water_01_84: -8164421172828872837
+      ENV_Wafu_Water_01_85: -6586521095380483991
+      ENV_Wafu_Water_01_86: 87532977173312430
+      ENV_Wafu_Water_01_87: 4747304173458390044
+      ENV_Wafu_Water_01_88: 191049341295740347
+      ENV_Wafu_Water_01_89: 4623902650810118895
+      ENV_Wafu_Water_01_9: 2345311123236692922
+      ENV_Wafu_Water_01_90: 2339758249187987351
+      ENV_Wafu_Water_01_91: -7437121939893597812
+      ENV_Wafu_Water_01_92: 3067952690139055398
+      ENV_Wafu_Water_01_93: 6802991814289306552
+      ENV_Wafu_Water_01_94: -2412027347413846513
+      ENV_Wafu_Water_01_95: 2927303755400698519
+      ENV_Wafu_Water_01_96: 4746629480161011979
+      ENV_Wafu_Water_01_97: 1007019993739574295
+      ENV_Wafu_Water_01_98: -7967434885721284861
+      ENV_Wafu_Water_01_99: 2397679445390153128
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
