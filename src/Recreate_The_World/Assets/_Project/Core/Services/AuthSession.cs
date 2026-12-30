@@ -37,7 +37,7 @@ namespace Game.Core.Services
         {
             if (string.IsNullOrWhiteSpace(email))
             {
-                errorMessage = "Vui lòng nhập email.";
+                errorMessage = "Please enter your email.";
                 return false;
             }
 
@@ -49,19 +49,19 @@ namespace Game.Core.Services
                 || trimmedEmail.EndsWith("@")
             )
             {
-                errorMessage = "Email không đúng định dạng.";
+                errorMessage = "Please enter a valid email address.";
                 return false;
             }
 
             if (string.IsNullOrEmpty(password))
             {
-                errorMessage = "Vui lòng nhập mật khẩu.";
+                errorMessage = "Please enter your password.";
                 return false;
             }
 
             if (password.Length > 128)
             {
-                errorMessage = "Mật khẩu vượt quá 128 ký tự.";
+                errorMessage = "Password cannot exceed 128 characters.";
                 return false;
             }
 
