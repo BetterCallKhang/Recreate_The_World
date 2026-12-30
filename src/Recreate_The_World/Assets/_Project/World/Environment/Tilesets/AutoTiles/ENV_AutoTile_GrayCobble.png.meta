@@ -1,0 +1,1343 @@
+fileFormatVersion: 2
+guid: 30b5dbd76a6bc5d419d40d744bd219df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5241495046494035496
+    second: ENV_AutoTile_GrayCobble_0
+  - first:
+      213: 8939657719963160836
+    second: ENV_AutoTile_GrayCobble_m0
+  - first:
+      213: -1539284214062797207
+    second: ENV_AutoTile_GrayCobble_m1
+  - first:
+      213: 5431488555129653876
+    second: ENV_AutoTile_GrayCobble_m4
+  - first:
+      213: -1099259079393195502
+    second: ENV_AutoTile_GrayCobble_m5
+  - first:
+      213: -3342351217383856140
+    second: ENV_AutoTile_GrayCobble_m7
+  - first:
+      213: -552367278396630756
+    second: ENV_AutoTile_GrayCobble_m16
+  - first:
+      213: 2295006631666579404
+    second: ENV_AutoTile_GrayCobble_m17
+  - first:
+      213: 3640700117070046491
+    second: ENV_AutoTile_GrayCobble_m20
+  - first:
+      213: 4369885802748704492
+    second: ENV_AutoTile_GrayCobble_m28
+  - first:
+      213: -158544728139884701
+    second: ENV_AutoTile_GrayCobble_m21
+  - first:
+      213: -780053008810130898
+    second: ENV_AutoTile_GrayCobble_m23
+  - first:
+      213: 5094084241599302305
+    second: ENV_AutoTile_GrayCobble_m29
+  - first:
+      213: -3372432236003279534
+    second: ENV_AutoTile_GrayCobble_m31
+  - first:
+      213: -438946776022966467
+    second: ENV_AutoTile_GrayCobble_m64
+  - first:
+      213: 2270942551575486411
+    second: ENV_AutoTile_GrayCobble_m65
+  - first:
+      213: 7620745183026154375
+    second: ENV_AutoTile_GrayCobble_m193
+  - first:
+      213: 6335626780618997465
+    second: ENV_AutoTile_GrayCobble_m68
+  - first:
+      213: -4708388472408813585
+    second: ENV_AutoTile_GrayCobble_m69
+  - first:
+      213: -7049264804257951461
+    second: ENV_AutoTile_GrayCobble_m71
+  - first:
+      213: -360878757442985516
+    second: ENV_AutoTile_GrayCobble_m197
+  - first:
+      213: 7570521563334817526
+    second: ENV_AutoTile_GrayCobble_m199
+  - first:
+      213: 4700613081084020744
+    second: ENV_AutoTile_GrayCobble_m80
+  - first:
+      213: 3746995705811621210
+    second: ENV_AutoTile_GrayCobble_m112
+  - first:
+      213: -5581539318710660551
+    second: ENV_AutoTile_GrayCobble_m81
+  - first:
+      213: -3227410871252484201
+    second: ENV_AutoTile_GrayCobble_m113
+  - first:
+      213: -3375496379078658971
+    second: ENV_AutoTile_GrayCobble_m209
+  - first:
+      213: 8236736414735792641
+    second: ENV_AutoTile_GrayCobble_m241
+  - first:
+      213: 1230677623774124754
+    second: ENV_AutoTile_GrayCobble_m84
+  - first:
+      213: 8468207201638244755
+    second: ENV_AutoTile_GrayCobble_m92
+  - first:
+      213: 8504001324282522490
+    second: ENV_AutoTile_GrayCobble_m116
+  - first:
+      213: 7488421414585944075
+    second: ENV_AutoTile_GrayCobble_m124
+  - first:
+      213: 2610907420117130563
+    second: ENV_AutoTile_GrayCobble_m85
+  - first:
+      213: 8064555526024458008
+    second: ENV_AutoTile_GrayCobble_m87
+  - first:
+      213: -6557658899363017209
+    second: ENV_AutoTile_GrayCobble_m93
+  - first:
+      213: -6009713878217281662
+    second: ENV_AutoTile_GrayCobble_m95
+  - first:
+      213: -3134337474945404654
+    second: ENV_AutoTile_GrayCobble_m117
+  - first:
+      213: 3823583055510352150
+    second: ENV_AutoTile_GrayCobble_m119
+  - first:
+      213: -5840808132680494411
+    second: ENV_AutoTile_GrayCobble_m125
+  - first:
+      213: -4305643351208154738
+    second: ENV_AutoTile_GrayCobble_m127
+  - first:
+      213: 6975000245370126931
+    second: ENV_AutoTile_GrayCobble_m213
+  - first:
+      213: -6056419672387443416
+    second: ENV_AutoTile_GrayCobble_m215
+  - first:
+      213: -6784272328525792308
+    second: ENV_AutoTile_GrayCobble_m221
+  - first:
+      213: -592730260952918567
+    second: ENV_AutoTile_GrayCobble_m223
+  - first:
+      213: -1678840229620425113
+    second: ENV_AutoTile_GrayCobble_m245
+  - first:
+      213: -8025887019958426060
+    second: ENV_AutoTile_GrayCobble_m247
+  - first:
+      213: 6772675991455273911
+    second: ENV_AutoTile_GrayCobble_m253
+  - first:
+      213: -6105895252556977328
+    second: ENV_AutoTile_GrayCobble_m255
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4019bfbf45b001c70800000000000000
+      internalID: 8939657719963160836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96eab6ca92d53aae0800000000000000
+      internalID: -1539284214062797207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a4a1a4016806b40800000000000000
+      internalID: 5431488555129653876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m5
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a45a001b5aeb0f0800000000000000
+      internalID: -1099259079393195502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7ad3db6459d91d0800000000000000
+      internalID: -3342351217383856140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m16
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c199e9903e89558f0800000000000000
+      internalID: -552367278396630756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7f6ad3f5089df10800000000000000
+      internalID: 2295006631666579404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m20
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15eeab977d568230800000000000000
+      internalID: 3640700117070046491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6fbd52cf3f4ac30800000000000000
+      internalID: 4369885802748704492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3671636e86cbccdf0800000000000000
+      internalID: -158544728139884701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22c5efdbe1bc25f0800000000000000
+      internalID: -780053008810130898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m29
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa017cc0a2d1b640800000000000000
+      internalID: 5094084241599302305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m31
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25db2ffcfb6b231d0800000000000000
+      internalID: -3372432236003279534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m64
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f19db9b3c88e9f0800000000000000
+      internalID: -438946776022966467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m65
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcfd9fbf732048f10800000000000000
+      internalID: 2270942551575486411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m193
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78b0b061e5352c960800000000000000
+      internalID: 7620745183026154375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m68
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de3f384dfaace750800000000000000
+      internalID: 6335626780618997465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m69
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef478561a178aeb0800000000000000
+      internalID: -4708388472408813585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m71
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b119a86520bfb2e90800000000000000
+      internalID: -7049264804257951461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m197
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d160af9ea6edfaf0800000000000000
+      internalID: -360878757442985516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m199
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6b1036045ef0960800000000000000
+      internalID: 7570521563334817526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m80
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808419c31beeb3140800000000000000
+      internalID: 4700613081084020744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m112
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55d0d3fdb0000430800000000000000
+      internalID: 3746995705811621210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m81
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9321068df836a82b0800000000000000
+      internalID: -5581539318710660551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m113
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ff2c289eee533d0800000000000000
+      internalID: -3227410871252484201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m209
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56436686de3d721d0800000000000000
+      internalID: -3375496379078658971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m241
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10af9dc0124ce4270800000000000000
+      internalID: 8236736414735792641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m84
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2da141647ce341110800000000000000
+      internalID: 1230677623774124754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m92
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3916d0a559d158570800000000000000
+      internalID: 8468207201638244755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m116
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7baf47f528440670800000000000000
+      internalID: 8504001324282522490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m124
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08c2d8e9973ce760800000000000000
+      internalID: 7488421414585944075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m85
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d5385277ecb3420800000000000000
+      internalID: 2610907420117130563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m87
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81fe918e58e0bef60800000000000000
+      internalID: 8064555526024458008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m93
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ec94999f38ef4a0800000000000000
+      internalID: -6557658899363017209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m95
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28faf1f8115399ca0800000000000000
+      internalID: -6009713878217281662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m117
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2113fa74ca89084d0800000000000000
+      internalID: -3134337474945404654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m119
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611b5e0e788101530800000000000000
+      internalID: 3823583055510352150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m125
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2dd5203f741fea0800000000000000
+      internalID: -5840808132680494411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m127
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8927b13f284f34c0800000000000000
+      internalID: -4305643351208154738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m213
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3528c8d94cd2cc060800000000000000
+      internalID: 6975000245370126931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m215
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 825a8a0756643fba0800000000000000
+      internalID: -6056419672387443416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m221
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb35b6034c69d1a0800000000000000
+      internalID: -6784272328525792308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m223
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5d644d7f236c7f0800000000000000
+      internalID: -592730260952918567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m245
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76ed6deb4bf83b8e0800000000000000
+      internalID: -1678840229620425113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m247
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 436a5ff37425e9090800000000000000
+      internalID: -8025887019958426060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m253
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b312895ee06dfd50800000000000000
+      internalID: 6772675991455273911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_GrayCobble_m255
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05be8934e90834ba0800000000000000
+      internalID: -6105895252556977328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENV_AutoTile_GrayCobble_0: -5241495046494035496
+      ENV_AutoTile_GrayCobble_m0: 8939657719963160836
+      ENV_AutoTile_GrayCobble_m1: -1539284214062797207
+      ENV_AutoTile_GrayCobble_m112: 3746995705811621210
+      ENV_AutoTile_GrayCobble_m113: -3227410871252484201
+      ENV_AutoTile_GrayCobble_m116: 8504001324282522490
+      ENV_AutoTile_GrayCobble_m117: -3134337474945404654
+      ENV_AutoTile_GrayCobble_m119: 3823583055510352150
+      ENV_AutoTile_GrayCobble_m124: 7488421414585944075
+      ENV_AutoTile_GrayCobble_m125: -5840808132680494411
+      ENV_AutoTile_GrayCobble_m127: -4305643351208154738
+      ENV_AutoTile_GrayCobble_m16: -552367278396630756
+      ENV_AutoTile_GrayCobble_m17: 2295006631666579404
+      ENV_AutoTile_GrayCobble_m193: 7620745183026154375
+      ENV_AutoTile_GrayCobble_m197: -360878757442985516
+      ENV_AutoTile_GrayCobble_m199: 7570521563334817526
+      ENV_AutoTile_GrayCobble_m20: 3640700117070046491
+      ENV_AutoTile_GrayCobble_m209: -3375496379078658971
+      ENV_AutoTile_GrayCobble_m21: -158544728139884701
+      ENV_AutoTile_GrayCobble_m213: 6975000245370126931
+      ENV_AutoTile_GrayCobble_m215: -6056419672387443416
+      ENV_AutoTile_GrayCobble_m221: -6784272328525792308
+      ENV_AutoTile_GrayCobble_m223: -592730260952918567
+      ENV_AutoTile_GrayCobble_m23: -780053008810130898
+      ENV_AutoTile_GrayCobble_m241: 8236736414735792641
+      ENV_AutoTile_GrayCobble_m245: -1678840229620425113
+      ENV_AutoTile_GrayCobble_m247: -8025887019958426060
+      ENV_AutoTile_GrayCobble_m253: 6772675991455273911
+      ENV_AutoTile_GrayCobble_m255: -6105895252556977328
+      ENV_AutoTile_GrayCobble_m28: 4369885802748704492
+      ENV_AutoTile_GrayCobble_m29: 5094084241599302305
+      ENV_AutoTile_GrayCobble_m31: -3372432236003279534
+      ENV_AutoTile_GrayCobble_m4: 5431488555129653876
+      ENV_AutoTile_GrayCobble_m5: -1099259079393195502
+      ENV_AutoTile_GrayCobble_m64: -438946776022966467
+      ENV_AutoTile_GrayCobble_m65: 2270942551575486411
+      ENV_AutoTile_GrayCobble_m68: 6335626780618997465
+      ENV_AutoTile_GrayCobble_m69: -4708388472408813585
+      ENV_AutoTile_GrayCobble_m7: -3342351217383856140
+      ENV_AutoTile_GrayCobble_m71: -7049264804257951461
+      ENV_AutoTile_GrayCobble_m80: 4700613081084020744
+      ENV_AutoTile_GrayCobble_m81: -5581539318710660551
+      ENV_AutoTile_GrayCobble_m84: 1230677623774124754
+      ENV_AutoTile_GrayCobble_m85: 2610907420117130563
+      ENV_AutoTile_GrayCobble_m87: 8064555526024458008
+      ENV_AutoTile_GrayCobble_m92: 8468207201638244755
+      ENV_AutoTile_GrayCobble_m93: -6557658899363017209
+      ENV_AutoTile_GrayCobble_m95: -6009713878217281662
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

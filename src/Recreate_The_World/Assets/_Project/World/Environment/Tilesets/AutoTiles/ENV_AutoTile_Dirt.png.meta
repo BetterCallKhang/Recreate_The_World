@@ -1,0 +1,1343 @@
+fileFormatVersion: 2
+guid: 05cac4bf9f17d054da6978ea428f3017
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 589494677457614582
+    second: ENV_AutoTile_Dirt_0
+  - first:
+      213: 3293027214875302885
+    second: ENV_AutoTile_Dirt_m0
+  - first:
+      213: -5757519897565599866
+    second: ENV_AutoTile_Dirt_m1
+  - first:
+      213: 7953335429030154544
+    second: ENV_AutoTile_Dirt_m4
+  - first:
+      213: -6100859603257466331
+    second: ENV_AutoTile_Dirt_m5
+  - first:
+      213: -3975695242427776326
+    second: ENV_AutoTile_Dirt_m7
+  - first:
+      213: -3769345355171952269
+    second: ENV_AutoTile_Dirt_m16
+  - first:
+      213: 503698474706704565
+    second: ENV_AutoTile_Dirt_m17
+  - first:
+      213: -905834749590958134
+    second: ENV_AutoTile_Dirt_m20
+  - first:
+      213: -4085677466767954046
+    second: ENV_AutoTile_Dirt_m28
+  - first:
+      213: -536104441691679979
+    second: ENV_AutoTile_Dirt_m21
+  - first:
+      213: -7504913803000303596
+    second: ENV_AutoTile_Dirt_m23
+  - first:
+      213: 8715547020681311763
+    second: ENV_AutoTile_Dirt_m29
+  - first:
+      213: -5820864466621299115
+    second: ENV_AutoTile_Dirt_m31
+  - first:
+      213: 3847690693783537490
+    second: ENV_AutoTile_Dirt_m64
+  - first:
+      213: 1006928063129844839
+    second: ENV_AutoTile_Dirt_m65
+  - first:
+      213: 5203178726988135921
+    second: ENV_AutoTile_Dirt_m193
+  - first:
+      213: 7322126480496718167
+    second: ENV_AutoTile_Dirt_m68
+  - first:
+      213: 960093869991955532
+    second: ENV_AutoTile_Dirt_m69
+  - first:
+      213: -1871649401241234416
+    second: ENV_AutoTile_Dirt_m71
+  - first:
+      213: -3248500384938930206
+    second: ENV_AutoTile_Dirt_m197
+  - first:
+      213: 770481375977973785
+    second: ENV_AutoTile_Dirt_m199
+  - first:
+      213: 3668093323091594817
+    second: ENV_AutoTile_Dirt_m80
+  - first:
+      213: -2767445626677770658
+    second: ENV_AutoTile_Dirt_m112
+  - first:
+      213: -4470737060916815210
+    second: ENV_AutoTile_Dirt_m81
+  - first:
+      213: 1583869176369779218
+    second: ENV_AutoTile_Dirt_m113
+  - first:
+      213: -8050193416584094969
+    second: ENV_AutoTile_Dirt_m209
+  - first:
+      213: -2206482662604915924
+    second: ENV_AutoTile_Dirt_m241
+  - first:
+      213: 2773033981808982910
+    second: ENV_AutoTile_Dirt_m84
+  - first:
+      213: -8626868169829147885
+    second: ENV_AutoTile_Dirt_m92
+  - first:
+      213: 4868223323151719417
+    second: ENV_AutoTile_Dirt_m116
+  - first:
+      213: 5870504343231035886
+    second: ENV_AutoTile_Dirt_m124
+  - first:
+      213: 4737591528717466597
+    second: ENV_AutoTile_Dirt_m85
+  - first:
+      213: -7281450378699249407
+    second: ENV_AutoTile_Dirt_m87
+  - first:
+      213: 3693253950562502379
+    second: ENV_AutoTile_Dirt_m93
+  - first:
+      213: 2411270082246897070
+    second: ENV_AutoTile_Dirt_m95
+  - first:
+      213: -5312424628049779152
+    second: ENV_AutoTile_Dirt_m117
+  - first:
+      213: -5932113581735772440
+    second: ENV_AutoTile_Dirt_m119
+  - first:
+      213: 6539140903234420645
+    second: ENV_AutoTile_Dirt_m125
+  - first:
+      213: 2301941322143955372
+    second: ENV_AutoTile_Dirt_m127
+  - first:
+      213: 6907555539553163773
+    second: ENV_AutoTile_Dirt_m213
+  - first:
+      213: 4870677189903764602
+    second: ENV_AutoTile_Dirt_m215
+  - first:
+      213: -8591312670537260989
+    second: ENV_AutoTile_Dirt_m221
+  - first:
+      213: -3883163007030203118
+    second: ENV_AutoTile_Dirt_m223
+  - first:
+      213: 6564328004059225034
+    second: ENV_AutoTile_Dirt_m245
+  - first:
+      213: 20580136159822252
+    second: ENV_AutoTile_Dirt_m247
+  - first:
+      213: -7329176399605614563
+    second: ENV_AutoTile_Dirt_m253
+  - first:
+      213: 3898916951350649421
+    second: ENV_AutoTile_Dirt_m255
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb16520ece23bd20800000000000000
+      internalID: 3293027214875302885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687eb56682e2910b0800000000000000
+      internalID: -5757519897565599866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0311fd22f6cef5e60800000000000000
+      internalID: 7953335429030154544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m5
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522ee4bb384655ba0800000000000000
+      internalID: -6100859603257466331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2c1ebbd3e73d8c0800000000000000
+      internalID: -3975695242427776326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m16
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379053dce5890bbc0800000000000000
+      internalID: -3769345355171952269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b89cc2181f7df600800000000000000
+      internalID: 503698474706704565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m20
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf0d653814dd63f0800000000000000
+      internalID: -905834749590958134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f6a76adf1cc47c0800000000000000
+      internalID: -4085677466767954046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5135576c9df5f88f0800000000000000
+      internalID: -536104441691679979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410bd3ea8a039d790800000000000000
+      internalID: -7504913803000303596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m29
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3167cee96d7d3f870800000000000000
+      internalID: 8715547020681311763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m31
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556085d9b92283fa0800000000000000
+      internalID: -5820864466621299115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m64
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2574b80dc4eb56530800000000000000
+      internalID: 3847690693783537490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m65
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76cf93d0db359fd00800000000000000
+      internalID: 1006928063129844839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m193
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd3ffc0c77653840800000000000000
+      internalID: 5203178726988135921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m68
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751fc7e5d3b6d9560800000000000000
+      internalID: 7322126480496718167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m69
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c86e7b940f25d00800000000000000
+      internalID: 960093869991955532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m71
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01491f639c09606e0800000000000000
+      internalID: -1871649401241234416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m197
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2efcef67c120be2d0800000000000000
+      internalID: -3248500384938930206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m199
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 918a831babc41ba00800000000000000
+      internalID: 770481375977973785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m80
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e4bd5617fa7e230800000000000000
+      internalID: 3668093323091594817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m112
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56c9a67dde0899d0800000000000000
+      internalID: -2767445626677770658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m81
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a11ef7450c4f1c0800000000000000
+      internalID: -4470737060916815210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m113
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 212163ccf980bf510800000000000000
+      internalID: 1583869176369779218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m209
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b11574db7f74090800000000000000
+      internalID: -8050193416584094969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m241
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b306475bff061e0800000000000000
+      internalID: -2206482662604915924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m84
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7bbfcbd6bbcb7620800000000000000
+      internalID: 2773033981808982910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m92
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b953d4b15374880800000000000000
+      internalID: -8626868169829147885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m116
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fbdab7c1576f8340800000000000000
+      internalID: 4868223323151719417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m124
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee97caec898387150800000000000000
+      internalID: 5870504343231035886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m85
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ebba10056e4fb140800000000000000
+      internalID: 4737591528717466597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m87
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1096ff7957713fa90800000000000000
+      internalID: -7281450378699249407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m93
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6069c76e2114330800000000000000
+      internalID: 3693253950562502379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m95
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead6ad54d5d867120800000000000000
+      internalID: 2411270082246897070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m117
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0366e0d72f97646b0800000000000000
+      internalID: -5312424628049779152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m119
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee7e598026ecada0800000000000000
+      internalID: -5932113581735772440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m125
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5afb3817102bfba50800000000000000
+      internalID: 6539140903234420645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m127
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9fe20bf6322ff10800000000000000
+      internalID: 2301941322143955372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m213
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df919595a219cdf50800000000000000
+      internalID: 6907555539553163773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m215
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ccfc7291f189340800000000000000
+      internalID: 4870677189903764602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m221
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340605615a685c880800000000000000
+      internalID: -8591312670537260989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m223
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21de609a1db3c1ac0800000000000000
+      internalID: -3883163007030203118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m245
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb59175a8d291b50800000000000000
+      internalID: 6564328004059225034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m247
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca14c39568d194000800000000000000
+      internalID: 20580136159822252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m253
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18b45d65e8894a90800000000000000
+      internalID: -7329176399605614563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_Dirt_m255
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4221065f4cbb1630800000000000000
+      internalID: 3898916951350649421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENV_AutoTile_Dirt_0: 589494677457614582
+      ENV_AutoTile_Dirt_m0: 3293027214875302885
+      ENV_AutoTile_Dirt_m1: -5757519897565599866
+      ENV_AutoTile_Dirt_m112: -2767445626677770658
+      ENV_AutoTile_Dirt_m113: 1583869176369779218
+      ENV_AutoTile_Dirt_m116: 4868223323151719417
+      ENV_AutoTile_Dirt_m117: -5312424628049779152
+      ENV_AutoTile_Dirt_m119: -5932113581735772440
+      ENV_AutoTile_Dirt_m124: 5870504343231035886
+      ENV_AutoTile_Dirt_m125: 6539140903234420645
+      ENV_AutoTile_Dirt_m127: 2301941322143955372
+      ENV_AutoTile_Dirt_m16: -3769345355171952269
+      ENV_AutoTile_Dirt_m17: 503698474706704565
+      ENV_AutoTile_Dirt_m193: 5203178726988135921
+      ENV_AutoTile_Dirt_m197: -3248500384938930206
+      ENV_AutoTile_Dirt_m199: 770481375977973785
+      ENV_AutoTile_Dirt_m20: -905834749590958134
+      ENV_AutoTile_Dirt_m209: -8050193416584094969
+      ENV_AutoTile_Dirt_m21: -536104441691679979
+      ENV_AutoTile_Dirt_m213: 6907555539553163773
+      ENV_AutoTile_Dirt_m215: 4870677189903764602
+      ENV_AutoTile_Dirt_m221: -8591312670537260989
+      ENV_AutoTile_Dirt_m223: -3883163007030203118
+      ENV_AutoTile_Dirt_m23: -7504913803000303596
+      ENV_AutoTile_Dirt_m241: -2206482662604915924
+      ENV_AutoTile_Dirt_m245: 6564328004059225034
+      ENV_AutoTile_Dirt_m247: 20580136159822252
+      ENV_AutoTile_Dirt_m253: -7329176399605614563
+      ENV_AutoTile_Dirt_m255: 3898916951350649421
+      ENV_AutoTile_Dirt_m28: -4085677466767954046
+      ENV_AutoTile_Dirt_m29: 8715547020681311763
+      ENV_AutoTile_Dirt_m31: -5820864466621299115
+      ENV_AutoTile_Dirt_m4: 7953335429030154544
+      ENV_AutoTile_Dirt_m5: -6100859603257466331
+      ENV_AutoTile_Dirt_m64: 3847690693783537490
+      ENV_AutoTile_Dirt_m65: 1006928063129844839
+      ENV_AutoTile_Dirt_m68: 7322126480496718167
+      ENV_AutoTile_Dirt_m69: 960093869991955532
+      ENV_AutoTile_Dirt_m7: -3975695242427776326
+      ENV_AutoTile_Dirt_m71: -1871649401241234416
+      ENV_AutoTile_Dirt_m80: 3668093323091594817
+      ENV_AutoTile_Dirt_m81: -4470737060916815210
+      ENV_AutoTile_Dirt_m84: 2773033981808982910
+      ENV_AutoTile_Dirt_m85: 4737591528717466597
+      ENV_AutoTile_Dirt_m87: -7281450378699249407
+      ENV_AutoTile_Dirt_m92: -8626868169829147885
+      ENV_AutoTile_Dirt_m93: 3693253950562502379
+      ENV_AutoTile_Dirt_m95: 2411270082246897070
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

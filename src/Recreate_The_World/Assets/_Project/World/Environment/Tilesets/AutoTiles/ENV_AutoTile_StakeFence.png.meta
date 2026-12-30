@@ -1,0 +1,1379 @@
+fileFormatVersion: 2
+guid: e94cc0720f4528844b17cac64259b93a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1295902570947734677
+    second: ENV_AutoTile_StakeFence_0
+  - first:
+      213: 2681418775410900424
+    second: ENV_AutoTile_StakeFence_1
+  - first:
+      213: -8342219474182314964
+    second: ENV_AutoTile_StakeFence_2
+  - first:
+      213: -1407259224706383278
+    second: ENV_AutoTile_StakeFence_3
+  - first:
+      213: -804457876781997815
+    second: ENV_AutoTile_StakeFence_4
+  - first:
+      213: 8840892919966808524
+    second: ENV_AutoTile_StakeFence_5
+  - first:
+      213: 7043151442459191921
+    second: ENV_AutoTile_StakeFence_6
+  - first:
+      213: -2810555548106113715
+    second: ENV_AutoTile_StakeFence_7
+  - first:
+      213: 2044937371485079626
+    second: ENV_AutoTile_StakeFence_8
+  - first:
+      213: -7892063874496239327
+    second: ENV_AutoTile_StakeFence_9
+  - first:
+      213: 3449682419532723841
+    second: ENV_AutoTile_StakeFence_m0
+  - first:
+      213: -1539230647940918926
+    second: ENV_AutoTile_StakeFence_m1
+  - first:
+      213: -388850432040205036
+    second: ENV_AutoTile_StakeFence_m4
+  - first:
+      213: 4916490729363018581
+    second: ENV_AutoTile_StakeFence_m5
+  - first:
+      213: 4325815767853608570
+    second: ENV_AutoTile_StakeFence_m7
+  - first:
+      213: 7961791668502306139
+    second: ENV_AutoTile_StakeFence_m16
+  - first:
+      213: -3192198947729715186
+    second: ENV_AutoTile_StakeFence_m17
+  - first:
+      213: -6345557908096425442
+    second: ENV_AutoTile_StakeFence_m20
+  - first:
+      213: -2937841271946415430
+    second: ENV_AutoTile_StakeFence_m28
+  - first:
+      213: 5228731810973438425
+    second: ENV_AutoTile_StakeFence_m21
+  - first:
+      213: 703606997342639970
+    second: ENV_AutoTile_StakeFence_m23
+  - first:
+      213: 1253143163361943068
+    second: ENV_AutoTile_StakeFence_m29
+  - first:
+      213: 1285518421327797353
+    second: ENV_AutoTile_StakeFence_m31
+  - first:
+      213: -257032948884077529
+    second: ENV_AutoTile_StakeFence_m64
+  - first:
+      213: -3633352641160380885
+    second: ENV_AutoTile_StakeFence_m65
+  - first:
+      213: -83481261534713921
+    second: ENV_AutoTile_StakeFence_m193
+  - first:
+      213: 6640949094003330354
+    second: ENV_AutoTile_StakeFence_m68
+  - first:
+      213: 2513234964875067996
+    second: ENV_AutoTile_StakeFence_m69
+  - first:
+      213: 3902793958387676863
+    second: ENV_AutoTile_StakeFence_m71
+  - first:
+      213: 4464257286573496720
+    second: ENV_AutoTile_StakeFence_m197
+  - first:
+      213: 5761166043356682569
+    second: ENV_AutoTile_StakeFence_m199
+  - first:
+      213: -8585139793311225275
+    second: ENV_AutoTile_StakeFence_m80
+  - first:
+      213: 3968006460368982722
+    second: ENV_AutoTile_StakeFence_m112
+  - first:
+      213: 1742090915625023568
+    second: ENV_AutoTile_StakeFence_m81
+  - first:
+      213: -6989251765643373118
+    second: ENV_AutoTile_StakeFence_m113
+  - first:
+      213: 1120702807949548609
+    second: ENV_AutoTile_StakeFence_m209
+  - first:
+      213: -5096036659107966898
+    second: ENV_AutoTile_StakeFence_m241
+  - first:
+      213: 512527314005408461
+    second: ENV_AutoTile_StakeFence_m84
+  - first:
+      213: -7614673159329611574
+    second: ENV_AutoTile_StakeFence_m92
+  - first:
+      213: -4114685006913964190
+    second: ENV_AutoTile_StakeFence_m116
+  - first:
+      213: -2823644897974908090
+    second: ENV_AutoTile_StakeFence_m124
+  - first:
+      213: -6334613114853602410
+    second: ENV_AutoTile_StakeFence_m85
+  - first:
+      213: -1834101300219582826
+    second: ENV_AutoTile_StakeFence_m87
+  - first:
+      213: -44236387491976548
+    second: ENV_AutoTile_StakeFence_m93
+  - first:
+      213: -181248109904474406
+    second: ENV_AutoTile_StakeFence_m95
+  - first:
+      213: -9078813643608701474
+    second: ENV_AutoTile_StakeFence_m117
+  - first:
+      213: -7855428345586125511
+    second: ENV_AutoTile_StakeFence_m119
+  - first:
+      213: -6082855487357561235
+    second: ENV_AutoTile_StakeFence_m125
+  - first:
+      213: 3037518566116188743
+    second: ENV_AutoTile_StakeFence_m127
+  - first:
+      213: 3395742608071188137
+    second: ENV_AutoTile_StakeFence_m213
+  - first:
+      213: -2050436097607256273
+    second: ENV_AutoTile_StakeFence_m215
+  - first:
+      213: -1589405187530370420
+    second: ENV_AutoTile_StakeFence_m221
+  - first:
+      213: 1773967758233432027
+    second: ENV_AutoTile_StakeFence_m223
+  - first:
+      213: 6480014100347528500
+    second: ENV_AutoTile_StakeFence_m245
+  - first:
+      213: -6339209704864589683
+    second: ENV_AutoTile_StakeFence_m247
+  - first:
+      213: 6308730530514868645
+    second: ENV_AutoTile_StakeFence_m253
+  - first:
+      213: 4644983704591400539
+    second: ENV_AutoTile_StakeFence_m255
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 186782422ebbfdf20800000000000000
+      internalID: 3449682419532723841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271561281ed83aae0800000000000000
+      internalID: -1539230647940918926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4158c7f97968a9af0800000000000000
+      internalID: -388850432040205036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m5
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5531f290542ea3440800000000000000
+      internalID: 4916490729363018581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ea2be8582680c30800000000000000
+      internalID: 4325815767853608570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m16
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d9eb0d657fd7e60800000000000000
+      internalID: 7961791668502306139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00d13458f703b3d0800000000000000
+      internalID: -3192198947729715186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m20
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12ed3ae3bc00f7a0800000000000000
+      internalID: -6345557908096425442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2f623bde0ba37d0800000000000000
+      internalID: -2937841271946415430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d15bda01ef209840800000000000000
+      internalID: 5228731810973438425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267561216d6b3c900800000000000000
+      internalID: 703606997342639970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m29
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ed5e0511f046110800000000000000
+      internalID: 1253143163361943068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m31
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96cd677713417d110800000000000000
+      internalID: 1285518421327797353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m64
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724813215e5de6cf0800000000000000
+      internalID: -257032948884077529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m65
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e78efe50db39dc0800000000000000
+      internalID: -3633352641160380885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m193
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb762d42c3a67def0800000000000000
+      internalID: -83481261534713921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m68
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d45870404692c50800000000000000
+      internalID: 6640949094003330354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m69
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c52487682edc0e220800000000000000
+      internalID: 2513234964875067996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m71
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb6fc316d62892630800000000000000
+      internalID: 3902793958387676863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m197
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0999928795a34fd30800000000000000
+      internalID: 4464257286573496720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m199
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94951521ef5c3ff40800000000000000
+      internalID: 5761166043356682569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m80
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a2d9018d47bd880800000000000000
+      internalID: -8585139793311225275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m112
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c29fb03ad0311730800000000000000
+      internalID: 3968006460368982722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m81
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 058b34035762d2810800000000000000
+      internalID: 1742090915625023568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m113
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c51e0fbc80310f90800000000000000
+      internalID: -6989251765643373118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m209
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c9d9e14498d8f00800000000000000
+      internalID: 1120702807949548609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m241
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e40508398ad3749b0800000000000000
+      internalID: -5096036659107966898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m84
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca3af860ecdc1700800000000000000
+      internalID: 512527314005408461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m92
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac005791b1f335690800000000000000
+      internalID: -7614673159329611574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m116
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267744869c3b5e6c0800000000000000
+      internalID: -4114685006913964190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m124
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b8c54fce560d8d0800000000000000
+      internalID: -2823644897974908090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m85
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69bce9b2feee618a0800000000000000
+      internalID: -6334613114853602410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m87
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696645eb596fb86e0800000000000000
+      internalID: -1834101300219582826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m93
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ae46d6d37d26ff0800000000000000
+      internalID: -44236387491976548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m95
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adecee8edc31c7df0800000000000000
+      internalID: -181248109904474406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m117
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5cbbeb713910280800000000000000
+      internalID: -9078813643608701474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m119
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935fdce1a89ebf290800000000000000
+      internalID: -7855428345586125511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m125
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d665400a92b559ba0800000000000000
+      internalID: -6082855487357561235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m127
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742620cda0f672a20800000000000000
+      internalID: 3037518566116188743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m213
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aeddbe19e9102f20800000000000000
+      internalID: 3395742608071188137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m215
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f273b7f9b336b83e0800000000000000
+      internalID: -2050436097607256273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m221
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82d619276c41f9e0800000000000000
+      internalID: -1589405187530370420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m223
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdfef78f6466e9810800000000000000
+      internalID: 1773967758233432027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m245
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 435acbedd72ade950800000000000000
+      internalID: 6480014100347528500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m247
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8856d82c5a9608a0800000000000000
+      internalID: -6339209704864589683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m253
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a9100f0efc1d8750800000000000000
+      internalID: 6308730530514868645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_StakeFence_m255
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ef5a3b11c467040800000000000000
+      internalID: 4644983704591400539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENV_AutoTile_StakeFence_0: -1295902570947734677
+      ENV_AutoTile_StakeFence_1: 2681418775410900424
+      ENV_AutoTile_StakeFence_2: -8342219474182314964
+      ENV_AutoTile_StakeFence_3: -1407259224706383278
+      ENV_AutoTile_StakeFence_4: -804457876781997815
+      ENV_AutoTile_StakeFence_5: 8840892919966808524
+      ENV_AutoTile_StakeFence_6: 7043151442459191921
+      ENV_AutoTile_StakeFence_7: -2810555548106113715
+      ENV_AutoTile_StakeFence_8: 2044937371485079626
+      ENV_AutoTile_StakeFence_9: -7892063874496239327
+      ENV_AutoTile_StakeFence_m0: 3449682419532723841
+      ENV_AutoTile_StakeFence_m1: -1539230647940918926
+      ENV_AutoTile_StakeFence_m112: 3968006460368982722
+      ENV_AutoTile_StakeFence_m113: -6989251765643373118
+      ENV_AutoTile_StakeFence_m116: -4114685006913964190
+      ENV_AutoTile_StakeFence_m117: -9078813643608701474
+      ENV_AutoTile_StakeFence_m119: -7855428345586125511
+      ENV_AutoTile_StakeFence_m124: -2823644897974908090
+      ENV_AutoTile_StakeFence_m125: -6082855487357561235
+      ENV_AutoTile_StakeFence_m127: 3037518566116188743
+      ENV_AutoTile_StakeFence_m16: 7961791668502306139
+      ENV_AutoTile_StakeFence_m17: -3192198947729715186
+      ENV_AutoTile_StakeFence_m193: -83481261534713921
+      ENV_AutoTile_StakeFence_m197: 4464257286573496720
+      ENV_AutoTile_StakeFence_m199: 5761166043356682569
+      ENV_AutoTile_StakeFence_m20: -6345557908096425442
+      ENV_AutoTile_StakeFence_m209: 1120702807949548609
+      ENV_AutoTile_StakeFence_m21: 5228731810973438425
+      ENV_AutoTile_StakeFence_m213: 3395742608071188137
+      ENV_AutoTile_StakeFence_m215: -2050436097607256273
+      ENV_AutoTile_StakeFence_m221: -1589405187530370420
+      ENV_AutoTile_StakeFence_m223: 1773967758233432027
+      ENV_AutoTile_StakeFence_m23: 703606997342639970
+      ENV_AutoTile_StakeFence_m241: -5096036659107966898
+      ENV_AutoTile_StakeFence_m245: 6480014100347528500
+      ENV_AutoTile_StakeFence_m247: -6339209704864589683
+      ENV_AutoTile_StakeFence_m253: 6308730530514868645
+      ENV_AutoTile_StakeFence_m255: 4644983704591400539
+      ENV_AutoTile_StakeFence_m28: -2937841271946415430
+      ENV_AutoTile_StakeFence_m29: 1253143163361943068
+      ENV_AutoTile_StakeFence_m31: 1285518421327797353
+      ENV_AutoTile_StakeFence_m4: -388850432040205036
+      ENV_AutoTile_StakeFence_m5: 4916490729363018581
+      ENV_AutoTile_StakeFence_m64: -257032948884077529
+      ENV_AutoTile_StakeFence_m65: -3633352641160380885
+      ENV_AutoTile_StakeFence_m68: 6640949094003330354
+      ENV_AutoTile_StakeFence_m69: 2513234964875067996
+      ENV_AutoTile_StakeFence_m7: 4325815767853608570
+      ENV_AutoTile_StakeFence_m71: 3902793958387676863
+      ENV_AutoTile_StakeFence_m80: -8585139793311225275
+      ENV_AutoTile_StakeFence_m81: 1742090915625023568
+      ENV_AutoTile_StakeFence_m84: 512527314005408461
+      ENV_AutoTile_StakeFence_m85: -6334613114853602410
+      ENV_AutoTile_StakeFence_m87: -1834101300219582826
+      ENV_AutoTile_StakeFence_m92: -7614673159329611574
+      ENV_AutoTile_StakeFence_m93: -44236387491976548
+      ENV_AutoTile_StakeFence_m95: -181248109904474406
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

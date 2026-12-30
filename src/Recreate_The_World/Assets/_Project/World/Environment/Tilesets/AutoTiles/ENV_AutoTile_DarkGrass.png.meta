@@ -1,0 +1,1343 @@
+fileFormatVersion: 2
+guid: e147681fb5bd3a342810bfeb129dacd9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6129284837303187205
+    second: ENV_AutoTile_DarkGrass_0
+  - first:
+      213: -2864124889839339541
+    second: ENV_AutoTile_DarkGrass_m0
+  - first:
+      213: -4023281518557140201
+    second: ENV_AutoTile_DarkGrass_m1
+  - first:
+      213: -4813486657445497475
+    second: ENV_AutoTile_DarkGrass_m4
+  - first:
+      213: 9042602434049153032
+    second: ENV_AutoTile_DarkGrass_m5
+  - first:
+      213: 2144396662963218692
+    second: ENV_AutoTile_DarkGrass_m7
+  - first:
+      213: -7113989411511564324
+    second: ENV_AutoTile_DarkGrass_m16
+  - first:
+      213: 93742361110412062
+    second: ENV_AutoTile_DarkGrass_m17
+  - first:
+      213: 4655938978863944525
+    second: ENV_AutoTile_DarkGrass_m20
+  - first:
+      213: -4232749734790097321
+    second: ENV_AutoTile_DarkGrass_m28
+  - first:
+      213: 7711148912378385891
+    second: ENV_AutoTile_DarkGrass_m21
+  - first:
+      213: 8412985600539273405
+    second: ENV_AutoTile_DarkGrass_m23
+  - first:
+      213: 7271745540778867127
+    second: ENV_AutoTile_DarkGrass_m29
+  - first:
+      213: 4146094834249519793
+    second: ENV_AutoTile_DarkGrass_m31
+  - first:
+      213: -7740178717882394582
+    second: ENV_AutoTile_DarkGrass_m64
+  - first:
+      213: 7958729409189080706
+    second: ENV_AutoTile_DarkGrass_m65
+  - first:
+      213: 1553313783930517104
+    second: ENV_AutoTile_DarkGrass_m193
+  - first:
+      213: 2591631161882332955
+    second: ENV_AutoTile_DarkGrass_m68
+  - first:
+      213: 8308539290496869680
+    second: ENV_AutoTile_DarkGrass_m69
+  - first:
+      213: 7699202988542821061
+    second: ENV_AutoTile_DarkGrass_m71
+  - first:
+      213: -411921746298449574
+    second: ENV_AutoTile_DarkGrass_m197
+  - first:
+      213: -1712826195537733917
+    second: ENV_AutoTile_DarkGrass_m199
+  - first:
+      213: -8069304144892601286
+    second: ENV_AutoTile_DarkGrass_m80
+  - first:
+      213: -1963830904301660911
+    second: ENV_AutoTile_DarkGrass_m112
+  - first:
+      213: -6712338261464036614
+    second: ENV_AutoTile_DarkGrass_m81
+  - first:
+      213: -661664891332324420
+    second: ENV_AutoTile_DarkGrass_m113
+  - first:
+      213: 7027474687788731918
+    second: ENV_AutoTile_DarkGrass_m209
+  - first:
+      213: -541141499376926079
+    second: ENV_AutoTile_DarkGrass_m241
+  - first:
+      213: 1728655578092968142
+    second: ENV_AutoTile_DarkGrass_m84
+  - first:
+      213: 4300526358279395997
+    second: ENV_AutoTile_DarkGrass_m92
+  - first:
+      213: 6565130708828379820
+    second: ENV_AutoTile_DarkGrass_m116
+  - first:
+      213: 3222947608599852775
+    second: ENV_AutoTile_DarkGrass_m124
+  - first:
+      213: 4672653418400396660
+    second: ENV_AutoTile_DarkGrass_m85
+  - first:
+      213: -6438381732290390849
+    second: ENV_AutoTile_DarkGrass_m87
+  - first:
+      213: -7133199822821569344
+    second: ENV_AutoTile_DarkGrass_m93
+  - first:
+      213: -3573341591271380742
+    second: ENV_AutoTile_DarkGrass_m95
+  - first:
+      213: -7132519962992908817
+    second: ENV_AutoTile_DarkGrass_m117
+  - first:
+      213: -1167189960480473100
+    second: ENV_AutoTile_DarkGrass_m119
+  - first:
+      213: 3019536812564144454
+    second: ENV_AutoTile_DarkGrass_m125
+  - first:
+      213: -6085168751772318483
+    second: ENV_AutoTile_DarkGrass_m127
+  - first:
+      213: 5336408700305402349
+    second: ENV_AutoTile_DarkGrass_m213
+  - first:
+      213: -7413998797917751086
+    second: ENV_AutoTile_DarkGrass_m215
+  - first:
+      213: 2307806362150064774
+    second: ENV_AutoTile_DarkGrass_m221
+  - first:
+      213: 5997659700939343630
+    second: ENV_AutoTile_DarkGrass_m223
+  - first:
+      213: 3776318234186263417
+    second: ENV_AutoTile_DarkGrass_m245
+  - first:
+      213: 7602273677069187570
+    second: ENV_AutoTile_DarkGrass_m247
+  - first:
+      213: -750253369318542533
+    second: ENV_AutoTile_DarkGrass_m253
+  - first:
+      213: -3859196937811808071
+    second: ENV_AutoTile_DarkGrass_m255
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be775c466959048d0800000000000000
+      internalID: -2864124889839339541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71be10f66ce6a28c0800000000000000
+      internalID: -4023281518557140201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d75f0e3536f033db0800000000000000
+      internalID: -4813486657445497475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m5
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80815960107cd7d70800000000000000
+      internalID: 9042602434049153032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409a479476d62cd10800000000000000
+      internalID: 2144396662963218692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m16
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd786fe5258064d90800000000000000
+      internalID: -7113989411511564324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1b74664e2a0d4100800000000000000
+      internalID: 93742361110412062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m20
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43941345d73d9040800000000000000
+      internalID: 4655938978863944525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75615b2da804245c0800000000000000
+      internalID: -4232749734790097321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e514749411830b60800000000000000
+      internalID: 7711148912378385891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db8ae9c64dde0c470800000000000000
+      internalID: 8412985600539273405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m29
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b9b72fba0e6ae460800000000000000
+      internalID: 7271745540778867127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m31
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b25688e843e98930800000000000000
+      internalID: 4146094834249519793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m64
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28d49e177c559490800000000000000
+      internalID: -7740178717882394582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m65
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e6b220b36137e60800000000000000
+      internalID: 7958729409189080706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m193
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07675eb18aa7e8510800000000000000
+      internalID: 1553313783930517104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m68
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f44d88fc257f320800000000000000
+      internalID: 2591631161882332955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m69
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0352174d67cdd4370800000000000000
+      internalID: 8308539290496869680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m71
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c288b1735019da60800000000000000
+      internalID: 7699202988542821061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m197
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a515f9caa5f884af0800000000000000
+      internalID: -411921746298449574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m199
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e65dfc66a1da38e0800000000000000
+      internalID: -1712826195537733917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m80
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3cd61b12a2140090800000000000000
+      internalID: -8069304144892601286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m112
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1155a2682321fb4e0800000000000000
+      internalID: -1963830904301660911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m81
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa4c292aebf8d2a0800000000000000
+      internalID: -6712338261464036614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m113
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb31ac7794b41d6f0800000000000000
+      internalID: -661664891332324420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m209
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e42b1defa968160800000000000000
+      internalID: 7027474687788731918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m241
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1828a646caa7d78f0800000000000000
+      internalID: -541141499376926079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m84
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec89a37e61b6df710800000000000000
+      internalID: 1728655578092968142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m92
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a927c00f98eab30800000000000000
+      internalID: 4300526358279395997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m116
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa59bb98970c1b50800000000000000
+      internalID: 6565130708828379820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m124
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e6f94c26c53abc20800000000000000
+      internalID: 3222947608599852775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m85
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 475354af68998d040800000000000000
+      internalID: 4672653418400396660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m87
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4977e2de546a6a0800000000000000
+      internalID: -6438381732290390849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m93
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc47d0fd88c10d90800000000000000
+      internalID: -7133199822821569344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m95
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8e32f41c0f86ec0800000000000000
+      internalID: -3573341591271380742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m117
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe5ec6422e2340d90800000000000000
+      internalID: -7132519962992908817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m119
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ffb82c3aee4dcfe0800000000000000
+      internalID: -1167189960480473100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m125
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641e91b9bbc87e920800000000000000
+      internalID: 3019536812564144454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m127
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4cd48c2432d8ba0800000000000000
+      internalID: -6085168751772318483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m213
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de9e10e707bbe0a40800000000000000
+      internalID: 5336408700305402349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m215
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d870f4df5f2c1990800000000000000
+      internalID: -7413998797917751086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m221
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682575ab8a9f60020800000000000000
+      internalID: 2307806362150064774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m223
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e074a2698b7fb3350800000000000000
+      internalID: 5997659700939343630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m245
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ba08b1d6d286430800000000000000
+      internalID: 3776318234186263417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m247
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f9f20771a3b08960800000000000000
+      internalID: 7602273677069187570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m253
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b337a3e19809695f0800000000000000
+      internalID: -750253369318542533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_AutoTile_DarkGrass_m255
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0b37bf4d0617ac0800000000000000
+      internalID: -3859196937811808071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENV_AutoTile_DarkGrass_0: 6129284837303187205
+      ENV_AutoTile_DarkGrass_m0: -2864124889839339541
+      ENV_AutoTile_DarkGrass_m1: -4023281518557140201
+      ENV_AutoTile_DarkGrass_m112: -1963830904301660911
+      ENV_AutoTile_DarkGrass_m113: -661664891332324420
+      ENV_AutoTile_DarkGrass_m116: 6565130708828379820
+      ENV_AutoTile_DarkGrass_m117: -7132519962992908817
+      ENV_AutoTile_DarkGrass_m119: -1167189960480473100
+      ENV_AutoTile_DarkGrass_m124: 3222947608599852775
+      ENV_AutoTile_DarkGrass_m125: 3019536812564144454
+      ENV_AutoTile_DarkGrass_m127: -6085168751772318483
+      ENV_AutoTile_DarkGrass_m16: -7113989411511564324
+      ENV_AutoTile_DarkGrass_m17: 93742361110412062
+      ENV_AutoTile_DarkGrass_m193: 1553313783930517104
+      ENV_AutoTile_DarkGrass_m197: -411921746298449574
+      ENV_AutoTile_DarkGrass_m199: -1712826195537733917
+      ENV_AutoTile_DarkGrass_m20: 4655938978863944525
+      ENV_AutoTile_DarkGrass_m209: 7027474687788731918
+      ENV_AutoTile_DarkGrass_m21: 7711148912378385891
+      ENV_AutoTile_DarkGrass_m213: 5336408700305402349
+      ENV_AutoTile_DarkGrass_m215: -7413998797917751086
+      ENV_AutoTile_DarkGrass_m221: 2307806362150064774
+      ENV_AutoTile_DarkGrass_m223: 5997659700939343630
+      ENV_AutoTile_DarkGrass_m23: 8412985600539273405
+      ENV_AutoTile_DarkGrass_m241: -541141499376926079
+      ENV_AutoTile_DarkGrass_m245: 3776318234186263417
+      ENV_AutoTile_DarkGrass_m247: 7602273677069187570
+      ENV_AutoTile_DarkGrass_m253: -750253369318542533
+      ENV_AutoTile_DarkGrass_m255: -3859196937811808071
+      ENV_AutoTile_DarkGrass_m28: -4232749734790097321
+      ENV_AutoTile_DarkGrass_m29: 7271745540778867127
+      ENV_AutoTile_DarkGrass_m31: 4146094834249519793
+      ENV_AutoTile_DarkGrass_m4: -4813486657445497475
+      ENV_AutoTile_DarkGrass_m5: 9042602434049153032
+      ENV_AutoTile_DarkGrass_m64: -7740178717882394582
+      ENV_AutoTile_DarkGrass_m65: 7958729409189080706
+      ENV_AutoTile_DarkGrass_m68: 2591631161882332955
+      ENV_AutoTile_DarkGrass_m69: 8308539290496869680
+      ENV_AutoTile_DarkGrass_m7: 2144396662963218692
+      ENV_AutoTile_DarkGrass_m71: 7699202988542821061
+      ENV_AutoTile_DarkGrass_m80: -8069304144892601286
+      ENV_AutoTile_DarkGrass_m81: -6712338261464036614
+      ENV_AutoTile_DarkGrass_m84: 1728655578092968142
+      ENV_AutoTile_DarkGrass_m85: 4672653418400396660
+      ENV_AutoTile_DarkGrass_m87: -6438381732290390849
+      ENV_AutoTile_DarkGrass_m92: 4300526358279395997
+      ENV_AutoTile_DarkGrass_m93: -7133199822821569344
+      ENV_AutoTile_DarkGrass_m95: -3573341591271380742
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

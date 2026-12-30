@@ -1,0 +1,6773 @@
+fileFormatVersion: 2
+guid: 9ab4151b7a8e64445a9a3239e6974cd1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4364884133378486691
+    second: ENV_Village_ForgeShop_01_0
+  - first:
+      213: -3033154132765482850
+    second: ENV_Village_ForgeShop_01_1
+  - first:
+      213: -7504659267458026416
+    second: ENV_Village_ForgeShop_01_2
+  - first:
+      213: 2940554854473193276
+    second: ENV_Village_ForgeShop_01_3
+  - first:
+      213: 450424622477547756
+    second: ENV_Village_ForgeShop_01_4
+  - first:
+      213: 1667203099475960915
+    second: ENV_Village_ForgeShop_01_5
+  - first:
+      213: -654524877385651630
+    second: ENV_Village_ForgeShop_01_6
+  - first:
+      213: 8326817507685943067
+    second: ENV_Village_ForgeShop_01_7
+  - first:
+      213: 560749411764704690
+    second: ENV_Village_ForgeShop_01_8
+  - first:
+      213: 1421620937061320966
+    second: ENV_Village_ForgeShop_01_9
+  - first:
+      213: 623723715959384259
+    second: ENV_Village_ForgeShop_01_10
+  - first:
+      213: 999154727790039809
+    second: ENV_Village_ForgeShop_01_11
+  - first:
+      213: -6159618873928521290
+    second: ENV_Village_ForgeShop_01_12
+  - first:
+      213: 4890968835977648042
+    second: ENV_Village_ForgeShop_01_13
+  - first:
+      213: 2474986821232348104
+    second: ENV_Village_ForgeShop_01_14
+  - first:
+      213: -1346484465548247047
+    second: ENV_Village_ForgeShop_01_15
+  - first:
+      213: -7529289051579554267
+    second: ENV_Village_ForgeShop_01_16
+  - first:
+      213: -2969396121879141896
+    second: ENV_Village_ForgeShop_01_17
+  - first:
+      213: 2768448178046643978
+    second: ENV_Village_ForgeShop_01_18
+  - first:
+      213: 7954765939238083218
+    second: ENV_Village_ForgeShop_01_19
+  - first:
+      213: -1059713816259475248
+    second: ENV_Village_ForgeShop_01_20
+  - first:
+      213: -4324251713669399613
+    second: ENV_Village_ForgeShop_01_21
+  - first:
+      213: -6505642108663277751
+    second: ENV_Village_ForgeShop_01_22
+  - first:
+      213: -3125140572106982135
+    second: ENV_Village_ForgeShop_01_23
+  - first:
+      213: 8532568782989232333
+    second: ENV_Village_ForgeShop_01_24
+  - first:
+      213: -3477741000505707427
+    second: ENV_Village_ForgeShop_01_25
+  - first:
+      213: -6302182184795237942
+    second: ENV_Village_ForgeShop_01_26
+  - first:
+      213: -7543740481956724442
+    second: ENV_Village_ForgeShop_01_27
+  - first:
+      213: 5581369397852767350
+    second: ENV_Village_ForgeShop_01_28
+  - first:
+      213: -3637233552599996540
+    second: ENV_Village_ForgeShop_01_29
+  - first:
+      213: -5188465811950695136
+    second: ENV_Village_ForgeShop_01_30
+  - first:
+      213: -3819258376714187099
+    second: ENV_Village_ForgeShop_01_31
+  - first:
+      213: 8655422632813942764
+    second: ENV_Village_ForgeShop_01_32
+  - first:
+      213: -1377852983916372388
+    second: ENV_Village_ForgeShop_01_33
+  - first:
+      213: 5878474954634484676
+    second: ENV_Village_ForgeShop_01_34
+  - first:
+      213: -6659449739460291682
+    second: ENV_Village_ForgeShop_01_35
+  - first:
+      213: -550745308856673321
+    second: ENV_Village_ForgeShop_01_36
+  - first:
+      213: -6817189229060598496
+    second: ENV_Village_ForgeShop_01_37
+  - first:
+      213: 3396146026771108794
+    second: ENV_Village_ForgeShop_01_38
+  - first:
+      213: 2117190980495559044
+    second: ENV_Village_ForgeShop_01_39
+  - first:
+      213: -8392809689735989003
+    second: ENV_Village_ForgeShop_01_40
+  - first:
+      213: 8799449184187105630
+    second: ENV_Village_ForgeShop_01_41
+  - first:
+      213: -54992939039597977
+    second: ENV_Village_ForgeShop_01_42
+  - first:
+      213: 886521752317229333
+    second: ENV_Village_ForgeShop_01_43
+  - first:
+      213: -3599106942393726797
+    second: ENV_Village_ForgeShop_01_44
+  - first:
+      213: 6102540831117215537
+    second: ENV_Village_ForgeShop_01_45
+  - first:
+      213: -6833161363607971860
+    second: ENV_Village_ForgeShop_01_46
+  - first:
+      213: 6389310469556323767
+    second: ENV_Village_ForgeShop_01_47
+  - first:
+      213: -391238727428254223
+    second: ENV_Village_ForgeShop_01_48
+  - first:
+      213: -995992351236596639
+    second: ENV_Village_ForgeShop_01_49
+  - first:
+      213: -5023150146548887860
+    second: ENV_Village_ForgeShop_01_50
+  - first:
+      213: 7257071809756993295
+    second: ENV_Village_ForgeShop_01_51
+  - first:
+      213: 553372083689930105
+    second: ENV_Village_ForgeShop_01_52
+  - first:
+      213: 2249430928656616898
+    second: ENV_Village_ForgeShop_01_53
+  - first:
+      213: -6742022865978497790
+    second: ENV_Village_ForgeShop_01_54
+  - first:
+      213: -750356756470724175
+    second: ENV_Village_ForgeShop_01_55
+  - first:
+      213: -240593526875380709
+    second: ENV_Village_ForgeShop_01_56
+  - first:
+      213: 5470266715487582279
+    second: ENV_Village_ForgeShop_01_57
+  - first:
+      213: 250463999397703330
+    second: ENV_Village_ForgeShop_01_58
+  - first:
+      213: -7570002437093492926
+    second: ENV_Village_ForgeShop_01_59
+  - first:
+      213: -3960355213991130808
+    second: ENV_Village_ForgeShop_01_60
+  - first:
+      213: -6532191154104048834
+    second: ENV_Village_ForgeShop_01_61
+  - first:
+      213: 396380109156602619
+    second: ENV_Village_ForgeShop_01_62
+  - first:
+      213: 5276439323679211816
+    second: ENV_Village_ForgeShop_01_63
+  - first:
+      213: 5188543870914919833
+    second: ENV_Village_ForgeShop_01_64
+  - first:
+      213: -6218334662507863370
+    second: ENV_Village_ForgeShop_01_65
+  - first:
+      213: 1621706092687828653
+    second: ENV_Village_ForgeShop_01_66
+  - first:
+      213: -2404138541142855774
+    second: ENV_Village_ForgeShop_01_67
+  - first:
+      213: 7595539340519711428
+    second: ENV_Village_ForgeShop_01_68
+  - first:
+      213: -3852600502457927192
+    second: ENV_Village_ForgeShop_01_69
+  - first:
+      213: -4105761958335981921
+    second: ENV_Village_ForgeShop_01_70
+  - first:
+      213: 4062582971431480732
+    second: ENV_Village_ForgeShop_01_71
+  - first:
+      213: 978317609377910266
+    second: ENV_Village_ForgeShop_01_72
+  - first:
+      213: 4890966171570151068
+    second: ENV_Village_ForgeShop_01_73
+  - first:
+      213: -4949531868354473606
+    second: ENV_Village_ForgeShop_01_74
+  - first:
+      213: 57352609333867509
+    second: ENV_Village_ForgeShop_01_75
+  - first:
+      213: -751147272448019059
+    second: ENV_Village_ForgeShop_01_76
+  - first:
+      213: 3709857373323037816
+    second: ENV_Village_ForgeShop_01_77
+  - first:
+      213: 6715566677610548723
+    second: ENV_Village_ForgeShop_01_78
+  - first:
+      213: -893357161797687583
+    second: ENV_Village_ForgeShop_01_79
+  - first:
+      213: 9200312661932573745
+    second: ENV_Village_ForgeShop_01_80
+  - first:
+      213: 574743437335117149
+    second: ENV_Village_ForgeShop_01_81
+  - first:
+      213: 8891345681139983317
+    second: ENV_Village_ForgeShop_01_82
+  - first:
+      213: 2828844996168054935
+    second: ENV_Village_ForgeShop_01_83
+  - first:
+      213: 4459595655667756500
+    second: ENV_Village_ForgeShop_01_84
+  - first:
+      213: -7934687789795764057
+    second: ENV_Village_ForgeShop_01_85
+  - first:
+      213: -635577572900428242
+    second: ENV_Village_ForgeShop_01_86
+  - first:
+      213: -1733583317841402309
+    second: ENV_Village_ForgeShop_01_87
+  - first:
+      213: -7110346354312324892
+    second: ENV_Village_ForgeShop_01_88
+  - first:
+      213: 5869559706249110796
+    second: ENV_Village_ForgeShop_01_89
+  - first:
+      213: -3981428743058241453
+    second: ENV_Village_ForgeShop_01_90
+  - first:
+      213: -5381141192784996673
+    second: ENV_Village_ForgeShop_01_91
+  - first:
+      213: -504701779896105066
+    second: ENV_Village_ForgeShop_01_92
+  - first:
+      213: 3835468435138793696
+    second: ENV_Village_ForgeShop_01_93
+  - first:
+      213: 2924570035899109786
+    second: ENV_Village_ForgeShop_01_94
+  - first:
+      213: 2114025743000354987
+    second: ENV_Village_ForgeShop_01_95
+  - first:
+      213: -2721299604888744800
+    second: ENV_Village_ForgeShop_01_96
+  - first:
+      213: -3801012233780218473
+    second: ENV_Village_ForgeShop_01_97
+  - first:
+      213: -2889077225188105154
+    second: ENV_Village_ForgeShop_01_98
+  - first:
+      213: 4807709560671280807
+    second: ENV_Village_ForgeShop_01_99
+  - first:
+      213: 7633845572757874412
+    second: ENV_Village_ForgeShop_01_100
+  - first:
+      213: 1844292583069861303
+    second: ENV_Village_ForgeShop_01_101
+  - first:
+      213: 7621206431119718273
+    second: ENV_Village_ForgeShop_01_102
+  - first:
+      213: 455903313914864675
+    second: ENV_Village_ForgeShop_01_103
+  - first:
+      213: -7823294769601533740
+    second: ENV_Village_ForgeShop_01_104
+  - first:
+      213: 8511037797231483678
+    second: ENV_Village_ForgeShop_01_105
+  - first:
+      213: 2065005666462009174
+    second: ENV_Village_ForgeShop_01_106
+  - first:
+      213: -2029815093201448213
+    second: ENV_Village_ForgeShop_01_107
+  - first:
+      213: 6052941308965971812
+    second: ENV_Village_ForgeShop_01_108
+  - first:
+      213: -7636689083395494056
+    second: ENV_Village_ForgeShop_01_109
+  - first:
+      213: 8313512320354280668
+    second: ENV_Village_ForgeShop_01_110
+  - first:
+      213: -4242502261478578757
+    second: ENV_Village_ForgeShop_01_111
+  - first:
+      213: 5604808624235127824
+    second: ENV_Village_ForgeShop_01_112
+  - first:
+      213: 6005861170735565299
+    second: ENV_Village_ForgeShop_01_113
+  - first:
+      213: 2121790047392555476
+    second: ENV_Village_ForgeShop_01_114
+  - first:
+      213: -8653741615004866270
+    second: ENV_Village_ForgeShop_01_115
+  - first:
+      213: 4178902319207414213
+    second: ENV_Village_ForgeShop_01_116
+  - first:
+      213: -4133151902073844319
+    second: ENV_Village_ForgeShop_01_117
+  - first:
+      213: -1965140518390584691
+    second: ENV_Village_ForgeShop_01_118
+  - first:
+      213: 4913398864661872793
+    second: ENV_Village_ForgeShop_01_119
+  - first:
+      213: 7866200632323380149
+    second: ENV_Village_ForgeShop_01_120
+  - first:
+      213: -387795530562312334
+    second: ENV_Village_ForgeShop_01_121
+  - first:
+      213: 2285914529920699662
+    second: ENV_Village_ForgeShop_01_122
+  - first:
+      213: -7175910306749966854
+    second: ENV_Village_ForgeShop_01_123
+  - first:
+      213: 2874945528549310778
+    second: ENV_Village_ForgeShop_01_124
+  - first:
+      213: 4672784801874550558
+    second: ENV_Village_ForgeShop_01_125
+  - first:
+      213: 6720082253609473242
+    second: ENV_Village_ForgeShop_01_126
+  - first:
+      213: 696687772761545661
+    second: ENV_Village_ForgeShop_01_127
+  - first:
+      213: -1757620609818011939
+    second: ENV_Village_ForgeShop_01_128
+  - first:
+      213: 1478537276506335471
+    second: ENV_Village_ForgeShop_01_129
+  - first:
+      213: -9069028072196779477
+    second: ENV_Village_ForgeShop_01_130
+  - first:
+      213: 5941785860992902327
+    second: ENV_Village_ForgeShop_01_131
+  - first:
+      213: -3143225555332205724
+    second: ENV_Village_ForgeShop_01_132
+  - first:
+      213: 2465806862017287635
+    second: ENV_Village_ForgeShop_01_133
+  - first:
+      213: -8141708789419862097
+    second: ENV_Village_ForgeShop_01_134
+  - first:
+      213: -1794948947354939183
+    second: ENV_Village_ForgeShop_01_135
+  - first:
+      213: 2840038160488313587
+    second: ENV_Village_ForgeShop_01_136
+  - first:
+      213: 6789615075202385803
+    second: ENV_Village_ForgeShop_01_137
+  - first:
+      213: 122681111599740130
+    second: ENV_Village_ForgeShop_01_138
+  - first:
+      213: -1969078552099974039
+    second: ENV_Village_ForgeShop_01_139
+  - first:
+      213: 7135267626118893949
+    second: ENV_Village_ForgeShop_01_140
+  - first:
+      213: 6607067169733430599
+    second: ENV_Village_ForgeShop_01_141
+  - first:
+      213: 4564620948525444997
+    second: ENV_Village_ForgeShop_01_142
+  - first:
+      213: -9133457079621738511
+    second: ENV_Village_ForgeShop_01_143
+  - first:
+      213: -553869433381877331
+    second: ENV_Village_ForgeShop_01_144
+  - first:
+      213: 6139021124284837684
+    second: ENV_Village_ForgeShop_01_145
+  - first:
+      213: 3249477676001464581
+    second: ENV_Village_ForgeShop_01_146
+  - first:
+      213: -7177371143322835723
+    second: ENV_Village_ForgeShop_01_147
+  - first:
+      213: -4332569080418173944
+    second: ENV_Village_ForgeShop_01_148
+  - first:
+      213: 5376324363014548524
+    second: ENV_Village_ForgeShop_01_149
+  - first:
+      213: 212279232743892501
+    second: ENV_Village_ForgeShop_01_150
+  - first:
+      213: 5126358367240427098
+    second: ENV_Village_ForgeShop_01_151
+  - first:
+      213: 8438638412892886522
+    second: ENV_Village_ForgeShop_01_152
+  - first:
+      213: -3834360282200861838
+    second: ENV_Village_ForgeShop_01_153
+  - first:
+      213: -5253058874342141342
+    second: ENV_Village_ForgeShop_01_154
+  - first:
+      213: -384178297140732593
+    second: ENV_Village_ForgeShop_01_155
+  - first:
+      213: -8899404304174929932
+    second: ENV_Village_ForgeShop_01_156
+  - first:
+      213: -3715832034659255704
+    second: ENV_Village_ForgeShop_01_157
+  - first:
+      213: -7308637953175643163
+    second: ENV_Village_ForgeShop_01_158
+  - first:
+      213: 3640133515815104828
+    second: ENV_Village_ForgeShop_01_159
+  - first:
+      213: -4645983797573610577
+    second: ENV_Village_ForgeShop_01_160
+  - first:
+      213: -2344369927878213595
+    second: ENV_Village_ForgeShop_01_161
+  - first:
+      213: 4036217150654818194
+    second: ENV_Village_ForgeShop_01_162
+  - first:
+      213: 1775917176751336685
+    second: ENV_Village_ForgeShop_01_163
+  - first:
+      213: 6330141099985227410
+    second: ENV_Village_ForgeShop_01_164
+  - first:
+      213: -297331186781554622
+    second: ENV_Village_ForgeShop_01_165
+  - first:
+      213: 1489511120955338068
+    second: ENV_Village_ForgeShop_01_166
+  - first:
+      213: -3158070206342885986
+    second: ENV_Village_ForgeShop_01_167
+  - first:
+      213: -3054508989580494504
+    second: ENV_Village_ForgeShop_01_168
+  - first:
+      213: 5876344191605034787
+    second: ENV_Village_ForgeShop_01_169
+  - first:
+      213: -7372623675301346751
+    second: ENV_Village_ForgeShop_01_170
+  - first:
+      213: 5650839140662070485
+    second: ENV_Village_ForgeShop_01_171
+  - first:
+      213: -7832558774381346608
+    second: ENV_Village_ForgeShop_01_172
+  - first:
+      213: -4902740639294454535
+    second: ENV_Village_ForgeShop_01_173
+  - first:
+      213: -2621260992408952690
+    second: ENV_Village_ForgeShop_01_174
+  - first:
+      213: 9157913969492876539
+    second: ENV_Village_ForgeShop_01_175
+  - first:
+      213: 3240085121556909363
+    second: ENV_Village_ForgeShop_01_176
+  - first:
+      213: 7747775757736967519
+    second: ENV_Village_ForgeShop_01_177
+  - first:
+      213: 490706863954193412
+    second: ENV_Village_ForgeShop_01_178
+  - first:
+      213: -1022449590782399213
+    second: ENV_Village_ForgeShop_01_179
+  - first:
+      213: 484725036021496095
+    second: ENV_Village_ForgeShop_01_180
+  - first:
+      213: -5868468329772643599
+    second: ENV_Village_ForgeShop_01_181
+  - first:
+      213: -3637777577998760934
+    second: ENV_Village_ForgeShop_01_182
+  - first:
+      213: 134453415790829613
+    second: ENV_Village_ForgeShop_01_183
+  - first:
+      213: 8224552879327189221
+    second: ENV_Village_ForgeShop_01_184
+  - first:
+      213: -7018738295572592468
+    second: ENV_Village_ForgeShop_01_185
+  - first:
+      213: 7033188678594050199
+    second: ENV_Village_ForgeShop_01_186
+  - first:
+      213: -660932459637813989
+    second: ENV_Village_ForgeShop_01_187
+  - first:
+      213: -1948398715262907722
+    second: ENV_Village_ForgeShop_01_188
+  - first:
+      213: 4205924032233228635
+    second: ENV_Village_ForgeShop_01_189
+  - first:
+      213: -5872000387494875251
+    second: ENV_Village_ForgeShop_01_190
+  - first:
+      213: -7037197416645850362
+    second: ENV_Village_ForgeShop_01_191
+  - first:
+      213: -5412767496122074685
+    second: ENV_Village_ForgeShop_01_192
+  - first:
+      213: 2190481257220472137
+    second: ENV_Village_ForgeShop_01_193
+  - first:
+      213: 6731260454474501230
+    second: ENV_Village_ForgeShop_01_194
+  - first:
+      213: 8209391094813993331
+    second: ENV_Village_ForgeShop_01_195
+  - first:
+      213: 1200210858202858898
+    second: ENV_Village_ForgeShop_01_196
+  - first:
+      213: -8098364263029507010
+    second: ENV_Village_ForgeShop_01_197
+  - first:
+      213: -4716013596300209621
+    second: ENV_Village_ForgeShop_01_198
+  - first:
+      213: 5454227888068721681
+    second: ENV_Village_ForgeShop_01_199
+  - first:
+      213: -811662592120362449
+    second: ENV_Village_ForgeShop_01_200
+  - first:
+      213: 8981093126841083078
+    second: ENV_Village_ForgeShop_01_201
+  - first:
+      213: 8628779550311697505
+    second: ENV_Village_ForgeShop_01_202
+  - first:
+      213: -4338249391755000317
+    second: ENV_Village_ForgeShop_01_203
+  - first:
+      213: -8464565711882148965
+    second: ENV_Village_ForgeShop_01_204
+  - first:
+      213: 3056871337111389635
+    second: ENV_Village_ForgeShop_01_205
+  - first:
+      213: 7867981785760344637
+    second: ENV_Village_ForgeShop_01_206
+  - first:
+      213: 5278348788762287223
+    second: ENV_Village_ForgeShop_01_207
+  - first:
+      213: 9155734446355368862
+    second: ENV_Village_ForgeShop_01_208
+  - first:
+      213: -4864162684830124822
+    second: ENV_Village_ForgeShop_01_209
+  - first:
+      213: 400282360812928197
+    second: ENV_Village_ForgeShop_01_210
+  - first:
+      213: -6990796138879829381
+    second: ENV_Village_ForgeShop_01_211
+  - first:
+      213: -4007537209737713678
+    second: ENV_Village_ForgeShop_01_212
+  - first:
+      213: -3679273817915767385
+    second: ENV_Village_ForgeShop_01_213
+  - first:
+      213: 6578829998964101807
+    second: ENV_Village_ForgeShop_01_214
+  - first:
+      213: -7434607285866686058
+    second: ENV_Village_ForgeShop_01_215
+  - first:
+      213: 3759079223669424371
+    second: ENV_Village_ForgeShop_01_216
+  - first:
+      213: -7297074481305886391
+    second: ENV_Village_ForgeShop_01_217
+  - first:
+      213: -8628395958586056048
+    second: ENV_Village_ForgeShop_01_218
+  - first:
+      213: 5904766861693508874
+    second: ENV_Village_ForgeShop_01_219
+  - first:
+      213: -6935898425805697686
+    second: ENV_Village_ForgeShop_01_220
+  - first:
+      213: 3386236407903133701
+    second: ENV_Village_ForgeShop_01_221
+  - first:
+      213: 4093768147704318041
+    second: ENV_Village_ForgeShop_01_222
+  - first:
+      213: 2564161210986841916
+    second: ENV_Village_ForgeShop_01_223
+  - first:
+      213: 6853038609551180714
+    second: ENV_Village_ForgeShop_01_224
+  - first:
+      213: -8249650504838382218
+    second: ENV_Village_ForgeShop_01_225
+  - first:
+      213: 1285231300354206377
+    second: ENV_Village_ForgeShop_01_226
+  - first:
+      213: 2124212040887191203
+    second: ENV_Village_ForgeShop_01_227
+  - first:
+      213: -6312259177006066326
+    second: ENV_Village_ForgeShop_01_228
+  - first:
+      213: 1368966686695843071
+    second: ENV_Village_ForgeShop_01_229
+  - first:
+      213: -5332528202542647269
+    second: ENV_Village_ForgeShop_01_230
+  - first:
+      213: -8974256370386544288
+    second: ENV_Village_ForgeShop_01_231
+  - first:
+      213: -770579437523797150
+    second: ENV_Village_ForgeShop_01_232
+  - first:
+      213: 6631918689627425558
+    second: ENV_Village_ForgeShop_01_233
+  - first:
+      213: 8430675421868623311
+    second: ENV_Village_ForgeShop_01_234
+  - first:
+      213: 2704856753575604858
+    second: ENV_Village_ForgeShop_01_235
+  - first:
+      213: -6124279534538901945
+    second: ENV_Village_ForgeShop_01_236
+  - first:
+      213: 7779825562487409903
+    second: ENV_Village_ForgeShop_01_237
+  - first:
+      213: 6451066141608994582
+    second: ENV_Village_ForgeShop_01_238
+  - first:
+      213: 1776182304138566086
+    second: ENV_Village_ForgeShop_01_239
+  - first:
+      213: 6392336397432881020
+    second: ENV_Village_ForgeShop_01_240
+  - first:
+      213: -7842421759332406490
+    second: ENV_Village_ForgeShop_01_241
+  - first:
+      213: 2969657027418671165
+    second: ENV_Village_ForgeShop_01_242
+  - first:
+      213: 4784078204678489617
+    second: ENV_Village_ForgeShop_01_243
+  - first:
+      213: 4734416261658031940
+    second: ENV_Village_ForgeShop_01_244
+  - first:
+      213: -4329781051375422684
+    second: ENV_Village_ForgeShop_01_245
+  - first:
+      213: 2742955770213054589
+    second: ENV_Village_ForgeShop_01_246
+  - first:
+      213: 7105859752717764936
+    second: ENV_Village_ForgeShop_01_247
+  - first:
+      213: 4834047562289424957
+    second: ENV_Village_ForgeShop_01_248
+  - first:
+      213: -6630470574090010480
+    second: ENV_Village_ForgeShop_01_249
+  - first:
+      213: 7597118181231678081
+    second: ENV_Village_ForgeShop_01_250
+  - first:
+      213: -7044857372221887471
+    second: ENV_Village_ForgeShop_01_251
+  - first:
+      213: -7547791599147917611
+    second: ENV_Village_ForgeShop_01_252
+  - first:
+      213: -2955589047060863935
+    second: ENV_Village_ForgeShop_01_253
+  - first:
+      213: 8522335634396430626
+    second: ENV_Village_ForgeShop_01_254
+  - first:
+      213: 4642765154878987586
+    second: ENV_Village_ForgeShop_01_255
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e8c30c101dc63c0800000000000000
+      internalID: -4364884133378486691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e906187f26218e5d0800000000000000
+      internalID: -3033154132765482850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05432da58281ad790800000000000000
+      internalID: -7504659267458026416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37dc677f03fec820800000000000000
+      internalID: 2940554854473193276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce81dd4ceca304600800000000000000
+      internalID: 450424622477547756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 354e1b0c268132710800000000000000
+      internalID: 1667203099475960915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25aa5c28719aae6f0800000000000000
+      internalID: -654524877385651630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17cf17e76cce8370800000000000000
+      internalID: 8326817507685943067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b59e387e9e28c700800000000000000
+      internalID: 560749411764704690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6094ccec5bc9ab310800000000000000
+      internalID: 1421620937061320966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c8eebf3a69e7a800800000000000000
+      internalID: 623723715959384259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_11
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103d3916ee5bddd00800000000000000
+      internalID: 999154727790039809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9e2bbe443a48aa0800000000000000
+      internalID: -6159618873928521290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_13
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa714fb2e3630e340800000000000000
+      internalID: 4890968835977648042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_14
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cbc35f966be85220800000000000000
+      internalID: 2474986821232348104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_15
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 720
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff3a673383505de0800000000000000
+      internalID: -1346484465548247047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526ec5ddf77928790800000000000000
+      internalID: -7529289051579554267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_17
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f1a8fda5f59ac6d0800000000000000
+      internalID: -2969396121879141896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_18
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f2c8733f08b6620800000000000000
+      internalID: 2768448178046643978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_19
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a99afb971056e60800000000000000
+      internalID: 7954765939238083218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8c74216e32b41f0800000000000000
+      internalID: -1059713816259475248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_21
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb7c5f2afb2df3c0800000000000000
+      internalID: -4324251713669399613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_22
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9475d4578f057b5a0800000000000000
+      internalID: -6505642108663277751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_23
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90df666153541a4d0800000000000000
+      internalID: -3125140572106982135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_24
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc809a3c916c96670800000000000000
+      internalID: 8532568782989232333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_25
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54bb046cf49cbfc0800000000000000
+      internalID: -3477741000505707427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_26
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac11c7d71b62a88a0800000000000000
+      internalID: -6302182184795237942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_27
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6214c3700004f4790800000000000000
+      internalID: -7543740481956724442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_28
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674004f55e1057d40800000000000000
+      internalID: 5581369397852767350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_29
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4872524da53f58dc0800000000000000
+      internalID: -3637233552599996540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_30
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d8b6d65dddef7b0800000000000000
+      internalID: -5188465811950695136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_31
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 672
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae048eddb44ffac0800000000000000
+      internalID: -3819258376714187099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce750c1b60d3e1870800000000000000
+      internalID: 8655422632813942764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_33
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ed3f4e202e0ece0800000000000000
+      internalID: -1377852983916372388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_34
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbd40463d9849150800000000000000
+      internalID: 5878474954634484676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_35
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93d6e7ceb1e493a0800000000000000
+      internalID: -6659449739460291682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_36
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db92ef3f0c5b58f0800000000000000
+      internalID: -550745308856673321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_37
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0255933e38a7461a0800000000000000
+      internalID: -6817189229060598496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_38
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3db0b51d8812f20800000000000000
+      internalID: 3396146026771108794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_39
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 489491abaf5c16d10800000000000000
+      internalID: 2117190980495559044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_40
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f874dfdd00c68b80800000000000000
+      internalID: -8392809689735989003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_41
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51c29a596ced1a70800000000000000
+      internalID: 8799449184187105630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_42
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76ad36b9630ac3ff0800000000000000
+      internalID: -54992939039597977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_43
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519768436de8d4c00800000000000000
+      internalID: 886521752317229333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_44
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8caf50e476d0ec0800000000000000
+      internalID: -3599106942393726797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_45
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1370f02ad8490b450800000000000000
+      internalID: 6102540831117215537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_46
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7193581fbbb21a0800000000000000
+      internalID: -6833161363607971860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_47
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 624
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5c69125046ba850800000000000000
+      internalID: 6389310469556323767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f55345437a029af0800000000000000
+      internalID: -391238727428254223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_49
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16c5989cb368d22f0800000000000000
+      internalID: -995992351236596639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_50
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce80853e8f2a4ab0800000000000000
+      internalID: -5023150146548887860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_51
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0711128c5c46b460800000000000000
+      internalID: 7257071809756993295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_52
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97db4fc6af8fda700800000000000000
+      internalID: 553372083689930105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_53
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cdca59f285973f10800000000000000
+      internalID: 2249430928656616898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_54
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2056ac59ce58f62a0800000000000000
+      internalID: -6742022865978497790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_55
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b98fbb61823695f0800000000000000
+      internalID: -750356756470724175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_56
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b14a557467d39acf0800000000000000
+      internalID: -240593526875380709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_57
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 748b743589a4aeb40800000000000000
+      internalID: 5470266715487582279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_58
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aeaf113ea3d97300800000000000000
+      internalID: 250463999397703330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_59
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247733c14e2f1f690800000000000000
+      internalID: -7570002437093492926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_60
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84941bd6aedf909c0800000000000000
+      internalID: -3960355213991130808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_61
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33edae11cef855a0800000000000000
+      internalID: -6532191154104048834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_62
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf25f42fb99308500800000000000000
+      internalID: 396380109156602619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_63
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 576
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8214dceeb9da93940800000000000000
+      internalID: 5276439323679211816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99df9671929610840800000000000000
+      internalID: 5188543870914919833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_65
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b268b2129904b9a0800000000000000
+      internalID: -6218334662507863370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_66
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6aeb06915718610800000000000000
+      internalID: 1621706092687828653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_67
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2afaa580cb8c2aed0800000000000000
+      internalID: -2404138541142855774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_68
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2ae2d89c6c86960800000000000000
+      internalID: 7595539340519711428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_69
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e9f0854140d88ac0800000000000000
+      internalID: -3852600502457927192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_70
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f96521d80476507c0800000000000000
+      internalID: -4105761958335981921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_71
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d69b220b1316830800000000000000
+      internalID: 4062582971431480732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_72
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afdca70beaea39d00800000000000000
+      internalID: 978317609377910266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_73
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e14e0d1d330e340800000000000000
+      internalID: 4890966171570151068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_74
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a71914e4dfabf4bb0800000000000000
+      internalID: -4949531868354473606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_75
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f37942f4e1cbc000800000000000000
+      internalID: 57352609333867509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_76
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d857bb319836395f0800000000000000
+      internalID: -751147272448019059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_77
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c884810af0c7330800000000000000
+      internalID: 3709857373323037816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_78
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd4d6c005c723d50800000000000000
+      internalID: 6715566677610548723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_79
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e66f7105682a93f0800000000000000
+      internalID: -893357161797687583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1340505ee931eaf70800000000000000
+      internalID: 9200312661932573745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_81
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5db8537c16e9f700800000000000000
+      internalID: 574743437335117149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_82
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d36d83e9c7646b70800000000000000
+      internalID: 8891345681139983317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_83
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798fc314983124720800000000000000
+      internalID: 2828844996168054935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_84
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dda3f1fe9aa3ed30800000000000000
+      internalID: 4459595655667756500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_85
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a81895be7352e190800000000000000
+      internalID: -7934687789795764057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_86
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26a01c9099fd27f0800000000000000
+      internalID: -635577572900428242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_87
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b362587482311f7e0800000000000000
+      internalID: -1733583317841402309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_88
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e85839b9a9f25d90800000000000000
+      internalID: -7110346354312324892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_89
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05acee547dd47150800000000000000
+      internalID: 5869559706249110796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_90
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 358cb7717af1fb8c0800000000000000
+      internalID: -3981428743058241453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_91
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb614dd78985255b0800000000000000
+      internalID: -5381141192784996673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_92
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69709cbb760fef8f0800000000000000
+      internalID: -504701779896105066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_93
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0dba778325a3530800000000000000
+      internalID: 3835468435138793696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_94
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91948ed3f8269820800000000000000
+      internalID: 2924570035899109786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_95
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba041917637865d10800000000000000
+      internalID: 2114025743000354987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac023b6d600c3ad0800000000000000
+      internalID: -2721299604888744800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_97
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795bd921387104bc0800000000000000
+      internalID: -3801012233780218473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_98
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34edf7129fe7e7d0800000000000000
+      internalID: -2889077225188105154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_99
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ae9f038f5a68b240800000000000000
+      internalID: 4807709560671280807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_100
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6eb624a1ed0f960800000000000000
+      internalID: 7633845572757874412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_101
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b544c3355e389910800000000000000
+      internalID: 1844292583069861303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_102
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18730d6ced6f3c960800000000000000
+      internalID: 7621206431119718273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_103
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 324a1d506a1b35600800000000000000
+      internalID: 455903313914864675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_104
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8aabc4bd21e6390800000000000000
+      internalID: -7823294769601533740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_105
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1bd7ed78c74d1670800000000000000
+      internalID: 8511037797231483678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_106
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65703a876bf58ac10800000000000000
+      internalID: 2065005666462009174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_107
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2500a5de5a4d3e0800000000000000
+      internalID: -2029815093201448213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_108
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4676437fc0e500450800000000000000
+      internalID: 6052941308965971812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_109
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85fab145db7050690800000000000000
+      internalID: -7636689083395494056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_110
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd4ec8298678f5370800000000000000
+      internalID: 8313512320354280668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_111
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb527c1cbaa9f15c0800000000000000
+      internalID: -4242502261478578757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014a4998fb748cd40800000000000000
+      internalID: 5604808624235127824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_113
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f941041aea195350800000000000000
+      internalID: 6005861170735565299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_114
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1eace6ecc127d10800000000000000
+      internalID: 2121790047392555476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_115
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 229ae93c9dbb7e780800000000000000
+      internalID: -8653741615004866270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_116
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c9f96fb4817ef930800000000000000
+      internalID: 4178902319207414213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_117
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad88225e3814a6c0800000000000000
+      internalID: -4133151902073844319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_118
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a2a9b3c1b6ab4e0800000000000000
+      internalID: -1965140518390584691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_119
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9908aff2c36ef2440800000000000000
+      internalID: 4913398864661872793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_120
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b396955ccb5a2d60800000000000000
+      internalID: 7866200632323380149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_121
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277695305064e9af0800000000000000
+      internalID: -387795530562312334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_122
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0dc3d6572339bf10800000000000000
+      internalID: 2285914529920699662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_123
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af59a1a789b0a6c90800000000000000
+      internalID: -7175910306749966854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_124
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3187c1e9bbd5e720800000000000000
+      internalID: 2874945528549310778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_125
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f9393150119d040800000000000000
+      internalID: 4672784801874550558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_126
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad49cc38437824d50800000000000000
+      internalID: 6720082253609473242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_127
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb5fce86d12ba900800000000000000
+      internalID: 696687772761545661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd654ed1e5dab97e0800000000000000
+      internalID: -1757620609818011939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_129
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe86551c1d1d48410800000000000000
+      internalID: 1478537276506335471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_130
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b225aa2a407542280800000000000000
+      internalID: -9069028072196779477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_131
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4abe772c6757250800000000000000
+      internalID: 5941785860992902327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_132
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4637e7dc2050164d0800000000000000
+      internalID: -3143225555332205724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_133
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5d24fc64e483220800000000000000
+      internalID: 2465806862017287635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_134
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa714fd1ef6d20f80800000000000000
+      internalID: -8141708789419862097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_135
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d092f2417f0717e0800000000000000
+      internalID: -1794948947354939183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_136
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2b578e8a7d96720800000000000000
+      internalID: 2840038160488313587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_137
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87431f10fe893e50800000000000000
+      internalID: 6789615075202385803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_138
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e47d8d22d9d3b100800000000000000
+      internalID: 122681111599740130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_139
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9649d3f4d7d6ca4e0800000000000000
+      internalID: -1969078552099974039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_140
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7159280a10950360800000000000000
+      internalID: 7135267626118893949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_141
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74d4b1bc59401bb50800000000000000
+      internalID: 6607067169733430599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_142
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f6a2b719ac85f30800000000000000
+      internalID: 4564620948525444997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_143
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff9edd5d217f3180800000000000000
+      internalID: -9133457079621738511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_144
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da983535fa24058f0800000000000000
+      internalID: -553869433381877331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_145
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fed95cf2f223550800000000000000
+      internalID: 6139021124284837684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_146
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50111a7dab6781d20800000000000000
+      internalID: 3249477676001464581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_147
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f46a15f8fad46c90800000000000000
+      internalID: -7177371143322835723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_148
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c75d4506f9fd3c0800000000000000
+      internalID: -4332569080418173944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_149
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ca2cee58a8c9a40800000000000000
+      internalID: 5376324363014548524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_150
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51664e466da22f200800000000000000
+      internalID: 212279232743892501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_151
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5697be36cb742740800000000000000
+      internalID: 5126358367240427098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_152
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af5527c3de01c1570800000000000000
+      internalID: 8438638412892886522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_153
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2731d8e73ad99cac0800000000000000
+      internalID: -3834360282200861838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_154
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2629f9229c26917b0800000000000000
+      internalID: -5253058874342141342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_155
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d138ccfdf1baaf0800000000000000
+      internalID: -384178297140732593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_156
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f72219bfe6fe7480800000000000000
+      internalID: -8899404304174929932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_157
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a3e19a376be6cc0800000000000000
+      internalID: -3715832034659255704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_158
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb17012180829a90800000000000000
+      internalID: -7308637953175643163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_159
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c313729752a548230800000000000000
+      internalID: 3640133515815104828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_160
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa397610a56268fb0800000000000000
+      internalID: -4645983797573610577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_161
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52006bab8ff177fd0800000000000000
+      internalID: -2344369927878213595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_162
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297ae1d1d16830830800000000000000
+      internalID: 4036217150654818194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_163
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec27c6534355a810800000000000000
+      internalID: 1775917176751336685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_164
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e48babacd29d750800000000000000
+      internalID: 6330141099985227410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_165
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2487d376cdaafdbf0800000000000000
+      internalID: -297331186781554622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_166
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d6985097ecba410800000000000000
+      internalID: 1489511120955338068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_167
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9d003721e74c24d0800000000000000
+      internalID: -3158070206342885986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_168
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85931d8e1443c95d0800000000000000
+      internalID: -3054508989580494504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_169
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f4c8678e7fc8150800000000000000
+      internalID: 5876344191605034787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_170
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142470344dd2fa990800000000000000
+      internalID: -7372623675301346751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_171
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc490e4240db6e40800000000000000
+      internalID: 5650839140662070485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_172
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d081aa1b492d4390800000000000000
+      internalID: -7832558774381346608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_173
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f48bf84d57f5fbb0800000000000000
+      internalID: -4902740639294454535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_174
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8060e3f3096f9bd0800000000000000
+      internalID: -2621260992408952690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_175
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfcd53b0c32771f70800000000000000
+      internalID: 9157913969492876539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_176
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d8d68504817fc20800000000000000
+      internalID: 3240085121556909363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_177
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d7b4f8001a58b60800000000000000
+      internalID: 7747775757736967519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_178
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ce5dafa475fc600800000000000000
+      internalID: 490706863954193412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_179
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31debaca3878fc1f0800000000000000
+      internalID: -1022449590782399213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_180
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f19bcc12ad61ab600800000000000000
+      internalID: 484725036021496095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_181
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa854485230f8ea0800000000000000
+      internalID: -5868468329772643599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_182
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14c08b0194048dc0800000000000000
+      internalID: -3637777577998760934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_183
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d20ec075bacadd100800000000000000
+      internalID: 134453415790829613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_184
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e896b8a44b732270800000000000000
+      internalID: 8224552879327189221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_185
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca807f005be689e90800000000000000
+      internalID: -7018738295572592468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_186
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798b5e9f6d7ea9160800000000000000
+      internalID: 7033188678594050199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_187
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d43c20e65e3d6f0800000000000000
+      internalID: -660932459637813989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_188
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba4de701b5e5f4e0800000000000000
+      internalID: -1948398715262907722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_189
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b594a859f917e5a30800000000000000
+      internalID: 4205924032233228635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_190
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f696e32c6728ea0800000000000000
+      internalID: -5872000387494875251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_191
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b0786fb3ad65e90800000000000000
+      internalID: -7037197416645850362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_192
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9fcdde3acf1e4b0800000000000000
+      internalID: -5412767496122074685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_193
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94df6c70917266e10800000000000000
+      internalID: 2190481257220472137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_194
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6c469738bd3a6d50800000000000000
+      internalID: 6731260454474501230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_195
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379a4ac94bd9de170800000000000000
+      internalID: 8209391094813993331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_196
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2958fb2aa6108a010800000000000000
+      internalID: 1200210858202858898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_197
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3c78681c94dc9f80800000000000000
+      internalID: -8098364263029507010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_198
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b221d94ee9a5d8eb0800000000000000
+      internalID: -4716013596300209621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_199
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c7d50dd5f41bb40800000000000000
+      internalID: 5454227888068721681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_200
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a613f3c256cb4f0800000000000000
+      internalID: -811662592120362449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_201
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4a0107d9043ac70800000000000000
+      internalID: 8981093126841083078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_202
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ccb75a8459fb770800000000000000
+      internalID: 8628779550311697505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_203
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3068369c9217bc3c0800000000000000
+      internalID: -4338249391755000317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_204
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93205d0552d78a80800000000000000
+      internalID: -8464565711882148965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_205
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5099cf8403c6a20800000000000000
+      internalID: 3056871337111389635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_206
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3a2d7f6fbfa03d60800000000000000
+      internalID: 7867981785760344637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_207
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c1acae146704940800000000000000
+      internalID: 5278348788762287223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_208
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9bc1d448f3bf0f70800000000000000
+      internalID: 9155734446355368862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_209
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae47df04fc50f7cb0800000000000000
+      internalID: -4864162684830124822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_210
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ccfb16bfa61e8500800000000000000
+      internalID: 400282360812928197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_211
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a35e453f3bbfe90800000000000000
+      internalID: -6990796138879829381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_212
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f76c6df32e5268c0800000000000000
+      internalID: -4007537209737713678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_213
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a54cbbc4f790fcc0800000000000000
+      internalID: -3679273817915767385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_214
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa250f52703bc4b50800000000000000
+      internalID: 6578829998964101807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_215
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69992615018f2d890800000000000000
+      internalID: -7434607285866686058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_216
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f00e5133aeea2430800000000000000
+      internalID: 3759079223669424371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_217
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941e13abb659bba90800000000000000
+      internalID: -7297074481305886391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_218
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092ef034797c14880800000000000000
+      internalID: -8628395958586056048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_219
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d5db80d22f1f150800000000000000
+      internalID: 5904766861693508874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_220
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d09a3312dbebf90800000000000000
+      internalID: -6935898425805697686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_221
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500af8a62145efe20800000000000000
+      internalID: 3386236407903133701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_222
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95889bcc07cffc830800000000000000
+      internalID: 4093768147704318041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_223
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37c4bf290bb59320800000000000000
+      internalID: 2564161210986841916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_224
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3c5527e42ea1f50800000000000000
+      internalID: 6853038609551180714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_225
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d7cf9039a538d80800000000000000
+      internalID: -8249650504838382218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_226
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aa63d7ee0f06d110800000000000000
+      internalID: 1285231300354206377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_227
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a640bcb897ba7d10800000000000000
+      internalID: 2124212040887191203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_228
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a659a58e8b95668a0800000000000000
+      internalID: -6312259177006066326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_229
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff469ddc2fb8ff210800000000000000
+      internalID: 1368966686695843071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_230
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1871bc4add0ff5b0800000000000000
+      internalID: -5332528202542647269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_231
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069d2d7f069057380800000000000000
+      internalID: -8974256370386544288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_232
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b7c23951a5e45f0800000000000000
+      internalID: -770579437523797150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_233
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b448a29ee490c50800000000000000
+      internalID: 6631918689627425558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_234
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc58819e0a6cff470800000000000000
+      internalID: 8430675421868623311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_235
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72b03de2e4998520800000000000000
+      internalID: 2704856753575604858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_236
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7463d9e0630320ba0800000000000000
+      internalID: -6124279534538901945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_237
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fecc09a312e77fb60800000000000000
+      internalID: 7779825562487409903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_238
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61767210a7ac68950800000000000000
+      internalID: 6451066141608994582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_239
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9938e156446a810800000000000000
+      internalID: 1776182304138566086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_240
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7f79cdd51426b850800000000000000
+      internalID: 6392336397432881020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_241
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ba238f5fe1a2390800000000000000
+      internalID: -7842421759332406490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_242
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3848002557563920800000000000000
+      internalID: 2969657027418671165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_243
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 116cc8fa7c5746240800000000000000
+      internalID: 4784078204678489617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_244
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 447b5f6818604b140800000000000000
+      internalID: 4734416261658031940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_245
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 423fc8de21789e3c0800000000000000
+      internalID: -4329781051375422684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_246
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78382e7dbfe01620800000000000000
+      internalID: 2742955770213054589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_247
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849cc70fbc51d9260800000000000000
+      internalID: 7105859752717764936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_248
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3aaa9165acf51340800000000000000
+      internalID: 4834047562289424957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_249
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0904fa18426dbf3a0800000000000000
+      internalID: -6630470574090010480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_250
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182d9fc0cb26e6960800000000000000
+      internalID: 7597118181231678081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_251
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c2c639b83ab3e90800000000000000
+      internalID: -7044857372221887471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_252
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de5c1ec78bd04790800000000000000
+      internalID: -7547791599147917611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_253
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144e6ebcb63abf6d0800000000000000
+      internalID: -2955589047060863935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_254
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2214ad03b1b654670800000000000000
+      internalID: 8522335634396430626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Village_ForgeShop_01_255
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24d9f185f4a6e6040800000000000000
+      internalID: 4642765154878987586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENV_Village_ForgeShop_01_0: -4364884133378486691
+      ENV_Village_ForgeShop_01_1: -3033154132765482850
+      ENV_Village_ForgeShop_01_10: 623723715959384259
+      ENV_Village_ForgeShop_01_100: 7633845572757874412
+      ENV_Village_ForgeShop_01_101: 1844292583069861303
+      ENV_Village_ForgeShop_01_102: 7621206431119718273
+      ENV_Village_ForgeShop_01_103: 455903313914864675
+      ENV_Village_ForgeShop_01_104: -7823294769601533740
+      ENV_Village_ForgeShop_01_105: 8511037797231483678
+      ENV_Village_ForgeShop_01_106: 2065005666462009174
+      ENV_Village_ForgeShop_01_107: -2029815093201448213
+      ENV_Village_ForgeShop_01_108: 6052941308965971812
+      ENV_Village_ForgeShop_01_109: -7636689083395494056
+      ENV_Village_ForgeShop_01_11: 999154727790039809
+      ENV_Village_ForgeShop_01_110: 8313512320354280668
+      ENV_Village_ForgeShop_01_111: -4242502261478578757
+      ENV_Village_ForgeShop_01_112: 5604808624235127824
+      ENV_Village_ForgeShop_01_113: 6005861170735565299
+      ENV_Village_ForgeShop_01_114: 2121790047392555476
+      ENV_Village_ForgeShop_01_115: -8653741615004866270
+      ENV_Village_ForgeShop_01_116: 4178902319207414213
+      ENV_Village_ForgeShop_01_117: -4133151902073844319
+      ENV_Village_ForgeShop_01_118: -1965140518390584691
+      ENV_Village_ForgeShop_01_119: 4913398864661872793
+      ENV_Village_ForgeShop_01_12: -6159618873928521290
+      ENV_Village_ForgeShop_01_120: 7866200632323380149
+      ENV_Village_ForgeShop_01_121: -387795530562312334
+      ENV_Village_ForgeShop_01_122: 2285914529920699662
+      ENV_Village_ForgeShop_01_123: -7175910306749966854
+      ENV_Village_ForgeShop_01_124: 2874945528549310778
+      ENV_Village_ForgeShop_01_125: 4672784801874550558
+      ENV_Village_ForgeShop_01_126: 6720082253609473242
+      ENV_Village_ForgeShop_01_127: 696687772761545661
+      ENV_Village_ForgeShop_01_128: -1757620609818011939
+      ENV_Village_ForgeShop_01_129: 1478537276506335471
+      ENV_Village_ForgeShop_01_13: 4890968835977648042
+      ENV_Village_ForgeShop_01_130: -9069028072196779477
+      ENV_Village_ForgeShop_01_131: 5941785860992902327
+      ENV_Village_ForgeShop_01_132: -3143225555332205724
+      ENV_Village_ForgeShop_01_133: 2465806862017287635
+      ENV_Village_ForgeShop_01_134: -8141708789419862097
+      ENV_Village_ForgeShop_01_135: -1794948947354939183
+      ENV_Village_ForgeShop_01_136: 2840038160488313587
+      ENV_Village_ForgeShop_01_137: 6789615075202385803
+      ENV_Village_ForgeShop_01_138: 122681111599740130
+      ENV_Village_ForgeShop_01_139: -1969078552099974039
+      ENV_Village_ForgeShop_01_14: 2474986821232348104
+      ENV_Village_ForgeShop_01_140: 7135267626118893949
+      ENV_Village_ForgeShop_01_141: 6607067169733430599
+      ENV_Village_ForgeShop_01_142: 4564620948525444997
+      ENV_Village_ForgeShop_01_143: -9133457079621738511
+      ENV_Village_ForgeShop_01_144: -553869433381877331
+      ENV_Village_ForgeShop_01_145: 6139021124284837684
+      ENV_Village_ForgeShop_01_146: 3249477676001464581
+      ENV_Village_ForgeShop_01_147: -7177371143322835723
+      ENV_Village_ForgeShop_01_148: -4332569080418173944
+      ENV_Village_ForgeShop_01_149: 5376324363014548524
+      ENV_Village_ForgeShop_01_15: -1346484465548247047
+      ENV_Village_ForgeShop_01_150: 212279232743892501
+      ENV_Village_ForgeShop_01_151: 5126358367240427098
+      ENV_Village_ForgeShop_01_152: 8438638412892886522
+      ENV_Village_ForgeShop_01_153: -3834360282200861838
+      ENV_Village_ForgeShop_01_154: -5253058874342141342
+      ENV_Village_ForgeShop_01_155: -384178297140732593
+      ENV_Village_ForgeShop_01_156: -8899404304174929932
+      ENV_Village_ForgeShop_01_157: -3715832034659255704
+      ENV_Village_ForgeShop_01_158: -7308637953175643163
+      ENV_Village_ForgeShop_01_159: 3640133515815104828
+      ENV_Village_ForgeShop_01_16: -7529289051579554267
+      ENV_Village_ForgeShop_01_160: -4645983797573610577
+      ENV_Village_ForgeShop_01_161: -2344369927878213595
+      ENV_Village_ForgeShop_01_162: 4036217150654818194
+      ENV_Village_ForgeShop_01_163: 1775917176751336685
+      ENV_Village_ForgeShop_01_164: 6330141099985227410
+      ENV_Village_ForgeShop_01_165: -297331186781554622
+      ENV_Village_ForgeShop_01_166: 1489511120955338068
+      ENV_Village_ForgeShop_01_167: -3158070206342885986
+      ENV_Village_ForgeShop_01_168: -3054508989580494504
+      ENV_Village_ForgeShop_01_169: 5876344191605034787
+      ENV_Village_ForgeShop_01_17: -2969396121879141896
+      ENV_Village_ForgeShop_01_170: -7372623675301346751
+      ENV_Village_ForgeShop_01_171: 5650839140662070485
+      ENV_Village_ForgeShop_01_172: -7832558774381346608
+      ENV_Village_ForgeShop_01_173: -4902740639294454535
+      ENV_Village_ForgeShop_01_174: -2621260992408952690
+      ENV_Village_ForgeShop_01_175: 9157913969492876539
+      ENV_Village_ForgeShop_01_176: 3240085121556909363
+      ENV_Village_ForgeShop_01_177: 7747775757736967519
+      ENV_Village_ForgeShop_01_178: 490706863954193412
+      ENV_Village_ForgeShop_01_179: -1022449590782399213
+      ENV_Village_ForgeShop_01_18: 2768448178046643978
+      ENV_Village_ForgeShop_01_180: 484725036021496095
+      ENV_Village_ForgeShop_01_181: -5868468329772643599
+      ENV_Village_ForgeShop_01_182: -3637777577998760934
+      ENV_Village_ForgeShop_01_183: 134453415790829613
+      ENV_Village_ForgeShop_01_184: 8224552879327189221
+      ENV_Village_ForgeShop_01_185: -7018738295572592468
+      ENV_Village_ForgeShop_01_186: 7033188678594050199
+      ENV_Village_ForgeShop_01_187: -660932459637813989
+      ENV_Village_ForgeShop_01_188: -1948398715262907722
+      ENV_Village_ForgeShop_01_189: 4205924032233228635
+      ENV_Village_ForgeShop_01_19: 7954765939238083218
+      ENV_Village_ForgeShop_01_190: -5872000387494875251
+      ENV_Village_ForgeShop_01_191: -7037197416645850362
+      ENV_Village_ForgeShop_01_192: -5412767496122074685
+      ENV_Village_ForgeShop_01_193: 2190481257220472137
+      ENV_Village_ForgeShop_01_194: 6731260454474501230
+      ENV_Village_ForgeShop_01_195: 8209391094813993331
+      ENV_Village_ForgeShop_01_196: 1200210858202858898
+      ENV_Village_ForgeShop_01_197: -8098364263029507010
+      ENV_Village_ForgeShop_01_198: -4716013596300209621
+      ENV_Village_ForgeShop_01_199: 5454227888068721681
+      ENV_Village_ForgeShop_01_2: -7504659267458026416
+      ENV_Village_ForgeShop_01_20: -1059713816259475248
+      ENV_Village_ForgeShop_01_200: -811662592120362449
+      ENV_Village_ForgeShop_01_201: 8981093126841083078
+      ENV_Village_ForgeShop_01_202: 8628779550311697505
+      ENV_Village_ForgeShop_01_203: -4338249391755000317
+      ENV_Village_ForgeShop_01_204: -8464565711882148965
+      ENV_Village_ForgeShop_01_205: 3056871337111389635
+      ENV_Village_ForgeShop_01_206: 7867981785760344637
+      ENV_Village_ForgeShop_01_207: 5278348788762287223
+      ENV_Village_ForgeShop_01_208: 9155734446355368862
+      ENV_Village_ForgeShop_01_209: -4864162684830124822
+      ENV_Village_ForgeShop_01_21: -4324251713669399613
+      ENV_Village_ForgeShop_01_210: 400282360812928197
+      ENV_Village_ForgeShop_01_211: -6990796138879829381
+      ENV_Village_ForgeShop_01_212: -4007537209737713678
+      ENV_Village_ForgeShop_01_213: -3679273817915767385
+      ENV_Village_ForgeShop_01_214: 6578829998964101807
+      ENV_Village_ForgeShop_01_215: -7434607285866686058
+      ENV_Village_ForgeShop_01_216: 3759079223669424371
+      ENV_Village_ForgeShop_01_217: -7297074481305886391
+      ENV_Village_ForgeShop_01_218: -8628395958586056048
+      ENV_Village_ForgeShop_01_219: 5904766861693508874
+      ENV_Village_ForgeShop_01_22: -6505642108663277751
+      ENV_Village_ForgeShop_01_220: -6935898425805697686
+      ENV_Village_ForgeShop_01_221: 3386236407903133701
+      ENV_Village_ForgeShop_01_222: 4093768147704318041
+      ENV_Village_ForgeShop_01_223: 2564161210986841916
+      ENV_Village_ForgeShop_01_224: 6853038609551180714
+      ENV_Village_ForgeShop_01_225: -8249650504838382218
+      ENV_Village_ForgeShop_01_226: 1285231300354206377
+      ENV_Village_ForgeShop_01_227: 2124212040887191203
+      ENV_Village_ForgeShop_01_228: -6312259177006066326
+      ENV_Village_ForgeShop_01_229: 1368966686695843071
+      ENV_Village_ForgeShop_01_23: -3125140572106982135
+      ENV_Village_ForgeShop_01_230: -5332528202542647269
+      ENV_Village_ForgeShop_01_231: -8974256370386544288
+      ENV_Village_ForgeShop_01_232: -770579437523797150
+      ENV_Village_ForgeShop_01_233: 6631918689627425558
+      ENV_Village_ForgeShop_01_234: 8430675421868623311
+      ENV_Village_ForgeShop_01_235: 2704856753575604858
+      ENV_Village_ForgeShop_01_236: -6124279534538901945
+      ENV_Village_ForgeShop_01_237: 7779825562487409903
+      ENV_Village_ForgeShop_01_238: 6451066141608994582
+      ENV_Village_ForgeShop_01_239: 1776182304138566086
+      ENV_Village_ForgeShop_01_24: 8532568782989232333
+      ENV_Village_ForgeShop_01_240: 6392336397432881020
+      ENV_Village_ForgeShop_01_241: -7842421759332406490
+      ENV_Village_ForgeShop_01_242: 2969657027418671165
+      ENV_Village_ForgeShop_01_243: 4784078204678489617
+      ENV_Village_ForgeShop_01_244: 4734416261658031940
+      ENV_Village_ForgeShop_01_245: -4329781051375422684
+      ENV_Village_ForgeShop_01_246: 2742955770213054589
+      ENV_Village_ForgeShop_01_247: 7105859752717764936
+      ENV_Village_ForgeShop_01_248: 4834047562289424957
+      ENV_Village_ForgeShop_01_249: -6630470574090010480
+      ENV_Village_ForgeShop_01_25: -3477741000505707427
+      ENV_Village_ForgeShop_01_250: 7597118181231678081
+      ENV_Village_ForgeShop_01_251: -7044857372221887471
+      ENV_Village_ForgeShop_01_252: -7547791599147917611
+      ENV_Village_ForgeShop_01_253: -2955589047060863935
+      ENV_Village_ForgeShop_01_254: 8522335634396430626
+      ENV_Village_ForgeShop_01_255: 4642765154878987586
+      ENV_Village_ForgeShop_01_26: -6302182184795237942
+      ENV_Village_ForgeShop_01_27: -7543740481956724442
+      ENV_Village_ForgeShop_01_28: 5581369397852767350
+      ENV_Village_ForgeShop_01_29: -3637233552599996540
+      ENV_Village_ForgeShop_01_3: 2940554854473193276
+      ENV_Village_ForgeShop_01_30: -5188465811950695136
+      ENV_Village_ForgeShop_01_31: -3819258376714187099
+      ENV_Village_ForgeShop_01_32: 8655422632813942764
+      ENV_Village_ForgeShop_01_33: -1377852983916372388
+      ENV_Village_ForgeShop_01_34: 5878474954634484676
+      ENV_Village_ForgeShop_01_35: -6659449739460291682
+      ENV_Village_ForgeShop_01_36: -550745308856673321
+      ENV_Village_ForgeShop_01_37: -6817189229060598496
+      ENV_Village_ForgeShop_01_38: 3396146026771108794
+      ENV_Village_ForgeShop_01_39: 2117190980495559044
+      ENV_Village_ForgeShop_01_4: 450424622477547756
+      ENV_Village_ForgeShop_01_40: -8392809689735989003
+      ENV_Village_ForgeShop_01_41: 8799449184187105630
+      ENV_Village_ForgeShop_01_42: -54992939039597977
+      ENV_Village_ForgeShop_01_43: 886521752317229333
+      ENV_Village_ForgeShop_01_44: -3599106942393726797
+      ENV_Village_ForgeShop_01_45: 6102540831117215537
+      ENV_Village_ForgeShop_01_46: -6833161363607971860
+      ENV_Village_ForgeShop_01_47: 6389310469556323767
+      ENV_Village_ForgeShop_01_48: -391238727428254223
+      ENV_Village_ForgeShop_01_49: -995992351236596639
+      ENV_Village_ForgeShop_01_5: 1667203099475960915
+      ENV_Village_ForgeShop_01_50: -5023150146548887860
+      ENV_Village_ForgeShop_01_51: 7257071809756993295
+      ENV_Village_ForgeShop_01_52: 553372083689930105
+      ENV_Village_ForgeShop_01_53: 2249430928656616898
+      ENV_Village_ForgeShop_01_54: -6742022865978497790
+      ENV_Village_ForgeShop_01_55: -750356756470724175
+      ENV_Village_ForgeShop_01_56: -240593526875380709
+      ENV_Village_ForgeShop_01_57: 5470266715487582279
+      ENV_Village_ForgeShop_01_58: 250463999397703330
+      ENV_Village_ForgeShop_01_59: -7570002437093492926
+      ENV_Village_ForgeShop_01_6: -654524877385651630
+      ENV_Village_ForgeShop_01_60: -3960355213991130808
+      ENV_Village_ForgeShop_01_61: -6532191154104048834
+      ENV_Village_ForgeShop_01_62: 396380109156602619
+      ENV_Village_ForgeShop_01_63: 5276439323679211816
+      ENV_Village_ForgeShop_01_64: 5188543870914919833
+      ENV_Village_ForgeShop_01_65: -6218334662507863370
+      ENV_Village_ForgeShop_01_66: 1621706092687828653
+      ENV_Village_ForgeShop_01_67: -2404138541142855774
+      ENV_Village_ForgeShop_01_68: 7595539340519711428
+      ENV_Village_ForgeShop_01_69: -3852600502457927192
+      ENV_Village_ForgeShop_01_7: 8326817507685943067
+      ENV_Village_ForgeShop_01_70: -4105761958335981921
+      ENV_Village_ForgeShop_01_71: 4062582971431480732
+      ENV_Village_ForgeShop_01_72: 978317609377910266
+      ENV_Village_ForgeShop_01_73: 4890966171570151068
+      ENV_Village_ForgeShop_01_74: -4949531868354473606
+      ENV_Village_ForgeShop_01_75: 57352609333867509
+      ENV_Village_ForgeShop_01_76: -751147272448019059
+      ENV_Village_ForgeShop_01_77: 3709857373323037816
+      ENV_Village_ForgeShop_01_78: 6715566677610548723
+      ENV_Village_ForgeShop_01_79: -893357161797687583
+      ENV_Village_ForgeShop_01_8: 560749411764704690
+      ENV_Village_ForgeShop_01_80: 9200312661932573745
+      ENV_Village_ForgeShop_01_81: 574743437335117149
+      ENV_Village_ForgeShop_01_82: 8891345681139983317
+      ENV_Village_ForgeShop_01_83: 2828844996168054935
+      ENV_Village_ForgeShop_01_84: 4459595655667756500
+      ENV_Village_ForgeShop_01_85: -7934687789795764057
+      ENV_Village_ForgeShop_01_86: -635577572900428242
+      ENV_Village_ForgeShop_01_87: -1733583317841402309
+      ENV_Village_ForgeShop_01_88: -7110346354312324892
+      ENV_Village_ForgeShop_01_89: 5869559706249110796
+      ENV_Village_ForgeShop_01_9: 1421620937061320966
+      ENV_Village_ForgeShop_01_90: -3981428743058241453
+      ENV_Village_ForgeShop_01_91: -5381141192784996673
+      ENV_Village_ForgeShop_01_92: -504701779896105066
+      ENV_Village_ForgeShop_01_93: 3835468435138793696
+      ENV_Village_ForgeShop_01_94: 2924570035899109786
+      ENV_Village_ForgeShop_01_95: 2114025743000354987
+      ENV_Village_ForgeShop_01_96: -2721299604888744800
+      ENV_Village_ForgeShop_01_97: -3801012233780218473
+      ENV_Village_ForgeShop_01_98: -2889077225188105154
+      ENV_Village_ForgeShop_01_99: 4807709560671280807
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

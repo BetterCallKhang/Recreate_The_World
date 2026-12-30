@@ -1,0 +1,5109 @@
+fileFormatVersion: 2
+guid: ec2bd017a6f4ee64695d78e37c833b5e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7945167310985462316
+    second: ENV_Wafu_Ground_01_0
+  - first:
+      213: 4506281677712913915
+    second: ENV_Wafu_Ground_01_1
+  - first:
+      213: 3458865371552402666
+    second: ENV_Wafu_Ground_01_2
+  - first:
+      213: 5355512469898821911
+    second: ENV_Wafu_Ground_01_3
+  - first:
+      213: 5968020165487146718
+    second: ENV_Wafu_Ground_01_4
+  - first:
+      213: 1385843252355438445
+    second: ENV_Wafu_Ground_01_5
+  - first:
+      213: 6998491806743071152
+    second: ENV_Wafu_Ground_01_6
+  - first:
+      213: -2584510623185810189
+    second: ENV_Wafu_Ground_01_7
+  - first:
+      213: 3549125183562264722
+    second: ENV_Wafu_Ground_01_8
+  - first:
+      213: -9100135107551001458
+    second: ENV_Wafu_Ground_01_9
+  - first:
+      213: 3568866939718289457
+    second: ENV_Wafu_Ground_01_10
+  - first:
+      213: 591575930278087135
+    second: ENV_Wafu_Ground_01_11
+  - first:
+      213: 529398218334364060
+    second: ENV_Wafu_Ground_01_12
+  - first:
+      213: -2629941279696143977
+    second: ENV_Wafu_Ground_01_13
+  - first:
+      213: 352437012999298197
+    second: ENV_Wafu_Ground_01_14
+  - first:
+      213: 9051550882322018429
+    second: ENV_Wafu_Ground_01_15
+  - first:
+      213: 334288056871617777
+    second: ENV_Wafu_Ground_01_16
+  - first:
+      213: -4728484840198783721
+    second: ENV_Wafu_Ground_01_17
+  - first:
+      213: 1082129260237083829
+    second: ENV_Wafu_Ground_01_18
+  - first:
+      213: -1459884950953516447
+    second: ENV_Wafu_Ground_01_19
+  - first:
+      213: -1210904631208371029
+    second: ENV_Wafu_Ground_01_20
+  - first:
+      213: 8078882956092141927
+    second: ENV_Wafu_Ground_01_21
+  - first:
+      213: 304616892108654668
+    second: ENV_Wafu_Ground_01_22
+  - first:
+      213: -3510403491441436905
+    second: ENV_Wafu_Ground_01_23
+  - first:
+      213: -5446277655420938350
+    second: ENV_Wafu_Ground_01_24
+  - first:
+      213: -1585676290801006152
+    second: ENV_Wafu_Ground_01_25
+  - first:
+      213: 9021107310636371534
+    second: ENV_Wafu_Ground_01_26
+  - first:
+      213: 3160673561118449737
+    second: ENV_Wafu_Ground_01_27
+  - first:
+      213: 3351277419691095238
+    second: ENV_Wafu_Ground_01_28
+  - first:
+      213: 2067630769219853523
+    second: ENV_Wafu_Ground_01_29
+  - first:
+      213: -6030566228349187716
+    second: ENV_Wafu_Ground_01_30
+  - first:
+      213: -8272143874030020694
+    second: ENV_Wafu_Ground_01_31
+  - first:
+      213: -3982348723277093099
+    second: ENV_Wafu_Ground_01_32
+  - first:
+      213: -5444999266953763725
+    second: ENV_Wafu_Ground_01_33
+  - first:
+      213: -2544332435557036604
+    second: ENV_Wafu_Ground_01_34
+  - first:
+      213: 8023335705196014298
+    second: ENV_Wafu_Ground_01_35
+  - first:
+      213: -3714141067758672205
+    second: ENV_Wafu_Ground_01_36
+  - first:
+      213: 8412681541033688357
+    second: ENV_Wafu_Ground_01_37
+  - first:
+      213: 632953043166558517
+    second: ENV_Wafu_Ground_01_38
+  - first:
+      213: -6784472432875920984
+    second: ENV_Wafu_Ground_01_39
+  - first:
+      213: 426292415950375116
+    second: ENV_Wafu_Ground_01_40
+  - first:
+      213: -4140986801226106683
+    second: ENV_Wafu_Ground_01_41
+  - first:
+      213: -2851999736230507021
+    second: ENV_Wafu_Ground_01_42
+  - first:
+      213: -1187571860735758045
+    second: ENV_Wafu_Ground_01_43
+  - first:
+      213: 4222520695287168349
+    second: ENV_Wafu_Ground_01_44
+  - first:
+      213: 2550568683215730448
+    second: ENV_Wafu_Ground_01_45
+  - first:
+      213: -6635451878576663372
+    second: ENV_Wafu_Ground_01_46
+  - first:
+      213: -3138249455198457433
+    second: ENV_Wafu_Ground_01_47
+  - first:
+      213: 5819952634327464343
+    second: ENV_Wafu_Ground_01_48
+  - first:
+      213: 6863013127805729944
+    second: ENV_Wafu_Ground_01_49
+  - first:
+      213: -8732569674392304152
+    second: ENV_Wafu_Ground_01_50
+  - first:
+      213: 6114546249031649054
+    second: ENV_Wafu_Ground_01_51
+  - first:
+      213: 3209951254427123780
+    second: ENV_Wafu_Ground_01_52
+  - first:
+      213: 6524125513331808242
+    second: ENV_Wafu_Ground_01_53
+  - first:
+      213: -6465185748158720578
+    second: ENV_Wafu_Ground_01_54
+  - first:
+      213: -1678181742396675838
+    second: ENV_Wafu_Ground_01_55
+  - first:
+      213: -1863287353391320986
+    second: ENV_Wafu_Ground_01_56
+  - first:
+      213: 8960739906555890743
+    second: ENV_Wafu_Ground_01_57
+  - first:
+      213: 1980145013415823862
+    second: ENV_Wafu_Ground_01_58
+  - first:
+      213: 4725370904522072306
+    second: ENV_Wafu_Ground_01_59
+  - first:
+      213: -877750792561862863
+    second: ENV_Wafu_Ground_01_60
+  - first:
+      213: -8371827337809783078
+    second: ENV_Wafu_Ground_01_61
+  - first:
+      213: 1677317863868548732
+    second: ENV_Wafu_Ground_01_62
+  - first:
+      213: 1549869293180739963
+    second: ENV_Wafu_Ground_01_63
+  - first:
+      213: -7272424865047889157
+    second: ENV_Wafu_Ground_01_64
+  - first:
+      213: -9063895302007139189
+    second: ENV_Wafu_Ground_01_65
+  - first:
+      213: -3914090776124499574
+    second: ENV_Wafu_Ground_01_66
+  - first:
+      213: -914497407575571775
+    second: ENV_Wafu_Ground_01_67
+  - first:
+      213: -6216830544585078015
+    second: ENV_Wafu_Ground_01_68
+  - first:
+      213: 2932839335696039198
+    second: ENV_Wafu_Ground_01_69
+  - first:
+      213: 5656190778131016751
+    second: ENV_Wafu_Ground_01_70
+  - first:
+      213: 2755269343017522265
+    second: ENV_Wafu_Ground_01_71
+  - first:
+      213: -6996626386384057053
+    second: ENV_Wafu_Ground_01_72
+  - first:
+      213: 4171907154725444646
+    second: ENV_Wafu_Ground_01_73
+  - first:
+      213: 4672474001912386416
+    second: ENV_Wafu_Ground_01_74
+  - first:
+      213: 5216916387973721624
+    second: ENV_Wafu_Ground_01_75
+  - first:
+      213: -513062205788847522
+    second: ENV_Wafu_Ground_01_76
+  - first:
+      213: -6056206675691693379
+    second: ENV_Wafu_Ground_01_77
+  - first:
+      213: 3630701284912058687
+    second: ENV_Wafu_Ground_01_78
+  - first:
+      213: 6263747419813171143
+    second: ENV_Wafu_Ground_01_79
+  - first:
+      213: 2947754167364437960
+    second: ENV_Wafu_Ground_01_80
+  - first:
+      213: -4239592924843775498
+    second: ENV_Wafu_Ground_01_81
+  - first:
+      213: -5619055358479056455
+    second: ENV_Wafu_Ground_01_82
+  - first:
+      213: -4795338554122957753
+    second: ENV_Wafu_Ground_01_83
+  - first:
+      213: 7204948450743650623
+    second: ENV_Wafu_Ground_01_84
+  - first:
+      213: -5821940034076326904
+    second: ENV_Wafu_Ground_01_85
+  - first:
+      213: 6597958819481892874
+    second: ENV_Wafu_Ground_01_86
+  - first:
+      213: 6327329094078560406
+    second: ENV_Wafu_Ground_01_87
+  - first:
+      213: -2445499247496355231
+    second: ENV_Wafu_Ground_01_88
+  - first:
+      213: -1555519261899239070
+    second: ENV_Wafu_Ground_01_89
+  - first:
+      213: -8568188635576744158
+    second: ENV_Wafu_Ground_01_90
+  - first:
+      213: 5809976752263779685
+    second: ENV_Wafu_Ground_01_91
+  - first:
+      213: -9093652105924031718
+    second: ENV_Wafu_Ground_01_92
+  - first:
+      213: -5244307557324697942
+    second: ENV_Wafu_Ground_01_93
+  - first:
+      213: 1803054578068977648
+    second: ENV_Wafu_Ground_01_94
+  - first:
+      213: -6273084949360839614
+    second: ENV_Wafu_Ground_01_95
+  - first:
+      213: -1403247375220556414
+    second: ENV_Wafu_Ground_01_96
+  - first:
+      213: 6300301353398493296
+    second: ENV_Wafu_Ground_01_97
+  - first:
+      213: -7217669760071565190
+    second: ENV_Wafu_Ground_01_98
+  - first:
+      213: 2168558114034271792
+    second: ENV_Wafu_Ground_01_99
+  - first:
+      213: 8383110551403141572
+    second: ENV_Wafu_Ground_01_100
+  - first:
+      213: -9061631789763440468
+    second: ENV_Wafu_Ground_01_101
+  - first:
+      213: -7351401159282588425
+    second: ENV_Wafu_Ground_01_102
+  - first:
+      213: -5330184819879569550
+    second: ENV_Wafu_Ground_01_103
+  - first:
+      213: -5843354334868729997
+    second: ENV_Wafu_Ground_01_104
+  - first:
+      213: -564112896585480876
+    second: ENV_Wafu_Ground_01_105
+  - first:
+      213: 6940984083874805043
+    second: ENV_Wafu_Ground_01_106
+  - first:
+      213: -7465511238428738477
+    second: ENV_Wafu_Ground_01_107
+  - first:
+      213: -8108320845956992586
+    second: ENV_Wafu_Ground_01_108
+  - first:
+      213: 3681968377800482947
+    second: ENV_Wafu_Ground_01_109
+  - first:
+      213: -8631908507795491806
+    second: ENV_Wafu_Ground_01_110
+  - first:
+      213: 63318065466544701
+    second: ENV_Wafu_Ground_01_111
+  - first:
+      213: 2633981589834098540
+    second: ENV_Wafu_Ground_01_112
+  - first:
+      213: -274437510989450839
+    second: ENV_Wafu_Ground_01_113
+  - first:
+      213: 4738326527300184864
+    second: ENV_Wafu_Ground_01_114
+  - first:
+      213: -25279605094110748
+    second: ENV_Wafu_Ground_01_115
+  - first:
+      213: -5384997194669592299
+    second: ENV_Wafu_Ground_01_116
+  - first:
+      213: -6606662056369927615
+    second: ENV_Wafu_Ground_01_117
+  - first:
+      213: -2817376394065330196
+    second: ENV_Wafu_Ground_01_118
+  - first:
+      213: 1480266529151612538
+    second: ENV_Wafu_Ground_01_119
+  - first:
+      213: -2657955909073306788
+    second: ENV_Wafu_Ground_01_120
+  - first:
+      213: -5681204085782903090
+    second: ENV_Wafu_Ground_01_121
+  - first:
+      213: 2344734096592174807
+    second: ENV_Wafu_Ground_01_122
+  - first:
+      213: -7914001130574797113
+    second: ENV_Wafu_Ground_01_123
+  - first:
+      213: -5277464665416521427
+    second: ENV_Wafu_Ground_01_124
+  - first:
+      213: -6765320910029271600
+    second: ENV_Wafu_Ground_01_125
+  - first:
+      213: -197329701323968831
+    second: ENV_Wafu_Ground_01_126
+  - first:
+      213: 6002696353540346463
+    second: ENV_Wafu_Ground_01_127
+  - first:
+      213: 2919680229010145525
+    second: ENV_Wafu_Ground_01_128
+  - first:
+      213: -3337520078489104753
+    second: ENV_Wafu_Ground_01_129
+  - first:
+      213: -4657711538231914784
+    second: ENV_Wafu_Ground_01_130
+  - first:
+      213: 1634259964059336903
+    second: ENV_Wafu_Ground_01_131
+  - first:
+      213: 981738291342161157
+    second: ENV_Wafu_Ground_01_132
+  - first:
+      213: 294994929097513490
+    second: ENV_Wafu_Ground_01_133
+  - first:
+      213: 7248776108346402079
+    second: ENV_Wafu_Ground_01_134
+  - first:
+      213: -82575159467771813
+    second: ENV_Wafu_Ground_01_135
+  - first:
+      213: -1368394397293488500
+    second: ENV_Wafu_Ground_01_136
+  - first:
+      213: -2609748724870052397
+    second: ENV_Wafu_Ground_01_137
+  - first:
+      213: -2289005810525650848
+    second: ENV_Wafu_Ground_01_138
+  - first:
+      213: -6605727591621144312
+    second: ENV_Wafu_Ground_01_139
+  - first:
+      213: -5169938422517909852
+    second: ENV_Wafu_Ground_01_140
+  - first:
+      213: 2632270789122895048
+    second: ENV_Wafu_Ground_01_141
+  - first:
+      213: -532252485445933400
+    second: ENV_Wafu_Ground_01_142
+  - first:
+      213: -5755285730834118941
+    second: ENV_Wafu_Ground_01_143
+  - first:
+      213: 3396053941325885487
+    second: ENV_Wafu_Ground_01_144
+  - first:
+      213: 6605858656878236325
+    second: ENV_Wafu_Ground_01_145
+  - first:
+      213: -6420541690161795468
+    second: ENV_Wafu_Ground_01_146
+  - first:
+      213: -3738565673403753907
+    second: ENV_Wafu_Ground_01_147
+  - first:
+      213: -2126925077894342069
+    second: ENV_Wafu_Ground_01_148
+  - first:
+      213: 3038893028726560874
+    second: ENV_Wafu_Ground_01_149
+  - first:
+      213: -8139286558736499148
+    second: ENV_Wafu_Ground_01_150
+  - first:
+      213: -4786060548263572992
+    second: ENV_Wafu_Ground_01_151
+  - first:
+      213: -6137455792454633909
+    second: ENV_Wafu_Ground_01_152
+  - first:
+      213: 5030774966923838894
+    second: ENV_Wafu_Ground_01_153
+  - first:
+      213: -8632854079934718715
+    second: ENV_Wafu_Ground_01_154
+  - first:
+      213: 974074551666471925
+    second: ENV_Wafu_Ground_01_155
+  - first:
+      213: -8188718583712238199
+    second: ENV_Wafu_Ground_01_156
+  - first:
+      213: 7703775642986767121
+    second: ENV_Wafu_Ground_01_157
+  - first:
+      213: 4529759587475535609
+    second: ENV_Wafu_Ground_01_158
+  - first:
+      213: -4486714250113591902
+    second: ENV_Wafu_Ground_01_159
+  - first:
+      213: 2116087671061498310
+    second: ENV_Wafu_Ground_01_160
+  - first:
+      213: -433344597403190358
+    second: ENV_Wafu_Ground_01_161
+  - first:
+      213: -2837402134797840499
+    second: ENV_Wafu_Ground_01_162
+  - first:
+      213: -6709095760755894811
+    second: ENV_Wafu_Ground_01_163
+  - first:
+      213: 6618654134472797199
+    second: ENV_Wafu_Ground_01_164
+  - first:
+      213: -6792897567587662975
+    second: ENV_Wafu_Ground_01_165
+  - first:
+      213: 7505859687079641513
+    second: ENV_Wafu_Ground_01_166
+  - first:
+      213: -2548822760624020505
+    second: ENV_Wafu_Ground_01_167
+  - first:
+      213: 6299826796264896535
+    second: ENV_Wafu_Ground_01_168
+  - first:
+      213: -1845550438213637629
+    second: ENV_Wafu_Ground_01_169
+  - first:
+      213: 7802146132330140278
+    second: ENV_Wafu_Ground_01_170
+  - first:
+      213: 7047365001057831974
+    second: ENV_Wafu_Ground_01_171
+  - first:
+      213: 2526419902472766985
+    second: ENV_Wafu_Ground_01_172
+  - first:
+      213: 6887811637048586742
+    second: ENV_Wafu_Ground_01_173
+  - first:
+      213: -2540364029360626307
+    second: ENV_Wafu_Ground_01_174
+  - first:
+      213: 2448716269630677773
+    second: ENV_Wafu_Ground_01_175
+  - first:
+      213: -7151221042489625534
+    second: ENV_Wafu_Ground_01_176
+  - first:
+      213: -2710694561776475095
+    second: ENV_Wafu_Ground_01_177
+  - first:
+      213: -4151020320370373698
+    second: ENV_Wafu_Ground_01_178
+  - first:
+      213: 8066604474257721829
+    second: ENV_Wafu_Ground_01_179
+  - first:
+      213: -8669457503038066714
+    second: ENV_Wafu_Ground_01_180
+  - first:
+      213: 5458447432574112820
+    second: ENV_Wafu_Ground_01_181
+  - first:
+      213: 8043127852048853760
+    second: ENV_Wafu_Ground_01_182
+  - first:
+      213: 4270541918544044142
+    second: ENV_Wafu_Ground_01_183
+  - first:
+      213: 2772457092583269178
+    second: ENV_Wafu_Ground_01_184
+  - first:
+      213: 3878162048755680168
+    second: ENV_Wafu_Ground_01_185
+  - first:
+      213: 9039686506270785068
+    second: ENV_Wafu_Ground_01_186
+  - first:
+      213: 6586781367763068813
+    second: ENV_Wafu_Ground_01_187
+  - first:
+      213: 6713029466124182832
+    second: ENV_Wafu_Ground_01_188
+  - first:
+      213: -6102291044094209798
+    second: ENV_Wafu_Ground_01_189
+  - first:
+      213: -7621212917629438913
+    second: ENV_Wafu_Ground_01_190
+  - first:
+      213: -5949078770254613166
+    second: ENV_Wafu_Ground_01_191
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd7aab0d681db190800000000000000
+      internalID: -7945167310985462316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_1
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5fde18f47898e30800000000000000
+      internalID: 4506281677712913915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aecc745cabb500030800000000000000
+      internalID: 3458865371552402666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_3
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7118e76773a925a40800000000000000
+      internalID: 5355512469898821911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed6ba3878baa2d250800000000000000
+      internalID: 5968020165487146718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67940378118b3310800000000000000
+      internalID: 1385843252355438445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_6
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b90768f733af1160800000000000000
+      internalID: 6998491806743071152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_7
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc49c21849f12cd0800000000000000
+      internalID: -2584510623185810189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_8
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2903f95ec86014130800000000000000
+      internalID: 3549125183562264722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_9
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e848c529553d5b180800000000000000
+      internalID: -9100135107551001458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1384b80b299278130800000000000000
+      internalID: 3568866939718289457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_11
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd985ed9c23b53800800000000000000
+      internalID: 591575930278087135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c916b8cefdcc85700800000000000000
+      internalID: 529398218334364060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_13
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79933931752908bd0800000000000000
+      internalID: -2629941279696143977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_14
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59cd585989b14e400800000000000000
+      internalID: 352437012999298197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_15
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 528
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d707d2ff1919d9d70800000000000000
+      internalID: 9051550882322018429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f40d727731a3a400800000000000000
+      internalID: 334288056871617777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_17
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71db126271c016eb0800000000000000
+      internalID: -4728484840198783721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_18
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4dc7d24de740f00800000000000000
+      internalID: 1082129260237083829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_19
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1622a753f527dbbe0800000000000000
+      internalID: -1459884950953516447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac13ff47a0023fe0800000000000000
+      internalID: -1210904631208371029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_21
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76174dbae35fd1070800000000000000
+      internalID: 8078882956092141927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_22
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4848be03773a3400800000000000000
+      internalID: 304616892108654668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_23
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717975a9f9a884fc0800000000000000
+      internalID: -3510403491441436905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_24
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297dc78f35fea64b0800000000000000
+      internalID: -5446277655420938350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_25
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b90c0690db8ef9e0800000000000000
+      internalID: -1585676290801006152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_26
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e092b9d49613d70800000000000000
+      internalID: 9021107310636371534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_27
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9402f6d9bd7fcdb20800000000000000
+      internalID: 3160673561118449737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_28
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4b970be01228e20800000000000000
+      internalID: 3351277419691095238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_29
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc5406da33b1bc10800000000000000
+      internalID: 2067630769219853523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_30
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7987c477ff1f4ca0800000000000000
+      internalID: -6030566228349187716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_31
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 480
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa7548969f0733d80800000000000000
+      internalID: -8272143874030020694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517a6518feadbb8c0800000000000000
+      internalID: -3982348723277093099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_33
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37465faf30a7f64b0800000000000000
+      internalID: -5444999266953763725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_34
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cd4e1c5127b0bcd0800000000000000
+      internalID: -2544332435557036604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_35
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adaaaed705d985f60800000000000000
+      internalID: 8023335705196014298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_36
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6ed829068b47cc0800000000000000
+      internalID: -3714141067758672205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_37
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52d7ccd0a49dfb470800000000000000
+      internalID: 8412681541033688357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_38
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539f1717073b8c800800000000000000
+      internalID: 632953043166558517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_39
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1200a9446b8d1a0800000000000000
+      internalID: -6784472432875920984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_40
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc84a2791be7ae500800000000000000
+      internalID: 426292415950375116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_41
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c83655b1724886c0800000000000000
+      internalID: -4140986801226106683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_42
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd0976b959ab68d0800000000000000
+      internalID: -2851999736230507021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_43
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32178974fa5e48fe0800000000000000
+      internalID: -1187571860735758045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_44
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5db3535338699a30800000000000000
+      internalID: 4222520695287168349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_45
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0173f4234b0756320800000000000000
+      internalID: 2550568683215730448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_46
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b45d3d2ca32ae3a0800000000000000
+      internalID: -6635451878576663372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_47
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 432
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a135566fb2b274d0800000000000000
+      internalID: -3138249455198457433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799ffa2e510a4c050800000000000000
+      internalID: 5819952634327464343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_49
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cf3b3f3125e3f50800000000000000
+      internalID: 6863013127805729944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_50
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e58f75f52eafc680800000000000000
+      internalID: -8732569674392304152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_51
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e178a30da6b3bd450800000000000000
+      internalID: 6114546249031649054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_52
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440c27aa8a90c8c20800000000000000
+      internalID: 3209951254427123780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_53
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f7943c86995a8a50800000000000000
+      internalID: 6524125513331808242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_54
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5d41ae0db0746a0800000000000000
+      internalID: -6465185748158720578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_55
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20966efb896e5b8e0800000000000000
+      internalID: -1678181742396675838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_56
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660f1a236064426e0800000000000000
+      internalID: -1863287353391320986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_57
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c4eee0871fa5c70800000000000000
+      internalID: 8960739906555890743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_58
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f949600663ea7b10800000000000000
+      internalID: 1980145013415823862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_59
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f021043dc3e39140800000000000000
+      internalID: 4725370904522072306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_60
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13758000e4a91d3f0800000000000000
+      internalID: -877750792561862863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_61
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad691f0646b41db80800000000000000
+      internalID: -8371827337809783078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_62
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c764d4bd5b7074710800000000000000
+      internalID: 1677317863868548732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_63
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 384
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b71e25c19ed328510800000000000000
+      internalID: 1549869293180739963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa3a1fbd18231b90800000000000000
+      internalID: -7272424865047889157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_65
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b845882de33963280800000000000000
+      internalID: -9063895302007139189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_66
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8957764d2b5ea9c0800000000000000
+      internalID: -3914090776124499574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_67
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c24179f37d0f43f0800000000000000
+      internalID: -914497407575571775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_68
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b4531de8169b9a0800000000000000
+      internalID: -6216830544585078015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_69
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d747346d983b820800000000000000
+      internalID: 2932839335696039198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_70
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ce6508b83de7e40800000000000000
+      internalID: 5656190778131016751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_71
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95455139edeac3620800000000000000
+      internalID: 2755269343017522265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_72
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d047d0f5df6ee90800000000000000
+      internalID: -6996626386384057053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_73
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c1259147795e930800000000000000
+      internalID: 4171907154725444646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_74
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0735c325956f7d040800000000000000
+      internalID: 4672474001912386416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_75
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e661080d5366840800000000000000
+      internalID: 5216916387973721624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_76
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52074464ac31e8f0800000000000000
+      internalID: -513062205788847522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_77
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dba1c099d1804fba0800000000000000
+      internalID: -6056206675691693379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_78
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f31dcb41597d26230800000000000000
+      internalID: 3630701284912058687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_79
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 336
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfcbb0771d4de650800000000000000
+      internalID: 6263747419813171143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c74fee1cc688e820800000000000000
+      internalID: 2947754167364437960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_81
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f96d6a72b0f925c0800000000000000
+      internalID: -4239592924843775498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_82
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1c9982cea1502b0800000000000000
+      internalID: -5619055358479056455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_83
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74c04c7edf8837db0800000000000000
+      internalID: -4795338554122957753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_84
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f398397417e1df360800000000000000
+      internalID: 7204948450743650623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_85
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 804414d8260543fa0800000000000000
+      internalID: -5821940034076326904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_86
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08bfddb698a09b50800000000000000
+      internalID: 6597958819481892874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_87
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698fb8599403fc750800000000000000
+      internalID: 6327329094078560406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_88
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162ae762467df0ed0800000000000000
+      internalID: -2445499247496355231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_89
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 261d739097fa96ae0800000000000000
+      internalID: -1555519261899239070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_90
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227c8e705dda71980800000000000000
+      internalID: -8568188635576744158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_91
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565d5f7d21f21a050800000000000000
+      internalID: 5809976752263779685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_92
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b4a63079bdcc180800000000000000
+      internalID: -9093652105924031718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_93
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaec3c8ef0a7837b0800000000000000
+      internalID: -5244307557324697942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_94
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f77174f59cb50910800000000000000
+      internalID: 1803054578068977648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_95
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 288
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2447f7b897681f8a0800000000000000
+      internalID: -6273084949360839614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28dbafb62f9a68ce0800000000000000
+      internalID: -1403247375220556414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_97
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 070ea3353ba2f6750800000000000000
+      internalID: 6300301353398493296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_98
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a700bd4189fa5db90800000000000000
+      internalID: -7217669760071565190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_99
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 036cdcd7d14481e10800000000000000
+      internalID: 2168558114034271792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_100
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c9963181aac65470800000000000000
+      internalID: 8383110551403141572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_101
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca053c5d5ed9e3280800000000000000
+      internalID: -9061631789763440468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_102
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f4019358939af990800000000000000
+      internalID: -7351401159282588425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_103
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27716e795216706b0800000000000000
+      internalID: -5330184819879569550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_104
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f096d113c38eea0800000000000000
+      internalID: -5843354334868729997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_105
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4554ec13f4edb28f0800000000000000
+      internalID: -564112896585480876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_106
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3357ff6df34535060800000000000000
+      internalID: 6940984083874805043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_107
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35cb4c6251d256890800000000000000
+      internalID: -7465511238428738477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_108
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1b6db7625797f80800000000000000
+      internalID: -8108320845956992586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_109
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380e4015bbaf81330800000000000000
+      internalID: 3681968377800482947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_110
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2247d2b22fc453880800000000000000
+      internalID: -8631908507795491806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_111
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 240
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d329fffe173f0e000800000000000000
+      internalID: 63318065466544701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c67eafeec48cd8420800000000000000
+      internalID: 2633981589834098540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_113
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a17e6ca980013cf0800000000000000
+      internalID: -274437510989450839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_114
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ba9813fdae1c140800000000000000
+      internalID: 4738326527300184864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_115
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9ad46455036aff0800000000000000
+      internalID: -25279605094110748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_116
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5117e371595a445b0800000000000000
+      internalID: -5384997194669592299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_117
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ac4030ddb6054a0800000000000000
+      internalID: -6606662056369927615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_118
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cef3a21c81ba6e8d0800000000000000
+      internalID: -2817376394065330196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_119
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a767bf2c096fa8410800000000000000
+      internalID: 1480266529151612538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_120
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5bf803ee2b0d1bd0800000000000000
+      internalID: -2657955909073306788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_121
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6896afbfe4821b0800000000000000
+      internalID: -5681204085782903090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_122
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de7f18ec3b2a8020800000000000000
+      internalID: 2344734096592174807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_123
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c6ac04e6e1db2290800000000000000
+      internalID: -7914001130574797113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_124
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d292c2719dda2c6b0800000000000000
+      internalID: -5277464665416521427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_125
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ddce2ef970cc12a0800000000000000
+      internalID: -6765320910029271600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_126
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce63f0aea1f24df0800000000000000
+      internalID: -197329701323968831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_127
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 192
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f521e47a78cdd4350800000000000000
+      internalID: 6002696353540346463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f081ebf2b9c48820800000000000000
+      internalID: 2919680229010145525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_129
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e4ceaeb2fbea1d0800000000000000
+      internalID: -3337520078489104753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_130
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eec279980c7c5fb0800000000000000
+      internalID: -4657711538231914784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_131
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c0466457ce0ea610800000000000000
+      internalID: 1634259964059336903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_132
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50539d546c5df9d00800000000000000
+      internalID: 981738291342161157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_133
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a16673358081400800000000000000
+      internalID: 294994929097513490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_134
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1563520773d89460800000000000000
+      internalID: 7248776108346402079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_135
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b58f6a87452aadef0800000000000000
+      internalID: -82575159467771813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_136
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c86dfa4bb8c720de0800000000000000
+      internalID: -1368394397293488500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_137
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5871d9c5f48cbd0800000000000000
+      internalID: -2609748724870052397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_138
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06040dec751db30e0800000000000000
+      internalID: -2289005810525650848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_139
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801dc6a01cdb354a0800000000000000
+      internalID: -6605727591621144312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_140
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a63d2f6560b048b0800000000000000
+      internalID: -5169938422517909852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_141
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ccae4a1654b78420800000000000000
+      internalID: 2632270789122895048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_142
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a62d2a3f2f0d98f0800000000000000
+      internalID: -532252485445933400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_143
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 144
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e602c0ee1e1120b0800000000000000
+      internalID: -5755285730834118941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_144
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f207bca0115312f20800000000000000
+      internalID: 3396053941325885487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_145
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a29aa7f279bcab50800000000000000
+      internalID: 6605858656878236325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_146
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ee15ca957a5e6a0800000000000000
+      internalID: -6420541690161795468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_147
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4adc4be352fd1cc0800000000000000
+      internalID: -3738565673403753907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_148
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4adc3c19e4ab72e0800000000000000
+      internalID: -2126925077894342069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_149
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6858afdb115c2a20800000000000000
+      internalID: 3038893028726560874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_150
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e3665aff17b0f80800000000000000
+      internalID: -8139286558736499148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_151
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a0d3bf94f749db0800000000000000
+      internalID: -4786060548263572992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_152
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b46f312797063daa0800000000000000
+      internalID: -6137455792454633909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_153
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea54c60ad27e0d540800000000000000
+      internalID: 5030774966923838894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_154
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d95bff3f0f13880800000000000000
+      internalID: -8632854079934718715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_155
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3f3d4d4ab948d00800000000000000
+      internalID: 974074551666471925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_156
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985313475d3db5e80800000000000000
+      internalID: -8188718583712238199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_157
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1136885812f49ea60800000000000000
+      internalID: 7703775642986767121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_158
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f636695850fcde30800000000000000
+      internalID: 4529759587475535609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_159
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 96
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5db41492dfbb1c0800000000000000
+      internalID: -4486714250113591902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_160
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9443b768add5d10800000000000000
+      internalID: 2116087671061498310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_161
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabb27672637cf9f0800000000000000
+      internalID: -433344597403190358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_162
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f8076aac58f98d0800000000000000
+      internalID: -2837402134797840499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_163
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5d010b3f084e2a0800000000000000
+      internalID: -6709095760755894811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_164
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ceb604ede2adb50800000000000000
+      internalID: 6618654134472797199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_165
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183825017a7cab1a0800000000000000
+      internalID: -6792897567587662975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_166
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a18e4e1e9b2a2860800000000000000
+      internalID: 7505859687079641513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_167
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e323951433c0acd0800000000000000
+      internalID: -2548822760624020505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_168
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7183bd1e71b7d6750800000000000000
+      internalID: 6299826796264896535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_169
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30aa53397a94366e0800000000000000
+      internalID: -1845550438213637629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_170
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672d93fd19ac64c60800000000000000
+      internalID: 7802146132330140278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_171
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c829241254dc160800000000000000
+      internalID: 7047365001057831974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_172
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906cd580485af0320800000000000000
+      internalID: 2526419902472766985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_173
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f13512d03c669f50800000000000000
+      internalID: 6887811637048586742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_174
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d75a7cdef50debcd0800000000000000
+      internalID: -2540364029360626307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_175
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d036e0f29769bf120800000000000000
+      internalID: 2448716269630677773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_176
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2447b14c952c1cc90800000000000000
+      internalID: -7151221042489625534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_177
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924eabe68ada16ad0800000000000000
+      internalID: -2710694561776475095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_178
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb45ecf20d9466c0800000000000000
+      internalID: -4151020320370373698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_179
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e945b7d70652ff60800000000000000
+      internalID: 8066604474257721829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_180
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef22107556efa780800000000000000
+      internalID: -8669457503038066714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_181
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43419b3150d40cb40800000000000000
+      internalID: 5458447432574112820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_182
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b2c68ca2eee9f60800000000000000
+      internalID: 8043127852048853760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_183
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60ab35af33044b30800000000000000
+      internalID: 4270541918544044142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_184
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33207e590fb97620800000000000000
+      internalID: 2772457092583269178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_185
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3cb7106dff1d530800000000000000
+      internalID: 3878162048755680168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_186
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2e792fabfa637d70800000000000000
+      internalID: 9039686506270785068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_187
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87eda671c2f86b50800000000000000
+      internalID: 6586781367763068813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_188
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 035ef077bb8792d50800000000000000
+      internalID: 6713029466124182832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_189
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af097b070ae405ba0800000000000000
+      internalID: -6102291044094209798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_190
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f343417fa330c3690800000000000000
+      internalID: -7621212917629438913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENV_Wafu_Ground_01_191
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255f726c060a07da0800000000000000
+      internalID: -5949078770254613166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENV_Wafu_Ground_01_0: -7945167310985462316
+      ENV_Wafu_Ground_01_1: 4506281677712913915
+      ENV_Wafu_Ground_01_10: 3568866939718289457
+      ENV_Wafu_Ground_01_100: 8383110551403141572
+      ENV_Wafu_Ground_01_101: -9061631789763440468
+      ENV_Wafu_Ground_01_102: -7351401159282588425
+      ENV_Wafu_Ground_01_103: -5330184819879569550
+      ENV_Wafu_Ground_01_104: -5843354334868729997
+      ENV_Wafu_Ground_01_105: -564112896585480876
+      ENV_Wafu_Ground_01_106: 6940984083874805043
+      ENV_Wafu_Ground_01_107: -7465511238428738477
+      ENV_Wafu_Ground_01_108: -8108320845956992586
+      ENV_Wafu_Ground_01_109: 3681968377800482947
+      ENV_Wafu_Ground_01_11: 591575930278087135
+      ENV_Wafu_Ground_01_110: -8631908507795491806
+      ENV_Wafu_Ground_01_111: 63318065466544701
+      ENV_Wafu_Ground_01_112: 2633981589834098540
+      ENV_Wafu_Ground_01_113: -274437510989450839
+      ENV_Wafu_Ground_01_114: 4738326527300184864
+      ENV_Wafu_Ground_01_115: -25279605094110748
+      ENV_Wafu_Ground_01_116: -5384997194669592299
+      ENV_Wafu_Ground_01_117: -6606662056369927615
+      ENV_Wafu_Ground_01_118: -2817376394065330196
+      ENV_Wafu_Ground_01_119: 1480266529151612538
+      ENV_Wafu_Ground_01_12: 529398218334364060
+      ENV_Wafu_Ground_01_120: -2657955909073306788
+      ENV_Wafu_Ground_01_121: -5681204085782903090
+      ENV_Wafu_Ground_01_122: 2344734096592174807
+      ENV_Wafu_Ground_01_123: -7914001130574797113
+      ENV_Wafu_Ground_01_124: -5277464665416521427
+      ENV_Wafu_Ground_01_125: -6765320910029271600
+      ENV_Wafu_Ground_01_126: -197329701323968831
+      ENV_Wafu_Ground_01_127: 6002696353540346463
+      ENV_Wafu_Ground_01_128: 2919680229010145525
+      ENV_Wafu_Ground_01_129: -3337520078489104753
+      ENV_Wafu_Ground_01_13: -2629941279696143977
+      ENV_Wafu_Ground_01_130: -4657711538231914784
+      ENV_Wafu_Ground_01_131: 1634259964059336903
+      ENV_Wafu_Ground_01_132: 981738291342161157
+      ENV_Wafu_Ground_01_133: 294994929097513490
+      ENV_Wafu_Ground_01_134: 7248776108346402079
+      ENV_Wafu_Ground_01_135: -82575159467771813
+      ENV_Wafu_Ground_01_136: -1368394397293488500
+      ENV_Wafu_Ground_01_137: -2609748724870052397
+      ENV_Wafu_Ground_01_138: -2289005810525650848
+      ENV_Wafu_Ground_01_139: -6605727591621144312
+      ENV_Wafu_Ground_01_14: 352437012999298197
+      ENV_Wafu_Ground_01_140: -5169938422517909852
+      ENV_Wafu_Ground_01_141: 2632270789122895048
+      ENV_Wafu_Ground_01_142: -532252485445933400
+      ENV_Wafu_Ground_01_143: -5755285730834118941
+      ENV_Wafu_Ground_01_144: 3396053941325885487
+      ENV_Wafu_Ground_01_145: 6605858656878236325
+      ENV_Wafu_Ground_01_146: -6420541690161795468
+      ENV_Wafu_Ground_01_147: -3738565673403753907
+      ENV_Wafu_Ground_01_148: -2126925077894342069
+      ENV_Wafu_Ground_01_149: 3038893028726560874
+      ENV_Wafu_Ground_01_15: 9051550882322018429
+      ENV_Wafu_Ground_01_150: -8139286558736499148
+      ENV_Wafu_Ground_01_151: -4786060548263572992
+      ENV_Wafu_Ground_01_152: -6137455792454633909
+      ENV_Wafu_Ground_01_153: 5030774966923838894
+      ENV_Wafu_Ground_01_154: -8632854079934718715
+      ENV_Wafu_Ground_01_155: 974074551666471925
+      ENV_Wafu_Ground_01_156: -8188718583712238199
+      ENV_Wafu_Ground_01_157: 7703775642986767121
+      ENV_Wafu_Ground_01_158: 4529759587475535609
+      ENV_Wafu_Ground_01_159: -4486714250113591902
+      ENV_Wafu_Ground_01_16: 334288056871617777
+      ENV_Wafu_Ground_01_160: 2116087671061498310
+      ENV_Wafu_Ground_01_161: -433344597403190358
+      ENV_Wafu_Ground_01_162: -2837402134797840499
+      ENV_Wafu_Ground_01_163: -6709095760755894811
+      ENV_Wafu_Ground_01_164: 6618654134472797199
+      ENV_Wafu_Ground_01_165: -6792897567587662975
+      ENV_Wafu_Ground_01_166: 7505859687079641513
+      ENV_Wafu_Ground_01_167: -2548822760624020505
+      ENV_Wafu_Ground_01_168: 6299826796264896535
+      ENV_Wafu_Ground_01_169: -1845550438213637629
+      ENV_Wafu_Ground_01_17: -4728484840198783721
+      ENV_Wafu_Ground_01_170: 7802146132330140278
+      ENV_Wafu_Ground_01_171: 7047365001057831974
+      ENV_Wafu_Ground_01_172: 2526419902472766985
+      ENV_Wafu_Ground_01_173: 6887811637048586742
+      ENV_Wafu_Ground_01_174: -2540364029360626307
+      ENV_Wafu_Ground_01_175: 2448716269630677773
+      ENV_Wafu_Ground_01_176: -7151221042489625534
+      ENV_Wafu_Ground_01_177: -2710694561776475095
+      ENV_Wafu_Ground_01_178: -4151020320370373698
+      ENV_Wafu_Ground_01_179: 8066604474257721829
+      ENV_Wafu_Ground_01_18: 1082129260237083829
+      ENV_Wafu_Ground_01_180: -8669457503038066714
+      ENV_Wafu_Ground_01_181: 5458447432574112820
+      ENV_Wafu_Ground_01_182: 8043127852048853760
+      ENV_Wafu_Ground_01_183: 4270541918544044142
+      ENV_Wafu_Ground_01_184: 2772457092583269178
+      ENV_Wafu_Ground_01_185: 3878162048755680168
+      ENV_Wafu_Ground_01_186: 9039686506270785068
+      ENV_Wafu_Ground_01_187: 6586781367763068813
+      ENV_Wafu_Ground_01_188: 6713029466124182832
+      ENV_Wafu_Ground_01_189: -6102291044094209798
+      ENV_Wafu_Ground_01_19: -1459884950953516447
+      ENV_Wafu_Ground_01_190: -7621212917629438913
+      ENV_Wafu_Ground_01_191: -5949078770254613166
+      ENV_Wafu_Ground_01_2: 3458865371552402666
+      ENV_Wafu_Ground_01_20: -1210904631208371029
+      ENV_Wafu_Ground_01_21: 8078882956092141927
+      ENV_Wafu_Ground_01_22: 304616892108654668
+      ENV_Wafu_Ground_01_23: -3510403491441436905
+      ENV_Wafu_Ground_01_24: -5446277655420938350
+      ENV_Wafu_Ground_01_25: -1585676290801006152
+      ENV_Wafu_Ground_01_26: 9021107310636371534
+      ENV_Wafu_Ground_01_27: 3160673561118449737
+      ENV_Wafu_Ground_01_28: 3351277419691095238
+      ENV_Wafu_Ground_01_29: 2067630769219853523
+      ENV_Wafu_Ground_01_3: 5355512469898821911
+      ENV_Wafu_Ground_01_30: -6030566228349187716
+      ENV_Wafu_Ground_01_31: -8272143874030020694
+      ENV_Wafu_Ground_01_32: -3982348723277093099
+      ENV_Wafu_Ground_01_33: -5444999266953763725
+      ENV_Wafu_Ground_01_34: -2544332435557036604
+      ENV_Wafu_Ground_01_35: 8023335705196014298
+      ENV_Wafu_Ground_01_36: -3714141067758672205
+      ENV_Wafu_Ground_01_37: 8412681541033688357
+      ENV_Wafu_Ground_01_38: 632953043166558517
+      ENV_Wafu_Ground_01_39: -6784472432875920984
+      ENV_Wafu_Ground_01_4: 5968020165487146718
+      ENV_Wafu_Ground_01_40: 426292415950375116
+      ENV_Wafu_Ground_01_41: -4140986801226106683
+      ENV_Wafu_Ground_01_42: -2851999736230507021
+      ENV_Wafu_Ground_01_43: -1187571860735758045
+      ENV_Wafu_Ground_01_44: 4222520695287168349
+      ENV_Wafu_Ground_01_45: 2550568683215730448
+      ENV_Wafu_Ground_01_46: -6635451878576663372
+      ENV_Wafu_Ground_01_47: -3138249455198457433
+      ENV_Wafu_Ground_01_48: 5819952634327464343
+      ENV_Wafu_Ground_01_49: 6863013127805729944
+      ENV_Wafu_Ground_01_5: 1385843252355438445
+      ENV_Wafu_Ground_01_50: -8732569674392304152
+      ENV_Wafu_Ground_01_51: 6114546249031649054
+      ENV_Wafu_Ground_01_52: 3209951254427123780
+      ENV_Wafu_Ground_01_53: 6524125513331808242
+      ENV_Wafu_Ground_01_54: -6465185748158720578
+      ENV_Wafu_Ground_01_55: -1678181742396675838
+      ENV_Wafu_Ground_01_56: -1863287353391320986
+      ENV_Wafu_Ground_01_57: 8960739906555890743
+      ENV_Wafu_Ground_01_58: 1980145013415823862
+      ENV_Wafu_Ground_01_59: 4725370904522072306
+      ENV_Wafu_Ground_01_6: 6998491806743071152
+      ENV_Wafu_Ground_01_60: -877750792561862863
+      ENV_Wafu_Ground_01_61: -8371827337809783078
+      ENV_Wafu_Ground_01_62: 1677317863868548732
+      ENV_Wafu_Ground_01_63: 1549869293180739963
+      ENV_Wafu_Ground_01_64: -7272424865047889157
+      ENV_Wafu_Ground_01_65: -9063895302007139189
+      ENV_Wafu_Ground_01_66: -3914090776124499574
+      ENV_Wafu_Ground_01_67: -914497407575571775
+      ENV_Wafu_Ground_01_68: -6216830544585078015
+      ENV_Wafu_Ground_01_69: 2932839335696039198
+      ENV_Wafu_Ground_01_7: -2584510623185810189
+      ENV_Wafu_Ground_01_70: 5656190778131016751
+      ENV_Wafu_Ground_01_71: 2755269343017522265
+      ENV_Wafu_Ground_01_72: -6996626386384057053
+      ENV_Wafu_Ground_01_73: 4171907154725444646
+      ENV_Wafu_Ground_01_74: 4672474001912386416
+      ENV_Wafu_Ground_01_75: 5216916387973721624
+      ENV_Wafu_Ground_01_76: -513062205788847522
+      ENV_Wafu_Ground_01_77: -6056206675691693379
+      ENV_Wafu_Ground_01_78: 3630701284912058687
+      ENV_Wafu_Ground_01_79: 6263747419813171143
+      ENV_Wafu_Ground_01_8: 3549125183562264722
+      ENV_Wafu_Ground_01_80: 2947754167364437960
+      ENV_Wafu_Ground_01_81: -4239592924843775498
+      ENV_Wafu_Ground_01_82: -5619055358479056455
+      ENV_Wafu_Ground_01_83: -4795338554122957753
+      ENV_Wafu_Ground_01_84: 7204948450743650623
+      ENV_Wafu_Ground_01_85: -5821940034076326904
+      ENV_Wafu_Ground_01_86: 6597958819481892874
+      ENV_Wafu_Ground_01_87: 6327329094078560406
+      ENV_Wafu_Ground_01_88: -2445499247496355231
+      ENV_Wafu_Ground_01_89: -1555519261899239070
+      ENV_Wafu_Ground_01_9: -9100135107551001458
+      ENV_Wafu_Ground_01_90: -8568188635576744158
+      ENV_Wafu_Ground_01_91: 5809976752263779685
+      ENV_Wafu_Ground_01_92: -9093652105924031718
+      ENV_Wafu_Ground_01_93: -5244307557324697942
+      ENV_Wafu_Ground_01_94: 1803054578068977648
+      ENV_Wafu_Ground_01_95: -6273084949360839614
+      ENV_Wafu_Ground_01_96: -1403247375220556414
+      ENV_Wafu_Ground_01_97: 6300301353398493296
+      ENV_Wafu_Ground_01_98: -7217669760071565190
+      ENV_Wafu_Ground_01_99: 2168558114034271792
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
