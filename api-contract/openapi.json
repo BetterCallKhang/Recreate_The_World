@@ -387,6 +387,96 @@
         }
       }
     },
+    "/api/characters": {
+      "get": {
+        "tags": [
+          "Characters"
+        ],
+        "summary": "Lấy danh sách nhân vật và chỉ số gốc từ database.",
+        "operationId": "listCharacters",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "maximum": 21474837,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CharacterListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/validation-invalid-request",
+                  "title": "Invalid request",
+                  "status": 400,
+                  "code": "VALIDATION_INVALID_REQUEST",
+                  "detail": "Dữ liệu gửi lên không hợp lệ.",
+                  "instance": "/api/characters",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c",
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "INVALID_FORMAT",
+                      "message": "Email không hợp lệ."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiProblemDetails"
+                },
+                "example": {
+                  "type": "https://api.recreate-the-world.local/errors/internal-error",
+                  "title": "Internal server error",
+                  "status": 500,
+                  "code": "INTERNAL_ERROR",
+                  "detail": "Đã xảy ra lỗi hệ thống.",
+                  "instance": "/api/characters",
+                  "traceId": "0af7651916cd43dd8448eb211c80319c"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/player-saves/{playerSaveId}/inventory": {
       "get": {
         "tags": [
@@ -1144,6 +1234,89 @@
         },
         "additionalProperties": false,
         "description": "Cặp token trả về sau khi đăng nhập thành công."
+      },
+      "CharacterListResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CharacterSummaryResponse"
+            },
+            "nullable": true
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CharacterSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "className": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "hp": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mana": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "attack": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "attackSpeed": {
+            "type": "number",
+            "format": "double"
+          },
+          "defense": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "speed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "criticalRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "criticalDamage": {
+            "type": "number",
+            "format": "double"
+          },
+          "manaGen": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
       },
       "CreateSaveSlotRequest": {
         "required": [
