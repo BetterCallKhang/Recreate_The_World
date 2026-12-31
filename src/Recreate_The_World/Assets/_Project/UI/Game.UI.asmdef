@@ -5,7 +5,8 @@
         "Game.Core",
         "Unity.InputSystem",
         "Unity.TextMeshPro",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Game.Modules.Player"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

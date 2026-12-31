@@ -1791,8 +1791,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1659110216}
   - {fileID: 1433738760}
+  - {fileID: 1659110216}
   m_Father: {fileID: 2144255741}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2409,9 +2409,20 @@ MonoBehaviour:
   - {fileID: 1384090809}
   - {fileID: 1818880105}
   - {fileID: 833460175}
-  _warriorStats: {fileID: 11400000, guid: ff96d190cf5b0ce40a80a63441cc2320, type: 2}
-  _archerStats: {fileID: 11400000, guid: 8f6db24e7a151ab44ae2d18120ab9a00, type: 2}
-  _mageStats: {fileID: 11400000, guid: 7cb61b0db92d68e48bf17783715ec6b4, type: 2}
+  _warriorSkillIcons:
+  - {fileID: 21300000, guid: 9b6a05d47ce28284ab07f18ab20ce059, type: 3}
+  - {fileID: 21300000, guid: 3122e8efd981cb5479a12e1bf6318bb6, type: 3}
+  - {fileID: 21300000, guid: 311d2bd59fa7f1544b9a510078417cb4, type: 3}
+  _archerSkillIcons:
+  - {fileID: 21300000, guid: 7836e5b0238980f4fa2004c62b9d4e2a, type: 3}
+  - {fileID: 21300000, guid: e6c684f9d20eb4e46a5e64d19906ff10, type: 3}
+  - {fileID: 21300000, guid: 06953053d7787e545bdb6e4e38fc6dd9, type: 3}
+  _mageSkillIcons:
+  - {fileID: 21300000, guid: 761de2e4b0d291e4cbbdf63e374956ca, type: 3}
+  - {fileID: 21300000, guid: a2ac766f13865c0408d26a1a49522bb2, type: 3}
+  - {fileID: 21300000, guid: a624a56d7822a844e8f31a15bcf294b0, type: 3}
+  _startButton: {fileID: 1433738761}
+  _retryButton: {fileID: 0}
   _warriorOutline: {fileID: 934143472}
   _archerOutline: {fileID: 269955751}
   _mageOutline: {fileID: 1471040285}
@@ -2758,7 +2769,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1659110215}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
