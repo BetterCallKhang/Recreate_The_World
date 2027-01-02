@@ -13,6 +13,7 @@ using RecreateTheWorld.Api.Features.Auth;
 using RecreateTheWorld.Api.Features.Inventory;
 using RecreateTheWorld.Api.Features.Items;
 using RecreateTheWorld.Api.Features.SaveSlots;
+using RecreateTheWorld.Api.Features.Characters;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -162,6 +163,7 @@ public partial class Program
         );
 
         builder.Services.AddAuthFeature();
+        builder.Services.AddCharactersFeature();
         builder.Services.AddInventoryFeature();
         builder.Services.AddItemsFeature();
         builder.Services.AddSaveSlotsFeature();

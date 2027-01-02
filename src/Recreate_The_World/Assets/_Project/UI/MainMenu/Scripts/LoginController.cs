@@ -207,13 +207,18 @@ namespace Game.UI.MainMenu
 
                 if (result != null && result.IsSuccess && result.Data != null)
                 {
+                    string targetScene = await ResolvePostLoginSceneAsync(result.Data.accessToken);
+                    if (targetScene == null)
+                    {
+                        SetError("Không tải được nhân vật. Vui lòng đăng nhập lại.");
+                        return;
+                    }
+
                     AuthSession.Instance.SetTokens(
                         result.Data.accessToken,
                         result.Data.refreshToken,
                         result.Data.tokenType
                     );
-
-                    string targetScene = await ResolvePostLoginSceneAsync(result.Data.accessToken);
 
                     if (GameManager.Instance != null)
                     {
@@ -253,7 +258,7 @@ namespace Game.UI.MainMenu
         {
             if (_saveSlotApiClient == null || string.IsNullOrWhiteSpace(accessToken))
             {
-                return _characterSceneName;
+                return null;
             }
 
             try
@@ -261,6 +266,11 @@ namespace Game.UI.MainMenu
                 ApiResult<SaveSlotResponseDto> saveResult = await _saveSlotApiClient.GetMySaveAsync(
                     accessToken
                 );
+
+                if (saveResult?.StatusCode == 404)
+                {
+                    return _characterSceneName;
+                }
 
                 if (
                     saveResult != null
@@ -280,12 +290,10 @@ namespace Game.UI.MainMenu
             }
             catch (Exception ex)
             {
-                Debug.LogWarning(
-                    $"[LoginController] Không kiểm tra được save slot, chuyển về chọn nhân vật: {ex.Message}"
-                );
+                Debug.LogWarning($"[LoginController] Không kiểm tra được save slot: {ex.Message}");
             }
 
-            return _characterSceneName;
+            return null;
         }
 
         private void SetSubmitting(bool isSubmitting)

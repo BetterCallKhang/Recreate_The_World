@@ -10,8 +10,10 @@ namespace Game.Core.Common.Entities
         public Guid Id { get; set; }
         public string Name { get; set; }
         public string ClassName { get; set; }
+        public string Description { get; set; }
         public int Hp { get; set; }
         public int Mana { get; set; }
+        public int ManaGen { get; set; }
         public int Attack { get; set; }
         public decimal AttackSpeed { get; set; }
         public int Defense { get; set; }
